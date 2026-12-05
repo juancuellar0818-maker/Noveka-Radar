@@ -43,6 +43,29 @@ import {
 import { useToast } from "./ToastProvider";
 import { StageBadge } from "./LeadBadges";
 
+const AI_DEFAULT_TEMPLATE_ID = "__ai_hook_default__";
+
+/**
+ * Returns the AI-tailored `lead.ai_hook` saved in Supabase or a clean
+ * multi-paragraph default pitch (without emojis) when missing or too short.
+ */
+function buildDefaultAiWhatsAppMessage(lead: Lead): string {
+  const hook = lead.ai_hook ? lead.ai_hook.replace(/\r\n/g, "\n").trim() : "";
+  if (hook.length >= 40) {
+    return hook;
+  }
+
+  const business = lead.business_name?.trim() || "su negocio";
+  const category = lead.category?.trim() || "su sector";
+
+  return [
+    `Buenos días, equipo de ${business}. Mi nombre es Juan José, fundador de Noveka.`,
+    "En Noveka ayudamos a empresas en Colombia a integrar tecnología mediante páginas web de alta conversión, asistentes automatizados para atención a clientes y sistemas CRM para centralizar toda su operación en un solo lugar.",
+    `Estuvimos revisando el perfil de su negocio (${category}) y vimos una gran oportunidad para optimizar la atención de clientes, automatizar sus procesos comerciales y aumentar su captación sin perder consultas por demoras al responder.`,
+    "¿Con quién podría coordinar una reunión breve de 10 minutos para mostrarles una demo funcional?",
+  ].join("\n\n");
+}
+
 interface LeadDrawerProps {
   lead: Lead | null;
   activities: LeadActivity[];
@@ -81,31 +104,21 @@ export function LeadDrawer({
     [templates]
   );
 
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string>("");
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
+    AI_DEFAULT_TEMPLATE_ID
+  );
   const [messageDraft, setMessageDraft] = useState<string>("");
   const [noteInput, setNoteInput] = useState<string>("");
   const [noteType, setNoteType] = useState<ActivityType>("nota");
   const [customObjection, setCustomObjection] = useState<string>("");
   const [submittingNote, setSubmittingNote] = useState(false);
 
-  // Sync default template & interpolated draft whenever lead changes
+  // Sync default AI WhatsApp draft (`lead.ai_hook` or fallback) whenever lead changes
   useEffect(() => {
     if (!lead) return;
-    const matching =
-      activeTemplates.find(
-        (t) => t.target_package === lead.recommended_package
-      ) || activeTemplates[0];
-
-    if (matching) {
-      setSelectedTemplateId(matching.id);
-      setMessageDraft(interpolateTemplate(matching.content, lead, advisorName));
-    } else {
-      setSelectedTemplateId("");
-      setMessageDraft(
-        `Hola equipo de *${lead.business_name}*, les saluda ${advisorName} de *Noveka Colombia*. Vimos sus ${lead.reviews_count} reseñas en ${lead.city} y queremos mostrarles cómo captar más clientes con un sistema web propio.`
-      );
-    }
-  }, [lead?.id, activeTemplates, advisorName]);
+    setSelectedTemplateId(AI_DEFAULT_TEMPLATE_ID);
+    setMessageDraft(buildDefaultAiWhatsAppMessage(lead));
+  }, [lead?.id, lead?.ai_hook]);
 
   if (!lead) return null;
 
@@ -118,10 +131,38 @@ export function LeadDrawer({
 
   const handleTemplateSelect = (tplId: string) => {
     setSelectedTemplateId(tplId);
+    if (tplId === AI_DEFAULT_TEMPLATE_ID) {
+      setMessageDraft(buildDefaultAiWhatsAppMessage(lead));
+      return;
+    }
     const tpl = activeTemplates.find((t) => t.id === tplId);
     if (tpl) {
       setMessageDraft(interpolateTemplate(tpl.content, lead, advisorName));
     }
+  };
+
+  const registerWhatsAppInteraction = async (actionLabel: string) => {
+    const nowIso = new Date().toISOString();
+    const nextStage: LeadStage =
+      lead.stage === "Nuevo" || lead.stage === "Por Contactar"
+        ? "Contactado"
+        : lead.stage;
+
+    await onUpdateLead(
+      lead.id,
+      {
+        contacted_by_name: advisorName,
+        assigned_to: advisorId || lead.assigned_to,
+        last_contacted_at: nowIso,
+        stage: nextStage,
+      },
+      {
+        type: "whatsapp_enviado",
+        description: `${actionLabel} por ${advisorName}${
+          nextStage !== lead.stage ? ` · Etapa movida a «${nextStage}»` : ""
+        }`,
+      }
+    );
   };
 
   const handleCopyPhone = async () => {
@@ -142,6 +183,25 @@ export function LeadDrawer({
     }
   };
 
+  const handleCopyMessage = async () => {
+    const normalizedMsg = messageDraft.replace(/\r\n/g, "\n");
+    if (!normalizedMsg.trim()) {
+      toast("Mensaje vacío", "Escribe un mensaje antes de copiar.", "error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(normalizedMsg);
+      await registerWhatsAppInteraction("Mensaje de WhatsApp copiado");
+      toast(
+        "Mensaje copiado y registrado",
+        `Guardado en bitácora a nombre de ${advisorName}.`,
+        "success"
+      );
+    } catch {
+      toast("No se pudo copiar el mensaje", "Intenta seleccionarlo manualmente.", "error");
+    }
+  };
+
   const handleOpenWhatsApp = async () => {
     const targetPhone = lead.phone_clean || lead.phone_raw;
     if (!targetPhone) {
@@ -149,30 +209,11 @@ export function LeadDrawer({
       return;
     }
 
-    const waUrl = buildWhatsAppUrl(targetPhone, messageDraft);
+    const normalizedMsg = messageDraft.replace(/\r\n/g, "\n");
+    const waUrl = buildWhatsAppUrl(targetPhone, normalizedMsg);
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
-    const nowIso = new Date().toISOString();
-    const nextStage: LeadStage =
-      lead.stage === "Nuevo" || lead.stage === "Por Contactar"
-        ? "Contactado"
-        : lead.stage;
-
-    await onUpdateLead(
-      lead.id,
-      {
-        contacted_by_name: advisorName,
-        assigned_to: advisorId || lead.assigned_to,
-        last_contacted_at: nowIso,
-        stage: nextStage,
-      },
-      {
-        type: "whatsapp_enviado",
-        description: `WhatsApp enviado por ${advisorName}${
-          nextStage !== lead.stage ? ` · Etapa movida a «${nextStage}»` : ""
-        }`,
-      }
-    );
+    await registerWhatsAppInteraction("WhatsApp enviado");
 
     toast(
       "WhatsApp Web abierto y Lead reclamado",
@@ -440,7 +481,7 @@ export function LeadDrawer({
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA] mb-1">
                 Ángulo de Ataque Sugerido (AI Hook)
               </p>
-              <p className="text-xs text-[#F8FAFC]/90 leading-relaxed">
+              <p className="text-xs text-[#F8FAFC]/90 leading-relaxed whitespace-pre-line">
                 {lead.ai_hook ||
                   "Negocio con tracción validada en Google Maps y sin sitio web propio. Oportunidad directa para implementar ecosistema de captación Noveka."}
               </p>
@@ -563,6 +604,9 @@ export function LeadDrawer({
                   onChange={(e) => handleTemplateSelect(e.target.value)}
                   className="w-full liquid-input rounded-xl px-3 py-2 text-xs font-medium"
                 >
+                  <option value={AI_DEFAULT_TEMPLATE_ID}>
+                    Mensaje Personalizado IA (Predeterminado)
+                  </option>
                   {activeTemplates.map((tpl) => (
                     <option key={tpl.id} value={tpl.id}>
                       {tpl.title} ({tpl.target_package})
@@ -575,21 +619,32 @@ export function LeadDrawer({
                     Mensaje personalizado listo para enviar (editable):
                   </label>
                   <textarea
-                    rows={5}
+                    rows={8}
                     value={messageDraft}
                     onChange={(e) => setMessageDraft(e.target.value)}
                     className="w-full liquid-input rounded-2xl p-3 text-xs leading-relaxed"
                   />
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleOpenWhatsApp}
-                  className="w-full rounded-2xl py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-semibold text-sm shadow-[0_8px_24px_-4px_rgba(16,185,129,0.5)] border border-emerald-300/30 flex items-center justify-center gap-2 transition-all duration-300 ease-apple"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Abrir WhatsApp Web y Marcar Contactado</span>
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleOpenWhatsApp}
+                    className="sm:col-span-2 rounded-2xl py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-semibold text-sm shadow-[0_8px_24px_-4px_rgba(16,185,129,0.5)] border border-emerald-300/30 flex items-center justify-center gap-2 transition-all duration-300 ease-apple cursor-pointer"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span>Abrir WhatsApp</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="rounded-2xl py-3 px-4 bg-white/[0.06] hover:bg-blue-500/15 border border-white/15 hover:border-blue-400/45 text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1.5 transition-all duration-300 ease-apple cursor-pointer"
+                  >
+                    <Copy className="h-3.5 w-3.5 text-[#60A5FA] shrink-0" />
+                    <span>Copiar Mensaje</span>
+                  </button>
+                </div>
               </div>
             )}
 
