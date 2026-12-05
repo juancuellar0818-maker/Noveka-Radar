@@ -7,10 +7,8 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Bot,
-  Calculator,
   CheckCircle2,
   ChevronDown,
-  Cpu,
   Globe,
   Layers,
   Lock,
@@ -19,11 +17,14 @@ import {
   PlayCircle,
   RotateCcw,
   Send,
-  ShieldCheck,
-  Sparkles,
   Workflow,
 } from "lucide-react";
 import { AppointmentModal } from "./AppointmentModal";
+import {
+  DiamondFacetIcon,
+  DiamondSparkMark,
+  HeroDiamondBackdrop,
+} from "./DiamondAccents";
 
 type DemoSector = "clinica" | "tienda" | "restaurante";
 type ScenarioType = "cita" | "cotizacion" | "disponibilidad";
@@ -322,11 +323,11 @@ export function NovekaLandingPage() {
       </div>
 
       {/* 1. NAVBAR FIJA LIQUID GLASS */}
-      <header className="fixed top-0 inset-x-0 z-40 bg-[#05070B]/75 backdrop-blur-2xl border-b border-white/[0.08]">
+      <header className="fixed top-0 inset-x-0 z-40 bg-[#05070B]/78 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
           {/* Logo Minimalista Noveka */}
           <a href="#" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center shadow-lg shadow-blue-500/25 border border-white/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center shadow-[0_6px_22px_-4px_rgba(59,130,246,0.55)] border border-white/25 group-hover:scale-105 transition-transform duration-300 ease-apple">
               <svg
                 className="w-5 h-5 text-white"
                 viewBox="0 0 24 24"
@@ -340,7 +341,7 @@ export function NovekaLandingPage() {
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-white leading-none">
+              <span className="text-xl font-bold tracking-tight text-[#F8FAFC] leading-none">
                 Noveka
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#60A5FA] font-semibold mt-1">
@@ -350,24 +351,30 @@ export function NovekaLandingPage() {
           </a>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-            <a href="#soluciones" className="hover:text-white transition-colors">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#94A3B8]">
+            <a
+              href="#soluciones"
+              className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple"
+            >
               Soluciones
             </a>
             <a
               href="#demo-interactiva"
-              className="hover:text-white transition-colors flex items-center gap-1.5"
+              className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple flex items-center gap-1.5"
             >
-              <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse shadow-[0_0_8px_#3B82F6]" />
               Demo Interactiva
             </a>
             <a
               href="#calculadora-roi"
-              className="hover:text-white transition-colors"
+              className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple"
             >
               Calculadora ROI
             </a>
-            <a href="#planes" className="hover:text-white transition-colors">
+            <a
+              href="#planes"
+              className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple"
+            >
               Planes y Precios
             </a>
           </nav>
@@ -376,7 +383,7 @@ export function NovekaLandingPage() {
           <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               href="/aliados"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-blue-500/15 border border-white/15 hover:border-blue-400/45 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-all duration-300 ease-apple"
+              className="glass-sheen inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-blue-500/15 border border-white/15 hover:border-blue-400/50 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-all duration-300 ease-apple"
             >
               <Lock className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>Aliados Noveka</span>
@@ -387,7 +394,7 @@ export function NovekaLandingPage() {
               onClick={() =>
                 openQuoteModal("Plan Noveka Avanzado ($2.8M - $3.5M COP)")
               }
-              className="btn-sapphire px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 cursor-pointer"
+              className="btn-sapphire glass-sheen px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 cursor-pointer"
             >
               <span className="hidden sm:inline">Agendar Demo / Cotizar</span>
               <span className="sm:hidden">Agendar Demo</span>
@@ -400,85 +407,95 @@ export function NovekaLandingPage() {
       {/* MAIN CONTENT */}
       <main className="relative z-10 pt-28 pb-20">
         {/* 2. HERO SECTION */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 lg:pt-14 lg:pb-24">
-          <div className="text-center max-w-4xl mx-auto">
-            {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass text-xs font-medium text-[#60A5FA] mb-8">
-              <Sparkles className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>
+        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+          <HeroDiamondBackdrop />
+
+          <div className="relative text-center max-w-4xl mx-auto">
+            {/* Pill Badge con acento de Diamante Facetado */}
+            <div className="reveal-up reveal-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass-bevel glass-sheen text-xs font-medium text-[#93C5FD] mb-8 shadow-[0_8px_28px_-8px_rgba(59,130,246,0.35)]">
+              <DiamondFacetIcon className="w-4 h-4 shrink-0" />
+              <span className="tracking-wide">
                 Infraestructura Digital y Automatización B2B para Empresas en
                 Colombia
               </span>
+              <DiamondSparkMark className="w-2.5 h-2.5 shrink-0 opacity-80" />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+            <h1 className="reveal-up reveal-delay-2 text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.03em] text-[#F8FAFC] leading-[1.06] mb-6">
               Convierte tu negocio en una <br className="hidden sm:block" />
-              <span className="bg-gradient-to-r from-white via-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#F8FAFC] via-[#93C5FD] to-[#3B82F6] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(59,130,246,0.28)]">
                 máquina de ventas 24/7
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+            <p className="reveal-up reveal-delay-3 text-base sm:text-lg lg:text-[19px] text-[#94A3B8] max-w-2xl mx-auto leading-relaxed mb-10">
               Deja de perder clientes por responder tarde en WhatsApp o no tener
               presencia web profesional. Integramos{" "}
-              <strong className="text-slate-200 font-medium">
+              <strong className="text-[#F8FAFC] font-semibold">
                 Web de Alta Conversión + Agentes IA + CRM Centralizado
               </strong>{" "}
               en tiempo récord.
             </p>
 
             {/* Hero Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="reveal-up reveal-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href="#demo-interactiva"
-                className="w-full sm:w-auto btn-sapphire px-7 py-4 rounded-2xl text-base font-semibold text-white flex items-center justify-center gap-2.5"
+                className="w-full sm:w-auto btn-sapphire glass-sheen px-8 py-4 rounded-2xl text-base font-semibold text-white flex items-center justify-center gap-2.5"
               >
                 <PlayCircle className="w-5 h-5" />
                 <span>Probar Demo en Vivo</span>
               </a>
               <a
                 href="#planes"
-                className="w-full sm:w-auto liquid-glass liquid-glass-interactive px-7 py-4 rounded-2xl text-base font-semibold text-slate-200 hover:text-white flex items-center justify-center gap-2"
+                className="w-full sm:w-auto liquid-glass-bevel glass-sheen px-8 py-4 rounded-2xl text-base font-semibold text-slate-200 hover:text-white flex items-center justify-center gap-2"
               >
                 <span>Ver Planes y Precios</span>
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-4 h-4 text-[#60A5FA]" />
               </a>
             </div>
 
             {/* Trust Metrics Bar */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
-              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-5 text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-white">
-                  &lt; 3 seg
+            <div className="reveal-up reveal-delay-5 grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+              {[
+                {
+                  value: "< 3 seg",
+                  label: "Tiempo de respuesta IA en WhatsApp",
+                  accent: false,
+                },
+                {
+                  value: "+42%",
+                  label: "Incremento promedio en cierres",
+                  accent: true,
+                },
+                {
+                  value: "4 a 7 días",
+                  label: "Despliegue web inicial",
+                  accent: false,
+                },
+                {
+                  value: "100%",
+                  label: "Soporte remoto en toda Colombia",
+                  accent: true,
+                },
+              ].map((kpi) => (
+                <div
+                  key={kpi.label}
+                  className="liquid-glass-bevel glass-sheen rounded-2xl p-5 text-center relative group"
+                >
+                  <DiamondSparkMark className="w-2.5 h-2.5 absolute top-3.5 right-3.5 opacity-45 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div
+                    className={`text-2xl sm:text-3xl font-bold tabular-nums tracking-tight ${
+                      kpi.accent ? "text-[#60A5FA]" : "text-[#F8FAFC]"
+                    }`}
+                  >
+                    {kpi.value}
+                  </div>
+                  <div className="text-xs text-[#94A3B8] mt-1.5 leading-snug">
+                    {kpi.label}
+                  </div>
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Tiempo de respuesta IA en WhatsApp
-                </div>
-              </div>
-              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-5 text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-[#60A5FA]">
-                  +42%
-                </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Incremento promedio en cierres
-                </div>
-              </div>
-              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-5 text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-white">
-                  4 a 7 días
-                </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Despliegue web inicial
-                </div>
-              </div>
-              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-5 text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-[#60A5FA]">
-                  100%
-                </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Soporte remoto en toda Colombia
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -489,52 +506,56 @@ export function NovekaLandingPage() {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
         >
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-bevel text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA] mb-4">
+              <DiamondSparkMark className="w-3 h-3" />
+              <span>Arquitectura Comercial Noveka</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC] mb-4">
               ¿Por qué los negocios pierden ventas hoy?
             </h2>
-            <p className="text-slate-400">
+            <p className="text-[#94A3B8]">
               Tener buen flujo de clientes no basta si tu operación comercial
               depende de responder chats uno por uno.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="liquid-glass liquid-glass-interactive rounded-3xl p-7">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-[#3B82F6] mb-5">
+            <div className="liquid-glass-bevel glass-sheen rounded-3xl p-7">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/12 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mb-5 shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)]">
                 <Globe className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">
+              <h3 className="text-xl font-bold text-[#F8FAFC] mb-3">
                 1. Presencia Web que Convierte
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
                 Cuando te buscan en Google y no tienes web propia, el cliente se
                 va con tu competencia. Creamos plataformas rápidas, con SEO
                 local y embudos directos a cierre.
               </p>
             </div>
 
-            <div className="liquid-glass liquid-glass-interactive rounded-3xl p-7">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-[#3B82F6] mb-5">
+            <div className="liquid-glass-bevel glass-sheen rounded-3xl p-7">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/12 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mb-5 shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)]">
                 <Bot className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">
+              <h3 className="text-xl font-bold text-[#F8FAFC] mb-3">
                 2. Agente IA en WhatsApp 24/7
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
                 El 78% de los compradores elige al primero que responde. Nuestra
                 IA atiende al instante, cotiza, resuelve dudas frecuentes y
-                agenda citas en tu Google Calendar.
+                agenda citas directamente en tu embudo comercial.
               </p>
             </div>
 
-            <div className="liquid-glass liquid-glass-interactive rounded-3xl p-7">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-[#3B82F6] mb-5">
+            <div className="liquid-glass-bevel glass-sheen rounded-3xl p-7">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/12 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mb-5 shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)]">
                 <Layers className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">
+              <h3 className="text-xl font-bold text-[#F8FAFC] mb-3">
                 3. CRM y Seguimiento Automático
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
                 Ningún prospecto vuelve a quedar olvidado en un chat. Cada
                 conversación se organiza en un pipeline visual con alertas y
                 seguimientos automáticos a 24h y 72h.
@@ -550,14 +571,14 @@ export function NovekaLandingPage() {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-xs font-semibold text-[#60A5FA] mb-3">
-                <Cpu className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-bevel text-xs font-semibold text-[#60A5FA] mb-3">
+                <DiamondFacetIcon className="w-3.5 h-3.5" />
                 <span>SIMULADOR EN TIEMPO REAL</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
                 Prueba cómo trabajará tu negocio
               </h2>
-              <p className="text-slate-400 mt-2 max-w-2xl">
+              <p className="text-[#94A3B8] mt-2 max-w-2xl">
                 Haz clic en cualquier acción del cliente a la izquierda y
                 observa cómo el Agente IA responde y alimenta el CRM
                 automáticamente a la derecha.
@@ -565,14 +586,14 @@ export function NovekaLandingPage() {
             </div>
 
             {/* Selector de Rubro de Demo */}
-            <div className="flex flex-wrap items-center gap-2 liquid-glass p-1.5 rounded-2xl self-start">
+            <div className="flex flex-wrap items-center gap-1.5 liquid-glass-bevel p-1.5 rounded-2xl self-start">
               <button
                 type="button"
                 onClick={() => handleSectorChange("clinica")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ease-apple cursor-pointer ${
                   sector === "clinica"
-                    ? "bg-[#3B82F6] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_16px_-2px_rgba(59,130,246,0.55)]"
+                    : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 Clínica / Estética
@@ -580,10 +601,10 @@ export function NovekaLandingPage() {
               <button
                 type="button"
                 onClick={() => handleSectorChange("tienda")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ease-apple cursor-pointer ${
                   sector === "tienda"
-                    ? "bg-[#3B82F6] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_16px_-2px_rgba(59,130,246,0.55)]"
+                    : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 Tienda / Retail
@@ -591,10 +612,10 @@ export function NovekaLandingPage() {
               <button
                 type="button"
                 onClick={() => handleSectorChange("restaurante")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ease-apple cursor-pointer ${
                   sector === "restaurante"
-                    ? "bg-[#3B82F6] text-white"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white shadow-[0_4px_16px_-2px_rgba(59,130,246,0.55)]"
+                    : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 Restaurante / Servicios
@@ -604,7 +625,7 @@ export function NovekaLandingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* COLUMNA IZQUIERDA: SIMULADOR WHATSAPP IA (5 cols) */}
-            <div className="lg:col-span-5 liquid-glass rounded-3xl overflow-hidden flex flex-col border border-white/10">
+            <div className="lg:col-span-5 liquid-glass-elevated rounded-3xl overflow-hidden flex flex-col border border-white/10">
               {/* WhatsApp Header */}
               <div className="bg-[#0B141A]/90 px-5 py-4 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -704,7 +725,7 @@ export function NovekaLandingPage() {
             </div>
 
             {/* COLUMNA DERECHA: MINI-CRM EN VIVO (7 cols) */}
-            <div className="lg:col-span-7 liquid-glass rounded-3xl p-6 flex flex-col justify-between">
+            <div className="lg:col-span-7 liquid-glass-elevated rounded-3xl p-6 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
                   <div>
@@ -823,19 +844,19 @@ export function NovekaLandingPage() {
           id="calculadora-roi"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
         >
-          <div className="liquid-glass rounded-3xl p-8 sm:p-10 lg:p-12 border border-white/10">
+          <div className="liquid-glass-bevel rounded-3xl p-8 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Controls (7 cols) */}
               <div className="lg:col-span-7 space-y-7">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-xs font-semibold text-[#60A5FA] mb-3">
-                    <Calculator className="w-3.5 h-3.5" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-bevel text-xs font-semibold text-[#60A5FA] mb-3">
+                    <DiamondFacetIcon className="w-3.5 h-3.5" />
                     <span>DIAGNÓSTICO FINANCIERO EN VIVO</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]">
                     ¿Cuánto dinero pierde tu negocio por atender manualmente?
                   </h2>
-                  <p className="text-sm text-slate-400 mt-2">
+                  <p className="text-sm text-[#94A3B8] mt-2">
                     Ajusta los valores de tu negocio actual para calcular las
                     ventas recuperables al automatizar tu atención y presencia
                     web.
@@ -848,7 +869,7 @@ export function NovekaLandingPage() {
                     <span className="text-slate-300 font-medium">
                       Mensajes o consultas recibidas al día:
                     </span>
-                    <span className="font-bold text-[#60A5FA]">
+                    <span className="font-bold text-[#60A5FA] tabular-nums">
                       {dailyMessages} mensajes / día
                     </span>
                   </div>
@@ -859,7 +880,7 @@ export function NovekaLandingPage() {
                     step={5}
                     value={dailyMessages}
                     onChange={(e) => setDailyMessages(Number(e.target.value))}
-                    className="w-full accent-[#3B82F6] cursor-pointer"
+                    className="w-full noveka-slider cursor-pointer"
                   />
                 </div>
 
@@ -869,7 +890,7 @@ export function NovekaLandingPage() {
                     <span className="text-slate-300 font-medium">
                       Valor promedio de una venta o servicio (COP):
                     </span>
-                    <span className="font-bold text-[#60A5FA]">
+                    <span className="font-bold text-[#60A5FA] tabular-nums">
                       {formatCOPShort(avgTicket)} COP
                     </span>
                   </div>
@@ -880,7 +901,7 @@ export function NovekaLandingPage() {
                     step={10000}
                     value={avgTicket}
                     onChange={(e) => setAvgTicket(Number(e.target.value))}
-                    className="w-full accent-[#3B82F6] cursor-pointer"
+                    className="w-full noveka-slider cursor-pointer"
                   />
                 </div>
 
@@ -890,7 +911,7 @@ export function NovekaLandingPage() {
                     <span className="text-slate-300 font-medium">
                       Clientes que no compran por demora o falta de seguimiento:
                     </span>
-                    <span className="font-bold text-[#60A5FA]">
+                    <span className="font-bold text-[#60A5FA] tabular-nums">
                       {lossRatePct}%
                     </span>
                   </div>
@@ -901,20 +922,21 @@ export function NovekaLandingPage() {
                     step={5}
                     value={lossRatePct}
                     onChange={(e) => setLossRatePct(Number(e.target.value))}
-                    className="w-full accent-[#3B82F6] cursor-pointer"
+                    className="w-full noveka-slider cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Results Card (5 cols) */}
-              <div className="lg:col-span-5 bg-[#070B12]/90 border border-blue-500/30 rounded-3xl p-7 shadow-2xl">
-                <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+              <div className="lg:col-span-5 bg-[#070B12]/90 border border-blue-500/35 rounded-3xl p-7 shadow-[0_24px_60px_-14px_rgba(29,78,216,0.35)] relative overflow-hidden">
+                <DiamondSparkMark className="w-3.5 h-3.5 absolute top-5 right-5 opacity-60" />
+                <div className="text-xs uppercase tracking-wider text-[#94A3B8] font-semibold">
                   Fuga mensual estimada sin automatización
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-rose-400 mt-2">
+                <div className="text-3xl sm:text-4xl font-extrabold text-rose-400 mt-2 tabular-nums">
                   {formatCOPShort(roiStats.monthlyLossCOP)} COP
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#94A3B8] mt-1">
                   Basado en 26 días operativos al mes con una tasa conservadora
                   de conversión.
                 </p>
@@ -924,7 +946,7 @@ export function NovekaLandingPage() {
                 <div className="text-xs uppercase tracking-wider text-[#60A5FA] font-semibold">
                   Ventas recuperables con Noveka (Conservador 50%)
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 mt-2">
+                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tabular-nums">
                   +{formatCOPShort(roiStats.monthlyGainCOP)} COP/mes
                 </div>
 
@@ -940,7 +962,7 @@ export function NovekaLandingPage() {
                 <button
                   type="button"
                   onClick={() => openQuoteModal("Diagnóstico ROI")}
-                  className="w-full mt-6 btn-sapphire py-3.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full mt-6 btn-sapphire glass-sheen py-3.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Recuperar estas ventas ahora</span>
                   <ArrowRight className="w-4 h-4" />
@@ -956,14 +978,14 @@ export function NovekaLandingPage() {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
         >
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-xs font-semibold text-[#60A5FA] mb-3">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-bevel text-xs font-semibold text-[#60A5FA] mb-3">
+              <DiamondFacetIcon className="w-3.5 h-3.5" />
               <span>INVERSIÓN TRANSPARENTE EN PESOS COLOMBIANOS</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC] mb-4">
               Planes diseñados para escalar tu operación
             </h2>
-            <p className="text-slate-400">
+            <p className="text-[#94A3B8]">
               Implementación llave en mano, capacitación incluida y soporte
               directo en toda Colombia.
             </p>
@@ -971,17 +993,17 @@ export function NovekaLandingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
             {/* PLAN 1: NOVEKA BÁSICO */}
-            <div className="liquid-glass liquid-glass-interactive rounded-3xl p-8 flex flex-col justify-between">
+            <div className="liquid-glass-bevel glass-sheen rounded-3xl p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-lg font-bold text-white">
+                  <span className="text-lg font-bold text-[#F8FAFC]">
                     Noveka Básico
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300 font-medium">
                     4 a 7 días
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                <p className="text-xs text-[#94A3B8] leading-relaxed mb-6">
                   Ideal para negocios físicos o tiendas que aún no tienen página
                   web y necesitan proyectar autoridad y captar clientes desde
                   Google.
@@ -989,10 +1011,10 @@ export function NovekaLandingPage() {
 
                 <div className="mb-6 pb-6 border-b border-white/10">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-white">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tabular-nums">
                       $1.500.000
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-[#94A3B8]">
                       COP
                     </span>
                   </div>
@@ -1026,7 +1048,7 @@ export function NovekaLandingPage() {
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                     <span>
-                      Formulario de captura conectado a Google Sheets y correo.
+                      Formulario de captura conectado a tu agenda y correo.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
@@ -1043,21 +1065,22 @@ export function NovekaLandingPage() {
                 onClick={() =>
                   openQuoteModal("Plan Noveka Básico ($1.500.000 COP)")
                 }
-                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-white transition-all cursor-pointer"
+                className="glass-sheen w-full py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-blue-400/40 text-sm font-semibold text-white transition-all duration-300 ease-apple cursor-pointer"
               >
                 Solicitar Plan Básico
               </button>
             </div>
 
             {/* PLAN 2: NOVEKA AVANZADO */}
-            <div className="rounded-3xl p-8 flex flex-col justify-between relative bg-gradient-to-b from-[#111827]/90 to-[#0B0F17]/90 backdrop-blur-2xl border border-blue-500/45 shadow-[0_25px_60px_-15px_rgba(29,78,216,0.35)] hover:border-blue-400/75 transition-all duration-300">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold tracking-wide uppercase shadow-lg shadow-blue-500/40 border border-white/25 whitespace-nowrap">
-                ★ Más Popular
+            <div className="glass-sheen rounded-3xl p-8 flex flex-col justify-between relative bg-gradient-to-b from-[#111827]/92 to-[#0B0F17]/92 backdrop-blur-2xl border border-blue-500/50 shadow-[0_25px_65px_-15px_rgba(29,78,216,0.42),inset_0_1px_0_rgba(147,197,253,0.3)] hover:border-blue-400/80 hover:-translate-y-1.5 transition-all duration-500 ease-apple">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold tracking-wide uppercase shadow-lg shadow-blue-500/40 border border-white/30 whitespace-nowrap inline-flex items-center gap-1.5">
+                <DiamondSparkMark className="w-3 h-3" />
+                <span>Más Popular</span>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-4 mt-2">
-                  <span className="text-xl font-bold text-white">
+                  <span className="text-xl font-bold text-[#F8FAFC]">
                     Noveka Avanzado
                   </span>
                   <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-xs text-[#60A5FA] font-semibold">
@@ -1071,7 +1094,7 @@ export function NovekaLandingPage() {
 
                 <div className="mb-6 pb-6 border-b border-white/15">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-white">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tabular-nums">
                       $2.800.000 – $3.500.000
                     </span>
                   </div>
@@ -1102,9 +1125,8 @@ export function NovekaLandingPage() {
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
                     <span>
-                      Agendamiento automático de citas o cotizaciones
-                      sincronizado con{" "}
-                      <strong className="text-white">Google Calendar</strong>.
+                      Agendamiento automático de citas o cotizaciones directo en{" "}
+                      <strong className="text-white">Agenda Noveka</strong>.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
@@ -1124,24 +1146,24 @@ export function NovekaLandingPage() {
                 onClick={() =>
                   openQuoteModal("Plan Noveka Avanzado ($2.8M - $3.5M COP)")
                 }
-                className="w-full btn-sapphire py-4 rounded-xl text-sm font-bold text-white transition-all cursor-pointer"
+                className="w-full btn-sapphire glass-sheen py-4 rounded-xl text-sm font-bold text-white cursor-pointer"
               >
                 Elegir Plan Avanzado
               </button>
             </div>
 
             {/* PLAN 3: NOVEKA PREMIUM */}
-            <div className="liquid-glass liquid-glass-interactive rounded-3xl p-8 flex flex-col justify-between">
+            <div className="liquid-glass-bevel glass-sheen rounded-3xl p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-lg font-bold text-white">
+                  <span className="text-lg font-bold text-[#F8FAFC]">
                     Noveka Premium
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300 font-medium">
                     3 a 4 semanas
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                <p className="text-xs text-[#94A3B8] leading-relaxed mb-6">
                   Entorno de automatización integral para empresas consolidadas,
                   múltiples sedes o e-commerce que buscan escalar sin ampliar
                   nómina.
@@ -1149,10 +1171,10 @@ export function NovekaLandingPage() {
 
                 <div className="mb-6 pb-6 border-b border-white/10">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-white">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tabular-nums">
                       $5.000.000+
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-[#94A3B8]">
                       COP
                     </span>
                   </div>
@@ -1210,7 +1232,7 @@ export function NovekaLandingPage() {
                 onClick={() =>
                   openQuoteModal("Plan Noveka Premium ($5.000.000+ COP)")
                 }
-                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-white transition-all cursor-pointer"
+                className="glass-sheen w-full py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-blue-400/40 text-sm font-semibold text-white transition-all duration-300 ease-apple cursor-pointer"
               >
                 Cotizar Arquitectura Premium
               </button>
