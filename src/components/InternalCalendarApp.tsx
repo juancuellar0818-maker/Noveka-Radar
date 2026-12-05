@@ -790,13 +790,13 @@ export function InternalCalendarApp() {
 
   // 3. Authorized Owner Calendar Workspace
   return (
-    <div className="min-h-screen w-full noveka-ambient-bg flex flex-col">
+    <div className="flex-1 w-full overflow-x-clip flex flex-col">
       {/* Header Liquid Glass */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#05070B]/75 backdrop-blur-2xl">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <header className="relative z-20 border-b border-white/[0.08] bg-[#05070B]/70 backdrop-blur-2xl">
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
           <NovekaLogo />
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Timezone & Realtime Pill */}
             <div className="hidden lg:inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium border bg-emerald-500/10 border-emerald-400/30 text-emerald-300">
               <Wifi
@@ -810,19 +810,11 @@ export function InternalCalendarApp() {
             </div>
 
             <Link
-              href="/aliados"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all"
-            >
-              <Radar className="h-3.5 w-3.5 text-[#60A5FA]" />
-              <span>Radar B2B</span>
-            </Link>
-
-            <Link
               href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 sm:px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#60A5FA]" />
-              <span>Web Noveka</span>
+              <span className="hidden sm:inline">Web Noveka</span>
             </Link>
 
             <button
@@ -1001,79 +993,83 @@ export function InternalCalendarApp() {
           </div>
         </section>
 
-        {/* VIEW 1: MONTH GRID */}
+        {/* VIEW 1: MONTH GRID (horizontally scrollable on mobile 360px-430px) */}
         {viewMode === "month" && (
           <section className="liquid-glass rounded-3xl overflow-hidden animate-fade-in">
-            <div className="grid grid-cols-7 border-b border-white/[0.08] bg-[#05070B]/60">
-              {WEEKDAY_LABELS.map((day) => (
-                <div
-                  key={day}
-                  className="py-3 text-center text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
-                >
-                  {day}
+            <div className="overflow-x-auto">
+              <div className="min-w-[680px]">
+                <div className="grid grid-cols-7 border-b border-white/[0.08] bg-[#05070B]/60">
+                  {WEEKDAY_LABELS.map((day) => (
+                    <div
+                      key={day}
+                      className="py-3 text-center text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+                    >
+                      {day}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            <div className="grid grid-cols-7 divide-x divide-y divide-white/[0.06]">
-              {monthGridCells.map((cell) => {
-                const dayItems = appointmentsByDate[cell.iso] || [];
-                const isToday = cell.iso === todayISO;
-                return (
-                  <div
-                    key={cell.iso}
-                    className={`min-h-[120px] p-2 flex flex-col gap-1.5 transition-colors group ${
-                      cell.inCurrentMonth
-                        ? "bg-transparent hover:bg-white/[0.02]"
-                        : "bg-black/25 opacity-55"
-                    } ${isToday ? "ring-1 ring-inset ring-blue-500/45 bg-blue-950/15" : ""}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
-                          isToday
-                            ? "bg-[#3B82F6] text-white shadow-[0_0_12px_rgba(59,130,246,0.7)]"
-                            : cell.inCurrentMonth
-                            ? "text-[#F8FAFC]"
-                            : "text-[#94A3B8]"
-                        }`}
+                <div className="grid grid-cols-7 divide-x divide-y divide-white/[0.06]">
+                  {monthGridCells.map((cell) => {
+                    const dayItems = appointmentsByDate[cell.iso] || [];
+                    const isToday = cell.iso === todayISO;
+                    return (
+                      <div
+                        key={cell.iso}
+                        className={`min-h-[120px] p-2 flex flex-col gap-1.5 transition-colors group ${
+                          cell.inCurrentMonth
+                            ? "bg-transparent hover:bg-white/[0.02]"
+                            : "bg-black/25 opacity-55"
+                        } ${isToday ? "ring-1 ring-inset ring-blue-500/45 bg-blue-950/15" : ""}`}
                       >
-                        {cell.dayNumber}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => openCreateModal(cell.iso)}
-                        title={`Agendar el ${cell.iso}`}
-                        className="opacity-0 group-hover:opacity-100 rounded-lg p-1 text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-
-                    <div className="space-y-1 overflow-y-auto max-h-[84px]">
-                      {dayItems.map((appt) => {
-                        const meta = statusMeta(appt.status);
-                        return (
-                          <button
-                            key={appt.id}
-                            type="button"
-                            onClick={() => openEditModal(appt)}
-                            className={`w-full text-left rounded-lg border px-2 py-1 text-[11px] font-medium truncate flex items-center gap-1.5 transition-transform hover:scale-[1.01] ${meta.pillClass}`}
+                        <div className="flex items-center justify-between">
+                          <span
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
+                              isToday
+                                ? "bg-[#3B82F6] text-white shadow-[0_0_12px_rgba(59,130,246,0.7)]"
+                                : cell.inCurrentMonth
+                                ? "text-[#F8FAFC]"
+                                : "text-[#94A3B8]"
+                            }`}
                           >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full shrink-0 ${meta.dotClass}`}
-                            />
-                            <span className="font-semibold shrink-0">
-                              {appt.preferred_time.replace(":00 ", "")}
-                            </span>
-                            <span className="truncate">{appt.business_name}</span>
+                            {cell.dayNumber}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => openCreateModal(cell.iso)}
+                            title={`Agendar el ${cell.iso}`}
+                            className="sm:opacity-0 sm:group-hover:opacity-100 rounded-lg p-1 text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
                           </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
+                        </div>
+
+                        <div className="space-y-1 overflow-y-auto max-h-[84px]">
+                          {dayItems.map((appt) => {
+                            const meta = statusMeta(appt.status);
+                            return (
+                              <button
+                                key={appt.id}
+                                type="button"
+                                onClick={() => openEditModal(appt)}
+                                className={`w-full text-left rounded-lg border px-2 py-1 text-[11px] font-medium truncate flex items-center gap-1.5 transition-transform hover:scale-[1.01] ${meta.pillClass}`}
+                              >
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full shrink-0 ${meta.dotClass}`}
+                                />
+                                <span className="font-semibold shrink-0">
+                                  {appt.preferred_time.replace(":00 ", "")}
+                                </span>
+                                <span className="truncate">{appt.business_name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </section>
         )}

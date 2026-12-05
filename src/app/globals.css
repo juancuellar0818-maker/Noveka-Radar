@@ -17,12 +17,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   background-color: #05070B;
   color: #F8FAFC;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -310,13 +314,60 @@ input[type="range"].noveka-slider::-webkit-slider-thumb:hover {
   transform: scale(1.14);
 }
 
+/* Lateral Slide Transitions between Radar B2B & Mi Calendario */
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars on horizontal touch-scrollable nav pills */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   .reveal-up,
   .animate-fade-in,
   .animate-modal-pop,
   .animate-drawer-slide,
-  .animate-diamond-breath {
+  .animate-diamond-breath,
+  .animate-slide-in-right,
+  .animate-slide-in-left {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Mail,
   Lock,
-  User,
   ArrowRight,
   ArrowLeft,
   KeyRound,
@@ -38,8 +37,6 @@ export function AuthScreen({
   backHref,
 }: AuthScreenProps) {
   const { toast } = useToast();
-  const [mode, setMode] = useState<"login" | "register">("login");
-  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -55,7 +52,7 @@ export function AuthScreen({
     if (!anonKeyInput.trim() || anonKeyInput.trim().length < 20) {
       toast(
         "Clave Anon inválida",
-        "Pega el token JWT 'anon public' de tu proyecto Supabase.",
+        "Pega el token público de tu proyecto Supabase.",
         "error"
       );
       return;
@@ -85,72 +82,26 @@ export function AuthScreen({
 
     setLoading(true);
     try {
-      if (mode === "login") {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
-        if (error) throw error;
-        toast("Bienvenido a Noveka Radar", "Sincronizando pipeline en vivo...", "success");
-        onAuthenticated();
-      } else {
-        if (!fullName.trim()) {
-          toast("Nombre requerido", "Ingresa tu nombre completo para el equipo.", "error");
-          setLoading(false);
-          return;
-        }
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            data: {
-              full_name: fullName.trim(),
-            },
-          },
-        });
-        if (error) throw error;
-
-        if (data.user) {
-          // Attempt profile upsert so team members appear immediately with equitable role
-          await supabase.from("profiles").upsert(
-            {
-              id: data.user.id,
-              full_name: fullName.trim(),
-              email: email.trim(),
-              role: "Asesor Comercial",
-              is_active: true,
-            },
-            { onConflict: "id" }
-          );
-        }
-
-        if (data.session) {
-          toast(
-            "Cuenta Noveka creada",
-            `Bienvenido al equipo, ${fullName.trim()}`,
-            "success"
-          );
-          onAuthenticated();
-        } else {
-          toast(
-            "Registro exitoso",
-            "Revisa tu correo si la confirmación está activa, o inicia sesión directamente.",
-            "info"
-          );
-          setMode("login");
-        }
-      }
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) throw error;
+      toast("Bienvenido a Aliados Noveka", "Sincronizando panel en vivo...", "success");
+      onAuthenticated();
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : "Error de autenticación en Supabase";
-      toast("No se pudo autenticar", msg, "error");
+        err instanceof Error
+          ? err.message
+          : "Credenciales inválidas o usuario no autorizado.";
+      toast("No se pudo iniciar sesión", msg, "error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen w-full noveka-ambient-bg flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <div className="min-h-screen w-full overflow-x-clip noveka-ambient-bg flex flex-col items-center justify-center p-4 sm:p-6 relative">
       {/* Subtle Ambient Orbs */}
       <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[680px] rounded-full bg-blue-600/15 blur-[130px]" />
       <div className="pointer-events-none absolute bottom-0 right-10 h-[300px] w-[420px] rounded-full bg-blue-500/10 blur-[110px]" />
@@ -160,44 +111,18 @@ export function AuthScreen({
           <NovekaLogo />
         </div>
 
-        <div className="liquid-glass-elevated rounded-3xl p-7 sm:p-8">
-          {/* Segmented Switch Login / Registro */}
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#05070B]/80 border border-white/[0.07] mb-6">
-            <button
-              type="button"
-              onClick={() => setMode("login")}
-              className={`py-2.5 text-xs font-semibold rounded-xl transition-all duration-300 ease-apple ${
-                mode === "login"
-                  ? "bg-gradient-to-b from-blue-600/90 to-blue-700/90 text-white shadow-[0_4px_14px_rgba(29,78,216,0.45)] border border-blue-400/30"
-                  : "text-[#94A3B8] hover:text-white"
-              }`}
-            >
-              Iniciar Sesión
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("register")}
-              className={`py-2.5 text-xs font-semibold rounded-xl transition-all duration-300 ease-apple ${
-                mode === "register"
-                  ? "bg-gradient-to-b from-blue-600/90 to-blue-700/90 text-white shadow-[0_4px_14px_rgba(29,78,216,0.45)] border border-blue-400/30"
-                  : "text-[#94A3B8] hover:text-white"
-              }`}
-            >
-              Unirse al Equipo
-            </button>
-          </div>
-
+        <div className="liquid-glass-elevated rounded-3xl p-6 sm:p-8">
           <div className="mb-6">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA] mb-3">
+              <Lock className="h-3 w-3" />
+              <span>Acceso Privado</span>
+            </div>
             <h1 className="text-xl font-semibold text-[#F8FAFC] tracking-tight">
-              {mode === "login"
-                ? title || "Acceso Ejecutivo Noveka"
-                : "Registro de Asesor Noveka"}
+              {title || "Acceso Ejecutivo Noveka"}
             </h1>
             <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
-              {mode === "login"
-                ? subtitle ||
-                  "Colaboración sincronizada en tiempo real para evitar contactos duplicados."
-                : "Todos los miembros cuentan con acceso equitativo al Radar y Pipeline B2B."}
+              {subtitle ||
+                "Inicia sesión con tu cuenta asignada en Supabase Auth para acceder al Radar B2B."}
             </p>
           </div>
 
@@ -212,17 +137,14 @@ export function AuthScreen({
                 <span>Conectar Supabase Anon Key</span>
               </div>
               <p className="text-[11px] text-[#94A3B8] leading-relaxed">
-                Detectamos el placeholder{" "}
-                <code className="text-blue-300">[TU_SUPABASE_ANON_KEY]</code> en{" "}
-                <code className="text-blue-300">.env.local</code>. Pega tu Anon Key
-                pública para conectar en vivo con{" "}
+                Pega tu Anon Key pública para conectar en vivo con{" "}
                 <span className="text-slate-200">xfuockekqduaxnqqfmlc.supabase.co</span>:
               </p>
               <input
                 type="password"
                 value={anonKeyInput}
                 onChange={(e) => setAnonKeyInput(e.target.value)}
-                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                placeholder="sb_publishable_... o eyJ..."
                 className="w-full liquid-input rounded-xl px-3 py-2 text-xs"
               />
               <div className="flex items-center justify-between gap-2">
@@ -247,25 +169,6 @@ export function AuthScreen({
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === "register" && (
-              <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
-                  Nombre Completo (visible en el CRM)
-                </label>
-                <div className="relative">
-                  <User className="h-4 w-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Ej. Camila Restrepo"
-                    className="w-full liquid-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-            )}
-
             <div>
               <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
                 Correo Corporativo
@@ -278,7 +181,7 @@ export function AuthScreen({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="asesor@noveka.co"
-                  className="w-full liquid-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
+                  className="w-full liquid-input rounded-xl pl-10 pr-4 py-3 text-sm"
                 />
               </div>
             </div>
@@ -296,7 +199,7 @@ export function AuthScreen({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full liquid-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
+                  className="w-full liquid-input rounded-xl pl-10 pr-4 py-3 text-sm"
                 />
               </div>
             </div>
@@ -304,27 +207,31 @@ export function AuthScreen({
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-sapphire rounded-xl py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 mt-2 disabled:opacity-60"
+              className="w-full btn-sapphire glass-sheen rounded-xl py-3.5 text-sm font-semibold text-white flex items-center justify-center gap-2 mt-2 disabled:opacity-60"
             >
               {loading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Conectando...
+                  Verificando acceso...
                 </>
               ) : (
                 <>
-                  {mode === "login" ? "Entrar al Radar B2B" : "Crear Cuenta de Equipo"}
+                  <span>Iniciar Sesión</span>
                   <ArrowRight className="h-4 w-4" />
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-white/[0.07] flex items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+          <p className="mt-4 text-[11px] text-[#94A3B8]/80 text-center">
+            Solo cuentas habilitadas por administración en Supabase Auth.
+          </p>
+
+          <div className="mt-5 pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               <span>
-                {configured ? "Supabase Realtime Activo" : "Pendiente Anon Key"}
+                {configured ? "Supabase Auth Activo" : "Pendiente Anon Key"}
               </span>
             </div>
 

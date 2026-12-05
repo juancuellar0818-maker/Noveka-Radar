@@ -9,9 +9,9 @@ interface NovekaLogoProps {
 
 export function NovekaLogo({ compact = false }: NovekaLogoProps) {
   return (
-    <div className="flex items-center gap-3 select-none">
+    <div className="flex items-center gap-2.5 sm:gap-3 select-none min-w-0">
       {/* Minimalist Geometric Noveka Emblem */}
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/30 via-blue-900/40 to-obsidian border border-blue-400/30 shadow-[0_0_25px_-4px_rgba(59,130,246,0.55)]">
+      <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/30 via-blue-900/40 to-obsidian border border-blue-400/30 shadow-[0_0_25px_-4px_rgba(59,130,246,0.55)]">
         <svg
           width="22"
           height="22"
@@ -53,17 +53,17 @@ export function NovekaLogo({ compact = false }: NovekaLogoProps) {
       </div>
 
       {!compact && (
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2.5">
-            <span className="text-lg font-semibold tracking-tight text-[#F8FAFC]">
+        <div className="flex flex-col min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="text-base sm:text-lg font-semibold tracking-tight text-[#F8FAFC]">
               NOVEKA
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-[#60A5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-              <Radio className="h-3 w-3 animate-pulse text-blue-400" />
+            <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium tracking-wide text-[#60A5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] whitespace-nowrap">
+              <Radio className="h-2.5 w-2.5 sm:h-3 sm:w-3 animate-pulse text-blue-400" />
               B2B Radar
             </span>
           </div>
-          <span className="text-[11px] text-[#94A3B8] tracking-wide">
+          <span className="hidden sm:block text-[11px] text-[#94A3B8] tracking-wide truncate">
             Prospección Comercial Inteligente · Colombia
           </span>
         </div>

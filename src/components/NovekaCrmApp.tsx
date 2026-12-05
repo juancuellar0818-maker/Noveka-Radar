@@ -12,11 +12,6 @@ import {
   MessageSquareText,
   Radar,
   KeyRound,
-  Lock,
-  Calendar,
-  Bot,
-  FileText,
-  BarChart3,
   ArrowLeft,
 } from "lucide-react";
 import {
@@ -35,7 +30,6 @@ import {
 import {
   clearRuntimeAnonKey,
   getSupabaseClient,
-  isCalendarOwner,
   isSupabaseConfigured,
 } from "@/lib/supabase";
 import {
@@ -886,10 +880,18 @@ export function NovekaCrmApp({
   }
 
   return (
-    <div className="min-h-screen w-full noveka-ambient-bg flex flex-col">
+    <div
+      className={`${
+        showAlliesBar ? "flex-1" : "min-h-screen noveka-ambient-bg"
+      } w-full overflow-x-clip flex flex-col`}
+    >
       {/* Top Executive Liquid Glass Header */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#05070B]/75 backdrop-blur-2xl">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <header
+        className={`${
+          showAlliesBar ? "relative z-20" : "sticky top-0 z-30"
+        } border-b border-white/[0.08] bg-[#05070B]/70 backdrop-blur-2xl`}
+      >
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
           <NovekaLogo />
 
           {/* Right Status & Team Member Bar */}
@@ -936,14 +938,13 @@ export function NovekaCrmApp({
               </button>
             )}
 
-            {/* Quick Radar Button on Mobile/Header */}
             {showAlliesBar && (
               <Link
                 href="/"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 sm:px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all shrink-0"
               >
                 <ArrowLeft className="h-3.5 w-3.5 text-[#60A5FA]" />
-                <span>Web Noveka</span>
+                <span className="hidden sm:inline">Web Noveka</span>
               </Link>
             )}
 
@@ -994,68 +995,6 @@ export function NovekaCrmApp({
             </div>
           </div>
         </div>
-
-        {/* Portal Aliados Noveka: Barra de Herramientas (Solo Radar B2B activo por ahora) */}
-        {showAlliesBar && (
-          <div className="border-t border-white/[0.06] bg-[#05070B]/60">
-            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8] mr-1 shrink-0">
-                Aliados Noveka:
-              </span>
-
-              {/* Módulo Activo: Radar B2B */}
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600/25 border border-blue-400/45 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_18px_-4px_rgba(59,130,246,0.45)] shrink-0"
-              >
-                <Radar className="h-3.5 w-3.5 text-[#60A5FA]" />
-                <span>Radar B2B</span>
-                <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
-                  Activo
-                </span>
-              </button>
-
-              {/* Módulo Exclusivo del Administrador: Mi Calendario */}
-              {isCalendarOwner(profile?.email) && (
-                <Link
-                  href="/aliados/calendario"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white/[0.05] hover:bg-blue-600/20 border border-white/15 hover:border-blue-400/45 px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-all shrink-0"
-                >
-                  <Calendar className="h-3.5 w-3.5 text-[#60A5FA]" />
-                  <span>Mi Calendario</span>
-                  <span className="rounded-md bg-blue-500/20 border border-blue-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#60A5FA]">
-                    Exclusivo
-                  </span>
-                </Link>
-              )}
-
-              {/* Herramientas Bloqueadas / Próximamente */}
-              {[
-                ...(!isCalendarOwner(profile?.email)
-                  ? [{ label: "Citas Web", Icon: Calendar }]
-                  : []),
-                { label: "Agentes IA", Icon: Bot },
-                { label: "Cotizador PDF", Icon: FileText },
-                { label: "Métricas & Comisiones", Icon: BarChart3 },
-              ].map(({ label, Icon }) => (
-                <button
-                  key={label}
-                  type="button"
-                  disabled
-                  title={`${label} estará disponible próximamente`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white/[0.02] border border-white/[0.06] px-3 py-1.5 text-xs font-medium text-[#94A3B8]/60 cursor-not-allowed opacity-75 shrink-0"
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#94A3B8]/50" />
-                  <span>{label}</span>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.05] border border-white/[0.08] px-1.5 py-0.5 text-[9px] font-medium text-[#94A3B8]/80">
-                    <Lock className="h-2.5 w-2.5" />
-                    Próximamente
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </header>
 
       {/* Main Executive Workspace */}
