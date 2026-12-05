@@ -85,6 +85,18 @@ export const N8N_WEBHOOK_URL =
     ? process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
     : "https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-radar-trigger";
 
+export const N8N_VIDEO_SCRIPT_WEBHOOK_URL =
+  process.env.NEXT_PUBLIC_N8N_VIDEO_SCRIPT_WEBHOOK_URL &&
+  process.env.NEXT_PUBLIC_N8N_VIDEO_SCRIPT_WEBHOOK_URL.trim() !== ""
+    ? process.env.NEXT_PUBLIC_N8N_VIDEO_SCRIPT_WEBHOOK_URL.trim()
+    : "https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-video-script";
+
+export const N8N_VIDEO_CODE_WEBHOOK_URL =
+  process.env.NEXT_PUBLIC_N8N_VIDEO_CODE_WEBHOOK_URL &&
+  process.env.NEXT_PUBLIC_N8N_VIDEO_CODE_WEBHOOK_URL.trim() !== ""
+    ? process.env.NEXT_PUBLIC_N8N_VIDEO_CODE_WEBHOOK_URL.trim()
+    : "https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-video-code";
+
 export const CALENDAR_OWNER_EMAIL = (
   process.env.NEXT_PUBLIC_CALENDAR_OWNER_EMAIL || "juancuellar0818@gmail.com"
 )
