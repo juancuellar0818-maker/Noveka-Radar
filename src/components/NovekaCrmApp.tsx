@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Papa from "papaparse";
 import {
   LogOut,
@@ -10,6 +12,12 @@ import {
   MessageSquareText,
   Radar,
   KeyRound,
+  Lock,
+  Calendar,
+  Bot,
+  FileText,
+  BarChart3,
+  ArrowLeft,
 } from "lucide-react";
 import {
   ActivityType,
@@ -27,6 +35,7 @@ import {
 import {
   clearRuntimeAnonKey,
   getSupabaseClient,
+  isCalendarOwner,
   isSupabaseConfigured,
 } from "@/lib/supabase";
 import {
@@ -62,7 +71,16 @@ const INITIAL_FILTERS: LeadFilters = {
   showArchived: false,
 };
 
-export function NovekaCrmApp() {
+interface NovekaCrmAppProps {
+  requireAuthRedirect?: string;
+  showAlliesBar?: boolean;
+}
+
+export function NovekaCrmApp({
+  requireAuthRedirect,
+  showAlliesBar = false,
+}: NovekaCrmAppProps) {
+  const router = useRouter();
   const { toast } = useToast();
 
   // Session & Mode
@@ -142,11 +160,17 @@ export function NovekaCrmApp() {
   const checkSessionAndLoad = useCallback(async () => {
     if (!isSupabaseConfigured()) {
       setBooting(false);
+      if (requireAuthRedirect) {
+        router.replace(requireAuthRedirect);
+      }
       return;
     }
     const supabase = getSupabaseClient();
     if (!supabase) {
       setBooting(false);
+      if (requireAuthRedirect) {
+        router.replace(requireAuthRedirect);
+      }
       return;
     }
 
@@ -158,6 +182,9 @@ export function NovekaCrmApp() {
       if (!session?.user) {
         setIsAuthenticated(false);
         setBooting(false);
+        if (requireAuthRedirect) {
+          router.replace(requireAuthRedirect);
+        }
         return;
       }
 
@@ -192,11 +219,32 @@ export function NovekaCrmApp() {
     } finally {
       setBooting(false);
     }
-  }, [fetchCrmData]);
+  }, [fetchCrmData, requireAuthRedirect, router]);
 
   useEffect(() => {
     checkSessionAndLoad();
   }, [checkSessionAndLoad]);
+
+  // Listen to auth changes so sign-out or session expiration redirects immediately
+  useEffect(() => {
+    if (!requireAuthRedirect) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session?.user) {
+        setIsAuthenticated(false);
+        setIsDemoMode(false);
+        router.replace(requireAuthRedirect);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [requireAuthRedirect, router]);
 
   // Subscribe to Supabase Realtime on `leads` and `lead_activities`
   useEffect(() => {
@@ -290,6 +338,9 @@ export function NovekaCrmApp() {
     setIsAuthenticated(false);
     setIsDemoMode(false);
     setSelectedLeadId(null);
+    if (requireAuthRedirect) {
+      router.replace(requireAuthRedirect);
+    }
   };
 
   const advisorName = profile?.full_name || "Asesor Noveka";
@@ -814,6 +865,18 @@ export function NovekaCrmApp() {
   }
 
   if (!isAuthenticated) {
+    if (requireAuthRedirect) {
+      return (
+        <div className="min-h-screen w-full noveka-ambient-bg flex flex-col items-center justify-center gap-4">
+          <NovekaLogo />
+          <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+            <RefreshCw className="h-4 w-4 animate-spin text-[#60A5FA]" />
+            <span>Verificando sesión de Aliados Noveka...</span>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <AuthScreen
         onAuthenticated={checkSessionAndLoad}
@@ -874,6 +937,16 @@ export function NovekaCrmApp() {
             )}
 
             {/* Quick Radar Button on Mobile/Header */}
+            {showAlliesBar && (
+              <Link
+                href="/"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white transition-all"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <span>Web Noveka</span>
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={() => setIsTemplatesOpen(true)}
@@ -921,6 +994,68 @@ export function NovekaCrmApp() {
             </div>
           </div>
         </div>
+
+        {/* Portal Aliados Noveka: Barra de Herramientas (Solo Radar B2B activo por ahora) */}
+        {showAlliesBar && (
+          <div className="border-t border-white/[0.06] bg-[#05070B]/60">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8] mr-1 shrink-0">
+                Aliados Noveka:
+              </span>
+
+              {/* Módulo Activo: Radar B2B */}
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-600/25 border border-blue-400/45 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_18px_-4px_rgba(59,130,246,0.45)] shrink-0"
+              >
+                <Radar className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <span>Radar B2B</span>
+                <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
+                  Activo
+                </span>
+              </button>
+
+              {/* Módulo Exclusivo del Administrador: Mi Calendario */}
+              {isCalendarOwner(profile?.email) && (
+                <Link
+                  href="/aliados/calendario"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/[0.05] hover:bg-blue-600/20 border border-white/15 hover:border-blue-400/45 px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-all shrink-0"
+                >
+                  <Calendar className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  <span>Mi Calendario</span>
+                  <span className="rounded-md bg-blue-500/20 border border-blue-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#60A5FA]">
+                    Exclusivo
+                  </span>
+                </Link>
+              )}
+
+              {/* Herramientas Bloqueadas / Próximamente */}
+              {[
+                ...(!isCalendarOwner(profile?.email)
+                  ? [{ label: "Citas Web", Icon: Calendar }]
+                  : []),
+                { label: "Agentes IA", Icon: Bot },
+                { label: "Cotizador PDF", Icon: FileText },
+                { label: "Métricas & Comisiones", Icon: BarChart3 },
+              ].map(({ label, Icon }) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled
+                  title={`${label} estará disponible próximamente`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/[0.02] border border-white/[0.06] px-3 py-1.5 text-xs font-medium text-[#94A3B8]/60 cursor-not-allowed opacity-75 shrink-0"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#94A3B8]/50" />
+                  <span>{label}</span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.05] border border-white/[0.08] px-1.5 py-0.5 text-[9px] font-medium text-[#94A3B8]/80">
+                    <Lock className="h-2.5 w-2.5" />
+                    Próximamente
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main Executive Workspace */}

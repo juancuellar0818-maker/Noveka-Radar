@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Mail,
   Lock,
   User,
   ArrowRight,
+  ArrowLeft,
   KeyRound,
   ShieldCheck,
   Sparkles,
@@ -22,12 +24,18 @@ import { useToast } from "./ToastProvider";
 
 interface AuthScreenProps {
   onAuthenticated: () => void;
-  onEnterDemoMode: () => void;
+  onEnterDemoMode?: () => void;
+  title?: string;
+  subtitle?: string;
+  backHref?: string;
 }
 
 export function AuthScreen({
   onAuthenticated,
   onEnterDemoMode,
+  title,
+  subtitle,
+  backHref,
 }: AuthScreenProps) {
   const { toast } = useToast();
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -182,12 +190,13 @@ export function AuthScreen({
           <div className="mb-6">
             <h1 className="text-xl font-semibold text-[#F8FAFC] tracking-tight">
               {mode === "login"
-                ? "Acceso Ejecutivo Noveka"
+                ? title || "Acceso Ejecutivo Noveka"
                 : "Registro de Asesor Noveka"}
             </h1>
             <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
               {mode === "login"
-                ? "Colaboración sincronizada en tiempo real para evitar contactos duplicados."
+                ? subtitle ||
+                  "Colaboración sincronizada en tiempo real para evitar contactos duplicados."
                 : "Todos los miembros cuentan con acceso equitativo al Radar y Pipeline B2B."}
             </p>
           </div>
@@ -223,14 +232,16 @@ export function AuthScreen({
                 >
                   Guardar y Conectar Supabase
                 </button>
-                <button
-                  type="button"
-                  onClick={onEnterDemoMode}
-                  className="rounded-xl px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white border border-white/10 hover:bg-white/5 transition-all flex items-center gap-1.5"
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  Vista Previa
-                </button>
+                {onEnterDemoMode && (
+                  <button
+                    type="button"
+                    onClick={onEnterDemoMode}
+                    className="rounded-xl px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white border border-white/10 hover:bg-white/5 transition-all flex items-center gap-1.5"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Vista Previa
+                  </button>
+                )}
               </div>
             </form>
           )}
@@ -327,14 +338,25 @@ export function AuthScreen({
                   Configurar Key
                 </button>
               )}
-              <button
-                type="button"
-                onClick={onEnterDemoMode}
-                className="inline-flex items-center gap-1 text-[#60A5FA] hover:text-blue-300 font-medium transition-colors"
-              >
-                <Sparkles className="h-3 w-3" />
-                Explorar Demo
-              </button>
+              {onEnterDemoMode && (
+                <button
+                  type="button"
+                  onClick={onEnterDemoMode}
+                  className="inline-flex items-center gap-1 text-[#60A5FA] hover:text-blue-300 font-medium transition-colors"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  Explorar Demo
+                </button>
+              )}
+              {backHref && (
+                <Link
+                  href={backHref}
+                  className="inline-flex items-center gap-1 text-[#94A3B8] hover:text-white font-medium transition-colors"
+                >
+                  <ArrowLeft className="h-3 w-3" />
+                  Volver al sitio
+                </Link>
+              )}
             </div>
           </div>
         </div>

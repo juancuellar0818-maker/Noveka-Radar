@@ -185,3 +185,50 @@ export const COMMON_OBJECTIONS = [
   "Pide propuesta por correo",
   "Contactar próximo mes",
 ];
+
+export type AppointmentStatus =
+  | "pendiente"
+  | "confirmada"
+  | "completada"
+  | "cancelada"
+  | "pendiente_sync"
+  | "programada";
+
+export type AppointmentSource = "web_publica" | "manual";
+
+export interface Appointment {
+  id: string;
+  created_at: string;
+  client_name: string;
+  client_email: string;
+  client_phone: string;
+  business_name: string;
+  city: string | null;
+  plan_selected: string;
+  preferred_date: string;
+  preferred_time: string;
+  duration_minutes: number;
+  notes: string | null;
+  internal_notes: string | null;
+  source: AppointmentSource;
+  status: AppointmentStatus;
+  synced_to_calendar?: boolean;
+  calendar_event_id?: string | null;
+  synced_at?: string | null;
+}
+
+export interface AppointmentInsert {
+  client_name: string;
+  client_email: string;
+  client_phone: string;
+  business_name: string;
+  city?: string | null;
+  plan_selected: string;
+  preferred_date: string;
+  preferred_time: string;
+  duration_minutes?: number;
+  notes?: string | null;
+  internal_notes?: string | null;
+  source?: AppointmentSource;
+  status?: AppointmentStatus;
+}

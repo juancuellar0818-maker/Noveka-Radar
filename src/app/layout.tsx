@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Noveka CRM & Radar B2B | Prospección Comercial Colombia",
+  title: "Noveka | Arquitectura Web, Automatización con IA y CRM en Colombia",
   description:
-    "Plataforma interna de prospección comercial B2B en tiempo real para el equipo Noveka en Colombia.",
+    "Infraestructura digital, agentes IA en WhatsApp, CRM B2B y automatización comercial para empresas en Colombia.",
 };
 
 export default function RootLayout({

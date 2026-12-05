@@ -84,3 +84,14 @@ export const N8N_WEBHOOK_URL =
   !process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL.includes("TU_N8N_PRODUCTION_WEBHOOK_URL")
     ? process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
     : "https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-radar-trigger";
+
+export const CALENDAR_OWNER_EMAIL = (
+  process.env.NEXT_PUBLIC_CALENDAR_OWNER_EMAIL || "juancuellar0818@gmail.com"
+)
+  .trim()
+  .toLowerCase();
+
+export function isCalendarOwner(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return email.trim().toLowerCase() === CALENDAR_OWNER_EMAIL;
+}

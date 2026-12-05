@@ -1,5 +1,5 @@
-import { NovekaCrmApp } from "@/components/NovekaCrmApp";
+import { NovekaLandingPage } from "@/components/NovekaLandingPage";
 
 export default function HomePage() {
-  return <NovekaCrmApp />;
+  return <NovekaLandingPage />;
 }
