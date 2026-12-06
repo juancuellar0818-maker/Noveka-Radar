@@ -12,12 +12,15 @@ import {
   FileText,
   Film,
   Loader2,
+  Play,
   RefreshCw,
   Upload,
 } from "lucide-react";
 import {
   fetchLatestVideoCode,
   fetchLatestVideoScript,
+  RENDERABLE_VIDEO_JOB_STATUSES,
+  triggerVideoJobRender,
   uploadVideoJobAudio,
   validateAudioFile,
 } from "@/lib/videoStudio/api";
@@ -127,6 +130,13 @@ export function VideoJobsPanel({
     null
   );
   const [uploadingAudio, setUploadingAudio] = useState(false);
+  const [triggeringRender, setTriggeringRender] = useState(false);
+
+  const canRender = selectedJob
+    ? RENDERABLE_VIDEO_JOB_STATUSES.includes(
+        selectedJob.status as (typeof RENDERABLE_VIDEO_JOB_STATUSES)[number]
+      )
+    : false;
 
   useEffect(() => {
     let cancelled = false;
@@ -236,6 +246,28 @@ export function VideoJobsPanel({
       toast("Error al subir audio", msg, "error");
     } finally {
       setUploadingAudio(false);
+    }
+  };
+
+  const handleTriggerRender = async () => {
+    if (!selectedJob || !canRender) return;
+    setTriggeringRender(true);
+    try {
+      const updated = await triggerVideoJobRender(selectedJob.id, onJobUpdated);
+      onJobUpdated(updated);
+      toast(
+        "Renderizado iniciado",
+        `Petición #${selectedJob.id.slice(0, 8)} en estado rendering.`,
+        "success"
+      );
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "No se pudo iniciar el renderizado.";
+      toast("Error al renderizar", msg, "error");
+    } finally {
+      setTriggeringRender(false);
     }
   };
 
@@ -426,16 +458,39 @@ export function VideoJobsPanel({
               )}
             </div>
 
-            <span
-              className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-mono font-semibold shrink-0 ${
-                (
-                  JOB_STATUS_STYLES[selectedJob.status] ??
-                  JOB_STATUS_STYLES.pending_script
-                ).className
-              }`}
-            >
-              {selectedJob.status}
-            </span>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {canRender && (
+                <button
+                  type="button"
+                  disabled={triggeringRender}
+                  onClick={handleTriggerRender}
+                  className="btn-sapphire glass-sheen inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {triggeringRender ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Enviando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3.5 w-3.5" />
+                      <span>Renderizar</span>
+                    </>
+                  )}
+                </button>
+              )}
+
+              <span
+                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-mono font-semibold ${
+                  (
+                    JOB_STATUS_STYLES[selectedJob.status] ??
+                    JOB_STATUS_STYLES.pending_script
+                  ).className
+                }`}
+              >
+                {selectedJob.status}
+              </span>
+            </div>
           </div>
 
           {selectedJob.error && (

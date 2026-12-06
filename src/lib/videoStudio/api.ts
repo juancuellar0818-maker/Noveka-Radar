@@ -190,3 +190,57 @@ export async function uploadVideoJobAudio(
 
   return updatedJob as VideoJob;
 }
+
+export const RENDERABLE_VIDEO_JOB_STATUSES = [
+  "code_ready",
+  "audio_uploaded",
+  "failed",
+] as const;
+
+export async function triggerVideoJobRender(
+  jobId: string,
+  onStatusUpdated?: (job: VideoJob) => void
+): Promise<VideoJob> {
+  const renderUrl = (process.env.NEXT_PUBLIC_N8N_RENDER_URL ?? "").trim();
+  if (!renderUrl) {
+    throw new Error(
+      "Falta configurar NEXT_PUBLIC_N8N_RENDER_URL en las variables de entorno."
+    );
+  }
+
+  const supabase = requireSupabase();
+
+  const { data: updatedJob, error: updateError } = await supabase
+    .from("video_jobs")
+    .update({
+      status: "rendering",
+      error: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", jobId)
+    .in("status", [...RENDERABLE_VIDEO_JOB_STATUSES])
+    .select("*")
+    .single();
+
+  if (updateError) {
+    throw new Error(updateError.message);
+  }
+
+  const renderingJob = updatedJob as VideoJob;
+  onStatusUpdated?.(renderingJob);
+
+  const response = await fetch(renderUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ job_id: jobId }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    throw new Error(
+      errText || `Error al disparar el renderizado (HTTP ${response.status}).`
+    );
+  }
+
+  return renderingJob;
+}

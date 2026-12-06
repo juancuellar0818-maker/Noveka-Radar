@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/audio.mp3
+**/public/audio.mp3
+__pycache__/
+*.pyc
