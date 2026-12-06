@@ -232,3 +232,74 @@ export interface AppointmentInsert {
   source?: AppointmentSource;
   status?: AppointmentStatus;
 }
+
+export const VIDEO_JOB_STATUSES = [
+  "pending_script",
+  "script_ready",
+  "code_ready",
+  "audio_uploaded",
+  "rendering",
+  "done",
+  "failed",
+] as const;
+
+export type VideoJobStatus = (typeof VIDEO_JOB_STATUSES)[number];
+
+export const VIDEO_PUBLISH_CHANNELS = [
+  "Instagram Reels",
+  "TikTok",
+  "YouTube Shorts",
+  "Facebook",
+  "LinkedIn",
+] as const;
+
+export type VideoPublishChannel = (typeof VIDEO_PUBLISH_CHANNELS)[number];
+
+export interface VideoJob {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  status: VideoJobStatus;
+  niche: string;
+  publish_channels: string[];
+  angle: string;
+  format_type: string;
+  duration_seconds: number;
+  cta: string | null;
+  notes: string | null;
+  audio_url: string | null;
+  output_url: string | null;
+  error: string | null;
+}
+
+export interface VideoJobInsert {
+  niche: string;
+  publish_channels: string[];
+  angle: string;
+  format_type: string;
+  duration_seconds: number;
+  cta?: string | null;
+  notes?: string | null;
+  status?: VideoJobStatus;
+}
+
+export interface VideoScript {
+  id: string;
+  created_at: string;
+  job_id: string;
+  version: number;
+  script_json: Record<string, unknown>;
+  voice_text: string;
+}
+
+export interface VideoCode {
+  id: string;
+  created_at: string;
+  job_id: string;
+  version: number;
+  render_stack: string;
+  filename: string;
+  code: string;
+  props_json: Record<string, unknown>;
+}

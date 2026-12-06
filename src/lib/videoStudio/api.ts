@@ -1,126 +1,192 @@
-import {
-  N8N_VIDEO_CODE_WEBHOOK_URL,
-  N8N_VIDEO_SCRIPT_WEBHOOK_URL,
-} from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 import type {
-  Flow1Response,
-  Flow2PromptRequest,
-  Flow2Response,
-  VideoCampaignBrief,
-  VideoScriptV2,
-} from "@/types/videoStudio";
-
-export const DEFAULT_CHATGPT_PROJECT_URL =
-  process.env.NEXT_PUBLIC_CHATGPT_PROJECT_URL &&
-  process.env.NEXT_PUBLIC_CHATGPT_PROJECT_URL.trim() !== ""
-    ? process.env.NEXT_PUBLIC_CHATGPT_PROJECT_URL.trim()
-    : "https://chatgpt.com";
-
-function unwrapN8nPayload<T>(raw: unknown): T {
-  if (Array.isArray(raw) && raw.length > 0) {
-    return raw[0] as T;
-  }
-  return raw as T;
-}
-
-async function postJsonWebhook<T>(
-  url: string,
-  payload: unknown,
-  signal?: AbortSignal
-): Promise<T> {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    signal,
-  });
-
-  const text = await response.text();
-  let parsed: unknown = null;
-  if (text) {
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      if (!response.ok) {
-        throw new Error(text || `Error HTTP ${response.status}`);
-      }
-      throw new Error("El servidor n8n devolvió una respuesta que no es JSON válido.");
-    }
-  }
-
-  const unwrapped = unwrapN8nPayload<T>(parsed);
-
-  if (!response.ok && (!unwrapped || typeof unwrapped !== "object")) {
-    throw new Error(`El webhook respondió HTTP ${response.status}`);
-  }
-
-  return unwrapped;
-}
+  VideoCode,
+  VideoJob,
+  VideoJobInsert,
+  VideoScript,
+} from "@/types/database";
 
 /**
- * Flow 1 — Generate script via Gemini (or receive awaiting_manual_script + prompt if Gemini fails)
+ * Legacy export kept only so inactive V2 output components continue typechecking
+ * without calling external hardcoded URLs or webhooks.
  */
-export async function callFlow1GenerateScript(
-  brief: VideoCampaignBrief,
-  signal?: AbortSignal
-): Promise<Flow1Response> {
-  return postJsonWebhook<Flow1Response>(
-    N8N_VIDEO_SCRIPT_WEBHOOK_URL,
-    {
-      niche: brief.niche.trim(),
-      angle: brief.angle.trim(),
-      format_type: brief.format_type,
-      duration_seconds: Math.round(Number(brief.duration_seconds)),
-      cta: brief.cta.trim(),
-      notes: brief.notes.trim(),
-    },
-    signal
-  );
+export const DEFAULT_CHATGPT_PROJECT_URL = (
+  process.env.NEXT_PUBLIC_CHATGPT_PROJECT_URL ?? ""
+).trim();
+
+export const VIDEO_AUDIO_BUCKET = "video-audio";
+export const ALLOWED_AUDIO_MIME_TYPES = [
+  "audio/mpeg",
+  "audio/wav",
+  "audio/mp4",
+] as const;
+
+const ACCEPTED_AUDIO_MIME_ALIASES = new Set<string>([
+  ...ALLOWED_AUDIO_MIME_TYPES,
+  "audio/mp3",
+  "audio/x-wav",
+  "audio/wave",
+  "audio/x-m4a",
+]);
+
+const ACCEPTED_AUDIO_EXTENSIONS = new Set([".mp3", ".wav", ".mp4", ".m4a"]);
+
+export const MAX_AUDIO_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
+
+function requireSupabase() {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error(
+      "Supabase no está configurado. Verifica las variables de entorno."
+    );
+  }
+  return supabase;
 }
 
-/**
- * Flow 1 — Definitive backend validation of manual JSON or edited script before approval
- */
-export async function callFlow1ValidateScript(
-  brief: VideoCampaignBrief,
-  scriptJson: VideoScriptV2 | string,
-  signal?: AbortSignal
-): Promise<Flow1Response> {
-  return postJsonWebhook<Flow1Response>(
-    N8N_VIDEO_SCRIPT_WEBHOOK_URL,
-    {
-      niche: brief.niche.trim(),
-      angle: brief.angle.trim(),
-      format_type: brief.format_type,
-      duration_seconds: Math.round(Number(brief.duration_seconds)),
-      cta: brief.cta.trim(),
-      notes: brief.notes.trim(),
-      action: "validate_script",
-      script_json: scriptJson,
-    },
-    signal
-  );
+export function validateAudioFile(file: File): string | null {
+  const normalizedType = (file.type || "").toLowerCase().trim();
+  const dotIdx = file.name.lastIndexOf(".");
+  const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : "";
+
+  const isValidType =
+    (normalizedType !== "" && ACCEPTED_AUDIO_MIME_ALIASES.has(normalizedType)) ||
+    (normalizedType === "" && ACCEPTED_AUDIO_EXTENSIONS.has(ext));
+
+  if (!isValidType || (ext !== "" && !ACCEPTED_AUDIO_EXTENSIONS.has(ext))) {
+    return "Formato no permitido. Sube un archivo de audio MP3 (audio/mpeg), WAV (audio/wav) o MP4/M4A (audio/mp4).";
+  }
+
+  if (file.size <= 0) {
+    return "El archivo de audio está vacío.";
+  }
+
+  if (file.size > MAX_AUDIO_FILE_BYTES) {
+    return "El archivo supera el límite máximo permitido de 50 MB.";
+  }
+
+  return null;
 }
 
-/**
- * Flow 2 — Build deterministic production prompt, video_spec, scene_blueprint, props_json & QA checklist
- */
-export async function callFlow2GeneratePrompt(
-  request: Flow2PromptRequest,
-  signal?: AbortSignal
-): Promise<Flow2Response> {
-  return postJsonWebhook<Flow2Response>(
-    N8N_VIDEO_CODE_WEBHOOK_URL,
-    {
-      approved: request.approved,
-      approved_script: request.approved_script,
-      duration_seconds: Math.round(Number(request.duration_seconds)),
-      niche: request.niche.trim(),
-      format_type: request.format_type,
-      render_stack: request.render_stack,
-      cta: request.cta.trim(),
-      notes: request.notes.trim(),
-    },
-    signal
-  );
+export async function createVideoJob(
+  input: VideoJobInsert
+): Promise<VideoJob> {
+  const supabase = requireSupabase();
+
+  const { data, error } = await supabase
+    .from("video_jobs")
+    .insert({
+      niche: input.niche.trim(),
+      publish_channels: input.publish_channels,
+      angle: input.angle.trim(),
+      format_type: input.format_type,
+      duration_seconds: Math.round(Number(input.duration_seconds)),
+      cta: input.cta?.trim() ? input.cta.trim() : null,
+      notes: input.notes?.trim() ? input.notes.trim() : null,
+      status: "pending_script",
+    })
+    .select("*")
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data as VideoJob;
+}
+
+export async function listRecentVideoJobs(limit = 20): Promise<VideoJob[]> {
+  const supabase = requireSupabase();
+
+  const { data, error } = await supabase
+    .from("video_jobs")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? []) as VideoJob[];
+}
+
+export async function fetchLatestVideoScript(
+  jobId: string
+): Promise<VideoScript | null> {
+  const supabase = requireSupabase();
+
+  const { data, error } = await supabase
+    .from("video_scripts")
+    .select("*")
+    .eq("job_id", jobId)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data as VideoScript | null) ?? null;
+}
+
+export async function fetchLatestVideoCode(
+  jobId: string
+): Promise<VideoCode | null> {
+  const supabase = requireSupabase();
+
+  const { data, error } = await supabase
+    .from("video_code")
+    .select("*")
+    .eq("job_id", jobId)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data as VideoCode | null) ?? null;
+}
+
+export async function uploadVideoJobAudio(
+  jobId: string,
+  file: File
+): Promise<VideoJob> {
+  const validationError = validateAudioFile(file);
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
+  const supabase = requireSupabase();
+  const storagePath = `${jobId}/${file.name}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(VIDEO_AUDIO_BUCKET)
+    .upload(storagePath, file, {
+      contentType: file.type || undefined,
+      upsert: false,
+    });
+
+  if (uploadError) {
+    throw new Error(uploadError.message);
+  }
+
+  const { data: updatedJob, error: updateError } = await supabase
+    .from("video_jobs")
+    .update({
+      audio_url: storagePath,
+      status: "audio_uploaded",
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", jobId)
+    .select("*")
+    .single();
+
+  if (updateError) {
+    throw new Error(updateError.message);
+  }
+
+  return updatedJob as VideoJob;
 }
