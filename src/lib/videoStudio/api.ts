@@ -29,7 +29,9 @@ const ACCEPTED_AUDIO_MIME_ALIASES = new Set<string>([
   "audio/x-m4a",
 ]);
 
-const ACCEPTED_AUDIO_EXTENSIONS = new Set([".mp3", ".wav", ".mp4", ".m4a"]);
+const ACCEPTED_AUDIO_EXTENSIONS = [".mp3", ".wav", ".m4a"] as const;
+type AcceptedAudioExtension = (typeof ACCEPTED_AUDIO_EXTENSIONS)[number];
+const ACCEPTED_AUDIO_EXTENSION_SET = new Set<string>(ACCEPTED_AUDIO_EXTENSIONS);
 
 export const MAX_AUDIO_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
 
@@ -43,17 +45,26 @@ function requireSupabase() {
   return supabase;
 }
 
+export function getValidatedAudioExtension(
+  fileName: string
+): AcceptedAudioExtension | null {
+  const dotIdx = fileName.lastIndexOf(".");
+  if (dotIdx < 0) return null;
+  const ext = fileName.slice(dotIdx).toLowerCase();
+  return ACCEPTED_AUDIO_EXTENSION_SET.has(ext)
+    ? (ext as AcceptedAudioExtension)
+    : null;
+}
+
 export function validateAudioFile(file: File): string | null {
+  const extension = getValidatedAudioExtension(file.name);
+  if (!extension) {
+    return "Extensión no permitida. Usa un archivo .mp3, .wav o .m4a.";
+  }
+
   const normalizedType = (file.type || "").toLowerCase().trim();
-  const dotIdx = file.name.lastIndexOf(".");
-  const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : "";
-
-  const isValidType =
-    (normalizedType !== "" && ACCEPTED_AUDIO_MIME_ALIASES.has(normalizedType)) ||
-    (normalizedType === "" && ACCEPTED_AUDIO_EXTENSIONS.has(ext));
-
-  if (!isValidType || (ext !== "" && !ACCEPTED_AUDIO_EXTENSIONS.has(ext))) {
-    return "Formato no permitido. Sube un archivo de audio MP3 (audio/mpeg), WAV (audio/wav) o MP4/M4A (audio/mp4).";
+  if (normalizedType !== "" && !ACCEPTED_AUDIO_MIME_ALIASES.has(normalizedType)) {
+    return "Tipo de archivo no permitido. Usa audio MP3 (.mp3), WAV (.wav) o M4A (.m4a).";
   }
 
   if (file.size <= 0) {
@@ -155,12 +166,16 @@ export async function uploadVideoJobAudio(
   file: File
 ): Promise<VideoJob> {
   const validationError = validateAudioFile(file);
-  if (validationError) {
-    throw new Error(validationError);
+  const extension = getValidatedAudioExtension(file.name);
+  if (validationError || !extension) {
+    throw new Error(
+      validationError ||
+        "Extensión no permitida. Usa un archivo .mp3, .wav o .m4a."
+    );
   }
 
   const supabase = requireSupabase();
-  const storagePath = `${jobId}/${file.name}`;
+  const storagePath = `${jobId}/audio${extension}`;
 
   const { error: uploadError } = await supabase.storage
     .from(VIDEO_AUDIO_BUCKET)

@@ -235,7 +235,7 @@ export function VideoJobsPanel({
       onJobUpdated(updatedJob);
       toast(
         "Audio subido",
-        `Guardado en ${updatedJob.audio_url ?? `${selectedJob.id}/${file.name}`} (audio_uploaded).`,
+        `Guardado en ${updatedJob.audio_url ?? `${selectedJob.id}/audio`} (audio_uploaded).`,
         "success"
       );
     } catch (err: unknown) {
@@ -668,7 +668,7 @@ export function VideoJobsPanel({
                     </h4>
                   </div>
                   <span className="text-[11px] text-[#94A3B8]">
-                    MP3, WAV o MP4/M4A · Máx. 50 MB
+                    MP3, WAV o M4A · Máx. 50 MB
                   </span>
                 </div>
 
@@ -688,7 +688,7 @@ export function VideoJobsPanel({
                       ref={audioInputRef}
                       type="file"
                       aria-label="Subir archivo de audio"
-                      accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a,.mp4"
+                      accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a"
                       disabled={uploadingAudio}
                       onChange={handleAudioFileSelected}
                       className="block w-full text-xs text-[#94A3B8] file:mr-3 file:rounded-xl file:border file:border-[#3B82F6]/40 file:bg-[#1D4ED8]/80 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#2563EB] file:cursor-pointer cursor-pointer disabled:opacity-60"
@@ -706,7 +706,7 @@ export function VideoJobsPanel({
                     <span>
                       Se guarda en{" "}
                       <code className="text-[#60A5FA]">
-                        video-audio/{selectedJob.id}/&lt;archivo&gt;
+                        video-audio/{selectedJob.id}/audio.&lt;ext&gt;
                       </code>{" "}
                       y actualiza el estado a{" "}
                       <code className="text-[#60A5FA]">audio_uploaded</code>.
