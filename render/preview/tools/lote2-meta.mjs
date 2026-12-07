@@ -85,4 +85,18 @@ export const VIDEOS = [
     visual: ["Celular centrado con la foto de la pieza rota en el chat; ficha del producto a la izquierda.", "Reloj en rojo de tiempo sin respuesta junto al chat; segundo mensaje del cliente.", "El asistente responde con la ficha del cabezal, la referencia y 'Hay en bodega (ejemplo)'.", "Burbuja mala tachada ('Sí, mañana le llega seguro') frente a la buena; tarjeta de aviso al mostrador.", "Burbuja 'Comenta PIEZA', comentario escribiéndose y las seis piezas llenas."],
     sfx: ["notificación suave", "tic de reloj", "campanita", "tachado y click", "tecleo"],
   },
+  {
+    n: 7, carpeta: "v7-velitas", cfg: "v7", file: "videos/27.tsx",
+    nicho: "Restaurantes", angulo: "Noche de velitas: el WhatsApp suena justo cuando la cocina está más ocupada",
+    formato: "UI Código Problema-Solución", estiloReal: "F7", estiloDb: "F2", red: "tiktok", cta_keyword: "VELITAS",
+    titulo: "Hoy es noche de velitas y tu WhatsApp suena en plena cena",
+    hashtags: ["#NocheDeVelitas", "#Restaurantes", "#WhatsAppBusiness", "#NegociosLocales", "#Cali"],
+    post: "Hoy es noche de velitas. Si tienes un restaurante, tu WhatsApp suena justo cuando más ocupado estás. Un asistente responde menú, horario y pedido, y si no sabe algo te pasa la conversación con un resumen. Comenta VELITAS y te mando la lista de las 6 piezas. (Datos del video: ejemplos.)",
+    notas: "Video de temporada (noche de velitas), fecha límite 2026-12-08. Estilo F7. Datos en pantalla marcados como ejemplo.",
+    ab: ["Hoy es noche de velitas y tu WhatsApp no para.", "Mientras terminas un pedido, otro cliente espera.", "La cocina llena y el celular sonando."],
+    roles: ["hook", "tension", "payoff", "beat", "cta"],
+    headlines: [["Hoy es noche de velitas", "velitas"], ["Otro cliente espera", "espera"], ["Contesta al instante", "instante"], ["Si no sabe, no inventa", "inventa"], ["Comenta VELITAS", "VELITAS"]],
+    visual: ["Celular con el primer mensaje de domicilio y la ficha del menú de esta noche a la izquierda.", "Reloj de 30 min sin responder y segundo mensaje del cliente.", "El asistente responde con la ficha del menú y 'Domicilio en 40 min (ejemplo)'.", "Burbuja mala tachada ('Claro, sin problema') frente a la buena ('Eso lo confirma el encargado'); aviso a la caja.", "Burbuja 'Comenta VELITAS', comentario escribiéndose y las seis piezas llenas."],
+    sfx: ["notificación suave", "tic de reloj", "campanita", "tachado y click", "tecleo"],
+  },
 ];

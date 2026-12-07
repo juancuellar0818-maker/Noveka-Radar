@@ -1,0 +1,175 @@
+{
+ "keywords": [
+  "velitas",
+  "restaurante",
+  "whatsapp",
+  "espera",
+  "instante",
+  "inventa",
+  "seis"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "plate",
+   "name": "Menú de esta noche",
+   "ref": "MENU-01 · ref. de ejemplo",
+   "stock": "Domicilio en 40 min (ejemplo)"
+  },
+  "slots": [
+   "Entiende",
+   "Menú",
+   "Pedidos",
+   "Seguimiento",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "VELITAS",
+  "reloj": {
+   "titulo": "Sin respuesta",
+   "valor": "30 min",
+   "sub": "sin leer",
+   "pie": "Pidió en otro lado"
+  },
+  "aviso": {
+   "titulo": "Aviso a la caja",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Pide cena para 20. No está en el menú.",
+   "pie": "Resumen listo para el encargado"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    0,
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "",
+   "at": "hoy",
+   "time": "",
+   "divider": "Hoy · noche de velitas"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    0,
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "Buenas noches, ¿hacen domicilio hoy?",
+   "at": "suena",
+   "time": "7:02"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    1
+   ],
+   "from": "in",
+   "text": "¿Hola? ¿Siguen atendiendo?",
+   "at": "cliente",
+   "time": "7:34"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    2
+   ],
+   "from": "out",
+   "text": "Sí, hasta las 10. Te dejo el menú y anoto tu pedido.",
+   "at": "asistente",
+   "time": "7:02",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    3
+   ],
+   "from": "in",
+   "text": "¿Hacen cena para 20 personas?",
+   "at": "sabe",
+   "time": "7:40"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Claro, sin problema",
+   "at": "inventa",
+   "time": "7:40",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "m6",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Eso lo confirma el encargado. Te escribe.",
+   "at": "pasa",
+   "time": "7:40",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "7:02",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "reloj",
+   "hora": "7:34",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "7:02",
+   "slotsFilled": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "pasa",
+   "hora": "7:40",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}
