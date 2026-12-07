@@ -71,4 +71,18 @@ export const VIDEOS = [
     visual: ["Vendedora ilustrada con el muestrario de telas; el celular vibra con '¿Envían?'.", "Celular con la pregunta y la ficha del sofá.", "Texto grande: 'Medidas en un cuaderno. Respuesta al día siguiente.'", "El asistente responde con la ficha del sofá, medidas y telas de ejemplo.", "Aviso al taller con el envío por confirmar y la respuesta 'El envío lo confirma el taller'.", "Burbuja 'Comenta SOFA', comentario escribiéndose y seis piezas llenas."],
     sfx: ["vibración de celular", "notificación suave", "golpe suave de texto", "campanita", "click", "tecleo"],
   },
+  {
+    n: 6, carpeta: "v6-ferreteria", cfg: "v6", file: "videos/26.tsx",
+    nicho: "Ferreterías y construcción", angulo: "Cotizar desde la foto de la pieza rota",
+    formato: "UI Código Problema-Solución", estiloReal: "F7", estiloDb: "F2", red: "tiktok", cta_keyword: "PIEZA",
+    titulo: "Te mandan la foto de una pieza y nadie sabe cómo se llama",
+    hashtags: ["#Ferreterías", "#WhatsAppBusiness", "#NegociosLocales", "#Cali"],
+    post: "Te escriben con la foto de una pieza rota y tú estás atendiendo el mostrador. Un asistente en WhatsApp la busca en tu catálogo y te deja la cotización lista. Comenta PIEZA y te mando la lista de las 6 piezas.",
+    notas: "Primer video de Noveka en redes. Estilo F7 (bot en vivo, celular persistente). Datos en pantalla marcados como ejemplo.",
+    ab: ["Nadie en tu ferretería sabe cómo se llama esta pieza.", "El cliente te manda una foto y se cansa de esperar.", "Esa foto se quedó sin respuesta."],
+    roles: ["hook", "tension", "payoff", "beat", "cta"],
+    headlines: [["¿Tienen esta pieza?", "pieza"], ["El cliente espera", "espera"], ["Mira la foto y busca en tu catálogo", "catálogo"], ["No inventa precios", "inventa"], ["Comenta PIEZA", "PIEZA"]],
+    visual: ["Celular centrado con la foto de la pieza rota en el chat; ficha del producto a la izquierda.", "Reloj en rojo de tiempo sin respuesta junto al chat; segundo mensaje del cliente.", "El asistente responde con la ficha del cabezal, la referencia y 'Hay en bodega (ejemplo)'.", "Burbuja mala tachada ('Sí, mañana le llega seguro') frente a la buena; tarjeta de aviso al mostrador.", "Burbuja 'Comenta PIEZA', comentario escribiéndose y las seis piezas llenas."],
+    sfx: ["notificación suave", "tic de reloj", "campanita", "tachado y click", "tecleo"],
+  },
 ];

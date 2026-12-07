@@ -1,0 +1,174 @@
+{
+ "keywords": [
+  "foto",
+  "ferretería",
+  "catálogo",
+  "inventa",
+  "seis",
+  "pieza"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "drill",
+   "name": "Cabezal para taladro 1/2\"",
+   "ref": "CAB-12 · ref. de ejemplo",
+   "stock": "Hay en bodega (ejemplo)"
+  },
+  "slots": [
+   "Entiende",
+   "Catálogo",
+   "Cotiza",
+   "Seguimiento",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "PIEZA",
+  "reloj": {
+   "titulo": "Sin respuesta",
+   "valor": "30 min",
+   "sub": "sin leer",
+   "pie": "Se fue a otra ferretería"
+  },
+  "aviso": {
+   "titulo": "Aviso al mostrador",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Pide un taladro de banco de 2 HP. No está en el catálogo.",
+   "pie": "Resumen listo para una persona"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    0,
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "",
+   "at": "mandan",
+   "time": "",
+   "divider": "Hoy"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    0,
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "Foto de una pieza rota. ¿Tienen esta?",
+   "at": "foto",
+   "time": "6:02"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    1
+   ],
+   "from": "in",
+   "text": "¿Hola? ¿Sí la tienen?",
+   "at": "media",
+   "time": "6:35"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    2
+   ],
+   "from": "out",
+   "text": "Sí, es el cabezal de 1/2. Te dejo la ficha.",
+   "at": "responde",
+   "time": "6:02",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    3
+   ],
+   "from": "in",
+   "text": "¿Tienen taladro de banco de 2 HP?",
+   "at": "encuentra",
+   "time": "6:10"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Sí, mañana le llega seguro",
+   "at": "inventa",
+   "time": "6:10",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "m6",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Eso no lo tengo. Te paso con una persona del equipo.",
+   "at": "pasa",
+   "time": "6:10",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "6:02",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "reloj",
+   "hora": "6:35",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "6:02",
+   "slotsFilled": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "pasa",
+   "hora": "6:10",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}
