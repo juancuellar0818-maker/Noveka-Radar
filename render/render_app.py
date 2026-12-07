@@ -57,9 +57,19 @@ def render_job(job_id: str):
         )
         r.raise_for_status()
 
-    job = get_one("video_jobs", {"id": f"eq.{job_id}", "select": "*"})
-    if not job or job["status"] != "rendering":
-        return {"skipped": True, "reason": "la petición no está en rendering"}
+    # Reclamo atómico: solo un contenedor toma el job aunque el webhook se dispare dos veces.
+    claim = requests.patch(
+        f"{base}/rest/v1/video_jobs",
+        params={"id": f"eq.{job_id}", "status": "eq.rendering", "render_claimed_at": "is.null"},
+        headers={**auth, "Content-Type": "application/json", "Prefer": "return=representation"},
+        json={"render_claimed_at": _now(), "updated_at": _now()},
+        timeout=30,
+    )
+    claim.raise_for_status()
+    claimed = claim.json()
+    if not claimed:
+        return {"skipped": True, "reason": "la petición no está en rendering o ya la tomó otro render"}
+    job = claimed[0]
 
     try:
         script_row = get_one("video_scripts", {
@@ -85,13 +95,18 @@ def render_job(job_id: str):
         ]
 
         has_audio = bool(job.get("audio_url"))
+        # Conserva la extensión real (.mp3, .wav o .m4a) para que Chrome lo decodifique bien.
+        audio_ext = Path(job["audio_url"]).suffix.lower() if has_audio else ".mp3"
+        if audio_ext not in (".mp3", ".wav", ".m4a"):
+            audio_ext = ".mp3"
+        audio_file = f"audio{audio_ext}"
         if has_audio:
             r = requests.get(
                 f"{base}/storage/v1/object/video-audio/{job['audio_url']}",
                 headers=auth, timeout=120,
             )
             r.raise_for_status()
-            Path(f"{REMOTION_DIR}/public/audio.mp3").write_bytes(r.content)
+            Path(f"{REMOTION_DIR}/public/{audio_file}").write_bytes(r.content)
 
         Path(f"{REMOTION_DIR}/src/NovekaVideo.tsx").write_text(code_row["code"], encoding="utf-8")
 
@@ -99,7 +114,7 @@ def render_job(job_id: str):
         out_path = f"{REMOTION_DIR}/out/{job_id}.mp4"
         props = json.dumps({
             "hasAudio": has_audio,
-            "audioFile": "audio.mp3",
+            "audioFile": audio_file,
             "scenes": scenes,
         })
 

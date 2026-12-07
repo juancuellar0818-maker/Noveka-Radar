@@ -20,6 +20,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { AppointmentModal } from "./AppointmentModal";
+import { whatsappLink } from "@/lib/site";
 import {
   DiamondFacetIcon,
   DiamondSparkMark,
@@ -490,13 +491,13 @@ export function NovekaLandingPage() {
             <div className="reveal-up reveal-delay-5 grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
               {[
                 {
-                  value: "< 3 seg",
-                  label: "Tiempo de respuesta IA en WhatsApp",
+                  value: "24/7",
+                  label: "Atención automática en WhatsApp",
                   accent: false,
                 },
                 {
-                  value: "+42%",
-                  label: "Incremento promedio en cierres",
+                  value: "1 solo equipo",
+                  label: "Web, IA y CRM integrados",
                   accent: true,
                 },
                 {
@@ -505,8 +506,8 @@ export function NovekaLandingPage() {
                   accent: false,
                 },
                 {
-                  value: "100%",
-                  label: "Soporte remoto en toda Colombia",
+                  value: "Cali",
+                  label: "Equipo local, soporte remoto en toda Colombia",
                   accent: true,
                 },
               ].map((kpi) => (
@@ -573,8 +574,8 @@ export function NovekaLandingPage() {
                 2. Agente IA en WhatsApp 24/7
               </h3>
               <p className="text-sm text-[#94A3B8] leading-relaxed">
-                El 78% de los compradores elige al primero que responde. Nuestra
-                IA atiende al instante, cotiza, resuelve dudas frecuentes y
+                Quien responde primero tiene más opciones de quedarse con la
+                venta. Nuestra IA atiende al instante, cotiza, resuelve dudas frecuentes y
                 agenda citas directamente en tu embudo comercial.
               </p>
             </div>
@@ -712,7 +713,7 @@ export function NovekaLandingPage() {
                       <div className="bg-[#3B82F6] text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-md">
                         {m.text}
                       </div>
-                      <span className="text-[10px] text-slate-500 mt-1 mr-1">
+                      <span className="text-[10px] text-slate-400 mt-1 mr-1">
                         {m.meta}
                       </span>
                     </div>
@@ -863,7 +864,7 @@ export function NovekaLandingPage() {
                   <span>{lastEventText}</span>
                 </div>
                 <span className="text-[#60A5FA] font-medium">
-                  0% intervención manual
+                  Demo con datos de ejemplo
                 </span>
               </div>
             </div>
@@ -968,22 +969,23 @@ export function NovekaLandingPage() {
                   {formatCOPShort(roiStats.monthlyLossCOP)} COP
                 </div>
                 <p className="text-xs text-[#94A3B8] mt-1">
-                  Basado en 26 días operativos al mes con una tasa conservadora
-                  de conversión.
+                  Estimación con supuestos: 26 días al mes y que 1 de cada 4
+                  clientes demorados se pierde. No es una promesa de resultados.
                 </p>
 
                 <div className="my-6 border-t border-white/10" />
 
                 <div className="text-xs uppercase tracking-wider text-[#60A5FA] font-semibold">
-                  Ventas recuperables con Noveka (Conservador 50%)
+                  Ventas recuperables (supuesto: recuperas la mitad)
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tabular-nums">
                   +{formatCOPShort(roiStats.monthlyGainCOP)} COP/mes
                 </div>
 
                 <div className="mt-6 p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-200 leading-relaxed">
-                  💡 <strong className="text-white">Retorno de inversión:</strong>{" "}
-                  Tu sistema Noveka se paga solo en aproximadamente{" "}
+                  💡 <strong className="text-white">Ejemplo de retorno:</strong>{" "}
+                  Si invirtieras $3.000.000 COP (valor supuesto), se recuperaría en
+                  unos{" "}
                   <span className="font-bold text-[#60A5FA] underline">
                     {roiStats.paybackDays} días
                   </span>{" "}
@@ -1302,15 +1304,16 @@ export function NovekaLandingPage() {
         </div>
       </footer>
 
-      {/* 6. BOTÓN FLOTANTE DE AGENDAMIENTO / WHATSAPP */}
-      <button
-        type="button"
-        onClick={() => openQuoteModal("Consulta Rápida WhatsApp")}
-        aria-label="Agendar cita o consulta"
+      {/* 6. BOTÓN FLOTANTE DE WHATSAPP (número en src/lib/site.ts) */}
+      <a
+        href={whatsappLink("Hola Noveka, quiero información sobre sus servicios.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escribir a Noveka por WhatsApp"
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white shadow-xl shadow-emerald-500/30 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer border border-white/20"
       >
         <MessageCircle className="w-7 h-7" />
-      </button>
+      </a>
 
       {/* MODAL DE AGENDAMIENTO DE CITA (CONECTADO A SUPABASE public.appointments) */}
       <AppointmentModal

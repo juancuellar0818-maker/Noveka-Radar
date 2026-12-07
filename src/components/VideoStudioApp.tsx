@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Clapperboard, LogOut, RefreshCw } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
-import { listRecentVideoJobs } from "@/lib/videoStudio/api";
+import { failStaleVideoRenders, listRecentVideoJobs } from "@/lib/videoStudio/api";
 import type { VideoJob } from "@/types/database";
 import { NovekaLogo } from "./NovekaLogo";
 import { VideoJobsPanel } from "./video-studio/VideoJobsPanel";
-import { VideoRequestForm } from "./video-studio/VideoRequestForm";
+import { BatchPanel } from "./video-studio/BatchPanel";
 
 /**
  * Legacy n8n / Gemini AI script generation and ChatGPT prompt panel remain
@@ -46,6 +46,9 @@ export function VideoStudioApp() {
     setJobsLoading(true);
     setJobsError(null);
     try {
+      // Libera renders atascados (> 25 min) para poder reintentarlos. Si la migración
+      // aún no está aplicada, la función no existe y simplemente se ignora.
+      await failStaleVideoRenders().catch(() => 0);
       const rows = await listRecentVideoJobs(MAX_RECENT_JOBS);
       setJobs(rows);
       setSelectedJobId((prev) => {
@@ -178,12 +181,6 @@ export function VideoStudioApp() {
     router.replace("/aliados/login");
   };
 
-  const handleJobCreated = (job: VideoJob) => {
-    setJobs((prev) => mergeJobSorted(prev, job));
-    setSelectedJobId(job.id);
-    setJobsError(null);
-  };
-
   const handleJobUpdated = (job: VideoJob) => {
     setJobs((prev) => mergeJobSorted(prev, job));
   };
@@ -253,8 +250,8 @@ export function VideoStudioApp() {
               Estudio de Video Noveka
             </h1>
             <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl">
-              Crea peticiones de video en Supabase, sigue su estado en tiempo
-              real y descarga guion, código Remotion y sube la locución final.
+              Genera lotes de 10 videos, aprueba los briefs de una vez, sube la
+              locución, renderiza y marca cada video como programado.
             </p>
           </div>
 
@@ -268,7 +265,7 @@ export function VideoStudioApp() {
         {ENABLE_LEGACY_AI_STUDIO ? null : (
           <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-5 min-w-0">
-              <VideoRequestForm onJobCreated={handleJobCreated} />
+              <BatchPanel jobs={jobs} onSelectJob={setSelectedJobId} />
             </div>
 
             <div className="xl:col-span-7 min-w-0">

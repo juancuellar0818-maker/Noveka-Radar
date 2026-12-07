@@ -271,6 +271,10 @@ export interface VideoJob {
   audio_url: string | null;
   output_url: string | null;
   error: string | null;
+  /** Columnas de la migración 20261207120100 (opcionales hasta aplicarla). */
+  render_started_at?: string | null;
+  render_attempts?: number;
+  render_claimed_at?: string | null;
 }
 
 export interface VideoJobInsert {
@@ -302,4 +306,78 @@ export interface VideoCode {
   filename: string;
   code: string;
   props_json: Record<string, unknown>;
+}
+
+// ───────────── Lotes de video (migración 20261207120000_video_batches) ─────────────
+
+export const VIDEO_BATCH_STATES = [
+  "pendiente_briefs",
+  "briefs_listos",
+  "en_produccion",
+  "completado",
+  "cancelado",
+] as const;
+
+export type VideoBatchState = (typeof VIDEO_BATCH_STATES)[number];
+
+export const VIDEO_BRIEF_STATES = [
+  "borrador",
+  "aprobado",
+  "descartado",
+  "en_produccion",
+  "listo",
+  "programado",
+  "publicado",
+] as const;
+
+export type VideoBriefState = (typeof VIDEO_BRIEF_STATES)[number];
+
+export const VIDEO_BRIEF_NETWORKS = [
+  "tiktok",
+  "instagram",
+  "youtube",
+  "facebook",
+  "linkedin",
+] as const;
+
+export type VideoBriefNetwork = (typeof VIDEO_BRIEF_NETWORKS)[number];
+
+export interface VideoBatch {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  objetivo: string;
+  semana_inicio: string | null;
+  metrica_principal: string | null;
+  estrategia: string | null;
+  estado: VideoBatchState;
+}
+
+export interface VideoBrief {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  batch_id: string;
+  posicion: number;
+  nicho: string;
+  angulo: string;
+  pilar: number | null;
+  formato: string;
+  estilo_animacion: "F1" | "F2" | "F3" | "F4" | "F5" | "F6";
+  objetivo: string | null;
+  titulo: string;
+  descripcion: string | null;
+  hashtags: string[];
+  cta: string | null;
+  cta_keyword: string | null;
+  red: VideoBriefNetwork;
+  scheduled_at: string | null;
+  duration_seconds: number;
+  notas_retencion: string | null;
+  por_que: Record<string, string>;
+  estado: VideoBriefState;
+  job_id: string | null;
+  published_url: string | null;
+  metricas: Record<string, unknown>;
 }

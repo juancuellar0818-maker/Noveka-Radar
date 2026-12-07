@@ -1,5 +1,8 @@
 import { getSupabaseClient } from "@/lib/supabase";
 import type {
+  VideoBatch,
+  VideoBrief,
+  VideoBriefState,
   VideoCode,
   VideoJob,
   VideoJobInsert,
@@ -177,17 +180,21 @@ export async function uploadVideoJobAudio(
   const supabase = requireSupabase();
   const storagePath = `${jobId}/audio${extension}`;
 
+  // upsert: permite reemplazar el audio o reintentar una subida a medias
+  // (requiere la política audio_update_team de la migración 20261207120100).
   const { error: uploadError } = await supabase.storage
     .from(VIDEO_AUDIO_BUCKET)
     .upload(storagePath, file, {
       contentType: file.type || undefined,
-      upsert: false,
+      upsert: true,
     });
 
   if (uploadError) {
     throw new Error(uploadError.message);
   }
 
+  // Solo avanza a audio_uploaded desde estados donde tiene sentido:
+  // nunca devuelve atrás un video que se está renderizando o ya está listo.
   const { data: updatedJob, error: updateError } = await supabase
     .from("video_jobs")
     .update({
@@ -196,14 +203,47 @@ export async function uploadVideoJobAudio(
       updated_at: new Date().toISOString(),
     })
     .eq("id", jobId)
+    .in("status", ["code_ready", "audio_uploaded", "failed"])
     .select("*")
-    .single();
+    .maybeSingle();
 
   if (updateError) {
     throw new Error(updateError.message);
   }
+  if (!updatedJob) {
+    throw new Error(
+      "El audio se guardó, pero el video no está en un estado que acepte audio (debe tener código listo y no estar renderizando)."
+    );
+  }
 
   return updatedJob as VideoJob;
+}
+
+export const VIDEO_RENDERS_BUCKET = "video-renders";
+
+/** URL temporal (1 hora) para ver o descargar el MP4 renderizado. */
+export async function getRenderedVideoUrl(outputPath: string): Promise<string> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.storage
+    .from(VIDEO_RENDERS_BUCKET)
+    .createSignedUrl(outputPath, 60 * 60);
+  if (error || !data?.signedUrl) {
+    throw new Error(error?.message || "No se pudo generar el enlace del video.");
+  }
+  return data.signedUrl;
+}
+
+/**
+ * Pasa a failed los renders que llevan demasiado tiempo en rendering
+ * (Modal corta a los 20 min). Si la migración aún no está aplicada, no hace nada.
+ */
+export async function failStaleVideoRenders(maxMinutes = 25): Promise<number> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.rpc("fail_stale_video_renders", {
+    p_max_minutes: maxMinutes,
+  });
+  if (error) return 0;
+  return typeof data === "number" ? data : 0;
 }
 
 export const RENDERABLE_VIDEO_JOB_STATUSES = [
@@ -225,37 +265,158 @@ export async function triggerVideoJobRender(
 
   const supabase = requireSupabase();
 
-  const { data: updatedJob, error: updateError } = await supabase
-    .from("video_jobs")
-    .update({
-      status: "rendering",
-      error: null,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", jobId)
-    .in("status", [...RENDERABLE_VIDEO_JOB_STATUSES])
-    .select("*")
-    .single();
+  // Paso atómico en la base: valida estado, guion, código e intentos (máx. 3).
+  // Dos clics seguidos no disparan dos renders.
+  const { data: startedJob, error: startError } = await supabase.rpc(
+    "start_video_render",
+    { p_job_id: jobId }
+  );
 
-  if (updateError) {
-    throw new Error(updateError.message);
+  if (startError) {
+    throw new Error(startError.message);
   }
 
-  const renderingJob = updatedJob as VideoJob;
+  const renderingJob = startedJob as VideoJob;
   onStatusUpdated?.(renderingJob);
 
-  const response = await fetch(renderUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ job_id: jobId }),
-  });
+  const markFailed = async (message: string) => {
+    const { data } = await supabase
+      .from("video_jobs")
+      .update({
+        status: "failed",
+        error: message,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", jobId)
+      .eq("status", "rendering")
+      .select("*")
+      .maybeSingle();
+    if (data) onStatusUpdated?.(data as VideoJob);
+  };
+
+  let response: Response;
+  try {
+    response = await fetch(renderUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job_id: jobId }),
+    });
+  } catch {
+    const message = "No se pudo contactar el servicio de render. Revisa tu conexión y reintenta.";
+    await markFailed(message);
+    throw new Error(message);
+  }
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
-    throw new Error(
-      errText || `Error al disparar el renderizado (HTTP ${response.status}).`
-    );
+    const message =
+      errText || `Error al disparar el renderizado (HTTP ${response.status}).`;
+    // Sin esto el job quedaba en rendering para siempre y no se podía reintentar.
+    await markFailed(message.slice(0, 500));
+    throw new Error(message);
   }
 
   return renderingJob;
+}
+
+// ───────────── Lotes de 10 videos ─────────────
+
+const BATCH_SETUP_HINT =
+  "Las tablas de lotes aún no existen en Supabase. Falta aplicar la migración 20261207120000_video_batches.";
+
+function batchError(message: string): Error {
+  if (/video_batches|video_briefs|approve_video_batch/.test(message) && /does not exist|schema cache|not find/i.test(message)) {
+    return new Error(BATCH_SETUP_HINT);
+  }
+  return new Error(message);
+}
+
+export async function createVideoBatch(input: {
+  objetivo: string;
+  semana_inicio: string | null;
+}): Promise<VideoBatch> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from("video_batches")
+    .insert({
+      objetivo: input.objetivo.trim(),
+      semana_inicio: input.semana_inicio,
+      estado: "pendiente_briefs",
+    })
+    .select("*")
+    .single();
+  if (error) throw batchError(error.message);
+  return data as VideoBatch;
+}
+
+export async function listRecentVideoBatches(limit = 10): Promise<VideoBatch[]> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from("video_batches")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw batchError(error.message);
+  return (data ?? []) as VideoBatch[];
+}
+
+export async function listBatchBriefs(batchId: string): Promise<VideoBrief[]> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from("video_briefs")
+    .select("*")
+    .eq("batch_id", batchId)
+    .order("posicion", { ascending: true });
+  if (error) throw batchError(error.message);
+  return (data ?? []) as VideoBrief[];
+}
+
+export async function setBriefState(
+  briefId: string,
+  estado: VideoBriefState
+): Promise<VideoBrief> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from("video_briefs")
+    .update({ estado })
+    .eq("id", briefId)
+    .select("*")
+    .single();
+  if (error) throw batchError(error.message);
+  return data as VideoBrief;
+}
+
+/** Crea un video_job por cada brief no descartado. Idempotente. */
+export async function approveVideoBatch(batchId: string): Promise<number> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.rpc("approve_video_batch", {
+    p_batch_id: batchId,
+  });
+  if (error) throw batchError(error.message);
+  return typeof data === "number" ? data : 0;
+}
+
+/**
+ * Avisa a n8n que hay un lote nuevo esperando briefs (opcional).
+ * Si NEXT_PUBLIC_N8N_BATCH_URL no está configurada, el lote queda esperando
+ * a que el agente marketing-noveka lo complete desde Claude.
+ */
+export async function notifyBatchCreated(batch: VideoBatch): Promise<boolean> {
+  const url = (process.env.NEXT_PUBLIC_N8N_BATCH_URL ?? "").trim();
+  if (!url) return false;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event: "batch.created",
+        batch_id: batch.id,
+        objetivo: batch.objetivo,
+        semana_inicio: batch.semana_inicio,
+      }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }

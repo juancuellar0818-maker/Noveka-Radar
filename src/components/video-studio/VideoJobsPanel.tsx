@@ -9,6 +9,7 @@ import {
   Code2,
   Copy,
   FileAudio,
+  Download,
   FileText,
   Film,
   Loader2,
@@ -19,6 +20,7 @@ import {
 import {
   fetchLatestVideoCode,
   fetchLatestVideoScript,
+  getRenderedVideoUrl,
   RENDERABLE_VIDEO_JOB_STATUSES,
   triggerVideoJobRender,
   uploadVideoJobAudio,
@@ -131,6 +133,28 @@ export function VideoJobsPanel({
   );
   const [uploadingAudio, setUploadingAudio] = useState(false);
   const [triggeringRender, setTriggeringRender] = useState(false);
+  const [openingVideo, setOpeningVideo] = useState(false);
+
+  const handleOpenVideo = async () => {
+    if (!selectedJob?.output_url) return;
+    // Se abre la pestaña antes del await para que el navegador móvil no la bloquee.
+    const win = window.open("", "_blank");
+    setOpeningVideo(true);
+    try {
+      const url = await getRenderedVideoUrl(selectedJob.output_url);
+      if (win) win.location.href = url;
+      else window.location.href = url;
+    } catch (err: unknown) {
+      win?.close();
+      toast(
+        "No se pudo abrir el video",
+        err instanceof Error ? err.message : "Error desconocido",
+        "error"
+      );
+    } finally {
+      setOpeningVideo(false);
+    }
+  };
 
   const canRender = selectedJob
     ? RENDERABLE_VIDEO_JOB_STATUSES.includes(
@@ -459,12 +483,27 @@ export function VideoJobsPanel({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {selectedJob.status === "done" && selectedJob.output_url && (
+                <button
+                  type="button"
+                  disabled={openingVideo}
+                  onClick={handleOpenVideo}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/35 px-3.5 min-h-[44px] text-xs font-semibold text-emerald-200 cursor-pointer disabled:opacity-60"
+                >
+                  {openingVideo ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Download className="h-3.5 w-3.5" />
+                  )}
+                  <span>Ver / descargar video</span>
+                </button>
+              )}
               {canRender && (
                 <button
                   type="button"
                   disabled={triggeringRender}
                   onClick={handleTriggerRender}
-                  className="btn-sapphire glass-sheen inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="btn-sapphire glass-sheen inline-flex items-center gap-1.5 rounded-xl px-3.5 min-h-[44px] text-xs font-semibold text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {triggeringRender ? (
                     <>
