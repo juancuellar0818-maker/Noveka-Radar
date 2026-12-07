@@ -84,6 +84,19 @@ La plantilla define `SAFE = { top: 250, bottom: 420, left: 60, right: 140 }`. Ti
 
 `code` y `props_json` van a `video_code.code` y `video_code.props_json`. `render_stack` = `"Remotion (React + TypeScript)"`.
 
+## Guardar en Supabase (cuando te piden "procesa los videos pendientes")
+
+Se hace con la herramienta SQL del conector de Supabase (proyecto Noveka). Ver `docs/FLUJO-LOTE.md`.
+1. Busca los videos con guion y sin código:
+   `select j.id, s.script_json from video_jobs j join video_scripts s on s.job_id = j.id where j.status = 'script_ready' and not exists (select 1 from video_code c where c.job_id = j.id) order by j.created_at limit 10;`
+   Si hay varias versiones de guion, usa la de `version` más alta. El estilo F1–F6 sale de `video_briefs` (`job_id = j.id`) o de la línea "Estilo:" en `video_jobs.notes`.
+2. Parte de `templates/NovekaVideo.template.tsx`, haz el archivo y pruébalo (typecheck y render corto) antes de guardar. Nunca guardes código que no compile.
+3. Guarda con comillas de dólar, con una etiqueta que no aparezca dentro del código:
+   `insert into video_code (job_id, version, render_stack, filename, code, props_json) values ('<job_id>', 1, 'Remotion (React + TypeScript)', 'NovekaVideo.tsx', $tsx$<code>$tsx$, $p$<props_json>$p$::jsonb);`
+4. Pasa el video al siguiente estado: `update video_jobs set status = 'code_ready', updated_at = now() where id = '<job_id>' and status = 'script_ready';`
+5. Si el código se rehace, usa `version` = la anterior + 1. Guardar una versión nueva reinicia el contador de intentos de render (lo hace un trigger).
+6. Avisa a Juan José cuántos videos quedaron en `code_ready`. Desde ahí falta el audio y el botón Renderizar en la web. No generes audio ni toques `video_scripts`.
+
 ## Cómo probarlo en local (gratis)
 
 ```powershell

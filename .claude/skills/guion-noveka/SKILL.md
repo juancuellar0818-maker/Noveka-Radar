@@ -23,7 +23,7 @@ Un solo objeto JSON, sin texto alrededor:
 ```json
 {
   "script_json": { "...VideoScriptV2..." },
-  "voice_text": "Texto corrido para pegar en el generador de audio."
+  "voice_text": "Hoja de locución con tiempos y dirección de voz por escena (ver sección voice_text)."
 }
 ```
 
@@ -63,10 +63,40 @@ Un solo objeto JSON, sin texto alrededor:
 
 ### `voice_text` (para el generador de audio)
 
-- Todo el `voiceover` de las escenas, en orden, como texto corrido.
-- Números escritos como se dicen: "doscientas piezas", "diez de la noche".
-- Siglas como se pronuncian: "ce erre eme" solo si de verdad se dice así; mejor "el tablero" o "el CRM" si la voz lo lee bien.
-- Puntos para pausas. Sin emojis, sin hashtags, sin comillas raras.
+No es texto corrido: es una **hoja de locución** con tiempos y dirección de voz por escena, lista para pegar en la IA de audio. Formato exacto:
+
+```
+NOVEKA · LOCUCIÓN · <duración> s
+Voz: español colombiano neutro, cercana y segura, ritmo medio (aprox. <palabras/duración> palabras por segundo).
+Instrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de <duración> s exactos. Cada bloque debe empezar en su marca de tiempo.
+
+[00:00.0 – 00:03.5] ESCENA 1 · Emoción: <emoción>. <Pausas>. Enfatiza "<highlight_keyword>".
+"<voiceover de la escena>"
+
+[00:03.5 – 00:09.0] ESCENA 2 · ...
+```
+
+- Un bloque por escena, con el `start_sec` y `end_sec` de la escena como `MM:SS.d`. El texto entre comillas es el `voiceover` literal.
+- **Emoción por rol**: hook = intriga seria, tono bajo y cercano; tension = tensión creciente, ritmo un poco más rápido; beat = claridad y confianza, ritmo ágil; payoff = alivio y energía, sonrisa en la voz, tono más brillante; cta = invitación directa, cálida y decidida. Ajusta si la escena pide otra cosa (por ejemplo "consecuencia, grave y firme").
+- **Pausas**: entre oraciones de una misma escena se escribe ` ... ` y se declara en la línea de dirección: `Pausa de 0.3 s tras "palabra".` (0.4 s en gancho y CTA, 0.3 s en el resto).
+- `Enfatiza "<palabra>"` con la `highlight_keyword`. La última escena agrega `Termina antes de MM:SS.0.` (la duración total).
+- Ritmo declarado = total de palabras de los `voiceover` ÷ duración, con una cifra decimal y coma ("2,1").
+- Números escritos como se dicen: "doscientas piezas", "diez de la noche". Una URL se deletrea como se dice ("noveka, punto, vercel, punto, app").
+- Siglas como se pronuncian; mejor "el tablero" que una sigla dudosa. Sin emojis, sin hashtags.
+- Los `voiceover` de `script_json` siguen siendo texto limpio (sin `...` ni direcciones): los usan los subtítulos del video.
+
+## Guardar en Supabase (cuando te piden "procesa los videos pendientes")
+
+Se hace con la herramienta SQL del conector de Supabase (proyecto Noveka). Las tablas `video_scripts` y `video_code` no tienen política de escritura para usuarios de la web: solo se escribe desde aquí. Ver `docs/FLUJO-LOTE.md`.
+1. Busca los videos que esperan guion, sin repetir los que ya tienen uno:
+   `select j.id, j.niche, j.angle, j.format_type, j.duration_seconds, j.cta, j.notes from video_jobs j where j.status = 'pending_script' and not exists (select 1 from video_scripts s where s.job_id = j.id) order by j.created_at limit 10;`
+   El brief completo (estilo, hashtags, `cta_keyword`, `notas_retencion`) está en `video_briefs` donde `job_id = j.id`; las notas del job traen el estilo y el título.
+2. Escribe el guion y pásalo por las reglas duras. Si no las cumple, corrígelo antes de guardar; nunca guardes un guion que falle el validador.
+3. Guarda con comillas de dólar para no escapar el JSON:
+   `insert into video_scripts (job_id, version, script_json, voice_text) values ('<job_id>', 1, $json$<script_json>$json$::jsonb, $vt$<voice_text>$vt$);`
+4. Pasa el video al siguiente estado: `update video_jobs set status = 'script_ready', updated_at = now() where id = '<job_id>' and status = 'pending_script';`
+5. Si el guion se rehace, usa `version` = la anterior + 1 (la tabla es única por `job_id` + `version`) y no cambies el estado.
+6. Avisa a Juan José cuántos guiones quedaron y los `job_id`. No generes audio ni toques `video_code`.
 
 ## Ejemplo bueno (pasa el validador)
 
@@ -143,7 +173,7 @@ Brief: Ferreterías · "Cotizar desde la foto de la pieza rota" · `Desmontaje T
       "hashtags": ["#ferreteria", "#whatsappbusiness", "#negocioslocales", "#colombia"]
     }
   },
-  "voice_text": "Te mandan la foto de una pieza rota. Nadie en el mostrador sabe el nombre, y el cliente se cansa de esperar. Un asistente con visión mira la foto, la describe y la busca en tu catálogo real. Si no la tiene, no inventa: te pasa la conversación a ti con un resumen. Son seis piezas en total. Comenta PIEZA y te mando la lista completa."
+  "voice_text": "NOVEKA · LOCUCIÓN · 30 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,2 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 30 s exactos. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:03.5] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Enfatiza \"pieza\".\n\"Te mandan la foto de una pieza rota.\"\n\n[00:03.5 – 00:09.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Enfatiza \"esperar\".\n\"Nadie en el mostrador sabe el nombre, y el cliente se cansa de esperar.\"\n\n[00:09.0 – 00:16.0] ESCENA 3 · Emoción: claridad y confianza, ritmo ágil. Enfatiza \"catálogo\".\n\"Un asistente con visión mira la foto, la describe y la busca en tu catálogo real.\"\n\n[00:16.0 – 00:23.0] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz, tono más brillante. Enfatiza \"te la pasa\".\n\"Si no la tiene, no inventa: te pasa la conversación a ti con un resumen.\"\n\n[00:23.0 – 00:30.0] ESCENA 5 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s tras \"total\". Enfatiza \"PIEZA\". Termina antes de 00:30.0.\n\"Son seis piezas en total. ... Comenta PIEZA y te mando la lista completa.\""
 }
 ```
 
@@ -171,7 +201,7 @@ Por qué es bueno: el gancho es un objeto y un momento concretos (8 palabras); l
 - [ ] El gancho se entiende sin sonido gracias a `on_screen_text`.
 - [ ] La pregunta del gancho se responde y no antes de la mitad.
 - [ ] Una idea, un CTA, cero cifras o clientes inventados.
-- [ ] `voice_text` es exactamente la suma de los `voiceover`, con números en letras.
+- [ ] `voice_text` es una hoja de locución: encabezado, un bloque por escena con sus marcas de tiempo, emoción, pausas y énfasis; el texto entre comillas es el `voiceover` literal, con números en letras.
 
 ## Lo que NO debe hacer
 
