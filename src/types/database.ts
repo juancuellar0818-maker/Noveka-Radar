@@ -349,6 +349,7 @@ export interface VideoBatch {
   created_by: string | null;
   objetivo: string;
   semana_inicio: string | null;
+  cantidad?: number;
   metrica_principal: string | null;
   estrategia: string | null;
   estado: VideoBatchState;

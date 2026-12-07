@@ -334,6 +334,7 @@ function batchError(message: string): Error {
 export async function createVideoBatch(input: {
   objetivo: string;
   semana_inicio: string | null;
+  cantidad: number;
 }): Promise<VideoBatch> {
   const supabase = requireSupabase();
   const { data, error } = await supabase
@@ -341,6 +342,7 @@ export async function createVideoBatch(input: {
     .insert({
       objetivo: input.objetivo.trim(),
       semana_inicio: input.semana_inicio,
+      cantidad: input.cantidad,
       estado: "pendiente_briefs",
     })
     .select("*")
@@ -413,6 +415,7 @@ export async function notifyBatchCreated(batch: VideoBatch): Promise<boolean> {
         batch_id: batch.id,
         objetivo: batch.objetivo,
         semana_inicio: batch.semana_inicio,
+        cantidad: batch.cantidad ?? 10,
       }),
     });
     return response.ok;

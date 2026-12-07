@@ -78,6 +78,30 @@ Base: `docs/referencias/ANALISIS-VIDEOS.md`. Seis formatos distintos, todos adap
 - **Cierre:** el tablero se aleja y aparece el logo + CTA.
 - **Mapea a `format_type`:** "Caso Operativo / ROI Real".
 
+## Familia "Celular persistente" (F7–F10), desde n8nlabs
+
+Base común (la de la prueba `render/preview/videos/11.tsx`, plantilla `.claude/skills/diseno-noveka/templates/NovekaVideo.v2.template.tsx`): celular con WhatsApp oscuro realista siempre en pantalla, subtítulos arriba palabra a palabra con la palabra clave enmarcada, contador "Piezas n/6" con ranuras numeradas, tarjeta lateral que entra de lado y burbuja de CTA "Comenta PALABRA". **Todo el tiempo sale de la voz real** (ver flujo "voz primero" en `diseno-noveka`). Lo que varía entre videos es la mezcla de escenas, no la base.
+
+### F7. Bot en vivo (el que se probó)
+- **Cuándo:** explicar qué hace un asistente de WhatsApp para un nicho concreto.
+- **Escenas tipo:** gancho en chat + ficha → escena ilustrada del dolor → reloj sin respuesta → respuesta del bot con ficha → burbuja mala vs. buena → CTA. Contador de piezas sube de 0 a 6.
+- **Mapea a `format_type`:** "UI Código Comparativa Antes/Después" o "Explicador".
+
+### F8. Escena ilustrada + celular (cartoon)
+- **Cuándo:** historias del dueño del negocio (el dolor humano antes de la solución).
+- **Visual:** personaje dibujado en SVG (ferretero, mesera, odontóloga…) con boca que se mueve con la voz, cejas y gota de sudor; props del oficio; el celular vibra en el mostrador. Alterna con escenas de celular.
+- **Regla:** la ilustración dice "ejemplo" y no usa caras ni marcas reales.
+
+### F9. Texto cinético
+- **Cuándo:** opiniones y datos con fuente, ganchos polémicos.
+- **Visual:** frases grandes que entran palabra por palabra al ritmo de la voz, palabra clave en caja azul, sin celular durante 2–3 escenas; el celular vuelve solo para la prueba.
+
+### F10. Mockup de producto real
+- **Cuándo:** vender el Radar/CRM de Noveka o el Estudio de Video.
+- **Visual:** capturas fieles de la propia app (datos de demo marcados), tarjeta lateral con el número de la escena y contador de piezas.
+
+**Variar de verdad entre videos del mismo lote:** (1) no repetir el mismo formato más de 3 veces en 10 videos; (2) cambiar el orden de escenas (por ejemplo, arrancar en cartoon en vez de en chat); (3) cambiar nicho, producto, escena ilustrada y tarjeta lateral; (4) cambiar el número de piezas del contador entre 3 y 6 según el guion.
+
 ---
 
 ## Guía rápida para elegir
@@ -89,6 +113,9 @@ Base: `docs/referencias/ANALISIS-VIDEOS.md`. Seis formatos distintos, todos adap
 | Que lo compartan | F3 |
 | Posicionar a Noveka con opinión | F4 |
 | Explicar el valor en pocos segundos | F5 |
-| Vender el CRM/Radar | F6 |
+| Vender el CRM/Radar | F6 o F10 |
+| Mostrar qué hace el asistente en un nicho | F7 |
+| Contar el dolor del dueño con emoción | F8 |
+| Opinión o dato con fuente | F9 |
 
 Estas asignaciones son hipótesis iniciales para medir en los primeros lotes.

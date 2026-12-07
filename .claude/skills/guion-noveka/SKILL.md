@@ -85,6 +85,17 @@ Instrucción para el generador de audio: respeta las pausas indicadas y entrega 
 - Siglas como se pronuncian; mejor "el tablero" que una sigla dudosa. Sin emojis, sin hashtags.
 - Los `voiceover` de `script_json` siguen siendo texto limpio (sin `...` ni direcciones): los usan los subtítulos del video.
 
+## Voz primero: el guion alimenta a ElevenLabs
+
+Desde 2026-12-07 el orden es **guion → voz real → código** (ver `diseno-noveka`). Por eso, además del JSON, el Guionista entrega el **texto para la voz** que `render/preview/tools/generar-voz.mjs` lee:
+
+- **Un párrafo por escena**, separados por línea en blanco. Cada párrafo es una escena del video: los cortes visuales caen donde empieza cada párrafo.
+- Puedes abrir un párrafo con una etiqueta de tono entre corchetes para `eleven_v4`: `[serious]`, `[tired]`, `[relieved]`, `[warm]`. Las etiquetas **no se dicen ni se subtitulan**, pero sí cuentan como caracteres: úsalas solo al cambiar el tono (máximo una por escena).
+- Texto idéntico al `voiceover` del `script_json`, con números en letras. Nada de `...` ni direcciones.
+- **Cuida los caracteres.** El plan gratis de ElevenLabs tiene 10.000 al mes. Un video de 30 s son ~450–550 caracteres. Reporta el conteo y **no se genera la voz sin aprobación de Juan José**. Reescribir texto después de generar la voz cuesta otra generación: cierra el texto antes.
+- Las marcas de tiempo del `script_json` y de `voice_text` son **estimadas**; los tiempos reales salen de `voz.json` (por palabra). El Diseñador ancla todo a las palabras de la voz, así que escribe `highlight_keyword` y las palabras que disparan mensajes o checks (por ejemplo "tienen", "inventa", "PIEZA") como aparecen en el texto.
+- **Variedad entre videos del lote:** cambia la forma de abrir (pregunta, objeto, escena, número con fuente), el nicho, la escena de dolor y la palabra del CTA. No repitas el ritmo "pregunta → reloj → bot → CTA" en más de 3 de 10 videos; usa también estructuras como "historia del dueño", "error común y su arreglo" u "opinión con prueba".
+
 ## Guardar en Supabase (cuando te piden "procesa los videos pendientes")
 
 Se hace con la herramienta SQL del conector de Supabase (proyecto Noveka). Las tablas `video_scripts` y `video_code` no tienen política de escritura para usuarios de la web: solo se escribe desde aquí. Ver `docs/FLUJO-LOTE.md`.
@@ -201,6 +212,7 @@ Por qué es bueno: el gancho es un objeto y un momento concretos (8 palabras); l
 - [ ] El gancho se entiende sin sonido gracias a `on_screen_text`.
 - [ ] La pregunta del gancho se responde y no antes de la mitad.
 - [ ] Una idea, un CTA, cero cifras o clientes inventados.
+- [ ] Entrega también el texto por párrafos (uno por escena) para ElevenLabs, con el conteo de caracteres, y espera la aprobación antes de generar voz.
 - [ ] `voice_text` es una hoja de locución: encabezado, un bloque por escena con sus marcas de tiempo, emoción, pausas y énfasis; el texto entre comillas es el `voiceover` literal, con números en letras.
 
 ## Lo que NO debe hacer

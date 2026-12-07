@@ -1,0 +1,28 @@
+{
+  "keywords": ["tienen", "mensaje", "otra", "segundos", "inventa", "seis", "pieza"],
+  "brand": {
+    "chatTitle": "Cliente",
+    "product": { "name": "Rotomartillo 1/2\" 700 W", "ref": "ROTO-700 · ref. de ejemplo", "stock": "Hay en bodega" },
+    "slots": ["Entiende", "Catálogo", "Agenda", "Seguimiento", "Te la pasa", "Tablero"],
+    "ctaWord": "PIEZA",
+    "ctaResource": "Checklist gratis: las 6 piezas de un WhatsApp que vende",
+    "footer": "Datos de ejemplo"
+  },
+  "chat": [
+    { "id": "d0", "scenes": [0, 2, 3], "from": "in", "text": "", "at": "son", "time": "", "divider": "Hoy" },
+    { "id": "m1", "scenes": [0, 2, 3], "from": "in", "text": "Buenas, ¿tienen rotomartillos?", "at": "tienen", "time": "6:02" },
+    { "id": "m2", "scenes": [2], "from": "in", "text": "¿Hola? Mejor le compro a otro", "at": "ferretería", "time": "7:03" },
+    { "id": "m3", "scenes": [3], "from": "out", "text": "Sí, tenemos. Te dejo la ficha.", "at": "respuesta", "time": "6:02", "ticks": "read", "product": true, "verdict": "good" },
+    { "id": "m4", "scenes": [4], "from": "in", "text": "¿Tienen taladro de banco de 2 HP?", "at": "piden", "time": "6:10" },
+    { "id": "m5", "scenes": [4], "from": "out", "text": "Sí, mañana le llega seguro", "at": "inventa", "time": "6:10", "ticks": "sent", "verdict": "bad" },
+    { "id": "m6", "scenes": [4], "from": "out", "text": "Eso no lo tengo. Te paso con una persona del equipo.", "at": "pasa", "time": "6:10", "ticks": "read", "verdict": "good" }
+  ],
+  "escenas": [
+    { "kind": "ui", "left": "ficha", "slotsFilled": [] },
+    { "kind": "toon", "slotsFilled": [] },
+    { "kind": "ui", "left": "reloj", "slotsFilled": [] },
+    { "kind": "ui", "left": "ficha", "slotsFilled": [0, 1, 2] },
+    { "kind": "ui", "left": "aviso", "slotsFilled": [0, 1, 2, 3, 4] },
+    { "kind": "cta", "slotsFilled": [0, 1, 2, 3, 4, 5] }
+  ]
+}

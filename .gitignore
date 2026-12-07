@@ -12,3 +12,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 render/remotion/node_modules
+# Local secrets written by `elevenlabs onboard`
+/.env

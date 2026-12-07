@@ -84,6 +84,22 @@ Lectura rápida (hipótesis, no conclusiones):
 - **Qué tomar para Noveka:** "enemigo común" como gancho, prueba con un caso concreto (ciudad, vendedor, venta), avatar del fundador para dar cara humana, CTA de palabra clave con entrega gratuita.
 - **Ojo:** "los CRM murieron" es una exageración. Para Noveka, usar polémica sin afirmar cosas falsas.
 
+## 5. n8nlabs — "Pulse 1 para citas… y tu paciente se va a otra clínica" (agregado 2026-12-07)
+
+Mismo método local que los otros cuatro (yt-dlp + fotogramas con ffmpeg). Metadatos del 2026-12-07: 106 s, 1080×1920, publicado el 2026-11-24, 111,2 k vistas, 10,1 k me gusta (9,1 %), 52 comentarios, 1.319 compartidos. TikTok no trae subtítulos automáticos de este video, así que **no se midió** palabras por segundo ni música (no verificado).
+
+- **Gancho (0–3 s):** una frase de dolor de la clínica ("Pulse 1 para citas… y tu paciente se va a otra clínica") sobre un celular que ya está en pantalla desde el frame 0. El celular **no se va nunca**: es el protagonista de todo el video.
+- **Estructura:** problema (el menú de "pulse 1") → el mismo chat de WhatsApp resuelto por un bot → el bot se "construye en vivo" pieza por pieza → burbuja mala frente a burbuja buena → CTA.
+- **Elemento nuevo frente a los otros cuatro:** un **contador de piezas** y **ranuras numeradas abajo** que se van llenando a medida que el bot gana capacidades. Es una lista acumulativa (como superagold) pero pegada al celular, no en pantalla aparte.
+- **Chat:** burbujas que se escriben solas, estilo WhatsApp realista en modo oscuro. Se compara una burbuja mala (tachada/marcada) con una buena (con visto).
+- **Tarjetas:** ventanas emergentes que entran de lado con el dato de la escena (cita, aviso, ficha) sin sacar al celular.
+- **Subtítulos:** arriba, palabra a palabra, con **una palabra clave dentro de un recuadro** con esquinas marcadas.
+- **CTA:** burbuja de diálogo blanca ("Escríbenos…") con el recurso. En su caso es un número de teléfono; para Noveka se mantiene "Comenta PALABRA".
+- **Qué tomar para Noveka:** celular persistente, subtítulos arriba con palabra clave enmarcada, contador + ranuras, tarjetas laterales, burbuja mala vs. buena, burbuja de CTA. **No** copiar su guion, marca, teléfono, clínicas ni cifras.
+- **Ojo:** su pitch es de clínicas dentales; para Noveka se traduce al nicho de cada video (ferretería, restaurante, etc.) con datos de ejemplo marcados.
+
+Prueba hecha con este estilo: `render/preview/videos/11.tsx` (ferretería, voz de ElevenLabs primero, video armado sobre los tiempos de cada palabra). Formato derivado: **F7** en `FORMATOS-ANIMACION.md`.
+
 ---
 
 ## Patrones que se repiten

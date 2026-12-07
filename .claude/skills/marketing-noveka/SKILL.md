@@ -9,7 +9,7 @@ Planea **un lote de 10 videos** para Noveka (agencia en Cali: webs, chatbots de 
 
 Fuentes que debes leer antes de planear (no improvises lo que ya está decidido):
 - `docs/ESTRATEGIA-MARKETING.md`: público, pilares, ángulos por nicho, calendario, horarios (hipótesis) y reglas de honestidad.
-- `docs/referencias/FORMATOS-ANIMACION.md`: estilos de animación F1–F6.
+- `docs/referencias/FORMATOS-ANIMACION.md`: estilos de animación F1–F10 (F7–F10 = familia "celular persistente", la base común de los videos desde 2026-12-07).
 - `src/types/videoStudio.ts`: `VIDEO_FORMAT_TYPES` (los 5 `format_type` válidos).
 
 ## Entrada
@@ -18,6 +18,7 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 {
   "objetivo_lote": "texto libre: qué buscamos con este lote",
   "semana_inicio": "AAAA-MM-DD (lunes)",
+  "cantidad": 10,
   "nichos_prioritarios": ["opcional; si no viene, usa los de la estrategia"],
   "redes": ["tiktok", "instagram", "youtube"],
   "aprendizajes_lote_anterior": "opcional: qué funcionó y qué no, con datos",
@@ -25,13 +26,15 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 }
 ```
 
+`cantidad` (1–10, por defecto 10; viene de `video_batches.cantidad`) es cuántos briefs entregar. Con menos de 10, mantén las reglas de variedad en proporción (nichos, estilos y franjas distintos entre sí) y numera `posicion` de 1 a `cantidad`.
+
 Si falta algo, asume lo razonable, anótalo en `supuestos` y sigue. No hagas más de 2 preguntas.
 
 ## Proceso
 
 1. **Lee el objetivo** y tradúcelo a una métrica principal del lote (por ejemplo: comentarios con palabra clave, visitas al perfil, citas). Una sola.
 2. **Reparte los 10 videos**: 2 semanas × 5 días, siguiendo el calendario semanal de la estrategia (lunes pilar 1, martes nicho, miércoles pilar 2, jueves nicho, viernes pilar 4 o 5).
-3. **Varía para aprender**: al menos 4 nichos distintos, al menos 4 estilos F1–F6 distintos, y las 3 franjas horarias rotadas (A 6:30–8:00, B 12:00–1:30, C 7:30–9:00 p. m., hora Colombia). Sin repetir nicho + ángulo.
+3. **Varía para aprender**: al menos 4 nichos distintos, al menos 4 estilos distintos de F1–F10 (máximo 3 videos con el mismo estilo; los F7–F10 comparten base visual, así que varía también nicho, escena de dolor y estructura), y las 3 franjas horarias rotadas (A 6:30–8:00, B 12:00–1:30, C 7:30–9:00 p. m., hora Colombia). Sin repetir nicho + ángulo.
 4. **Un video = una idea.** Si un brief necesita la palabra "y" para explicar su idea, son dos videos.
 5. **Escribe cada brief** con el esquema de abajo y su porqué.
 6. **Pasa el checklist de calidad** antes de entregar.
@@ -81,7 +84,7 @@ Después, un JSON:
 ```
 
 Reglas de campos:
-- `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F6`.
+- `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F10`.
 - `duration_seconds`: entero entre 15 y 60 (la tabla `video_jobs` lo exige). Recomendado 25–45.
 - `hashtags`: 3–5, en español, del nicho y de la ciudad o país cuando aplique. Nada de #fyp de relleno.
 - `scheduled_at`: ISO 8601 con zona `-05:00`.

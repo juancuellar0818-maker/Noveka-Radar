@@ -1,0 +1,524 @@
+{
+ "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+ "modelId": "eleven_v4",
+ "durationSec": 27.68,
+ "chars": 500,
+ "words": [
+  {
+   "w": "Son",
+   "start": 0.133,
+   "end": 0.16,
+   "scene": 0
+  },
+  {
+   "w": "las",
+   "start": 0.24,
+   "end": 0.4,
+   "scene": 0
+  },
+  {
+   "w": "seis",
+   "start": 0.48,
+   "end": 0.8,
+   "scene": 0
+  },
+  {
+   "w": "y",
+   "start": 1.04,
+   "end": 1.12,
+   "scene": 0
+  },
+  {
+   "w": "alguien",
+   "start": 1.2,
+   "end": 1.4,
+   "scene": 0
+  },
+  {
+   "w": "escribe:",
+   "start": 1.44,
+   "end": 1.92,
+   "scene": 0
+  },
+  {
+   "w": "¿tienen",
+   "start": 2.32,
+   "end": 2.64,
+   "scene": 0
+  },
+  {
+   "w": "rotomartillos?",
+   "start": 2.72,
+   "end": 3.72,
+   "scene": 0
+  },
+  {
+   "w": "Tú",
+   "start": 4.064,
+   "end": 4.12,
+   "scene": 1
+  },
+  {
+   "w": "estás",
+   "start": 4.16,
+   "end": 4.4,
+   "scene": 1
+  },
+  {
+   "w": "cobrando",
+   "start": 4.48,
+   "end": 4.8,
+   "scene": 1
+  },
+  {
+   "w": "en",
+   "start": 4.84,
+   "end": 4.88,
+   "scene": 1
+  },
+  {
+   "w": "el",
+   "start": 4.92,
+   "end": 4.96,
+   "scene": 1
+  },
+  {
+   "w": "mostrador,",
+   "start": 5.04,
+   "end": 5.76,
+   "scene": 1
+  },
+  {
+   "w": "y",
+   "start": 5.92,
+   "end": 5.96,
+   "scene": 1
+  },
+  {
+   "w": "el",
+   "start": 6,
+   "end": 6.08,
+   "scene": 1
+  },
+  {
+   "w": "mensaje",
+   "start": 6.32,
+   "end": 6.56,
+   "scene": 1
+  },
+  {
+   "w": "se",
+   "start": 6.64,
+   "end": 6.72,
+   "scene": 1
+  },
+  {
+   "w": "queda",
+   "start": 6.84,
+   "end": 6.96,
+   "scene": 1
+  },
+  {
+   "w": "sin",
+   "start": 7.04,
+   "end": 7.12,
+   "scene": 1
+  },
+  {
+   "w": "leer.",
+   "start": 7.2,
+   "end": 7.76,
+   "scene": 1
+  },
+  {
+   "w": "Una",
+   "start": 8.08,
+   "end": 8.16,
+   "scene": 2
+  },
+  {
+   "w": "hora",
+   "start": 8.24,
+   "end": 8.4,
+   "scene": 2
+  },
+  {
+   "w": "después,",
+   "start": 8.52,
+   "end": 9.04,
+   "scene": 2
+  },
+  {
+   "w": "esa",
+   "start": 9.16,
+   "end": 9.28,
+   "scene": 2
+  },
+  {
+   "w": "venta",
+   "start": 9.44,
+   "end": 9.6,
+   "scene": 2
+  },
+  {
+   "w": "ya",
+   "start": 9.68,
+   "end": 9.76,
+   "scene": 2
+  },
+  {
+   "w": "la",
+   "start": 9.8,
+   "end": 9.84,
+   "scene": 2
+  },
+  {
+   "w": "hizo",
+   "start": 9.92,
+   "end": 10.16,
+   "scene": 2
+  },
+  {
+   "w": "otra",
+   "start": 10.24,
+   "end": 10.4,
+   "scene": 2
+  },
+  {
+   "w": "ferretería.",
+   "start": 10.48,
+   "end": 11.24,
+   "scene": 2
+  },
+  {
+   "w": "Con",
+   "start": 11.573,
+   "end": 11.6,
+   "scene": 3
+  },
+  {
+   "w": "un",
+   "start": 11.64,
+   "end": 11.68,
+   "scene": 3
+  },
+  {
+   "w": "asistente",
+   "start": 11.76,
+   "end": 12.16,
+   "scene": 3
+  },
+  {
+   "w": "en",
+   "start": 12.24,
+   "end": 12.32,
+   "scene": 3
+  },
+  {
+   "w": "tu",
+   "start": 12.36,
+   "end": 12.4,
+   "scene": 3
+  },
+  {
+   "w": "WhatsApp,",
+   "start": 12.48,
+   "end": 12.96,
+   "scene": 3
+  },
+  {
+   "w": "la",
+   "start": 13,
+   "end": 13.04,
+   "scene": 3
+  },
+  {
+   "w": "respuesta",
+   "start": 13.12,
+   "end": 13.6,
+   "scene": 3
+  },
+  {
+   "w": "sale",
+   "start": 13.72,
+   "end": 13.84,
+   "scene": 3
+  },
+  {
+   "w": "en",
+   "start": 13.92,
+   "end": 14,
+   "scene": 3
+  },
+  {
+   "w": "segundos:",
+   "start": 14.08,
+   "end": 14.88,
+   "scene": 3
+  },
+  {
+   "w": "el",
+   "start": 14.96,
+   "end": 15.04,
+   "scene": 3
+  },
+  {
+   "w": "producto,",
+   "start": 15.32,
+   "end": 15.68,
+   "scene": 3
+  },
+  {
+   "w": "la",
+   "start": 15.72,
+   "end": 15.76,
+   "scene": 3
+  },
+  {
+   "w": "referencia",
+   "start": 15.84,
+   "end": 16.48,
+   "scene": 3
+  },
+  {
+   "w": "y",
+   "start": 16.56,
+   "end": 16.64,
+   "scene": 3
+  },
+  {
+   "w": "si",
+   "start": 16.72,
+   "end": 16.8,
+   "scene": 3
+  },
+  {
+   "w": "hay",
+   "start": 16.88,
+   "end": 16.96,
+   "scene": 3
+  },
+  {
+   "w": "en",
+   "start": 17,
+   "end": 17.04,
+   "scene": 3
+  },
+  {
+   "w": "bodega.",
+   "start": 17.08,
+   "end": 17.84,
+   "scene": 3
+  },
+  {
+   "w": "Y",
+   "start": 17.867,
+   "end": 17.893,
+   "scene": 4
+  },
+  {
+   "w": "si",
+   "start": 17.92,
+   "end": 18,
+   "scene": 4
+  },
+  {
+   "w": "piden",
+   "start": 18.08,
+   "end": 18.24,
+   "scene": 4
+  },
+  {
+   "w": "algo",
+   "start": 18.32,
+   "end": 18.48,
+   "scene": 4
+  },
+  {
+   "w": "que",
+   "start": 18.56,
+   "end": 18.64,
+   "scene": 4
+  },
+  {
+   "w": "no",
+   "start": 18.72,
+   "end": 18.8,
+   "scene": 4
+  },
+  {
+   "w": "está",
+   "start": 18.88,
+   "end": 19,
+   "scene": 4
+  },
+  {
+   "w": "en",
+   "start": 19.04,
+   "end": 19.08,
+   "scene": 4
+  },
+  {
+   "w": "tu",
+   "start": 19.12,
+   "end": 19.2,
+   "scene": 4
+  },
+  {
+   "w": "catálogo,",
+   "start": 19.28,
+   "end": 19.84,
+   "scene": 4
+  },
+  {
+   "w": "no",
+   "start": 19.92,
+   "end": 20,
+   "scene": 4
+  },
+  {
+   "w": "inventa.",
+   "start": 20.08,
+   "end": 20.72,
+   "scene": 4
+  },
+  {
+   "w": "Te",
+   "start": 20.76,
+   "end": 20.8,
+   "scene": 4
+  },
+  {
+   "w": "pasa",
+   "start": 20.96,
+   "end": 21.2,
+   "scene": 4
+  },
+  {
+   "w": "la",
+   "start": 21.28,
+   "end": 21.32,
+   "scene": 4
+  },
+  {
+   "w": "conversación.",
+   "start": 21.36,
+   "end": 22.4,
+   "scene": 4
+  },
+  {
+   "w": "Es",
+   "start": 22.533,
+   "end": 22.56,
+   "scene": 5
+  },
+  {
+   "w": "una",
+   "start": 22.64,
+   "end": 22.72,
+   "scene": 5
+  },
+  {
+   "w": "de",
+   "start": 22.76,
+   "end": 22.8,
+   "scene": 5
+  },
+  {
+   "w": "las",
+   "start": 22.88,
+   "end": 22.96,
+   "scene": 5
+  },
+  {
+   "w": "seis",
+   "start": 23.04,
+   "end": 23.2,
+   "scene": 5
+  },
+  {
+   "w": "piezas",
+   "start": 23.36,
+   "end": 23.68,
+   "scene": 5
+  },
+  {
+   "w": "de",
+   "start": 23.72,
+   "end": 23.76,
+   "scene": 5
+  },
+  {
+   "w": "un",
+   "start": 23.8,
+   "end": 23.84,
+   "scene": 5
+  },
+  {
+   "w": "WhatsApp",
+   "start": 23.92,
+   "end": 24.32,
+   "scene": 5
+  },
+  {
+   "w": "que",
+   "start": 24.4,
+   "end": 24.48,
+   "scene": 5
+  },
+  {
+   "w": "sí",
+   "start": 24.64,
+   "end": 24.72,
+   "scene": 5
+  },
+  {
+   "w": "vende.",
+   "start": 24.8,
+   "end": 25.44,
+   "scene": 5
+  },
+  {
+   "w": "Comenta",
+   "start": 25.52,
+   "end": 25.84,
+   "scene": 5
+  },
+  {
+   "w": "PIEZA",
+   "start": 26,
+   "end": 26.56,
+   "scene": 5
+  },
+  {
+   "w": "y",
+   "start": 26.587,
+   "end": 26.613,
+   "scene": 5
+  },
+  {
+   "w": "te",
+   "start": 26.64,
+   "end": 26.72,
+   "scene": 5
+  },
+  {
+   "w": "mando",
+   "start": 26.8,
+   "end": 26.96,
+   "scene": 5
+  },
+  {
+   "w": "la",
+   "start": 27.04,
+   "end": 27.08,
+   "scene": 5
+  },
+  {
+   "w": "lista.",
+   "start": 27.12,
+   "end": 27.68,
+   "scene": 5
+  }
+ ]
+}

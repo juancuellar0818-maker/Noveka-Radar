@@ -95,6 +95,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
 
   const [objetivo, setObjetivo] = useState("");
   const [semanaInicio, setSemanaInicio] = useState(nextMondayISO);
+  const [cantidad, setCantidad] = useState(10);
   const [creating, setCreating] = useState(false);
 
   const [batches, setBatches] = useState<VideoBatch[]>([]);
@@ -178,7 +179,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
     }
     setCreating(true);
     try {
-      const batch = await createVideoBatch({ objetivo, semana_inicio: semanaInicio || null });
+      const batch = await createVideoBatch({ objetivo, semana_inicio: semanaInicio || null, cantidad });
       setBatches((prev) => [batch, ...prev.filter((b) => b.id !== batch.id)]);
       setSelectedBatchId(batch.id);
       setObjetivo("");
@@ -186,8 +187,8 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
       toast(
         "Lote creado",
         notified
-          ? "Se avisó a n8n. Los 10 briefs aparecerán aquí cuando estén listos."
-          : "Pídele a Claude que genere los 10 briefs (copia la instrucción del lote).",
+          ? `Se avisó a n8n. Los ${cantidad} briefs aparecerán aquí cuando estén listos.`
+          : `Pídele a Claude que genere los ${cantidad} briefs (copia la instrucción del lote).`,
         "success"
       );
     } catch (err: unknown) {
@@ -240,7 +241,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
   };
 
   const agentInstruction = selectedBatch
-    ? `Usa la skill marketing-noveka para el lote ${selectedBatch.id} (objetivo: "${selectedBatch.objetivo}", semana ${selectedBatch.semana_inicio ?? "sin fecha"}). Inserta los 10 briefs en video_briefs y pasa el lote a briefs_listos.`
+    ? `Usa la skill marketing-noveka para el lote ${selectedBatch.id} (objetivo: "${selectedBatch.objetivo}", semana ${selectedBatch.semana_inicio ?? "sin fecha"}). Inserta los ${selectedBatch.cantidad ?? 10} briefs en video_briefs y pasa el lote a briefs_listos.`
     : "";
 
   const copyInstruction = async () => {
@@ -259,7 +260,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
       <form onSubmit={handleCreate} className="liquid-glass-bevel rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
           <Layers className="h-4 w-4" />
-          <span>Lote de 10 videos</span>
+          <span>Lote de {cantidad} {cantidad === 1 ? "video" : "videos"}</span>
         </div>
         <div className="space-y-1.5">
           <label htmlFor="batch-objetivo" className="text-sm font-medium text-[#F8FAFC]">
@@ -275,7 +276,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
             className="liquid-input w-full rounded-2xl px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70"
           />
           <p className="text-xs text-[#94A3B8]">
-            El agente de Marketing elige nichos, ángulos, estilos y horas. Tú apruebas los 10 de una vez.
+            El agente de Marketing elige nichos, ángulos, estilos y horas. Tú apruebas todos de una vez.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-end gap-3">
@@ -291,13 +292,30 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
               className="liquid-input w-full rounded-2xl px-4 py-3 min-h-[48px] text-sm text-[#F8FAFC]"
             />
           </div>
+          <div className="space-y-1.5 sm:w-40">
+            <label htmlFor="batch-cantidad" className="text-sm font-medium text-[#F8FAFC]">
+              Cantidad de videos
+            </label>
+            <select
+              id="batch-cantidad"
+              value={cantidad}
+              onChange={(e) => setCantidad(Number(e.target.value))}
+              className="liquid-input w-full rounded-2xl px-4 py-3 min-h-[48px] text-sm text-[#F8FAFC]"
+            >
+              {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n} className="bg-[#0B0F17]">
+                  {n}
+                </option>
+              ))}
+            </select>
+          </div>
           <button
             type="submit"
             disabled={creating}
             className="btn-sapphire glass-sheen flex-1 inline-flex items-center justify-center gap-2 rounded-2xl px-5 min-h-[48px] text-sm font-semibold text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-            <span>{creating ? "Creando lote..." : "Generar lote de 10"}</span>
+            <span>{creating ? "Creando lote..." : `Generar lote de ${cantidad}`}</span>
           </button>
         </div>
       </form>
@@ -349,7 +367,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
 
         {selectedBatch?.estado === "pendiente_briefs" && (
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-3">
-            <p className="text-sm text-[#F8FAFC] font-medium">Esperando los 10 briefs del agente de Marketing</p>
+            <p className="text-sm text-[#F8FAFC] font-medium">Esperando los {selectedBatch.cantidad ?? 10} briefs del agente de Marketing</p>
             <p className="text-xs text-[#94A3B8]">
               Aparecerán aquí solos. Si no hay automatización en n8n, pega esta instrucción en Claude:
             </p>
