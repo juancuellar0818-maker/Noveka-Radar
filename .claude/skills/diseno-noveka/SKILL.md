@@ -99,7 +99,13 @@ Revisa mínimo un cuadro del gancho, uno del medio y uno del final, y **mira los
 
 ## Guardar en Supabase (solo si te lo piden)
 
-Igual que antes (`docs/FLUJO-LOTE.md`): `insert into video_code (job_id, version, render_stack, filename, code, props_json) …` con comillas de dólar y `update video_jobs set status='code_ready'`. Con la v2, `props_json` = `{"hasAudio": true, "audioFile": "audio.mp3", "scenes": []}`. Guardar solo código que compila y con la voz ya subida al bucket `video-audio` (la ruta `<jobId>/audio.<ext>` debe ser el mismo mp3 de los tiempos). Sin aprobación de Juan José no se toca Supabase.
+Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
+- **Código liviano:** `node tools/minify-tsx.mjs videos/NN.tsx out/NN.min.tsx` quita comentarios y sangría (el archivo pesa ~50 KB sin minificar). Prueba que el minificado compila y renderiza antes de guardarlo.
+- **Plantilla común + bloque propio:** la parte fija (todo menos el bloque entre `VOZ` y `ESCENAS`) se sube una sola vez a una tabla temporal por partes y cada video agrega su bloque con `||`; al final se verifica `md5` contra el archivo local y se borra la tabla temporal.
+- `insert into video_code (job_id, version, render_stack, filename, code, props_json) …` y `update video_jobs set status='code_ready'`. Con la v2, `props_json` = `{"hasAudio": true, "audioFile": "audio.mp3", "scenes": []}`.
+- **El audio no se puede subir por SQL ni con el conector:** el mp3 de cada video (`render/preview/voces/<carpeta>/voz.mp3`) lo sube Juan José desde la web (Estudio de Video → el video → subir audio), que lo guarda como `<jobId>/audio.mp3` y pasa el estado a `audio_uploaded`. Debe ser **el mismo mp3** del que salieron los tiempos.
+- `video_briefs.estilo_animacion` solo acepta F1–F6 (check de la base). Para F7–F10 se guarda el código más parecido (F7→F2, F8→F3, F9→F4, F10→F6) y el estilo real queda en `por_que.estilo_real` y en las notas del job. Ampliar el check requiere migración aprobada.
+- Sin aprobación de Juan José no se toca Supabase.
 
 ## Salida
 

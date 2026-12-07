@@ -1,0 +1,192 @@
+{
+ "keywords": [
+  "tienen",
+  "vitrina",
+  "frente",
+  "disponibilidad",
+  "inventa",
+  "seis",
+  "stock"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "phone",
+   "name": "Celular modelo azul",
+   "ref": "CEL-AZ · ref. de ejemplo",
+   "stock": "Azul · disponible (ejemplo)"
+  },
+  "slots": [
+   "Entiende",
+   "Catálogo",
+   "Pedidos",
+   "Seguimiento",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "STOCK",
+  "reloj": {
+   "titulo": "Cliente esperando",
+   "valor": "20 min",
+   "sub": "sin respuesta",
+   "pie": "Se fue a la tienda del frente"
+  },
+  "aviso": {
+   "titulo": "Aviso al mostrador",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Pide un color que no está en el catálogo.",
+   "pie": "Resumen listo para una persona"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    0,
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "",
+   "at": "escriben",
+   "time": "",
+   "divider": "Hoy"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    0,
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "¿Tienen este celular en azul?",
+   "at": "tienen",
+   "time": "4:10"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    2
+   ],
+   "from": "in",
+   "text": "¿Hola? ¿Sí hay?",
+   "at": "vuelves",
+   "time": "4:30"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Sí, en azul. Te dejo foto y disponibilidad.",
+   "at": "responde",
+   "time": "4:10",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    4
+   ],
+   "from": "in",
+   "text": "¿Lo tienen en rojo?",
+   "at": "inventa",
+   "time": "4:40"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Sí, mañana llega en rojo",
+   "at": "colores",
+   "time": "4:40",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "m6",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Déjame confirmarlo con el equipo.",
+   "at": "pasa",
+   "time": "4:40",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "4:10",
+   "slotsFilled": []
+  },
+  {
+   "kind": "texto",
+   "lines": [
+    {
+     "t": "Sí hay.",
+     "at": "hay",
+     "big": true
+    },
+    {
+     "t": "Toca ir a la vitrina.",
+     "at": "vitrina"
+    },
+    {
+     "t": "Y revisar la caja.",
+     "at": "caja",
+     "accent": true
+    }
+   ],
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "reloj",
+   "hora": "4:30",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "4:10",
+   "slotsFilled": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "pasa",
+   "hora": "4:40",
+   "slotsFilled": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

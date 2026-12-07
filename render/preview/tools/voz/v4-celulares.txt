@@ -1,0 +1,11 @@
+[serious] Te escriben: ¿tienen este celular en azul? Y tú estás con otro cliente.
+
+Sabes que sí hay, pero para confirmarlo toca ir a la vitrina y revisar la caja.
+
+[tired] Cuando vuelves, el cliente ya se fue a la tienda del frente.
+
+[relieved] Un asistente revisa tu catálogo y responde con foto, color y disponibilidad.
+
+No inventa colores ni precios. Si no lo sabe, te lo pasa a ti.
+
+[warm] Es una de las seis piezas de un WhatsApp que sí vende. Comenta STOCK y te mando la lista.

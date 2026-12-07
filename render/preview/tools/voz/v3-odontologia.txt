@@ -1,0 +1,11 @@
+[serious] ¿Cuánto cuesta una limpieza? Es lo primero que te escriben. Y si contestas solo con un precio, el paciente compara y se va.
+
+El paciente no pregunta por el precio. Pregunta si puede confiar en ti.
+
+[relieved] Un asistente responde rápido y propone una valoración, con fecha y hora.
+
+Si el paciente acepta, la cita queda en tu agenda y le llega un recordatorio.
+
+Y si pide algo clínico, no opina. Te pasa la conversación.
+
+[warm] Es una de las seis piezas de un WhatsApp que sí vende. Comenta CITA y te mando la lista.

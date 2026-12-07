@@ -1,0 +1,196 @@
+{
+ "keywords": [
+  "mesa",
+  "cocina",
+  "mensaje",
+  "segundos",
+  "promete",
+  "seis",
+  "menu"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "plate",
+   "name": "Menú del día",
+   "ref": "MENU-01 · ref. de ejemplo",
+   "stock": "Hay mesa a las 8 (ejemplo)"
+  },
+  "slots": [
+   "Entiende",
+   "Menú",
+   "Reservas",
+   "Seguimiento",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "MENU",
+  "reloj": {
+   "titulo": "Sin respuesta",
+   "valor": "30 min",
+   "sub": "sin leer",
+   "pie": "Reservó en otro lado"
+  },
+  "aviso": {
+   "titulo": "Aviso a la caja",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Pide un cumpleaños para 30. No está en el menú.",
+   "pie": "Resumen listo para el encargado"
+  },
+  "toon": {
+   "piel": "#C98F62",
+   "pelo": "#1B1B1B",
+   "camisa": "#B91C1C",
+   "acc": "gorro",
+   "accColor": "#F8FAFC",
+   "pared": [
+    "#3B1D1D",
+    "#1F0F0F"
+   ],
+   "mostrador": [
+    "#CBD5E1",
+    "#64748B"
+   ],
+   "estante": true,
+   "prop": "plato",
+   "mirarEn": "mensaje",
+   "sudarEn": "manos",
+   "mensajeCel": "¿Mesa?"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    0,
+    1,
+    3
+   ],
+   "from": "in",
+   "text": "",
+   "at": "sábado",
+   "time": "",
+   "divider": "Sábado"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    0,
+    1,
+    3
+   ],
+   "from": "in",
+   "text": "Buenas, ¿tienen mesa para cuatro?",
+   "at": "tienen",
+   "time": "7:02"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    1
+   ],
+   "from": "in",
+   "text": "¿Hola? ¿Alguien?",
+   "at": "preguntando",
+   "time": "7:34"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Sí, hay mesa a las 8. Te dejo el menú.",
+   "at": "respuesta",
+   "time": "7:02",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    4
+   ],
+   "from": "in",
+   "text": "¿Hacen cumpleaños para 30?",
+   "at": "piden",
+   "time": "7:40"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Claro, sin problema",
+   "at": "promete",
+   "time": "7:40",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "m6",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Eso lo confirma el encargado. Te escribe.",
+   "at": "avisa",
+   "time": "7:40",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "7:02",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "reloj",
+   "hora": "7:34",
+   "slotsFilled": []
+  },
+  {
+   "kind": "toon",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "7:02",
+   "slotsFilled": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "avisa",
+   "hora": "7:40",
+   "slotsFilled": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "keywords": [
+  "celular",
+  "urgencia",
+  "urgente",
+  "avisa",
+  "inventa",
+  "seis",
+  "vet"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "paw",
+   "name": "Baño y peluquería",
+   "ref": "SERV-12 · ref. de ejemplo",
+   "stock": "Hay cupo"
+  },
+  "slots": [
+   "Entiende",
+   "Servicios",
+   "Citas",
+   "Urgencias",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "VET",
+  "reloj": {
+   "titulo": "Sin leer",
+   "valor": "40 min",
+   "sub": "sin atender",
+   "pie": "Una urgencia sin atender"
+  },
+  "aviso": {
+   "titulo": "Aviso al veterinario",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Mi gato no respira bien. Urgente.",
+   "pie": "Resumen listo para una persona"
+  },
+  "toon": {
+   "piel": "#E8B58B",
+   "pelo": "#2B1B12",
+   "camisa": "#0F766E",
+   "acc": "bata",
+   "accColor": "#F8FAFC",
+   "pared": [
+    "#0C2A2B",
+    "#07181A"
+   ],
+   "mostrador": [
+    "#9DB8C9",
+    "#51697A"
+   ],
+   "estante": true,
+   "prop": "perro",
+   "mirarEn": "celular",
+   "sudarEn": "ocupada",
+   "mensajeCel": "Urgente"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    1,
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "",
+   "at": "entre",
+   "time": "",
+   "divider": "Hoy"
+  },
+  {
+   "id": "q1",
+   "scenes": [
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "¿Cuánto cuesta un baño?",
+   "at": "preguntas",
+   "time": "6:40"
+  },
+  {
+   "id": "q2",
+   "scenes": [
+    1,
+    2
+   ],
+   "from": "in",
+   "text": "¿Atienden mañana?",
+   "at": "precio",
+   "time": "6:41"
+  },
+  {
+   "id": "q3",
+   "scenes": [
+    1,
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "Mi gato no respira bien",
+   "at": "llegó",
+   "time": "6:41"
+  },
+  {
+   "id": "a1",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Es urgente. Aviso al veterinario ahora.",
+   "at": "urgente",
+   "time": "6:41",
+   "ticks": "read",
+   "verdict": "good"
+  },
+  {
+   "id": "q4",
+   "scenes": [
+    4
+   ],
+   "from": "in",
+   "text": "Mi perro no come hace dos días",
+   "at": "diagnostica",
+   "time": "6:50"
+  },
+  {
+   "id": "a2",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Seguro es un resfriado, dale agua",
+   "at": "inventa",
+   "time": "6:50",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "a3",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Te paso con el equipo ahora.",
+   "at": "pasa",
+   "time": "6:50",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "toon",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "6:40",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "reloj",
+   "hora": "7:20",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "avisa",
+   "hora": "6:41",
+   "slotsFilled": [
+    0,
+    3
+   ]
+  },
+  {
+   "kind": "ui",
+   "hora": "6:50",
+   "slotsFilled": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

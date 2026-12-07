@@ -1,0 +1,213 @@
+{
+ "keywords": [
+  "cuesta",
+  "precio",
+  "confiar",
+  "valoración",
+  "agenda",
+  "opina",
+  "cita"
+ ],
+ "brand": {
+  "chatTitle": "Paciente",
+  "product": {
+   "icon": "tooth",
+   "name": "Valoración inicial",
+   "ref": "VAL-01 · ref. de ejemplo",
+   "stock": "Cupo de ejemplo esta semana"
+  },
+  "slots": [
+   "Entiende",
+   "Servicios",
+   "Agenda",
+   "Recordatorio",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "CITA",
+  "aviso": {
+   "titulo": "Agenda",
+   "nombre": "Paciente",
+   "inicial": "P",
+   "mensaje": "Valoración: jueves 3:30 p. m. (ejemplo)",
+   "pie": "Recordatorio enviado"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "",
+   "at": "asistente",
+   "time": "",
+   "divider": "Hoy"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    2,
+    3
+   ],
+   "from": "in",
+   "text": "¿Cuánto cuesta una limpieza?",
+   "at": "asistente",
+   "time": "9:15"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    2,
+    3
+   ],
+   "from": "out",
+   "text": "Te propongo una valoración. ¿Jueves en la tarde?",
+   "at": "valoración",
+   "time": "9:15",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    3
+   ],
+   "from": "in",
+   "text": "Jueves a las 3:30 está bien",
+   "at": "acepta",
+   "time": "9:16"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Listo. Te recuerdo un día antes.",
+   "at": "recordatorio",
+   "time": "9:16",
+   "ticks": "read",
+   "verdict": "good"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    4
+   ],
+   "from": "in",
+   "text": "¿Necesito endodoncia?",
+   "at": "pide",
+   "time": "9:30"
+  },
+  {
+   "id": "m6",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Sí, seguro la necesitas",
+   "at": "opina",
+   "time": "9:30",
+   "ticks": "sent",
+   "verdict": "bad"
+  },
+  {
+   "id": "m7",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "Eso lo ve el doctor. Te paso con el equipo.",
+   "at": "pasa",
+   "time": "9:30",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "texto",
+   "lines": [
+    {
+     "t": "¿Cuánto cuesta una limpieza?",
+     "at": "cuesta",
+     "big": true
+    },
+    {
+     "t": "Lo primero que te escriben.",
+     "at": "primero"
+    },
+    {
+     "t": "Solo un precio y se va.",
+     "at": "precio",
+     "accent": true
+    }
+   ],
+   "slotsFilled": []
+  },
+  {
+   "kind": "texto",
+   "lines": [
+    {
+     "t": "No pregunta por el precio.",
+     "at": "precio",
+     "nth": 1,
+     "big": true
+    },
+    {
+     "t": "Pregunta si puede confiar en ti.",
+     "at": "confiar",
+     "accent": true,
+     "big": true
+    }
+   ],
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "9:15",
+   "slotsFilled": [
+    0,
+    2
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "cita",
+   "hora": "9:16",
+   "slotsFilled": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "ui",
+   "hora": "9:30",
+   "slotsFilled": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

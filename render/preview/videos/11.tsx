@@ -57,9 +57,14 @@ type Msg = {
   divider?: string;
 };
 
+type Linea = { t: string; at: string | number; nth?: number; big?: boolean; accent?: boolean };
 type Scene = {
-  kind: "ui" | "toon" | "cta";
+  kind: "ui" | "toon" | "cta" | "texto";
   left?: "ficha" | "reloj" | "aviso";
+  leftAt?: string; // palabra de la voz en la que entra la tarjeta lateral (por defecto, al inicio de la escena)
+  hora?: string; // reloj del celular en esta escena
+  stock?: boolean; // la ficha muestra el chulo de disponibilidad
+  lines?: Linea[]; // solo kind "texto" (texto cinético, anclado a palabras de la voz)
   slotsFilled: number[]; // ranuras (0-5) ya llenas al final de la escena
 };
 
@@ -71,6 +76,7 @@ const KEYWORDS: string[] = ["tienen","mensaje","otra","segundos","inventa","seis
 const BRAND = {
   "chatTitle": "Cliente",
   "product": {
+    "icon": "drill",
     "name": "Rotomartillo 1/2\" 700 W",
     "ref": "ROTO-700 · ref. de ejemplo",
     "stock": "Hay en bodega"
@@ -85,7 +91,40 @@ const BRAND = {
   ],
   "ctaWord": "PIEZA",
   "ctaResource": "Checklist gratis: las 6 piezas de un WhatsApp que vende",
-  "footer": "Datos de ejemplo"
+  "footer": "Datos de ejemplo",
+  "reloj": {
+    "titulo": "Tiempo sin respuesta",
+    "valor": "1 h",
+    "sub": "sin leer",
+    "pie": "Se fue a otro negocio"
+  },
+  "aviso": {
+    "titulo": "Aviso al mostrador",
+    "nombre": "Cliente",
+    "inicial": "C",
+    "mensaje": "Pide algo que no está en el catálogo.",
+    "pie": "Resumen listo para una persona"
+  },
+  "toon": {
+    "piel": "#F3B27A",
+    "pelo": "#4A2E22",
+    "camisa": "#2F5FA8",
+    "acc": "chaleco",
+    "accColor": "#EA7A1F",
+    "pared": [
+      "#1A2547",
+      "#0E1630"
+    ],
+    "mostrador": [
+      "#D9AE78",
+      "#8A5A32"
+    ],
+    "estante": true,
+    "prop": "caja",
+    "mirarEn": "mensaje",
+    "sudarEn": "cobrando",
+    "mensajeCel": "¿Tienen…?"
+  }
 };
 
 const CHAT: Msg[] = [
@@ -411,20 +450,63 @@ const Slots: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
 
 // ───────────────────────── Producto (SVG) y ficha ─────────────────────────
 
-const Drill: React.FC<{ width?: number }> = ({ width = 330 }) => (
-  <svg width={width} viewBox="0 0 330 230" style={{ filter: "drop-shadow(0 20px 24px rgba(232,120,31,0.28))" }}>
-    <rect x="6" y="84" width="46" height="22" rx="5" fill="#3B3F46" />
-    <rect x="46" y="76" width="34" height="38" rx="6" fill="#23272D" />
-    <path d="M78 52h140q34 0 40 34v22q-4 22-30 22H78z" fill="#EA7A1F" />
-    <path d="M78 52h140q34 0 40 34H78z" fill="#F59B45" opacity="0.55" />
-    <rect x="150" y="66" width="62" height="22" rx="5" fill="#1B1E23" />
-    <path d="M190 130h56l-28 84q-4 10-14 10h-22q-12 0-8-14z" fill="#202329" />
-    <path d="M196 140h40" stroke="#EA7A1F" strokeWidth="6" strokeLinecap="round" />
-    <path d="M94 130h60v18q0 12-12 12H94z" fill="#EA7A1F" />
-    <rect x="102" y="150" width="18" height="52" rx="8" fill="#23272D" />
-    <circle cx="262" cy="62" r="6" fill="#1B1E23" />
-  </svg>
-);
+const ART_GLOW: Record<string, string> = { drill: "232,120,31", paw: "52,211,153", plate: "245,158,11", phone: "59,130,246", sofa: "167,139,250", tooth: "96,165,250" };
+const Art: React.FC<{ width?: number }> = ({ width = 330 }) => {
+  const k = BRAND.product.icon;
+  const glow = ART_GLOW[k] ?? "59,130,246";
+  return (
+    <svg width={width} viewBox="0 0 330 230" style={{ filter: `drop-shadow(0 20px 24px rgba(${glow},0.28))` }}>
+      {k === "drill" && (<>
+        <rect x="6" y="84" width="46" height="22" rx="5" fill="#3B3F46" />
+        <rect x="46" y="76" width="34" height="38" rx="6" fill="#23272D" />
+        <path d="M78 52h140q34 0 40 34v22q-4 22-30 22H78z" fill="#EA7A1F" />
+        <path d="M78 52h140q34 0 40 34H78z" fill="#F59B45" opacity="0.55" />
+        <rect x="150" y="66" width="62" height="22" rx="5" fill="#1B1E23" />
+        <path d="M190 130h56l-28 84q-4 10-14 10h-22q-12 0-8-14z" fill="#202329" />
+        <path d="M196 140h40" stroke="#EA7A1F" strokeWidth="6" strokeLinecap="round" />
+        <path d="M94 130h60v18q0 12-12 12H94z" fill="#EA7A1F" />
+        <rect x="102" y="150" width="18" height="52" rx="8" fill="#23272D" />
+        <circle cx="262" cy="62" r="6" fill="#1B1E23" />
+      </>)}
+      {k === "paw" && (<>
+        <ellipse cx="165" cy="150" rx="68" ry="56" fill="#34D399" />
+        <ellipse cx="82" cy="92" rx="26" ry="34" fill="#34D399" transform="rotate(-20 82 92)" />
+        <ellipse cx="130" cy="52" rx="26" ry="36" fill="#34D399" transform="rotate(-6 130 52)" />
+        <ellipse cx="200" cy="52" rx="26" ry="36" fill="#34D399" transform="rotate(6 200 52)" />
+        <ellipse cx="248" cy="92" rx="26" ry="34" fill="#34D399" transform="rotate(20 248 92)" />
+        <ellipse cx="165" cy="160" rx="34" ry="26" fill="#0B3B2E" opacity="0.35" />
+      </>)}
+      {k === "plate" && (<>
+        <ellipse cx="165" cy="176" rx="150" ry="34" fill="#E5E7EB" />
+        <ellipse cx="165" cy="170" rx="118" ry="24" fill="#F3F4F6" />
+        <path d="M60 164a105 100 0 0 1 210 0z" fill="#F59E0B" />
+        <path d="M80 150a88 76 0 0 1 80-64" fill="none" stroke="#FDE68A" strokeWidth="8" strokeLinecap="round" opacity="0.7" />
+        <circle cx="165" cy="58" r="14" fill="#E5E7EB" />
+      </>)}
+      {k === "phone" && (<>
+        <rect x="104" y="6" width="122" height="218" rx="26" fill="#1E293B" />
+        <rect x="112" y="14" width="106" height="202" rx="20" fill="#3B82F6" />
+        <path d="M112 120l106-70v60l-106 70z" fill="#60A5FA" opacity="0.55" />
+        <rect x="124" y="24" width="38" height="38" rx="12" fill="#0F172A" />
+        <circle cx="136" cy="36" r="7" fill="#334155" /><circle cx="150" cy="50" r="7" fill="#334155" />
+        <rect x="148" y="200" width="34" height="5" rx="2.5" fill="#F8FAFC" opacity="0.7" />
+      </>)}
+      {k === "sofa" && (<>
+        <rect x="36" y="88" width="258" height="82" rx="28" fill="#8B5CF6" />
+        <rect x="14" y="108" width="62" height="86" rx="22" fill="#7C3AED" />
+        <rect x="254" y="108" width="62" height="86" rx="22" fill="#7C3AED" />
+        <rect x="78" y="116" width="82" height="62" rx="16" fill="#A78BFA" />
+        <rect x="170" y="116" width="82" height="62" rx="16" fill="#A78BFA" />
+        <rect x="52" y="194" width="14" height="22" rx="5" fill="#3B2A63" /><rect x="264" y="194" width="14" height="22" rx="5" fill="#3B2A63" />
+      </>)}
+      {k === "tooth" && (<>
+        <path d="M82 40q40-30 83 2q43-32 83-2q26 24 12 78q-10 40-24 78q-8 20-22 0q-14-48-49-48t-49 48q-14 20-22 0q-14-38-24-78q-14-54 12-78z" fill="#F8FAFC" />
+        <path d="M108 66q20-12 36 0" fill="none" stroke="#BFDBFE" strokeWidth="9" strokeLinecap="round" />
+        <circle cx="262" cy="46" r="8" fill="#93C5FD" /><circle cx="286" cy="70" r="5" fill="#93C5FD" />
+      </>)}
+    </svg>
+  );
+};
 
 const Ficha: React.FC<{ glow?: boolean; showStock?: boolean; t0: number }> = ({ glow, showStock, t0 }) => {
   const t = useSec();
@@ -432,8 +514,8 @@ const Ficha: React.FC<{ glow?: boolean; showStock?: boolean; t0: number }> = ({ 
   return (
     <div style={{ width: 400, fontFamily: T.font, opacity: e, translate: `${interpolate(e, [0, 1], [-40, 0])}px 0` }}>
       <div style={{ position: "relative", height: 280, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ position: "absolute", width: 300, height: 300, borderRadius: "50%", background: `radial-gradient(circle, rgba(232,120,31,${glow ? 0.35 : 0.2}) 0%, rgba(232,120,31,0) 65%)` }} />
-        <Drill width={360} />
+        <div style={{ position: "absolute", width: 300, height: 300, borderRadius: "50%", background: `radial-gradient(circle, rgba(${ART_GLOW[BRAND.product.icon] ?? "59,130,246"},${glow ? 0.35 : 0.2}) 0%, rgba(${ART_GLOW[BRAND.product.icon] ?? "59,130,246"},0) 65%)` }} />
+        <Art width={360} />
       </div>
       <div style={{ color: T.text, fontSize: 34, fontWeight: 800, lineHeight: 1.15, marginTop: 6 }}>{BRAND.product.name}</div>
       <div style={{ color: T.muted, fontSize: 22, marginTop: 8, fontFamily: "'JetBrains Mono','Liberation Mono',monospace", letterSpacing: 1 }}>{BRAND.product.ref}</div>
@@ -457,18 +539,18 @@ const Reloj: React.FC<{ t0: number }> = ({ t0 }) => {
   return (
     <div style={{ width: 400, fontFamily: T.font, opacity: e, translate: `${interpolate(e, [0, 1], [-40, 0])}px 0` }}>
       <div style={{ borderRadius: 32, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(11,15,23,0.8)", padding: 36, backdropFilter: "blur(20px)" }}>
-        <div style={{ color: T.muted, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", fontWeight: 700 }}>Tiempo sin respuesta</div>
+        <div style={{ color: T.muted, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", fontWeight: 700 }}>{BRAND.reloj.titulo}</div>
         <div style={{ position: "relative", width: 280, height: 280, margin: "22px auto 0" }}>
           <svg width={280} height={280} viewBox="0 0 280 280">
             <circle cx="140" cy="140" r={r} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="14" />
             <circle cx="140" cy="140" r={r} fill="none" stroke={T.danger} strokeWidth="14" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - sweep)} transform="rotate(-90 140 140)" />
           </svg>
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ color: T.text, fontSize: 84, fontWeight: 900, lineHeight: 1 }}>1 h</div>
-            <div style={{ color: T.danger, fontSize: 24, fontWeight: 700, marginTop: 6 }}>sin leer</div>
+            <div style={{ color: T.text, fontSize: BRAND.reloj.valor.length > 3 ? 58 : 84, fontWeight: 900, lineHeight: 1 }}>{BRAND.reloj.valor}</div>
+            <div style={{ color: T.danger, fontSize: 24, fontWeight: 700, marginTop: 6 }}>{BRAND.reloj.sub}</div>
           </div>
         </div>
-        <div style={{ color: T.muted, fontSize: 24, marginTop: 24, textAlign: "center" }}>Se fue a otra ferretería</div>
+        <div style={{ color: T.muted, fontSize: 24, marginTop: 24, textAlign: "center" }}>{BRAND.reloj.pie}</div>
       </div>
       <div style={{ marginTop: 18, color: "rgba(148,163,184,0.7)", fontSize: 20 }}>{BRAND.footer}</div>
     </div>
@@ -481,18 +563,18 @@ const Aviso: React.FC<{ t0: number }> = ({ t0 }) => {
   return (
     <div style={{ width: 400, fontFamily: T.font, opacity: e, translate: `${interpolate(e, [0, 1], [-40, 0])}px 0` }}>
       <div style={{ borderRadius: 32, border: `1.5px solid ${T.electric}`, background: "rgba(11,15,23,0.85)", padding: 34, boxShadow: "0 0 50px -12px rgba(59,130,246,0.6)" }}>
-        <div style={{ color: T.ice, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", fontWeight: 800 }}>Aviso al mostrador</div>
+        <div style={{ color: T.ice, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", fontWeight: 800 }}>{BRAND.aviso.titulo}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 22 }}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)", display: "flex", alignItems: "center", justifyContent: "center", color: T.text, fontWeight: 800, fontSize: 30 }}>C</div>
+          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)", display: "flex", alignItems: "center", justifyContent: "center", color: T.text, fontWeight: 800, fontSize: 30 }}>{BRAND.aviso.inicial}</div>
           <div>
-            <div style={{ color: T.text, fontSize: 30, fontWeight: 800 }}>Cliente</div>
+            <div style={{ color: T.text, fontSize: 30, fontWeight: 800 }}>{BRAND.aviso.nombre}</div>
             <div style={{ color: T.muted, fontSize: 22 }}>WhatsApp · ahora</div>
           </div>
         </div>
         <div style={{ marginTop: 22, padding: 18, borderRadius: 18, background: "rgba(255,255,255,0.05)", color: T.text, fontSize: 24, lineHeight: 1.3 }}>
-          Pide un taladro de banco de 2 HP. No está en el catálogo.
+          {BRAND.aviso.mensaje}
         </div>
-        <div style={{ marginTop: 18, color: T.success, fontSize: 24, fontWeight: 700 }}>Resumen listo para una persona</div>
+        <div style={{ marginTop: 18, color: T.success, fontSize: 24, fontWeight: 700 }}>{BRAND.aviso.pie}</div>
       </div>
       <div style={{ marginTop: 18, color: "rgba(148,163,184,0.7)", fontSize: 20 }}>{BRAND.footer}</div>
     </div>
@@ -523,7 +605,7 @@ const Bubble: React.FC<{ m: Msg }> = ({ m }) => {
         {m.product ? (
           <div style={{ borderRadius: 10, background: "#0F3D36", padding: "10px 10px 12px", marginBottom: 8 }}>
             <div style={{ display: "flex", justifyContent: "center", height: 130, alignItems: "center", background: "rgba(0,0,0,0.18)", borderRadius: 8 }}>
-              <Drill width={190} />
+              <Art width={190} />
             </div>
             <div style={{ fontWeight: 800, fontSize: 24, marginTop: 8 }}>{BRAND.product.name}</div>
             <div style={{ color: "#9FD8CB", fontSize: 19, fontFamily: "'JetBrains Mono','Liberation Mono',monospace" }}>{BRAND.product.ref}</div>
@@ -548,12 +630,17 @@ const Bubble: React.FC<{ m: Msg }> = ({ m }) => {
   );
 };
 
-const Phone: React.FC<{ sceneIdx: number; shake?: number; clockText?: string }> = ({ sceneIdx, shake = 0, clockText = "6:02" }) => {
+const Phone: React.FC<{ sceneIdx: number; shake?: number; clockText?: string; x?: number }> = ({ sceneIdx, shake = 0, clockText = "6:02", x = PH.x }) => {
   const frame = useCurrentFrame();
-  const msgs = CHAT.filter((m) => m.scenes.includes(sceneIdx));
+  const tNow = frame / FPS;
+  const all = CHAT.filter((m) => m.scenes.includes(sceneIdx) && tNow >= at(m.at, m.nth ?? 0) - 0.01);
+  // el chat no cabe entero: se quitan los mensajes más viejos (cada burbuja pesa según su alto)
+  const weight = (m: Msg) => (m.divider ? 0.5 : m.product ? 3.2 : 1);
+  const msgs = [...all];
+  while (msgs.length > 1 && msgs.reduce((a, m) => a + weight(m), 0) > 5) msgs.shift();
   const dx = shake ? Math.sin(frame * 1.7) * shake : 0;
   return (
-    <div style={{ position: "absolute", left: PH.x, top: PH.y, width: PH.w, height: PH.h, borderRadius: 54, background: "#0A0F14", border: "2px solid rgba(255,255,255,0.14)", boxShadow: "0 40px 90px -30px rgba(0,0,0,0.9), 0 0 60px -20px rgba(59,130,246,0.45)", padding: 10, translate: `${dx}px 0`, fontFamily: T.font }}>
+    <div style={{ position: "absolute", left: x, top: PH.y, width: PH.w, height: PH.h, borderRadius: 54, background: "#0A0F14", border: "2px solid rgba(255,255,255,0.14)", boxShadow: "0 40px 90px -30px rgba(0,0,0,0.9), 0 0 60px -20px rgba(59,130,246,0.45)", padding: 10, translate: `${dx}px 0`, fontFamily: T.font }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 44, overflow: "hidden", background: T.waBg, position: "relative", display: "flex", flexDirection: "column" }}>
         <div style={{ height: 44, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 26px", color: T.waText, fontSize: 20, fontWeight: 600 }}>
           <span>{clockText}</span>
@@ -600,23 +687,24 @@ const Toon: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
   const mouth = speaking ? 10 + 14 * Math.abs(Math.sin(t * 17)) : 6;
   const blink = Math.floor(t * 10) % 37 === 0 ? 0.1 : 1;
   const worry = pop(t, s0 + 0.3, 0.6);
-  const look = pop(t, at("mensaje", 0) - 0.2, 0.5); // mira al celular en "mensaje"
+  const TN = BRAND.toon;
+  const look = pop(t, at(TN.mirarEn, 0) - 0.2, 0.5); // mira al celular cuando dicen esa palabra
   const zoom = interpolate(t, [s0, sceneEnd(sceneIdx)], [1, 1.09]);
-  const sweat = pop(t, at("cobrando", 0), 0.5);
-  const phoneBuzz = t > at("mensaje", 0) ? Math.sin(t * 30) * 5 * Math.exp(-((t - at("mensaje", 0)) % 1.2) * 3) : 0;
+  const sweat = pop(t, at(TN.sudarEn, 0), 0.5);
+  const phoneBuzz = t > at(TN.mirarEn, 0) ? Math.sin(t * 30) * 5 * Math.exp(-((t - at(TN.mirarEn, 0)) % 1.2) * 3) : 0;
   const stroke = "#0B0F17";
   return (
     <AbsoluteFill style={{ scale: `${zoom}`, transformOrigin: "50% 62%" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1A2547" />
-            <stop offset="1" stopColor="#0E1630" />
+            <stop offset="0" stopColor={TN.pared[0]} />
+            <stop offset="1" stopColor={TN.pared[1]} />
           </linearGradient>
         </defs>
         <rect width={W} height={H} fill="url(#wall)" />
         {/* estantes con cajas */}
-        {[560, 760].map((y, r) => (
+        {(TN.estante ? [560, 760] : []).map((y, r) => (
           <g key={r}>
             <rect x="0" y={y + 90} width={W} height="14" fill="#0A1024" />
             {Array.from({ length: 7 }).map((_, i) => (
@@ -625,22 +713,41 @@ const Toon: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
           </g>
         ))}
         {/* mostrador */}
-        <rect x="0" y="1240" width={W} height="26" fill="#D9AE78" stroke={stroke} strokeWidth="6" />
-        <rect x="0" y="1266" width={W} height="654" fill="#8A5A32" />
+        <rect x="0" y="1240" width={W} height="26" fill={TN.mostrador[0]} stroke={stroke} strokeWidth="6" />
+        <rect x="0" y="1266" width={W} height="654" fill={TN.mostrador[1]} />
         <path d="M0 1400h1080M0 1560h1080" stroke="#6F4626" strokeWidth="6" />
         {/* cuerpo */}
-        <g transform={`translate(0 ${bob})`}>
-          <path d="M290 1250 C 300 1020 390 980 540 980 C 690 980 780 1020 790 1250 Z" fill="#2F5FA8" stroke={stroke} strokeWidth="14" strokeLinejoin="round" />
+        <g transform={`translate(0 ${bob}) ${TN.acc === "gorro" ? "translate(540 1250) scale(0.86) translate(-540 -1250)" : ""}`}>
+          <path d="M290 1250 C 300 1020 390 980 540 980 C 690 980 780 1020 790 1250 Z" fill={TN.camisa} stroke={stroke} strokeWidth="14" strokeLinejoin="round" />
           <path d="M410 1000 L540 1250 L670 1000 Z" fill="#F3F4F6" opacity="0.0" />
-          {/* chaleco naranja */}
-          <path d="M330 1250 C 340 1040 400 1000 470 996 L 500 1250 Z" fill="#EA7A1F" stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
-          <path d="M750 1250 C 740 1040 680 1000 610 996 L 580 1250 Z" fill="#EA7A1F" stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
-          <circle cx="540" cy="1100" r="12" fill={stroke} />
-          <circle cx="540" cy="1170" r="12" fill={stroke} />
+          {TN.acc === "chaleco" && (<>
+            <path d="M330 1250 C 340 1040 400 1000 470 996 L 500 1250 Z" fill={TN.accColor} stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <path d="M750 1250 C 740 1040 680 1000 610 996 L 580 1250 Z" fill={TN.accColor} stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <circle cx="540" cy="1100" r="12" fill={stroke} /><circle cx="540" cy="1170" r="12" fill={stroke} />
+          </>)}
+          {TN.acc === "bata" && (<>
+            <path d="M300 1250 C 300 1040 390 990 470 990 L 540 1130 L 520 1250 Z" fill={TN.accColor} stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <path d="M780 1250 C 780 1040 690 990 610 990 L 540 1130 L 560 1250 Z" fill={TN.accColor} stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <rect x="400" y="1130" width="64" height="44" rx="8" fill="none" stroke={stroke} strokeWidth="8" />
+          </>)}
+          {TN.acc === "delantal" && (<>
+            <path d="M380 1000 L700 1000 L730 1250 L350 1250 Z" fill={TN.accColor} stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <path d="M380 1000 L420 985 M700 1000 L660 985" stroke={stroke} strokeWidth="10" strokeLinecap="round" />
+            <rect x="470" y="1120" width="140" height="70" rx="12" fill="none" stroke={stroke} strokeWidth="8" />
+          </>)}
+          {TN.acc === "gorro" && (<>
+            <path d="M330 1250 C 340 1040 400 1000 470 996 L 540 1100 L 500 1250 Z" fill="#F8FAFC" stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <path d="M750 1250 C 740 1040 680 1000 610 996 L 540 1100 L 580 1250 Z" fill="#F8FAFC" stroke={stroke} strokeWidth="12" strokeLinejoin="round" />
+            <circle cx="500" cy="1130" r="10" fill={stroke} /><circle cx="580" cy="1130" r="10" fill={stroke} />
+          </>)}
           {/* cabeza */}
-          <circle cx="540" cy="760" r="235" fill="#F3B27A" stroke={stroke} strokeWidth="16" />
+          <circle cx="540" cy="760" r="235" fill={TN.piel} stroke={stroke} strokeWidth="16" />
           {/* pelo */}
-          <path d="M310 700 C 300 520 420 470 540 470 C 670 470 780 530 770 700 C 740 640 700 650 660 630 C 620 660 580 620 540 640 C 500 620 440 665 400 630 C 360 650 330 640 310 700 Z" fill="#4A2E22" stroke={stroke} strokeWidth="14" strokeLinejoin="round" />
+          <path d="M310 700 C 300 520 420 470 540 470 C 670 470 780 530 770 700 C 740 640 700 650 660 630 C 620 660 580 620 540 640 C 500 620 440 665 400 630 C 360 650 330 640 310 700 Z" fill={TN.pelo} stroke={stroke} strokeWidth="14" strokeLinejoin="round" />
+          {TN.acc === "gorro" && (<>
+            <path d="M330 520 C 300 360 400 330 440 350 C 470 290 610 290 640 350 C 690 330 790 360 750 520 Z" fill="#F8FAFC" stroke={stroke} strokeWidth="14" strokeLinejoin="round" />
+            <rect x="330" y="500" width="420" height="44" rx="12" fill="#E5E7EB" stroke={stroke} strokeWidth="12" />
+          </>)}
           {/* cejas */}
           <path d={`M410 ${690 - 10 * worry} L 500 ${708 - 24 * worry}`} stroke={stroke} strokeWidth="14" strokeLinecap="round" />
           <path d={`M670 ${690 - 10 * worry} L 580 ${708 - 24 * worry}`} stroke={stroke} strokeWidth="14" strokeLinecap="round" />
@@ -661,19 +768,76 @@ const Toon: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
           <rect width="190" height="320" rx="26" fill="#0A0F14" stroke={stroke} strokeWidth="10" />
           <rect x="14" y="22" width="162" height="276" rx="14" fill="#0B141A" />
           <rect x="26" y="50" width="130" height="62" rx="12" fill="#202C33" opacity={look} />
-          <text x="38" y="88" fontSize="22" fill="#E9EDEF" fontFamily="Liberation Sans, Arial" opacity={look}>¿Tienen…?</text>
+          <text x="34" y="88" fontSize="22" fill="#E9EDEF" fontFamily="Liberation Sans, Arial" opacity={look}>{TN.mensajeCel}</text>
           <circle cx="160" cy="26" r="20" fill="#EF4444" stroke={stroke} strokeWidth="6" opacity={look} />
           <text x="153" y="34" fontSize="22" fontWeight="800" fill="#fff" fontFamily="Liberation Sans, Arial" opacity={look}>1</text>
         </g>
-        {/* caja registradora */}
-        <g transform="translate(790 1110)">
-          <rect width="240" height="130" rx="14" fill="#6B7280" stroke={stroke} strokeWidth="10" />
-          <rect x="24" y="-70" width="150" height="80" rx="10" fill="#1F2937" stroke={stroke} strokeWidth="8" />
-          <text x="44" y="-18" fontSize="40" fontWeight="800" fill="#34D399" fontFamily="Liberation Sans, Arial">$ ···</text>
-        </g>
+        {/* objeto del mostrador (varía por nicho) */}
+        {TN.prop === "caja" && (
+          <g transform="translate(790 1110)">
+            <rect width="240" height="130" rx="14" fill="#6B7280" stroke={stroke} strokeWidth="10" />
+            <rect x="24" y="-70" width="150" height="80" rx="10" fill="#1F2937" stroke={stroke} strokeWidth="8" />
+            <text x="44" y="-18" fontSize="40" fontWeight="800" fill="#34D399" fontFamily="Liberation Sans, Arial">$ ···</text>
+          </g>
+        )}
+        {TN.prop === "perro" && (
+          <g transform="translate(760 960)">
+            <ellipse cx="130" cy="260" rx="120" ry="40" fill="#C08457" stroke={stroke} strokeWidth="10" />
+            <circle cx="130" cy="150" r="110" fill="#D9A066" stroke={stroke} strokeWidth="12" />
+            <path d="M40 90 C 0 100 0 220 40 230 C 70 200 70 130 40 90 Z" fill="#8B5A2B" stroke={stroke} strokeWidth="10" />
+            <path d="M220 90 C 260 100 260 220 220 230 C 190 200 190 130 220 90 Z" fill="#8B5A2B" stroke={stroke} strokeWidth="10" />
+            <circle cx="95" cy="140" r="12" fill={stroke} /><circle cx="165" cy="140" r="12" fill={stroke} />
+            <ellipse cx="130" cy="185" rx="28" ry="20" fill={stroke} />
+            <path d="M130 205 v18 M108 224 q22 18 44 0" fill="none" stroke={stroke} strokeWidth="8" strokeLinecap="round" />
+          </g>
+        )}
+        {TN.prop === "plato" && (
+          <g transform="translate(720 1040)">
+            <ellipse cx="150" cy="190" rx="150" ry="34" fill="#E5E7EB" stroke={stroke} strokeWidth="10" />
+            <path d="M30 184 a120 120 0 0 1 240 0 z" fill="#CBD5E1" stroke={stroke} strokeWidth="10" />
+            <circle cx="150" cy="56" r="16" fill="#E5E7EB" stroke={stroke} strokeWidth="8" />
+          </g>
+        )}
+        {TN.prop === "vitrina" && (
+          <g transform="translate(730 980)">
+            <rect width="300" height="270" rx="14" fill="rgba(147,197,253,0.18)" stroke={stroke} strokeWidth="10" />
+            <path d="M0 130h300" stroke={stroke} strokeWidth="8" />
+            {[40, 130, 220].map((x, n) => (<rect key={n} x={x} y="30" width="46" height="84" rx="10" fill={["#3B82F6", "#111827", "#A78BFA"][n]} stroke={stroke} strokeWidth="6" />))}
+            {[40, 130, 220].map((x, n) => (<rect key={n} x={x} y="150" width="46" height="84" rx="10" fill={["#111827", "#60A5FA", "#F59E0B"][n]} stroke={stroke} strokeWidth="6" />))}
+          </g>
+        )}
+        {TN.prop === "muestras" && (
+          <g transform="translate(740 1020)">
+            <rect width="280" height="230" rx="10" fill="#F3F4F6" stroke={stroke} strokeWidth="10" />
+            {["#8B5CF6", "#34D399", "#F59E0B", "#60A5FA", "#F87171", "#94A3B8"].map((c, n) => (<rect key={n} x={20 + (n % 3) * 84} y={24 + Math.floor(n / 3) * 100} width="72" height="84" rx="8" fill={c} stroke={stroke} strokeWidth="6" />))}
+          </g>
+        )}
       </svg>
       <div style={{ position: "absolute", left: 560, bottom: 470, color: "rgba(248,250,252,0.55)", fontSize: 20, fontFamily: T.font }}>Ilustración de ejemplo</div>
     </AbsoluteFill>
+  );
+};
+
+// ───────────────────────── Texto cinético (F9) ─────────────────────────
+
+const Cinetico: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
+  const t = useSec();
+  const lines = ESCENAS[sceneIdx]?.lines ?? [];
+  const shown = lines.filter((l) => t >= at(l.at, l.nth ?? 0) - 0.05);
+  return (
+    <div style={{ position: "absolute", left: SAFE.left, top: 470, width: SAFE_W, height: 740, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, fontFamily: T.font }}>
+      {lines.map((l, k) => {
+        const start = at(l.at, l.nth ?? 0) - 0.05;
+        const e = pop(t, start, 0.4);
+        const isLast = shown.length > 0 && shown[shown.length - 1] === l;
+        const dim = shown.length > 0 && !isLast ? 0.38 : 1;
+        return (
+          <div key={k} style={{ opacity: e * dim, translate: `${interpolate(e, [0, 1], [-60, 0])}px 0`, fontSize: l.big ? 104 : 64, fontWeight: 900, lineHeight: 1.04, letterSpacing: -2, color: l.accent ? T.ice : T.text, borderLeft: `8px solid ${l.accent ? T.ice : "rgba(255,255,255,0.14)"}`, paddingLeft: 26 }}>
+            {l.t}
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
@@ -727,15 +891,16 @@ const SceneBody: React.FC<{ i: number }> = ({ i }) => {
   const t0 = sceneStart(i) + 0.15;
   if (!sc) return null;
   if (sc.kind === "toon") return <Toon sceneIdx={i} />;
+  if (sc.kind === "texto") return (<><Cinetico sceneIdx={i} /><Slots sceneIdx={i} /></>);
   if (sc.kind === "cta") return (<><Cta sceneIdx={i} /><Slots sceneIdx={i} /></>);
   return (
     <>
       <div style={{ position: "absolute", left: SAFE.left, top: 590 }}>
-        {sc.left === "ficha" ? <Ficha t0={t0} glow={i === 0} showStock={i === 3} /> : null}
+        {sc.left === "ficha" ? <Ficha t0={t0} glow={i === 0 || !!sc.stock} showStock={!!sc.stock} /> : null}
         {sc.left === "reloj" ? <Reloj t0={t0} /> : null}
-        {sc.left === "aviso" ? <Aviso t0={at("pasa", 0) - 0.2} /> : null}
+        {sc.left === "aviso" ? <Aviso t0={sc.leftAt ? at(sc.leftAt, 0) - 0.2 : t0} /> : null}
       </div>
-      <Phone sceneIdx={i} clockText={i === 2 ? "7:03" : "6:02"} />
+      <Phone sceneIdx={i} clockText={sc.hora ?? "6:02"} x={sc.left ? PH.x : Math.round((W - PH.w) / 2)} />
       <Slots sceneIdx={i} />
     </>
   );

@@ -1,0 +1,188 @@
+{
+ "keywords": [
+  "foto",
+  "ciudad",
+  "medidas",
+  "cuaderno",
+  "siguiente",
+  "confirmas",
+  "seis",
+  "sofa"
+ ],
+ "brand": {
+  "chatTitle": "Cliente",
+  "product": {
+   "icon": "sofa",
+   "name": "Sofá de tres puestos",
+   "ref": "SOF-3 · ref. de ejemplo",
+   "stock": "Modelo parecido · hay en tela gris (ejemplo)"
+  },
+  "slots": [
+   "Entiende",
+   "Catálogo",
+   "Cotiza",
+   "Seguimiento",
+   "Te la pasa",
+   "Tablero"
+  ],
+  "ctaWord": "SOFA",
+  "aviso": {
+   "titulo": "Aviso al taller",
+   "nombre": "Cliente",
+   "inicial": "C",
+   "mensaje": "Pregunta el envío a otra ciudad. Falta confirmar el precio.",
+   "pie": "Resumen listo para una persona"
+  },
+  "toon": {
+   "piel": "#B97A56",
+   "pelo": "#1F1410",
+   "camisa": "#6D28D9",
+   "acc": "delantal",
+   "accColor": "#FCD34D",
+   "pared": [
+    "#2E1B3B",
+    "#170D20"
+   ],
+   "mostrador": [
+    "#E7D3B0",
+    "#7A5230"
+   ],
+   "estante": false,
+   "prop": "muestras",
+   "mirarEn": "foto",
+   "sudarEn": "ciudad",
+   "mensajeCel": "¿Envían?"
+  }
+ },
+ "chat": [
+  {
+   "id": "d0",
+   "scenes": [
+    1,
+    3
+   ],
+   "from": "in",
+   "text": "",
+   "at": "ese",
+   "time": "",
+   "divider": "Hoy"
+  },
+  {
+   "id": "m1",
+   "scenes": [
+    1,
+    3
+   ],
+   "from": "in",
+   "text": "Hola, ¿lo envían a otra ciudad?",
+   "at": "ese",
+   "time": "3:15"
+  },
+  {
+   "id": "m2",
+   "scenes": [
+    1
+   ],
+   "from": "in",
+   "text": "¿Medidas y telas?",
+   "at": "medidas",
+   "time": "3:15"
+  },
+  {
+   "id": "m3",
+   "scenes": [
+    3
+   ],
+   "from": "out",
+   "text": "Te dejo medidas y telas en la ficha.",
+   "at": "respuesta",
+   "time": "3:15",
+   "ticks": "read",
+   "product": true,
+   "verdict": "good"
+  },
+  {
+   "id": "m4",
+   "scenes": [
+    4
+   ],
+   "from": "in",
+   "text": "¿Cuánto cuesta el envío?",
+   "at": "envío",
+   "time": "3:20"
+  },
+  {
+   "id": "m5",
+   "scenes": [
+    4
+   ],
+   "from": "out",
+   "text": "El envío lo confirma el taller. Te escribe hoy.",
+   "at": "confirmas",
+   "time": "3:20",
+   "ticks": "read",
+   "verdict": "good"
+  }
+ ],
+ "escenas": [
+  {
+   "kind": "toon",
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "hora": "3:15",
+   "slotsFilled": []
+  },
+  {
+   "kind": "texto",
+   "lines": [
+    {
+     "t": "Medidas en un cuaderno.",
+     "at": "cuaderno",
+     "big": true
+    },
+    {
+     "t": "Respuesta al día siguiente.",
+     "at": "siguiente",
+     "accent": true,
+     "big": true
+    }
+   ],
+   "slotsFilled": []
+  },
+  {
+   "kind": "ui",
+   "left": "ficha",
+   "stock": true,
+   "hora": "3:15",
+   "slotsFilled": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "ui",
+   "left": "aviso",
+   "leftAt": "pasa",
+   "hora": "3:20",
+   "slotsFilled": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "kind": "cta",
+   "slotsFilled": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

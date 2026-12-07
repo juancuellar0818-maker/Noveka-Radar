@@ -119,9 +119,42 @@ export function VideoJobsPanel({
     [jobs, selectedJobId]
   );
 
+  const isDone = selectedJob?.status === "done" && !!selectedJob.output_url;
   const isDeliverableReady = selectedJob
-    ? DELIVERABLE_READY_STATUSES.has(selectedJob.status)
+    ? DELIVERABLE_READY_STATUSES.has(selectedJob.status) && !isDone
     : false;
+
+  const [playerUrl, setPlayerUrl] = useState<string | null>(null);
+  const [playerLoading, setPlayerLoading] = useState(false);
+  const [playerError, setPlayerError] = useState<string | null>(null);
+  const outputPath = isDone ? selectedJob?.output_url ?? null : null;
+
+  useEffect(() => {
+    setPlayerUrl(null);
+    setPlayerError(null);
+    if (!outputPath) {
+      setPlayerLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setPlayerLoading(true);
+    getRenderedVideoUrl(outputPath)
+      .then((url) => {
+        if (!cancelled) setPlayerUrl(url);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled)
+          setPlayerError(
+            err instanceof Error ? err.message : "No se pudo cargar el video."
+          );
+      })
+      .finally(() => {
+        if (!cancelled) setPlayerLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [outputPath]);
 
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
@@ -539,7 +572,29 @@ export function VideoJobsPanel({
             </div>
           )}
 
-          {!isDeliverableReady ? (
+          {isDone ? (
+            <div className="rounded-2xl bg-[#0B0F17]/80 border border-white/10 p-3 sm:p-4 flex flex-col items-center gap-3">
+              {playerLoading ? (
+                <div className="py-16 flex items-center justify-center gap-2 text-xs text-[#94A3B8]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#60A5FA]" />
+                  <span>Cargando video...</span>
+                </div>
+              ) : playerUrl ? (
+                <video
+                  key={playerUrl}
+                  src={playerUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full max-w-[360px] aspect-[9/16] rounded-2xl bg-[#05070B] border border-white/10"
+                />
+              ) : (
+                <p className="py-10 text-xs text-rose-200 text-center break-words">
+                  {playerError ?? "No se pudo cargar el video."}
+                </p>
+              )}
+            </div>
+          ) : !isDeliverableReady ? (
             <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 flex items-start gap-3 text-xs text-[#94A3B8]">
               <Clock className="h-4 w-4 text-[#60A5FA] shrink-0 mt-0.5" />
               <div className="space-y-1">
