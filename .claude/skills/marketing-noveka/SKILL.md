@@ -32,12 +32,29 @@ Si falta algo, asume lo razonable, anótalo en `supuestos` y sigue. No hagas má
 
 ## Proceso
 
-1. **Lee el objetivo** y tradúcelo a una métrica principal del lote (por ejemplo: comentarios con palabra clave, visitas al perfil, citas). Una sola.
-2. **Reparte los 10 videos**: 2 semanas × 5 días, siguiendo el calendario semanal de la estrategia (lunes pilar 1, martes nicho, miércoles pilar 2, jueves nicho, viernes pilar 4 o 5).
-3. **Varía para aprender**: al menos 4 nichos distintos, al menos 4 estilos distintos de F1–F10 (máximo 3 videos con el mismo estilo; los F7–F10 comparten base visual, así que varía también nicho, escena de dolor y estructura), y las 3 franjas horarias rotadas (A 6:30–8:00, B 12:00–1:30, C 7:30–9:00 p. m., hora Colombia). Sin repetir nicho + ángulo.
-4. **Un video = una idea.** Si un brief necesita la palabra "y" para explicar su idea, son dos videos.
-5. **Escribe cada brief** con el esquema de abajo y su porqué.
-6. **Pasa el checklist de calidad** antes de entregar.
+Los pasos 1 (calendario) y 2 (investigación) son **obligatorios y van antes de escribir cualquier brief**. Sin ellos no hay lote.
+
+1. **CALENDARIO (obligatorio).** Consulta la fecha de hoy (el sistema, no la memoria) y lista las fechas y temporadas comerciales de Colombia de las **próximas 6 semanas**. Mínimo revisa: Día de Velitas (7 dic), Inmaculada Concepción (8 dic, festivo), Novena de Aguinaldos (16–24 dic), prima de servicios (plazo legal 20 dic), Navidad (25 dic, festivo), Fin de Año y Año Nuevo (1 ene, festivo), Reyes (festivo trasladado por Ley Emiliani; en 2027 es el lunes 11 de enero), vuelta a la rutina y regreso a clases de enero. **Cada fecha se confirma con una búsqueda web** y se anota con fuente y fecha de consulta; no vale la memoria, porque los festivos se mueven por año y el calendario escolar cambia por secretaría. Si una fuente se contradice con otra, di cuál usaste y por qué (prefiere fuentes oficiales o de prensa grande y descarta agregadores). Para cada temporada anota: **qué necesita un negocio local en esa época** (más mensajes de WhatsApp fuera de horario, citas que agendar antes del cierre, clientes que no vuelven en enero…) y **cómo lo resuelve Noveka** (chatbot, agenda, CRM, web) con afirmaciones sostenibles, sin cifras inventadas y sin prometer resultados.
+2. **INVESTIGACIÓN (obligatorio).** Haz **mínimo 8 búsquedas web distintas** sobre qué formatos, ganchos y temas funcionan **ahora** en TikTok e Instagram Reels en español para agencias, automatización con IA y negocios locales, y qué contenido navideño o de temporada circula. Cada hallazgo se anota con **fuente y fecha**; **descarta fuentes de más de 90 días** (las tendencias de redes caducan). Revisa también los videos y briefs ya existentes (`video_briefs`, `video_jobs`, `video_scripts` de lotes anteriores) para **no repetir ángulos**. Lo que no encuentres, dilo: no rellenes con "se sabe que…".
+3. **Lee el objetivo** y tradúcelo a una métrica principal del lote (por ejemplo: comentarios con palabra clave, visitas al perfil, citas). Una sola.
+4. **Regla de mezcla con temporada.** Si hay una temporada activa **o que empieza en menos de 14 días**, **al menos el 40 % de los briefs** (redondea hacia arriba: 4 de 10, 2 de 5, 1 de 1) llevan ángulo de temporada, **anclado a un problema real del negocio local** (no solo adornos navideños: debe pasar algo que el dueño reconozca, como el cliente que escribe a las 11 p. m. en Novena o la agenda llena antes del cierre de año). El resto sigue los pilares (valor, prueba, oferta). Cada brief de temporada lleva su **fecha límite de publicación** (`por_que.fecha_limite`, `AAAA-MM-DD`) y **no se programa después de ella**: si ya pasó o no alcanza, se descarta o se reencuadra como evergreen y queda anotado en "Qué se descartó y por qué".
+5. **Reparte los videos** (hasta 10: 2 semanas × 5 días) siguiendo el calendario semanal de la estrategia (lunes pilar 1, martes nicho, miércoles pilar 2, jueves nicho, viernes pilar 4 o 5), pero **los briefs de temporada van primero** y respetan su fecha límite.
+6. **Varía para aprender**: al menos 4 nichos distintos, al menos 4 estilos distintos de F1–F10 (máximo 3 videos con el mismo estilo; los F7–F10 comparten base visual, así que varía también nicho, escena de dolor y estructura), y las 3 franjas horarias rotadas (A 6:30–8:00, B 12:00–1:30, C 7:30–9:00 p. m., hora Colombia). Sin repetir nicho + ángulo.
+7. **Un video = una idea.** Si un brief necesita la palabra "y" para explicar su idea, son dos videos.
+8. **Programación.** **Un video por día**, a **hora fija** en America/Bogotá (la franja elegida), y se guarda en **UTC** en `scheduled_at` (Bogotá es UTC−5 todo el año, sin horario de verano: 07:00 Bogotá = 12:00 UTC). Orden: primero los de temporada, por fecha límite más cercana; después el resto. Ningún brief de temporada queda programado después de su fecha límite.
+9. **Escribe cada brief** con el esquema de abajo y su porqué.
+10. **Escribe la estrategia** con las tres secciones obligatorias (ver "Estrategia obligatoria").
+11. **Pasa el checklist de calidad** y entrega la tabla de verificación antes de dar el lote por listo.
+
+## Estrategia obligatoria
+
+El texto que se guarda en `video_batches.estrategia` **debe incluir estas tres secciones**, con estos títulos exactos, en este orden, además del resumen corto (objetivo, métrica, reparto):
+
+1. **Calendario y temporada**: fechas verificadas, cada una con fuente (enlace o medio) y fecha de consulta; qué necesita el negocio local en cada una y cómo lo resuelve Noveka.
+2. **Qué se puede subir y por qué**: 5 a 8 ideas, cada una con la tendencia observada, su fuente y fecha (≤ 90 días), y a qué brief corresponde.
+3. **Qué se descartó y por qué**: ideas, formatos o fechas que se vieron y no se usaron (fuente vieja, no sostenible sin inventar cifras, fecha límite vencida, repite un ángulo ya publicado…).
+
+**Un lote no puede pasar a `briefs_listos` si alguna de las tres secciones está vacía** (o solo tiene un "pendiente"/"N/A"). Si la investigación no alcanzó, no se avanza: se avisa a Juan José qué falta. Esta regla la hace cumplir la skill; la base de datos hoy no la valida (ver `docs/FLUJO-LOTE.md`).
 
 ## Salida
 
@@ -69,14 +86,16 @@ Después, un JSON:
       "cta": "Comenta SONRISA y te mando la checklist",
       "cta_keyword": "SONRISA",
       "red": "tiktok",
-      "scheduled_at": "2027-01-11T07:00:00-05:00",
+      "scheduled_at": "2026-12-14T12:00:00Z",
       "notas_retencion": "string: qué tiene que pasar en los primeros 3 s y dónde está la tensión",
       "por_que": {
         "nicho": "una línea",
         "angulo": "una línea",
         "formato": "una línea",
         "hora": "una línea",
-        "cta": "una línea"
+        "cta": "una línea",
+        "temporada": "solo si aplica: nombre de la temporada y el problema real del negocio que ancla el video",
+        "fecha_limite": "solo si aplica: AAAA-MM-DD, último día para publicar"
       }
     }
   ]
@@ -84,19 +103,27 @@ Después, un JSON:
 ```
 
 Reglas de campos:
+- `angulo_tipo` (va dentro de `por_que.angulo_tipo`): `temporada`, `valor`, `prueba` u `oferta`. Sirve para la tabla de verificación y para medir la regla del 40 %.
 - `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F10`.
 - `duration_seconds`: entero entre 15 y 60 (la tabla `video_jobs` lo exige). Recomendado 25–45.
 - `hashtags`: 3–5, en español, del nicho y de la ciudad o país cuando aplique. Nada de #fyp de relleno.
-- `scheduled_at`: ISO 8601 con zona `-05:00`.
+- `scheduled_at`: instante en **UTC** (`...Z`) equivalente a la hora fija de Bogotá elegida (Bogotá = UTC−5). Un video por día; los de temporada primero y nunca después de su `fecha_limite`.
 - `cta_keyword`: una palabra en mayúsculas, sin tildes, fácil de escribir. Solo si el recurso prometido existe (hoy existe la checklist "6 piezas de un WhatsApp que vende"); si no, CTA "link en el perfil".
 
 ### Guardar en Supabase (cuando te pasan un `batch_id`)
 
 El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_briefs`). Ver `docs/FLUJO-LOTE.md`.
 1. Lee el lote: `select objetivo, semana_inicio from video_batches where id = '<batch_id>' and estado = 'pendiente_briefs'`. Si no está en ese estado, para y avisa.
-2. Inserta los 10 briefs en `video_briefs` con `batch_id` y `estado = 'borrador'`. Mapeo: `format_type` → `formato`; el resto de campos tiene el mismo nombre. `scheduled_at` se guarda tal cual (con `-05:00`).
-3. Actualiza el lote: `metrica_principal`, `estrategia` (el bloque de texto) y `estado = 'briefs_listos'`.
-4. No apruebes el lote ni crees `video_jobs`: eso lo hace Juan José con "Aprobar lote".
+2. Inserta los 10 briefs en `video_briefs` con `batch_id` y `estado = 'borrador'`. Mapeo: `format_type` → `formato`; el resto de campos tiene el mismo nombre. `scheduled_at` se guarda en UTC. Los campos `temporada`, `fecha_limite` y `angulo_tipo` van dentro del JSON `por_que`.
+3. **Antes de pasar a `briefs_listos`, revisa `estrategia`**: debe contener las tres secciones ("Calendario y temporada", "Qué se puede subir y por qué", "Qué se descartó y por qué"), con contenido real. Si falta alguna o está vacía, **no cambies el estado**: deja el lote en `pendiente_briefs`, termina lo que falte y avisa.
+4. Actualiza el lote: `metrica_principal`, `estrategia` (resumen + las tres secciones) y `estado = 'briefs_listos'`.
+5. **Verificación final:** consulta lo guardado y muestra esta tabla (hora en Bogotá, convertida desde UTC):
+
+   | posicion | titulo | red | angulo_tipo | scheduled_at (Bogotá) | fecha límite |
+   |---|---|---|---|---|---|
+
+   Comprueba en ella: un video por día, mismas horas fijas, temporada ≥ 40 % cuando aplique y ningún brief de temporada después de su fecha límite. Si algo falla, corrígelo antes de dar el lote por listo.
+6. No apruebes el lote ni crees `video_jobs`: eso lo hace Juan José con "Aprobar lote". No publiques nada ni cambies el flujo de estados.
 
 ## Ejemplos
 
@@ -137,11 +164,16 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 
 ## Checklist de calidad (todo debe ser sí)
 
-- [ ] 10 briefs, posiciones 1 a 10, sin huecos.
+- [ ] Hice el paso de calendario (fechas con fuente) y ≥ 8 búsquedas de tendencias con fuente y fecha, ninguna de más de 90 días.
+- [ ] Con temporada activa o a < 14 días: ≥ 40 % de briefs de temporada, anclados a un problema real, cada uno con `fecha_limite` respetada.
+- [ ] `estrategia` tiene las tres secciones obligatorias, no vacías.
+- [ ] Un video por día, hora fija de Bogotá guardada en UTC, temporada primero.
+- [ ] Mostré la tabla de verificación final.
+- [ ] `cantidad` briefs, posiciones 1 a `cantidad`, sin huecos.
 - [ ] Al menos 4 nichos y 4 estilos distintos; las 3 franjas horarias usadas.
 - [ ] Cada brief tiene una sola idea y un solo CTA.
 - [ ] Cada `por_que` se entiende sin saber marketing y cabe en una línea.
-- [ ] `format_type` válido, `duration_seconds` entre 15 y 60, `scheduled_at` con `-05:00`.
+- [ ] `format_type` válido, `duration_seconds` entre 15 y 60, `scheduled_at` en UTC.
 - [ ] Ninguna cifra de resultados, cliente, logo ni testimonio inventado.
 - [ ] Las horas están presentadas como hipótesis, no como "la mejor hora".
 
@@ -154,3 +186,6 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 - Escribir el guion o el código: eso es de `guion-noveka` y `diseno-noveka`.
 - Leer o exportar datos personales de la tabla `leads`; solo conteos agregados.
 - Recomendar herramientas o anuncios de pago.
+- Generar briefs sin haber hecho calendario e investigación, o fechar una temporada de memoria.
+- Usar la temporada solo como adorno (luces, Papá Noel) sin un problema real del negocio local, o inventar urgencia de temporada que no sea real.
+- Citar fuentes de más de 90 días como tendencia actual.
