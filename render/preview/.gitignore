@@ -1,2 +1,4 @@
 node_modules
 voces/
+.env
+.env.*

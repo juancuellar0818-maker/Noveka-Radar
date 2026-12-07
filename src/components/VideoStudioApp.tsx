@@ -173,6 +173,35 @@ export function VideoStudioApp() {
     };
   }, [booting]);
 
+  // Respaldo del tiempo real: si el canal se cae o un evento se pierde, la lista se
+  // vuelve a leer sola (sin spinner ni botón) mientras haya trabajos en curso, cada
+  // 6 s con el canal caído y cada 20 s con el canal activo, y al volver a la pestaña.
+  const hasActiveJobs = jobs.some((j) => j.status !== "done" && j.status !== "failed");
+  useEffect(() => {
+    if (booting) return;
+    let stopped = false;
+    const quietRefresh = async () => {
+      if (stopped || document.visibilityState !== "visible") return;
+      try {
+        const rows = await listRecentVideoJobs(MAX_RECENT_JOBS);
+        if (!stopped) setJobs((prev) => rows.reduce((acc, row) => mergeJobSorted(acc, row), prev));
+      } catch {
+        /* se reintenta en el siguiente ciclo */
+      }
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void quietRefresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    const every = realtimeStatus === "live" ? 20000 : 6000;
+    const timer = hasActiveJobs || realtimeStatus !== "live" ? window.setInterval(quietRefresh, every) : null;
+    return () => {
+      stopped = true;
+      document.removeEventListener("visibilitychange", onVisible);
+      if (timer) window.clearInterval(timer);
+    };
+  }, [booting, hasActiveJobs, realtimeStatus]);
+
   const handleSignOut = async () => {
     const supabase = getSupabaseClient();
     if (supabase) {

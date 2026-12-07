@@ -8,7 +8,6 @@ import {
   Clock,
   Code2,
   Copy,
-  FileAudio,
   Download,
   FileText,
   Film,
@@ -21,10 +20,9 @@ import {
   fetchLatestVideoCode,
   fetchLatestVideoScript,
   getRenderedVideoUrl,
-  RENDERABLE_VIDEO_JOB_STATUSES,
   triggerVideoJobRender,
-  uploadVideoJobAudio,
-  validateAudioFile,
+  uploadFinishedVideo,
+  validateFinishedVideoFile,
 } from "@/lib/videoStudio/api";
 import {
   normalizeIncomingScript,
@@ -112,7 +110,8 @@ export function VideoJobsPanel({
   realtimeStatus,
 }: VideoJobsPanelProps) {
   const { toast } = useToast();
-  const audioInputRef = useRef<HTMLInputElement | null>(null);
+  const newVideoInputRef = useRef<HTMLInputElement | null>(null);
+  const attachVideoInputRef = useRef<HTMLInputElement | null>(null);
 
   const selectedJob = useMemo(
     () => jobs.find((job) => job.id === selectedJobId) ?? jobs[0] ?? null,
@@ -164,7 +163,7 @@ export function VideoJobsPanel({
   const [copiedTarget, setCopiedTarget] = useState<"voice" | "code" | null>(
     null
   );
-  const [uploadingAudio, setUploadingAudio] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [triggeringRender, setTriggeringRender] = useState(false);
   const [openingVideo, setOpeningVideo] = useState(false);
 
@@ -189,11 +188,8 @@ export function VideoJobsPanel({
     }
   };
 
-  const canRender = selectedJob
-    ? RENDERABLE_VIDEO_JOB_STATUSES.includes(
-        selectedJob.status as (typeof RENDERABLE_VIDEO_JOB_STATUSES)[number]
-      )
-    : false;
+  // El render arranca solo al recibir el audio; el botón queda solo para reintentar un fallo.
+  const canRender = selectedJob?.status === "failed";
 
   useEffect(() => {
     let cancelled = false;
@@ -273,36 +269,34 @@ export function VideoJobsPanel({
     }
   };
 
-  const handleAudioFileSelected = async (
-    e: React.ChangeEvent<HTMLInputElement>
+  const handleVideoFileSelected = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    attachToSelected: boolean
   ) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file || !selectedJob) return;
-
-    const validationError = validateAudioFile(file);
-    if (validationError) {
-      toast("Archivo inválido", validationError, "error");
+    if (!file) return;
+    const invalid = validateFinishedVideoFile(file);
+    if (invalid) {
+      toast("Archivo inválido", invalid, "error");
       return;
     }
-
-    setUploadingAudio(true);
+    setUploadingVideo(true);
     try {
-      const updatedJob = await uploadVideoJobAudio(selectedJob.id, file);
-      onJobUpdated(updatedJob);
-      toast(
-        "Audio subido",
-        `Guardado en ${updatedJob.audio_url ?? `${selectedJob.id}/audio`} (audio_uploaded).`,
-        "success"
-      );
+      const job = await uploadFinishedVideo(file, {
+        jobId: attachToSelected ? selectedJob?.id : undefined,
+      });
+      onJobUpdated(job);
+      onSelectJob(job.id);
+      toast("Video subido", `Petición #${job.id.slice(0, 8)} lista para reproducir.`, "success");
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Error subiendo el audio a Supabase Storage.";
-      toast("Error al subir audio", msg, "error");
+      toast(
+        "No se pudo subir el video",
+        err instanceof Error ? err.message : "Error desconocido",
+        "error"
+      );
     } finally {
-      setUploadingAudio(false);
+      setUploadingVideo(false);
     }
   };
 
@@ -369,6 +363,28 @@ export function VideoJobsPanel({
                   : "Realtime inactivo"}
               </span>
             </span>
+
+            <input
+              ref={newVideoInputRef}
+              type="file"
+              accept="video/mp4,.mp4"
+              aria-label="Subir un video MP4 ya hecho"
+              className="hidden"
+              onChange={(e) => handleVideoFileSelected(e, false)}
+            />
+            <button
+              type="button"
+              disabled={uploadingVideo}
+              onClick={() => newVideoInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8]/20 hover:bg-[#1D4ED8]/35 border border-[#3B82F6]/40 px-3 min-h-[44px] text-xs font-medium text-[#F8FAFC] transition-all cursor-pointer disabled:opacity-60"
+            >
+              {uploadingVideo ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Upload className="h-3.5 w-3.5 text-[#60A5FA]" />
+              )}
+              <span>Subir video</span>
+            </button>
 
             <button
               type="button"
@@ -531,6 +547,27 @@ export function VideoJobsPanel({
                   <span>Ver / descargar video</span>
                 </button>
               )}
+              {selectedJob.status !== "done" && selectedJob.status !== "rendering" && (
+                <>
+                  <input
+                    ref={attachVideoInputRef}
+                    type="file"
+                    accept="video/mp4,.mp4"
+                    aria-label="Adjuntar un video MP4 a esta petición"
+                    className="hidden"
+                    onChange={(e) => handleVideoFileSelected(e, true)}
+                  />
+                  <button
+                    type="button"
+                    disabled={uploadingVideo}
+                    onClick={() => attachVideoInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 px-3.5 min-h-[44px] text-xs font-medium text-[#F8FAFC] cursor-pointer disabled:opacity-60"
+                  >
+                    <Upload className="h-3.5 w-3.5 text-[#60A5FA]" />
+                    <span>Adjuntar video hecho</span>
+                  </button>
+                </>
+              )}
               {canRender && (
                 <button
                   type="button"
@@ -604,8 +641,8 @@ export function VideoJobsPanel({
                 <p>
                   Cuando el estado pase a{" "}
                   <code className="text-[#60A5FA]">code_ready</code> (o
-                  posterior), aquí aparecerán automáticamente el guion, el
-                  código y la subida de audio.
+                  posterior), aquí aparecerán automáticamente el guion y el
+                  código. El render arranca solo cuando llega el audio.
                 </p>
               </div>
             </div>
@@ -750,63 +787,6 @@ export function VideoJobsPanel({
                     petición.
                   </p>
                 )}
-              </div>
-
-              {/* c) Audio */}
-              <div className="rounded-2xl bg-[#0B0F17]/80 border border-white/10 p-4 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <FileAudio className="h-4 w-4 text-[#60A5FA]" />
-                    <h4 className="text-sm font-semibold text-[#F8FAFC]">
-                      Audio
-                    </h4>
-                  </div>
-                  <span className="text-[11px] text-[#94A3B8]">
-                    MP3, WAV o M4A · Máx. 50 MB
-                  </span>
-                </div>
-
-                {selectedJob.audio_url && (
-                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3 py-2 flex items-center gap-2 text-xs text-emerald-200 break-all">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                    <span>
-                      Audio actual:{" "}
-                      <code className="font-mono">{selectedJob.audio_url}</code>
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                    <input
-                      ref={audioInputRef}
-                      type="file"
-                      aria-label="Subir archivo de audio"
-                      accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a"
-                      disabled={uploadingAudio}
-                      onChange={handleAudioFileSelected}
-                      className="block w-full text-xs text-[#94A3B8] file:mr-3 file:rounded-xl file:border file:border-[#3B82F6]/40 file:bg-[#1D4ED8]/80 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#2563EB] file:cursor-pointer cursor-pointer disabled:opacity-60"
-                    />
-                    {uploadingAudio && (
-                      <span className="inline-flex items-center gap-1.5 text-xs text-[#60A5FA] shrink-0">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Subiendo...</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
-                    <Upload className="h-3.5 w-3.5 text-[#60A5FA] shrink-0" />
-                    <span>
-                      Se guarda en{" "}
-                      <code className="text-[#60A5FA]">
-                        video-audio/{selectedJob.id}/audio.&lt;ext&gt;
-                      </code>{" "}
-                      y actualiza el estado a{" "}
-                      <code className="text-[#60A5FA]">audio_uploaded</code>.
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
           )}

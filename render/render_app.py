@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import modal
-from fastapi import Header, HTTPException
+from fastapi import File, Form, Header, HTTPException, UploadFile
 
 app = modal.App("noveka-render")
 REMOTION_DIR = "/root/remotion"
@@ -139,6 +139,89 @@ def render_job(job_id: str):
     except Exception as e:
         patch_job({"status": "failed", "error": str(e)[:2000]})
         return {"ok": False, "error": str(e)[:500]}
+
+
+@app.function(image=image, secrets=[SECRET])
+@modal.fastapi_endpoint(method="POST")
+async def ingest(
+    job_id: str = Form(...),
+    audio: UploadFile = File(...),
+    x_ingest_token: str = Header(default=""),
+):
+    """Recibe el audio de la sesión de Claude Code, lo guarda en Storage y lanza el render.
+
+    La sesión no tiene llave de Supabase: solo INGEST_TOKEN, que únicamente permite este paso.
+    El video debe tener guion y código ya guardados en Supabase.
+    """
+    import hmac
+    import uuid
+
+    import requests
+
+    if not hmac.compare_digest(x_ingest_token, os.environ.get("INGEST_TOKEN", "\0")):
+        raise HTTPException(status_code=401, detail="unauthorized")
+    try:
+        job_id = str(uuid.UUID(job_id))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="job_id inválido")
+
+    data = await audio.read()
+    if not data or len(data) > 25 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="audio vacío o mayor a 25 MB")
+    if not (data[:3] == b"ID3" or data[:2] in (b"\xff\xfb", b"\xff\xf3", b"\xff\xf2")):
+        raise HTTPException(status_code=400, detail="el audio debe ser un mp3")
+
+    base = os.environ["SUPABASE_URL"].rstrip("/")
+    auth = {"apikey": os.environ["SUPABASE_SECRET_KEY"]}
+    jid = {"job_id": f"eq.{job_id}", "select": "id", "limit": "1"}
+
+    def exists(table):
+        r = requests.get(f"{base}/rest/v1/{table}", params=jid, headers=auth, timeout=30)
+        r.raise_for_status()
+        return bool(r.json())
+
+    r = requests.get(
+        f"{base}/rest/v1/video_jobs",
+        params={"id": f"eq.{job_id}", "select": "status,render_attempts"},
+        headers=auth, timeout=30,
+    )
+    r.raise_for_status()
+    rows = r.json()
+    if not rows:
+        raise HTTPException(status_code=404, detail="no existe ese job")
+    job = rows[0]
+    if job["status"] not in ("script_ready", "code_ready", "audio_uploaded", "failed"):
+        raise HTTPException(status_code=409, detail=f"estado {job['status']} no admite audio")
+    if job["render_attempts"] >= 3:
+        raise HTTPException(status_code=409, detail="superó 3 intentos de render")
+    if not (exists("video_scripts") and exists("video_code")):
+        raise HTTPException(status_code=409, detail="faltan guion o código")
+
+    path = f"{job_id}/audio.mp3"
+    up = requests.post(
+        f"{base}/storage/v1/object/video-audio/{path}",
+        headers={**auth, "Content-Type": "audio/mpeg", "x-upsert": "true"},
+        data=data, timeout=120,
+    )
+    up.raise_for_status()
+
+    # Pasa directo a rendering con el mismo filtro de intentos que start_video_render.
+    claim = requests.patch(
+        f"{base}/rest/v1/video_jobs",
+        params={"id": f"eq.{job_id}", "render_attempts": f"eq.{job['render_attempts']}"},
+        headers={**auth, "Content-Type": "application/json", "Prefer": "return=representation"},
+        json={
+            "audio_url": path, "status": "rendering", "error": None,
+            "render_started_at": _now(), "render_claimed_at": None,
+            "render_attempts": job["render_attempts"] + 1, "updated_at": _now(),
+        },
+        timeout=30,
+    )
+    claim.raise_for_status()
+    if not claim.json():
+        raise HTTPException(status_code=409, detail="otro proceso tomó el job")
+    render_job.spawn(job_id)
+    return {"accepted": True, "job_id": job_id, "audio_url": path}
 
 
 @app.function(image=image, secrets=[SECRET])

@@ -220,6 +220,69 @@ export async function uploadVideoJobAudio(
 }
 
 export const VIDEO_RENDERS_BUCKET = "video-renders";
+export const MAX_FINISHED_VIDEO_BYTES = 500 * 1024 * 1024;
+
+export function validateFinishedVideoFile(file: File): string | null {
+  if (!/\.mp4$/i.test(file.name) || (file.type && file.type !== "video/mp4")) {
+    return "Solo se aceptan videos MP4.";
+  }
+  if (file.size <= 0 || file.size > MAX_FINISHED_VIDEO_BYTES) {
+    return "El video debe pesar entre 1 byte y 500 MB.";
+  }
+  return null;
+}
+
+/**
+ * Sube un MP4 ya hecho. Con jobId lo asocia a esa petición; sin jobId crea una petición nueva.
+ * Queda en estado done con output_url `<jobId>.mp4`. Requiere la política renders_upload_team.
+ */
+export async function uploadFinishedVideo(
+  file: File,
+  opts: { jobId?: string; niche?: string } = {}
+): Promise<VideoJob> {
+  const invalid = validateFinishedVideoFile(file);
+  if (invalid) throw new Error(invalid);
+  const supabase = requireSupabase();
+
+  let jobId = opts.jobId;
+  if (!jobId) {
+    const { data: created, error: createError } = await supabase
+      .from("video_jobs")
+      .insert({
+        niche: (opts.niche ?? "").trim() || file.name.replace(/\.mp4$/i, ""),
+        publish_channels: [],
+        angle: "Video subido a mano",
+        format_type: "Video terminado",
+        duration_seconds: 30,
+        status: "pending_script",
+      })
+      .select("id")
+      .single();
+    if (createError) throw new Error(createError.message);
+    jobId = (created as { id: string }).id;
+  }
+
+  const path = `${jobId}.mp4`;
+  const { error: uploadError } = await supabase.storage
+    .from(VIDEO_RENDERS_BUCKET)
+    .upload(path, file, { contentType: "video/mp4", upsert: false });
+  if (uploadError) throw new Error(uploadError.message);
+
+  const { data: job, error: updateError } = await supabase
+    .from("video_jobs")
+    .update({
+      status: "done",
+      output_url: path,
+      error: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", jobId)
+    .select("*")
+    .maybeSingle();
+  if (updateError) throw new Error(updateError.message);
+  if (!job) throw new Error("El video se subió, pero no se pudo actualizar la petición.");
+  return job as VideoJob;
+}
 
 /** URL temporal (1 hora) para ver o descargar el MP4 renderizado. */
 export async function getRenderedVideoUrl(outputPath: string): Promise<string> {
