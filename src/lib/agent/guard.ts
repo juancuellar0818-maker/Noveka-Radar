@@ -6,9 +6,12 @@
 
 export const MAX_INPUT_CHARS = 1000;
 export const MAX_REPLY_CHARS = 700;
+export const MAX_BOOKING_FIELD = 120;
 
 export const SAFE_FALLBACK =
   "Esa información prefiero confirmarla con el equipo de Noveka para no darte un dato equivocado. Ya les paso tu mensaje y te escriben pronto.";
+export const ERROR_FALLBACK =
+  "Gracias por escribirnos. Ya le avisé al equipo de Noveka y te responden por aquí en cuanto puedan.";
 export const REFUSE_SENSITIVE =
   "Eso no lo puedo compartir. Con gusto te cuento sobre nuestros servicios: páginas web, agentes de IA, chatbots y CRM. ¿Qué necesita tu negocio?";
 export const HUMAN_HANDOFF =
