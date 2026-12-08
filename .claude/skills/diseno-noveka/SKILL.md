@@ -1,6 +1,6 @@
 ---
 name: diseno-noveka
-description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup) para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
+description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup, F11 diagrama paso a paso, cámara y fondo bokeh) según la estructura del guion para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
 ---
 
 # diseno-noveka — Agente Diseñador
@@ -23,8 +23,8 @@ Lee antes:
    - La clave vive solo en `.env` (ignorado por git). Nunca imprimirla ni ponerla en el frontend.
 3. **Config del video** en JSON (`tools/config-<tema>.json`): `keywords`, `brand`, `chat`, `escenas`. Todo se ancla a palabras de la voz con `at: "palabra"` (y `nth` si se repite). Si la voz cambia, los tiempos se realinean solos.
 4. **Armar:** `node tools/armar.mjs tools/config-<tema>.json videos/NN.tsx` (mete la voz y la config en la plantilla).
-5. **Probar:** typecheck, stills de gancho/medio/final y render con audio (ver "Cómo probarlo").
-6. **Entregar** el `.tsx`, el MP4 de prueba y cuántos caracteres de ElevenLabs se gastaron.
+5. **Probar:** typecheck, stills de gancho/medio/final y render con audio (ver "Cómo probarlo"). Primero una vista rápida a media resolución (`--scale=0.5`) y solo después el render final.
+6. **Entregar** el `.tsx`, el MP4 de prueba, la `portada.png` y cuántos caracteres de ElevenLabs se gastaron.
 
 ## El contrato con el render (no se negocia)
 
@@ -51,6 +51,14 @@ La plantilla v2 trae `ui` (celular + tarjeta lateral + ranuras), `toon` (ilustra
 | `ui` + `left: "aviso"` | Celular + aviso al mostrador | texto del aviso |
 | `toon` | Personaje ilustrado, boca sincronizada con la voz | personaje (ferretero, mesera, odontóloga…), props, fondo |
 | `cta` | Burbuja "Comenta PALABRA" + comentario escribiéndose + recurso | palabra, recurso |
+| `texto` | Texto cinético (F9): frases grandes ancladas a palabras de la voz | `lines` (`t`, `at`, `big`, `accent`) |
+| `explica` | **Nuevo (F11)**: diagrama paso a paso "cómo funciona por dentro". Rótulo arriba y 2–5 tarjetas que entran en su palabra, unidas por una línea que crece | `titulo`, `pasos` (`t`, `at`, `tipo`: `causa`, `efecto`, `error` tachado con ×, `solucion` con ✓) |
+
+Dos campos nuevos sirven en **cualquier** escena y dan variedad sin tocar el contenido:
+- `camara`: `quieta` (por defecto), `acercar` (sube 5 % durante la escena), `alejar` o `paneo` (desliza 48 px). Máximo 1 de cada 2 escenas con cámara: si todo se mueve, nada destaca.
+- `fondo`: `rejilla` (por defecto) o `bokeh` (luces azules desenfocadas que flotan; da profundidad). Úsalo en escenas de explicación o de cierre, no en todas.
+
+Probado el 2026-12-08: typecheck y stills con la voz de la ferretería (escena `explica` con fondo `bokeh` y cámara `acercar`).
 
 Burbujas del chat: `from`, `product`, `verdict: "good" | "bad"` (la mala se tacha), `divider`.
 
@@ -59,7 +67,30 @@ Burbujas del chat: `from`, `product`, `verdict: "good" | "bad"` (la mala se tach
 2. Cambia el **orden** de escenas: no todos arrancan en chat; alterna gancho en `toon`, en `ui` o en texto cinético.
 3. Cambia el **número de piezas** (3–6) y los **nombres de las ranuras** según el guion.
 4. No más de 3 de 10 videos con la misma mezcla de escenas.
+4b. Varía también la **puesta en escena**: cámara (`acercar`, `paneo`…), fondo (`rejilla`/`bokeh`), personaje y props del `toon`, colores del escenario ilustrado (`pared`, `mostrador`) y número de pasos de `explica`. Dos videos del mismo nicho no comparten personaje ni escenario.
 5. Si el brief pide F9 (texto cinético) o F10 (mockup de app) y la plantilla no lo trae, **agrega un componente nuevo en el mismo archivo** (mismo tema `T`, sin dependencias) y súmalo a la plantilla v2 como escena nueva para los siguientes lotes. Dilo en el reporte.
+
+## Qué escena para qué estructura de guion
+
+El Guionista anota la estructura en `revision.estructura` (ver `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`). Punto de partida:
+
+| Estructura | Mezcla sugerida |
+| :-- | :-- |
+| explicativo | `toon` o `ui` (gancho) → `explica` (causa paso a paso, `bokeh`) → `ui` (la solución en el celular) → `cta` |
+| error-comun | `texto` (el error, grande) → `explica` (por qué empeora: pasos `causa`/`error`) → `ui` (qué hacer) → `cta` |
+| dato-curioso | `toon` con gag (props exagerados, `camara: acercar` en el remate) → `texto` → `cta` |
+| historia-pov | `toon` → `ui/reloj` → `toon` (cambia la cara) → `ui/ficha` → `cta` |
+| contraste | `texto` (A o B) → `ui` (A) → `ui` (B) → `explica` (cuándo conviene cada una) → `cta` |
+| problema-solucion | la mezcla F7 de siempre |
+
+Si el guion pide algo que ninguna escena hace (por ejemplo un corte transversal de un objeto), dibújalo como SVG dentro del mismo archivo, con el tema `T` y sin dependencias, y súmalo a la plantilla para los siguientes lotes.
+
+## Sonido, música y portada
+
+- El archivo solo lleva **la voz**. Los `sound_fx_cue` del guion se resuelven con movimiento visible (pop, tachado, check), porque el render no tiene archivos de efectos.
+- La música de fondo se agrega **al publicar**, desde la biblioteca de sonidos de TikTok/Instagram, a volumen bajo bajo la voz. Nunca se mete música con derechos en el MP4. Anótalo en el reporte como sugerencia (energía: tranquila, media o alta).
+- **Portada:** exporta un still del cuadro con el titular más claro (normalmente el final del gancho) como `portada.png` y repórtalo en la salida.
+- Si Juan José manda capturas de un estilo que le gusta, se toma el ritmo y la composición, dentro de la paleta Noveka; no se copian personajes, marcas ni dibujos de otros.
 
 ## Base común (se mantiene siempre)
 
@@ -104,7 +135,7 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - **Plantilla común + bloque propio:** la parte fija (todo menos el bloque entre `VOZ` y `ESCENAS`) se sube una sola vez a una tabla temporal por partes y cada video agrega su bloque con `||`; al final se verifica `md5` contra el archivo local y se borra la tabla temporal.
 - `insert into video_code (job_id, version, render_stack, filename, code, props_json) …` y `update video_jobs set status='code_ready'`. Con la v2, `props_json` = `{"hasAudio": true, "audioFile": "audio.mp3", "scenes": []}`.
 - **El audio no se puede subir por SQL ni con el conector:** el mp3 de cada video (`render/preview/voces/<carpeta>/voz.mp3`) lo sube Juan José desde la web (Estudio de Video → el video → subir audio), que lo guarda como `<jobId>/audio.mp3` y pasa el estado a `audio_uploaded`. Debe ser **el mismo mp3** del que salieron los tiempos.
-- `video_briefs.estilo_animacion` solo acepta F1–F6 (check de la base). Para F7–F10 se guarda el código más parecido (F7→F2, F8→F3, F9→F4, F10→F6) y el estilo real queda en `por_que.estilo_real` y en las notas del job. Ampliar el check requiere migración aprobada.
+- `video_briefs.estilo_animacion` solo acepta F1–F6 (check de la base). Para F7–F10 se guarda el código más parecido (F7→F2, F8→F3, F9→F4, F10→F6, F11→F2) y el estilo real queda en `por_que.estilo_real` y en las notas del job. Ampliar el check requiere migración aprobada.
 - Sin aprobación de Juan José no se toca Supabase.
 
 ## Salida
@@ -112,7 +143,10 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 ```json
 {
   "formato": "F7",
-  "mezcla_de_escenas": ["ui/ficha", "toon", "ui/reloj", "ui/ficha", "ui/aviso", "cta"],
+  "mezcla_de_escenas": ["ui/ficha", "toon", "explica", "ui/ficha", "ui/aviso", "cta"],
+  "puesta_en_escena": { "camaras": ["acercar", "paneo"], "fondos": ["bokeh"], "personaje": "ferretero con chaleco" },
+  "musica_sugerida": "energía media, sin letra, volumen bajo (se agrega al publicar)",
+  "portada": "out/portada.png (frame 90)",
   "por_que_formato": "una línea",
   "filename": "NovekaVideo.tsx",
   "code": "…archivo .tsx completo…",
@@ -128,6 +162,9 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - [ ] `registerRoot` + `Composition id="NovekaVideo"`, 1080×1920, 30 fps; solo `react` y `remotion`.
 - [ ] Cada cambio de escena cae en el inicio de un párrafo de la locución; mensajes y checks salen en la palabra que los nombra.
 - [ ] Algo cambia en pantalla cada 2–4 s.
+- [ ] La mezcla sigue la estructura del guion y la puesta en escena (cámara, fondo, personaje) es distinta a la de los otros videos del lote.
+- [ ] Máximo 1 de cada 2 escenas con cámara en movimiento; `bokeh` no en todas.
+- [ ] Hay `portada.png` y sugerencia de música; el MP4 no trae música con derechos.
 - [ ] Mezcla de escenas y nicho distintos a los otros videos del lote.
 - [ ] Todo dato de ejemplo dice "ejemplo" en pantalla; cero cifras, clientes o logos inventados.
 - [ ] Dentro de safe zones y sin texto cortado en los stills.

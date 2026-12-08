@@ -100,6 +100,11 @@ Base común (la de la prueba `render/preview/videos/11.tsx`, plantilla `.claude/
 - **Cuándo:** vender el Radar/CRM de Noveka o el Estudio de Video.
 - **Visual:** capturas fieles de la propia app (datos de demo marcados), tarjeta lateral con el número de la escena y contador de piezas.
 
+### F11. Diagrama paso a paso ("cómo funciona por dentro"), desde 2026-12-08
+- **Cuándo:** guiones con estructura `explicativo` o `error-comun` (ver `guion-noveka/references/ganchos-y-estructuras.md`): por qué pasa algo y cómo se arregla.
+- **Visual:** escena `explica` de la plantilla v2: rótulo arriba y 2–5 tarjetas de vidrio que entran en la palabra de la voz que las nombra, unidas por una línea azul que crece; el paso de error se tacha con ×, la solución lleva ✓. Va bien con `fondo: "bokeh"` y `camara: "acercar"`.
+- **Origen:** videos explicativos animados revisados el 2026-12-08 (`ANALISIS-VIDEOS-YOUTUBE.md`); solo la idea, no su estilo de dibujo.
+
 **Variar de verdad entre videos del mismo lote:** (1) no repetir el mismo formato más de 3 veces en 10 videos; (2) cambiar el orden de escenas (por ejemplo, arrancar en cartoon en vez de en chat); (3) cambiar nicho, producto, escena ilustrada y tarjeta lateral; (4) cambiar el número de piezas del contador entre 3 y 6 según el guion.
 
 ---
@@ -117,5 +122,6 @@ Base común (la de la prueba `render/preview/videos/11.tsx`, plantilla `.claude/
 | Mostrar qué hace el asistente en un nicho | F7 |
 | Contar el dolor del dueño con emoción | F8 |
 | Opinión o dato con fuente | F9 |
+| Explicar por qué pasa algo y cómo se arregla | F11 |
 
 Estas asignaciones son hipótesis iniciales para medir en los primeros lotes.

@@ -58,13 +58,19 @@ type Msg = {
 };
 
 type Linea = { t: string; at: string | number; nth?: number; big?: boolean; accent?: boolean };
+// Paso de la escena "explica" (F11): entra en la palabra `at` de la voz.
+type Paso = { t: string; at: string | number; nth?: number; tipo?: "causa" | "efecto" | "error" | "solucion" };
 type Scene = {
-  kind: "ui" | "toon" | "cta" | "texto";
+  kind: "ui" | "toon" | "cta" | "texto" | "explica";
   left?: "ficha" | "reloj" | "aviso";
   leftAt?: string; // palabra de la voz en la que entra la tarjeta lateral (por defecto, al inicio de la escena)
   hora?: string; // reloj del celular en esta escena
   stock?: boolean; // la ficha muestra el chulo de disponibilidad
   lines?: Linea[]; // solo kind "texto" (texto cinético, anclado a palabras de la voz)
+  titulo?: string; // solo kind "explica": rótulo arriba del diagrama
+  pasos?: Paso[]; // solo kind "explica" (F11, diagrama paso a paso)
+  camara?: "quieta" | "acercar" | "alejar" | "paneo"; // movimiento de cámara de la escena (por defecto, quieta)
+  fondo?: "rejilla" | "bokeh"; // fondo de la escena (por defecto, rejilla)
   slotsFilled: number[]; // ranuras (0-5) ya llenas al final de la escena
 };
 
@@ -144,9 +150,24 @@ const pop = (t: number, start: number, dur = 0.45) =>
 
 // ───────────────────────── Fondo ─────────────────────────
 
+// Luces desenfocadas fijas (posiciones deterministas, sin Math.random).
+const BOKEH = [
+  { x: 120, y: 520, r: 70, c: "96,165,250" }, { x: 860, y: 380, r: 110, c: "59,130,246" }, { x: 300, y: 1300, r: 90, c: "29,78,216" },
+  { x: 940, y: 1180, r: 60, c: "96,165,250" }, { x: 560, y: 260, r: 50, c: "248,250,252" }, { x: 180, y: 980, r: 46, c: "248,250,252" },
+  { x: 720, y: 1560, r: 120, c: "59,130,246" }, { x: 460, y: 760, r: 36, c: "96,165,250" },
+];
+const currentScene = (t: number): number => {
+  let k = 0;
+  for (let i = 0; i < nScenes; i++) if (t >= sceneStart(i)) k = i;
+  return k;
+};
+
 const Background: React.FC = () => {
   const t = useSec();
   const drift = Math.sin(t / 3) * 40;
+  const k = currentScene(t);
+  const bokehOn = (i: number) => (ESCENAS[i]?.fondo === "bokeh" ? 1 : 0);
+  const bokeh = interpolate(t, [sceneStart(k), sceneStart(k) + 0.5], [bokehOn(k - 1), bokehOn(k)], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${T.bg0} 0%, ${T.bg1} 100%)` }}>
       <AbsoluteFill
@@ -158,6 +179,11 @@ const Background: React.FC = () => {
       />
       <div style={{ position: "absolute", width: 1100, height: 1100, left: -300 + drift, top: 380, borderRadius: "50%", background: "radial-gradient(circle, rgba(29,78,216,0.30) 0%, rgba(29,78,216,0) 65%)" }} />
       <div style={{ position: "absolute", width: 900, height: 900, right: -260 - drift, top: 1000, borderRadius: "50%", background: "radial-gradient(circle, rgba(59,130,246,0.18) 0%, rgba(59,130,246,0) 65%)" }} />
+      {bokeh > 0
+        ? BOKEH.map((b, n) => (
+            <div key={n} style={{ position: "absolute", left: b.x - b.r + Math.sin(t / 2.5 + n) * 18, top: b.y - b.r + Math.cos(t / 3 + n * 1.7) * 14, width: b.r * 2, height: b.r * 2, borderRadius: "50%", background: `radial-gradient(circle, rgba(${b.c},0.30) 0%, rgba(${b.c},0.10) 55%, rgba(${b.c},0) 72%)`, opacity: bokeh * (0.6 + 0.4 * Math.sin(t * 1.3 + n * 2.1) ** 2) }} />
+          ))
+        : null}
     </AbsoluteFill>
   );
 };
@@ -671,6 +697,42 @@ const Cinetico: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
   );
 };
 
+// ───────────────────────── Diagrama paso a paso (F11, "cómo funciona por dentro") ─────────────────────────
+
+const PASO_COLOR: Record<string, string> = { causa: T.electric, efecto: T.ice, error: T.danger, solucion: T.success };
+const Explica: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
+  const t = useSec();
+  const sc = ESCENAS[sceneIdx];
+  const pasos = sc?.pasos ?? [];
+  const head = pop(t, sceneStart(sceneIdx), 0.4);
+  const starts = pasos.map((p) => at(p.at, p.nth ?? 0) - 0.08);
+  const n = Math.max(1, pasos.length);
+  const gap = Math.min(150, 600 / n);
+  const lineEnd = starts.length ? interpolate(t, starts, starts.map((_, k) => k), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  return (
+    <div style={{ position: "absolute", left: SAFE.left, top: 470, width: SAFE_W, height: 760, fontFamily: T.font }}>
+      {sc?.titulo ? (
+        <div style={{ opacity: head, translate: `0 ${interpolate(head, [0, 1], [-20, 0])}px`, display: "inline-block", padding: "8px 22px", borderRadius: 999, border: "1px solid rgba(96,165,250,0.45)", background: "rgba(11,15,23,0.7)", color: T.ice, fontSize: 30, fontWeight: 800, letterSpacing: 2, textTransform: "uppercase" }}>{sc.titulo}</div>
+      ) : null}
+      <div style={{ position: "absolute", left: 44, top: 140, width: 6, height: Math.max(0, lineEnd) * gap, borderRadius: 3, background: `linear-gradient(180deg, ${T.electric}, ${T.ice})`, boxShadow: "0 0 18px rgba(59,130,246,0.6)" }} />
+      {pasos.map((p, k) => {
+        const e = pop(t, starts[k], 0.45);
+        const col = PASO_COLOR[p.tipo ?? "causa"] ?? T.electric;
+        const isLast = k === pasos.length - 1 || t < starts[k + 1];
+        const activo = e > 0 && isLast;
+        return (
+          <div key={k} style={{ position: "absolute", left: 0, top: 110 + k * gap, width: SAFE_W, display: "flex", alignItems: "center", gap: 26, opacity: e * (activo ? 1 : 0.55), translate: `${interpolate(e, [0, 1], [70, 0])}px 0` }}>
+            <div style={{ flexShrink: 0, width: 96, height: 96, borderRadius: "50%", border: `3px solid ${col}`, background: "rgba(11,15,23,0.9)", color: col, fontSize: 44, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: activo ? `0 0 28px ${col}` : "none" }}>
+              {p.tipo === "error" ? "×" : p.tipo === "solucion" ? "✓" : k + 1}
+            </div>
+            <div style={{ flex: 1, borderRadius: 26, border: `1px solid ${activo ? T.borderActiveColor : "rgba(255,255,255,0.10)"}`, background: "rgba(11,15,23,0.72)", backdropFilter: "blur(20px)", padding: "22px 28px", color: T.text, fontSize: n > 4 ? 40 : 46, fontWeight: 800, lineHeight: 1.15, textDecoration: p.tipo === "error" && !activo ? "line-through" : "none" }}>{p.t}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 // ───────────────────────── Escena CTA ─────────────────────────
 
 const Cta: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
@@ -713,7 +775,12 @@ const SceneWrap: React.FC<{ i: number; children: React.ReactNode }> = ({ i, chil
   const e = sceneEnd(i);
   const o = interpolate(t, [s - 0.1, s + 0.12, e - 0.1, e + 0.12], [0, 1, 1, i === nScenes - 1 ? 1 : 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (o <= 0) return null;
-  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+  // Cámara: movimiento lento y continuo durante la escena (nada de saltos).
+  const p = interpolate(t, [s, Math.max(s + 0.5, e)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cam = ESCENAS[i]?.camara ?? "quieta";
+  const scale = cam === "acercar" ? 1 + 0.05 * p : cam === "alejar" ? 1.05 - 0.05 * p : 1;
+  const dx = cam === "paneo" ? interpolate(p, [0, 1], [24, -24]) : 0;
+  return <AbsoluteFill style={{ opacity: o, scale: `${scale}`, translate: `${dx}px 0`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
 const SceneBody: React.FC<{ i: number }> = ({ i }) => {
@@ -722,6 +789,7 @@ const SceneBody: React.FC<{ i: number }> = ({ i }) => {
   if (!sc) return null;
   if (sc.kind === "toon") return <Toon sceneIdx={i} />;
   if (sc.kind === "texto") return (<><Cinetico sceneIdx={i} /><Slots sceneIdx={i} /></>);
+  if (sc.kind === "explica") return (<><Explica sceneIdx={i} /><Slots sceneIdx={i} /></>);
   if (sc.kind === "cta") return (<><Cta sceneIdx={i} /><Slots sceneIdx={i} /></>);
   return (
     <>
