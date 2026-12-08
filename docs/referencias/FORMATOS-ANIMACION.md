@@ -125,3 +125,8 @@ Base común (la de la prueba `render/preview/videos/11.tsx`, plantilla `.claude/
 | Explicar por qué pasa algo y cómo se arregla | F11 |
 
 Estas asignaciones son hipótesis iniciales para medir en los primeros lotes.
+
+### F12. Historia de emprendedor en cartoon 2.5D (formato 2), desde 2026-12-08
+
+Historias de emprendedores colombianos con una dificultad del día a día que Noveka soluciona. Escenario ilustrado en perspectiva (panadería, taller, consultorio, restaurante, ferretería) dibujado en SVG por capas con paralaje suave, luces y sombras; personajes de cabeza grande y línea negra, siempre iguales por rol; boca sincronizada con la voz por sílabas; subtítulos grandes de 1–3 palabras; rótulo de hora/lugar; escena final con el asistente de Noveka en el celular. Personajes de ejemplo, marcados en pantalla. Plantilla: `.claude/skills/diseno-noveka/templates/NovekaHistoria.template.tsx`.
+

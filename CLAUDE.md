@@ -67,4 +67,4 @@ Pendientes conocidos (revisión del commit b529cf7):
 
 1. `marketing-noveka`: contexto del lote → estrategia + 10 briefs (JSON).
 2. `guion-noveka`: brief → `script_json` (VideoScriptV2, pasa `validator.ts`) + `voice_text`. Lee `references/perfil-voz.md` y `references/correcciones.md`; cada corrección de Juan José se agrega a ese archivo.
-3. `diseno-noveka`: brief + guion → archivo Remotion completo para `video_code.code` + `props_json`. Parte de `templates/NovekaVideo.template.tsx` (probada: typecheck y render a 30 fps).
+3. `diseno-noveka`: brief + guion → archivo Remotion completo para `video_code.code` + `props_json`. Parte de `templates/NovekaVideo.template.tsx` (probada: typecheck y render a 30 fps). Formato 2 (historias de emprendedores, cartoon 2.5D): `templates/NovekaHistoria.template.tsx` con `"plantilla": "historia"` en la config de `armar.mjs`. Todo video pasa `render/preview/tools/qa-video.mjs` antes de entregarse.

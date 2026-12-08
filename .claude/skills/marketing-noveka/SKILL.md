@@ -12,7 +12,20 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 - `docs/referencias/FORMATOS-ANIMACION.md`: estilos de animación F1–F11 (F7–F11 = familia "celular persistente", la base común de los videos desde 2026-12-07).
 - `src/types/videoStudio.ts`: `VIDEO_FORMAT_TYPES` (los 5 `format_type` válidos).
 - `references/investigacion-y-embudo.md`: embudo atraer/confiar/convertir, competencia en la Biblioteca de anuncios de Meta, cupo de actualidad, hashtags, títulos por red y cómo aprender del lote anterior.
-- `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`: las 6 estructuras de guion (para sugerir una por brief).
+- `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`: las 7 estructuras de guion (para sugerir una por brief).
+
+## Dos formatos de video (desde 2026-12-08)
+
+| Formato | Qué es | Estilo | Cuándo |
+| :-- | :-- | :-- | :-- |
+| `explicativo` (formato 1) | El de siempre: celular persistente, tarjetas, diagramas. Enseña cómo funciona algo o por qué pasa. | F7–F11 | Atraer y confiar con valor práctico. |
+| `historia` (formato 2) | **Historia de un emprendedor colombiano** con una dificultad de su día a día y cómo Noveka se la soluciona. Cartoon 2.5D con escenario ilustrado (panadería, taller, consultorio, restaurante, ferretería…) y personajes de cabeza grande. | F12 | Conectar (el dueño se ve reflejado) y convertir (ve la solución en acción). |
+
+Reglas del formato `historia`:
+- En un lote de 10, **3 o 4 historias** (el resto explicativos), salvo que el contexto del lote pida otra cosa. Nunca dos historias seguidas del mismo nicho.
+- Cada brief de historia trae en `por_que.historia`: `protagonista` (rol de la librería: panadero, panadera, mecanico, odontologa, cocinera, mesero, ferretero; o uno nuevo descrito), `escenario`, `dolor` (la dificultad concreta del día a día, con hora y lugar), `giro` (el momento en que todo se complica) y `solucion` (qué pieza de Noveka lo resuelve: asistente de WhatsApp, agenda, recordatorios, CRM, web). Sin resultados con cifras.
+- Los personajes son **de ejemplo**: nombres genéricos, nunca un negocio, cliente o testimonio real presentado como verdadero. El video lo dice en pantalla ("Historia de ejemplo · personajes ficticios").
+- Calendario, temporada (regla del 40 %), estrategia, hashtags, fecha límite, hora de Bogotá y CTA siguen igual que en los explicativos.
 
 ## Entrada
 
@@ -98,7 +111,10 @@ Después, un JSON:
         "hora": "una línea",
         "cta": "una línea",
         "etapa_embudo": "atraer | confiar | convertir",
-        "estructura_sugerida": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste",
+        "estructura_sugerida": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste | historia-emprendedor",
+        "formato_video": "explicativo | historia",
+        "estilo_real": "solo si es F7–F12 (la columna estilo_animacion solo acepta F1–F6)",
+        "historia": "solo en formato historia: { protagonista, escenario, dolor, giro, solucion }",
         "temporada": "solo si aplica: nombre de la temporada y el problema real del negocio que ancla el video",
         "fecha_limite": "solo si aplica: AAAA-MM-DD, último día para publicar"
       }
@@ -109,7 +125,7 @@ Después, un JSON:
 
 Reglas de campos:
 - `angulo_tipo` (va dentro de `por_que.angulo_tipo`): `temporada`, `valor`, `prueba` u `oferta`. Sirve para la tabla de verificación y para medir la regla del 40 %.
-- `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F11` (F11 = diagrama paso a paso para estructuras explicativo y error común).
+- `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F12` (F11 = diagrama paso a paso para estructuras explicativo y error común; F12 = historia 2.5D). La columna de `video_briefs` solo acepta F1–F6: para F7–F12 guarda `F2` y el estilo real en `por_que.estilo_real`. Las historias usan `format_type` "UI Código Problema-Solución" (no "Caso Operativo / ROI Real": no hay cifras reales) y `por_que.formato_video = "historia"`.
 - `duration_seconds`: entero entre 15 y 60 (la tabla `video_jobs` lo exige). Recomendado 25–45.
 - `hashtags`: 3–5, en español: 1 del nicho, 1 de ubicación, 1 del problema y, si aplica, 1 de temporada (ver `references/investigacion-y-embudo.md` sección 4). Que existan y tengan uso real. Nada de #fyp, #viral ni #parati.
 - `titulo` y `descripcion`: según la red del brief (sección 5 de la referencia). En YouTube Shorts, un título que alguien buscaría.

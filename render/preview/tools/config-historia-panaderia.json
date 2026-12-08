@@ -1,0 +1,25 @@
+{
+  "plantilla": "historia",
+  "keywords": ["buñuelos", "noche", "anotado", "novena", "otro"],
+  "brand": { "ctaWord": "NOVENA", "ctaResource": "Checklist gratis: las 6 piezas de un WhatsApp que vende" },
+  "escenas": [
+    { "kind": "historia", "escenario": "panaderia", "hora": "noche", "rotulo": "11:00 p. m.", "camara": "acercar",
+      "personajes": [ { "quien": "panadero", "x": 400, "expr": "preocupado", "pose": "celular", "habla": true, "mira": -0.3 } ] },
+    { "kind": "historia", "escenario": "panaderia", "hora": "dia", "rotulo": "5:40 a. m.", "camara": "alejar",
+      "personajes": [ { "quien": "panadero", "x": 400, "expr": "sorpresa", "exprDesde": { "at": "prendido", "expr": "estresado" }, "pose": "cabeza" } ] },
+    { "kind": "historia", "escenario": "panaderia", "hora": "dia", "camara": "quieta",
+      "personajes": [
+        { "quien": "panadero", "x": 330, "expr": "estresado", "pose": "celular", "mira": 0.6 },
+        { "quien": "clienta", "x": 860, "escala": 0.82, "plano": "cuerpo", "expr": "neutral", "exprDesde": { "at": "compra", "expr": "preocupado" }, "pose": "caderas", "mira": -1, "voltear": true }
+      ] },
+    { "kind": "historia", "escenario": "panaderia", "hora": "noche", "rotulo": "Cada noche", "camara": "acercar",
+      "personajes": [ { "quien": "panadero", "x": 400, "expr": "estresado", "pose": "celular", "habla": true } ] },
+    { "kind": "solucion", "escenario": "panaderia", "hora": "dia", "camara": "quieta",
+      "personajes": [ { "quien": "panadero", "x": 270, "expr": "alivio", "exprDesde": { "at": "anotado", "expr": "feliz" }, "pose": "brazos", "mira": 1, "habla": false } ],
+      "celular": { "titulo": "Panadería (ejemplo)", "mensajes": [
+        { "de": "cliente", "t": "¿Me separa 100 buñuelos para mañana a las 7?", "at": "asistente" },
+        { "de": "bot", "t": "¡Listo! 100 buñuelos, mañana 7:00 a. m. Quedó anotado.", "at": "anotado" }
+      ] } },
+    { "kind": "cta" }
+  ]
+}

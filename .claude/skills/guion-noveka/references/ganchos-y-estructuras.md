@@ -29,6 +29,7 @@ Elige **una** por video y anótala en `revision.estructura`. En un lote, ninguna
 4. **Dato curioso con humor** (video 1). hook (situación absurda pero real del oficio) → beat (la explicación con un gag visual) → payoff (giro o remate) → cta. Personaje ilustrado, ritmo rápido, una sola risa por escena. Sin burlarse del cliente.
 5. **Historia del dueño / POV**. hook (escena en primera persona) → tension (el momento en que todo se complica) → beat (lo que cambia) → payoff (cómo termina el día) → cta. Ideal con F8.
 6. **Contraste con decisión**. hook (opción A u opción B) → beat (A con su costo real) → beat (B con su costo real) → payoff (cuál conviene y cuándo) → cta. Las dos opciones deben ser reales y el video elige.
+7. **Historia de emprendedor** (formato 2, F12, desde 2026-12-08). hook (crisis con hora, lugar y objeto: "Once de la noche: cien buñuelos para mañana") → tension (quién es y qué pierde si falla) → beat (el giro: el pedido se pierde, el cliente se va) → beat ("pasa casi cada noche", sin cifras inventadas) → payoff (el asistente de Noveka resuelve en pantalla, con mensajes concretos) → cta. Personajes de ejemplo, marcados así en pantalla. Un párrafo por escena, cada uno con lugar y hora.
 
 ## 3. Retención (aplica a todas)
 

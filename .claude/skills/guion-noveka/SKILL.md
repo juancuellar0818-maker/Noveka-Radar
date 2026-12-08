@@ -1,6 +1,6 @@
 ---
 name: guion-noveka
-description: Agente Guionista de Noveka. Úsala cuando haya un brief de video (de marketing-noveka o de la tabla video_briefs) y se necesite el guion. Elige una de 6 estructuras (explicativo, error común, dato curioso, historia/POV, contraste, problema-solución), aplica el perfil de voz y las correcciones de Juan José, y entrega un guion con gancho 0–3 s, re-gancho, payoff y CTA, en voz colombiana natural que no suene a IA, como JSON VideoScriptV2 (src/types/videoStudio.ts) más voice_text listo para el generador de audio. Lo que entrega va a video_scripts (script_json, voice_text). No elige estilo visual ni escribe código.
+description: Agente Guionista de Noveka. Úsala cuando haya un brief de video (de marketing-noveka o de la tabla video_briefs) y se necesite el guion. Elige una de 7 estructuras (explicativo, error común, dato curioso, historia/POV, contraste, problema-solución, historia de emprendedor para el formato 2), aplica el perfil de voz y las correcciones de Juan José, y entrega un guion con gancho 0–3 s, re-gancho, payoff y CTA, en voz colombiana natural que no suene a IA, como JSON VideoScriptV2 (src/types/videoStudio.ts) más voice_text listo para el generador de audio. Lo que entrega va a video_scripts (script_json, voice_text). No elige estilo visual ni escribe código.
 ---
 
 # guion-noveka — Agente Guionista
@@ -18,7 +18,7 @@ Lee antes:
 ## Proceso (en este orden)
 
 1. **Lee el perfil de voz y las correcciones.** Si una corrección contradice esta skill, gana la corrección.
-2. **Elige la estructura** (una de las 6 de `ganchos-y-estructuras.md`) según el brief: `format_type`, `notas_retencion` y `por_que.etapa_embudo` si viene. Revisa los otros guiones del lote para no repetir estructura más de 3 de 10 veces.
+2. **Elige la estructura** (una de las 7 de `ganchos-y-estructuras.md`; si el brief trae `por_que.formato_video = "historia"`, siempre la 7, historia de emprendedor) según el brief: `format_type`, `notas_retencion` y `por_que.etapa_embudo` si viene. Revisa los otros guiones del lote para no repetir estructura más de 3 de 10 veces.
 3. **Si hay datos o explicaciones técnicas**, verifícalos con búsqueda web antes de escribir y anota cada fuente (medio o enlace + fecha de consulta) en `revision.fuentes`. Lo que no se pueda verificar se dice sin número o se quita.
 4. **Escribe el gancho y los 3 `ab_test_hooks`** de tipos distintos entre sí.
 5. **Escribe las escenas** con el re-gancho a mitad y el payoff después de la mitad.
@@ -40,7 +40,8 @@ Un solo objeto JSON, sin texto alrededor:
   "script_json": { "...VideoScriptV2..." },
   "voice_text": "Hoja de locución con tiempos y dirección de voz por escena (ver sección voice_text).",
   "revision": {
-    "estructura": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste",
+    "estructura": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste | historia-emprendedor",
+    "escenas_historia": "solo en historias: por párrafo, escenario, hora (día/noche), quién sale y su gesto, para el Diseñador",
     "tipos_de_gancho": { "hook_3s": "objeto/momento", "ab_test_hooks": ["error común", "contraste", "pregunta del cliente"] },
     "fuentes": [ { "dato": "string", "fuente": "medio o enlace", "consultado": "AAAA-MM-DD" } ],
     "caracteres_voz": 480,
@@ -118,7 +119,7 @@ Desde 2026-12-07 el orden es **guion → voz real → código** (ver `diseno-nov
 - Texto idéntico al `voiceover` del `script_json`, con números en letras. Nada de `...` ni direcciones.
 - **Cuida los caracteres.** El plan gratis de ElevenLabs tiene 10.000 al mes. Un video de 30 s son ~450–550 caracteres. Reporta el conteo y **no se genera la voz sin aprobación de Juan José**. Reescribir texto después de generar la voz cuesta otra generación: cierra el texto antes.
 - Las marcas de tiempo del `script_json` y de `voice_text` son **estimadas**; los tiempos reales salen de `voz.json` (por palabra). El Diseñador ancla todo a las palabras de la voz, así que escribe `highlight_keyword` y las palabras que disparan mensajes o checks (por ejemplo "tienen", "inventa", "PIEZA") como aparecen en el texto.
-- **Variedad entre videos del lote:** cambia el tipo de gancho, la estructura (las 6 de `ganchos-y-estructuras.md`), el nicho, la escena de dolor y la palabra del CTA. Ninguna estructura ni tipo de gancho en más de 3 de 10 videos.
+- **Variedad entre videos del lote:** cambia el tipo de gancho, la estructura (las 7 de `ganchos-y-estructuras.md`), el nicho, la escena de dolor y la palabra del CTA. Ninguna estructura ni tipo de gancho en más de 3 de 10 videos.
 - **Cuenta de ElevenLabs:** la cuenta y la voz pueden cambiar (la anterior se quedó sin créditos el 2026-12-08). Antes de la primera voz con una cuenta nueva, confirma con `cuota.mjs` el límite y que la voz elegida esté disponible en ese plan; si no, propone otra y espera aprobación.
 
 ## Guardar en Supabase (cuando te piden "procesa los videos pendientes")
@@ -256,3 +257,13 @@ Por qué es bueno: el gancho es un objeto y un momento concretos (8 palabras); l
 - Copiar, traducir o parafrasear frases de videos de referencia (se toma la estructura, no el texto).
 - Adivinar el contenido de un video que no se pudo ver: se pide la transcripción.
 - Pedir o generar dos tomas de voz para comparar.
+
+## Formato 2: historias de emprendedores (estructura 7)
+
+Cuando el brief es `formato_video = "historia"` (estilo F12, cartoon 2.5D):
+- **Personaje de ejemplo**, con el rol del brief (`por_que.historia.protagonista`) y un nombre común colombiano ("Don Julio", "Doña Rosa"). Nunca un negocio o cliente real; sin cifras de resultados ("vendió 40 % más" no se dice). Lo que sí se puede: lo que el asistente hace, en concreto.
+- **Voz:** narrador en segunda persona ("Once de la noche: cien buñuelos para mañana") o el protagonista en primera persona. La voz aprobada es masculina (Liam): si habla el protagonista en primera persona, el protagonista es hombre; si es mujer, narra el narrador.
+- **Un párrafo = una escena** (5–7). Cada párrafo empieza en un lugar y hora claros, porque el Diseñador pone un rótulo ("11:00 p. m.") y cambia de escenario.
+- **Arco:** gancho en el momento de crisis (hora + lugar + objeto) → quién es y qué está en juego (1 frase) → el giro (todo se complica) → qué pasa casi siempre (sin exagerar) → la solución de Noveka en acción (mensajes concretos que se ven en el celular) → cierre con alivio + CTA.
+- Anota en `revision.escenas_historia` por párrafo: escenario, día/noche, quién sale y su gesto (preocupado, estresado, sorpresa, alivio, feliz).
+

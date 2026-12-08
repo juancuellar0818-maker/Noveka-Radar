@@ -1,0 +1,899 @@
+/**
+ * NovekaHistoria — plantilla del formato 2 "Historias de emprendedores" (skill diseno-noveka, formato F12).
+ *
+ * Estilo cartoon 2.5D: escenario en perspectiva dibujado por capas (fondo, piso, personajes, mueble del
+ * frente) con luces, sombras y un paralaje suave; personajes de cabeza grande con boca sincronizada a la voz.
+ * Todo en SVG dentro de Remotion: gratis, igual en cada render y sin blur (el blur titila en el render).
+ *
+ * Contrato con render/render_app.py (igual que la v2):
+ * - Se guarda tal cual en video_code.code y se escribe como src/NovekaVideo.tsx.
+ * - Registra la composición "NovekaVideo" (1080x1920, 30 fps) con registerRoot.
+ * - Recibe props { hasAudio, audioFile, scenes }. `scenes` no manda: TODO sale de la voz real (VOZ).
+ * - Solo usa "react" y "remotion".
+ *
+ * Qué cambia por video (entre ▼▼▼ y ▲▲▲): VOZ, KEYWORDS, BRAND, ESCENAS. Lo arma tools/armar.mjs con
+ * "plantilla": "historia" en la config. Escenarios y personajes salen de las librerías ESCENARIOS y REPARTO.
+ * Los personajes son de EJEMPLO: la etiqueta "Historia de ejemplo" se ve en pantalla todo el video.
+ */
+import React from "react";
+import { AbsoluteFill, Audio, Composition, Easing, interpolate, registerRoot, staticFile, useCurrentFrame } from "remotion";
+import type { CalculateMetadataFunction } from "remotion";
+
+// ───────────────────────── Tipos ─────────────────────────
+
+type Word = { w: string; start: number; end: number; scene: number };
+type VozData = { durationSec: number; words: Word[] };
+type SceneProp = { id?: string; durationSec?: number };
+type NovekaVideoProps = { hasAudio: boolean; audioFile: string; scenes: SceneProp[] };
+
+type Expr = "preocupado" | "estresado" | "alivio" | "feliz" | "neutral" | "sorpresa";
+type Pose = "abajo" | "celular" | "caderas" | "saluda" | "cabeza" | "senala" | "brazos";
+type EscenarioId = "panaderia" | "taller" | "consultorio" | "restaurante" | "ferreteria";
+type RolId = keyof typeof REPARTO;
+type EnEscena = {
+  quien: RolId;
+  x: number; // centro horizontal (60–1020)
+  plano?: "torso" | "cuerpo"; // torso = detrás del mueble del frente; cuerpo = de pie en el piso, delante
+  expr?: Expr;
+  exprDesde?: { at: string | number; nth?: number; expr: Expr }; // cambia de gesto en esa palabra
+  pose?: Pose;
+  habla?: boolean; // si mueve la boca con la voz (solo si la voz es suya, en primera persona)
+  mira?: number; // -1 izquierda … 1 derecha
+  voltear?: boolean;
+  escala?: number;
+};
+type Mensaje = { de: "cliente" | "bot"; t: string; at: string | number; nth?: number };
+type Scene = {
+  kind: "historia" | "solucion" | "cta";
+  escenario?: EscenarioId;
+  hora?: "dia" | "noche";
+  personajes?: EnEscena[];
+  rotulo?: string; // tarjeta de lugar/hora: "11:00 p. m."
+  camara?: "quieta" | "acercar" | "alejar";
+  celular?: { titulo: string; mensajes: Mensaje[] }; // solo "solucion": el asistente de Noveka en acción
+};
+
+// ───────────────────────── ▼ Datos del video ─────────────────────────
+
+// ▼▼▼ El Diseñador cambia esto por video ▼▼▼
+const VOZ: VozData = { durationSec: 10, words: [] };
+
+const KEYWORDS: string[] = [];
+
+const BRAND = {
+  ctaWord: "PALABRA",
+  ctaResource: "Recurso gratis de ejemplo",
+  etiqueta: "Historia de ejemplo · personajes ficticios",
+};
+
+const ESCENAS: Scene[] = [];
+// ▲▲▲ Fin de lo que cambia por video ▲▲▲
+
+// ───────────────────────── Constantes ─────────────────────────
+
+const FPS = 30;
+const W = 1080;
+const H = 1920;
+const INK = "#1B1B22";
+const T = { bg0: "#05070B", text: "#F8FAFC", ice: "#60A5FA", electric: "#3B82F6", sapphire: "#1D4ED8", muted: "#94A3B8", font: "Inter, 'Liberation Sans', Arial, sans-serif" };
+const SAFE = { top: 230, bottom: 420, left: 60, right: 140 };
+const APPLE = Easing.bezier(0.16, 1, 0.3, 1);
+const VP = { x: 540, y: 800 }; // punto de fuga
+const FLOOR_Y = 1170; // donde la pared del fondo toca el piso
+const COUNTER_Y = 1210; // borde superior del mueble del frente
+
+// ───────────────────────── Tiempos desde la voz ─────────────────────────
+
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zñ0-9]/g, "");
+const at = (word: string | number, nth = 0): number => {
+  if (typeof word === "number") return word;
+  const hits = VOZ.words.filter((w) => norm(w.w) === norm(word));
+  return hits[nth] ? hits[nth].start : 0;
+};
+const nScenes = Math.max(1, ESCENAS.length);
+const sceneStart = (i: number): number => {
+  if (i === 0) return 0;
+  const first = VOZ.words.find((w) => w.scene === i);
+  return first ? Math.max(0, first.start - 0.12) : (VOZ.durationSec * i) / nScenes;
+};
+const sceneEnd = (i: number): number => (i >= nScenes - 1 ? VOZ.durationSec + 0.8 : sceneStart(i + 1));
+const TOTAL_SEC = VOZ.durationSec + 0.8;
+const currentScene = (t: number): number => {
+  let k = 0;
+  for (let i = 0; i < nScenes; i++) if (t >= sceneStart(i)) k = i;
+  return k;
+};
+const useSec = () => useCurrentFrame() / FPS;
+const pop = (t: number, start: number, dur = 0.45) =>
+  interpolate(t, [start, start + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: APPLE });
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+// ───────────────────────── Boca sincronizada (sílabas y vocales) ─────────────────────────
+// Cada palabra se parte en sílabas aproximadas (grupos de vocales). La boca abre y cierra una vez por
+// sílaba con una curva suave, la abertura depende de la vocal (a abre más, i casi nada, o/u redondean)
+// y se promedia con los cuadros vecinos para que no tiemble. Entre palabras se cierra despacio.
+
+type Silaba = { a: number; b: number; v: string };
+const SILABAS: Silaba[] = VOZ.words.flatMap((w) => {
+  const groups = norm(w.w).match(/[aeiouáéíóú]+/g) ?? ["a"];
+  const n = groups.length;
+  const d = Math.max(0.06, w.end - w.start);
+  return groups.map((g, k) => {
+    const v = /[aá]/.test(g) ? "a" : /[oó]/.test(g) ? "o" : /[uú]/.test(g) ? "u" : /[eé]/.test(g) ? "e" : "i";
+    return { a: w.start + (d * k) / n, b: w.start + (d * (k + 1)) / n, v };
+  });
+});
+const VOCAL: Record<string, { open: number; ancho: number }> = {
+  a: { open: 1, ancho: 1 },
+  e: { open: 0.62, ancho: 1.12 },
+  i: { open: 0.38, ancho: 1.18 },
+  o: { open: 0.8, ancho: 0.72 },
+  u: { open: 0.5, ancho: 0.58 },
+};
+const bocaRaw = (t: number): { open: number; ancho: number } => {
+  for (const s of SILABAS) {
+    if (t >= s.a - 0.03 && t <= s.b + 0.03) {
+      const u = clamp01((t - s.a + 0.03) / (s.b - s.a + 0.06));
+      const env = Math.sin(Math.PI * u); // abre y cierra una vez por sílaba
+      const vc = VOCAL[s.v];
+      return { open: vc.open * (0.3 + 0.7 * env), ancho: vc.ancho };
+    }
+  }
+  return { open: 0, ancho: 1 };
+};
+const boca = (t: number): { open: number; ancho: number } => {
+  const f = 1 / FPS;
+  const ks = [-1, 0, 1];
+  const wts = [0.22, 0.56, 0.22];
+  let open = 0;
+  let ancho = 0;
+  ks.forEach((k, n) => {
+    const r = bocaRaw(t + k * f);
+    open += r.open * wts[n];
+    ancho += (r.open > 0 ? r.ancho : 1) * wts[n];
+  });
+  return { open, ancho };
+};
+
+// ───────────────────────── Reparto (personajes consistentes) ─────────────────────────
+// Cada rol se ve SIEMPRE igual en todos los videos. Para un personaje nuevo, agrega un rol aquí.
+
+type Look = {
+  nombre: string;
+  camisa: string;
+  pantalon: string;
+  pelo: "corto" | "mono" | "largo" | "cola" | "calvo" | "rizado";
+  colorPelo: string;
+  acc?: "gorro" | "delantal" | "gorra" | "overol" | "bata" | "chaleco" | "corbata";
+  accColor?: string;
+  bigote?: boolean;
+  gafas?: boolean;
+  mejillas?: string;
+};
+const REPARTO = {
+  panadero: { nombre: "Don Julio", camisa: "#F4EFE6", pantalon: "#3A3F4B", pelo: "corto", colorPelo: "#2B1B14", acc: "gorro", accColor: "#D9673F", bigote: true } as Look,
+  panadera: { nombre: "Doña Rosa", camisa: "#E7836C", pantalon: "#3A3F4B", pelo: "mono", colorPelo: "#3A2218", acc: "delantal", accColor: "#F5F1E8" } as Look,
+  mecanico: { nombre: "Fredy", camisa: "#2D5BA8", pantalon: "#2D5BA8", pelo: "corto", colorPelo: "#1A1210", acc: "overol", accColor: "#244C8F", bigote: false } as Look,
+  odontologa: { nombre: "Dra. Paola", camisa: "#E8F4F8", pantalon: "#4A6FA5", pelo: "largo", colorPelo: "#4A2A1A", acc: "bata", accColor: "#FFFFFF", gafas: true } as Look,
+  cocinera: { nombre: "Doña Luz", camisa: "#F2C14E", pantalon: "#3A3F4B", pelo: "cola", colorPelo: "#2A1810", acc: "delantal", accColor: "#C0392B" } as Look,
+  mesero: { nombre: "Camilo", camisa: "#1F2937", pantalon: "#111827", pelo: "rizado", colorPelo: "#1A1210", acc: "delantal", accColor: "#7C2D12" } as Look,
+  ferretero: { nombre: "Don Hernán", camisa: "#5B6B7A", pantalon: "#3A3F4B", pelo: "calvo", colorPelo: "#5A4A3A", acc: "chaleco", accColor: "#EA7A1F", bigote: true, gafas: true } as Look,
+  cliente: { nombre: "Cliente", camisa: "#3B82F6", pantalon: "#1F2937", pelo: "corto", colorPelo: "#2B1B14", acc: "gorra", accColor: "#1D4ED8" } as Look,
+  clienta: { nombre: "Clienta", camisa: "#A855F7", pantalon: "#374151", pelo: "largo", colorPelo: "#1A1210" } as Look,
+  asesor: { nombre: "Asesor Noveka", camisa: "#1D4ED8", pantalon: "#0B0F17", pelo: "corto", colorPelo: "#1A1210", acc: "corbata", accColor: "#60A5FA" } as Look,
+};
+
+// El pelo va en dos capas: "atras" (detrás de la cabeza: melena, moño, cola) y "frente" (flequillo).
+const Pelo: React.FC<{ look: Look; capa: "atras" | "frente" }> = ({ look, capa }) => {
+  const c = look.colorPelo;
+  const sw = 8;
+  const st = { fill: c, stroke: INK, strokeWidth: sw, strokeLinejoin: "round" as const };
+  if (capa === "atras") {
+    if (look.pelo === "mono") return <circle cx="0" cy="-160" r="52" {...st} />;
+    if (look.pelo === "largo") return <path d="M-162 -20 C -170 -150 -80 -172 0 -172 C 80 -172 170 -150 162 -20 L 176 190 C 140 214 60 200 0 196 C -60 200 -140 214 -176 190 Z" {...st} />;
+    if (look.pelo === "cola") return <path d="M100 -120 C 210 -110 220 50 176 140 C 160 50 150 -20 96 -60 Z" {...st} />;
+    return null;
+  }
+  if (look.pelo === "calvo") return <path d="M-150 -10 C -150 -40 -140 -60 -128 -70 L -118 -20 Z M150 -10 C 150 -40 140 -60 128 -70 L 118 -20 Z" {...st} />;
+  if (look.pelo === "rizado")
+    return <g {...st}>{[-120, -70, -20, 30, 80, 125].map((x, n) => <circle key={n} cx={x} cy={-118 - (n % 2) * 18 + Math.abs(x) * 0.25} r="44" />)}</g>;
+  if (look.pelo === "largo") return <path d="M-152 -10 C -160 -130 -80 -162 0 -162 C 80 -162 160 -130 152 -10 C 130 -80 70 -104 20 -98 C -10 -70 -60 -60 -110 -70 C -130 -50 -146 -30 -152 -10 Z" {...st} />;
+  if (look.pelo === "mono" || look.pelo === "cola") return <path d="M-152 -4 C -162 -130 -80 -162 0 -162 C 80 -162 162 -130 152 -4 C 110 -80 40 -100 -10 -96 C -70 -96 -130 -64 -152 -4 Z" {...st} />;
+  return <path d="M-148 -20 C -156 -130 -80 -160 0 -160 C 80 -160 156 -130 148 -20 C 130 -70 90 -84 40 -80 C 10 -100 -40 -100 -60 -80 C -100 -84 -130 -70 -148 -20 Z" {...st} />;
+};
+
+// Personaje de cabeza grande, línea negra y volumen con luz lateral (2.5D).
+const Personaje: React.FC<{ e: EnEscena; t: number; seed: number }> = ({ e, t, seed }) => {
+  const look: Look = REPARTO[e.quien];
+  const expr: Expr = e.exprDesde && t >= at(e.exprDesde.at, e.exprDesde.nth ?? 0) ? e.exprDesde.expr : e.expr ?? "neutral";
+  const pose = e.pose ?? "abajo";
+  const s = e.escala ?? (e.plano === "cuerpo" ? 0.9 : 1.02);
+  const y = e.plano === "cuerpo" ? 1730 : 1420;
+  const resp = Math.sin(t * 2.2 + seed) * 3;
+  const fb = Math.floor(t * FPS + seed * 17) % 110;
+  const blink = fb < 2 ? 0.1 : fb < 4 ? 0.5 : 1;
+  const b = e.habla ? boca(t) : { open: 0, ancho: 1 };
+  const ceja = expr === "preocupado" || expr === "estresado" ? 1 : 0; // 1 = extremo interior arriba (angustia)
+  const sube = expr === "sorpresa" ? 22 : expr === "feliz" || expr === "alivio" ? 8 : 0; // cejas arriba enteras
+  const sudor = expr === "estresado" ? 0.6 + 0.4 * Math.sin(t * 2) : expr === "preocupado" ? 0.85 : 0;
+  const mira = e.mira ?? 0;
+  const ojoR = expr === "sorpresa" ? 30 : 23;
+  const sk = INK;
+  const brazo = (d: string, k: number) => <path key={k} d={d} fill="none" stroke={sk} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />;
+  const mano = (x: number, yy: number, k: number) => <circle key={`m${k}`} cx={x} cy={yy} r="17" fill="#FBFAF7" stroke={sk} strokeWidth="6" />;
+  const wave = Math.sin(t * 5 + seed) * 12;
+  const brazos: React.ReactNode[] =
+    pose === "celular" ? [brazo("M-86 -420 Q -132 -330 -44 -318", 0), brazo("M86 -420 Q 124 -330 40 -322", 1)]
+    : pose === "caderas" ? [brazo("M-86 -420 L -150 -335 L -92 -268", 0), brazo("M86 -420 L 150 -335 L 92 -268", 1)]
+    : pose === "saluda" ? [brazo("M-86 -420 L -126 -252", 0), brazo(`M86 -420 L 170 -520 L ${196 + wave} -616`, 1), mano(-126, -252, 0), mano(196 + wave, -616, 1)]
+    : pose === "cabeza" ? [brazo("M-86 -420 L -170 -560 L -128 -690", 0), brazo("M86 -420 L 170 -560 L 128 -690", 1), mano(-128, -690, 0), mano(128, -690, 1)]
+    : pose === "senala" ? [brazo("M-86 -420 L -126 -252", 0), brazo("M86 -420 L 200 -430 L 290 -460", 1), mano(-126, -252, 0), mano(290, -460, 1)]
+    : pose === "brazos" ? [brazo("M-86 -420 Q -40 -330 70 -350", 0), brazo("M86 -420 Q 40 -310 -70 -340", 1)]
+    : [brazo("M-86 -420 L -124 -252", 0), brazo("M86 -420 L 124 -252", 1), mano(-124, -252, 0), mano(124, -252, 1)];
+  // forma de la boca
+  const mw = 40 * b.ancho + 8;
+  const mh = 6 + 62 * b.open;
+  const bocaCerrada =
+    expr === "feliz" || expr === "alivio" ? <path d="M-52 46 Q 0 100 52 46" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />
+    : expr === "preocupado" ? <path d="M-40 66 Q 0 46 40 66" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />
+    : expr === "estresado" ? (<g><rect x="-48" y="44" width="96" height="34" rx="10" fill="#fff" stroke={sk} strokeWidth="6" /><path d="M-48 61 h96 M-16 44 v34 M16 44 v34" stroke={sk} strokeWidth="4" /></g>)
+    : expr === "sorpresa" ? <ellipse cx="0" cy="60" rx="20" ry="24" fill="#6B2525" stroke={sk} strokeWidth="6" />
+    : <path d="M-36 58 Q 0 66 36 58" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />;
+  const hablando = b.open > 0.04;
+  return (
+    <g transform={`translate(${e.x} ${y}) scale(${e.voltear ? -s : s} ${s})`}>
+      {e.plano === "cuerpo" && (<>
+        <ellipse cx="0" cy="6" rx="130" ry="24" fill="#000" opacity="0.25" />
+        <path d="M-30 -232 L -42 -12" stroke={look.pantalon} strokeWidth="30" strokeLinecap="round" />
+        <path d="M30 -232 L 42 -12" stroke={look.pantalon} strokeWidth="30" strokeLinecap="round" />
+        <path d="M-30 -232 L -42 -12 M30 -232 L 42 -12" stroke="#000" strokeWidth="30" strokeLinecap="round" opacity="0.08" transform="translate(6 0)" />
+        <path d="M-44 -6 Q -82 -8 -86 6 L -30 8 Z M44 -6 Q 82 -8 86 6 L 30 8 Z" fill="#141418" stroke={sk} strokeWidth="6" strokeLinejoin="round" />
+      </>)}
+      <g transform={`translate(0 ${resp})`}>
+        {/* torso con volumen */}
+        <path d="M-98 -228 C -104 -420 -72 -472 0 -472 C 72 -472 104 -420 98 -228 Z" fill={look.camisa} stroke={sk} strokeWidth="9" strokeLinejoin="round" />
+        <path d="M34 -462 C 84 -440 96 -380 94 -236 L 60 -236 C 64 -356 58 -420 34 -462 Z" fill="#fff" opacity="0.16" />
+        <path d="M-94 -300 C -60 -290 -40 -240 -40 -230 L -98 -228 Z" fill="#000" opacity="0.12" />
+        {/* cuello de la camisa */}
+        <path d="M-40 -468 L 0 -430 L 40 -468" fill="none" stroke={sk} strokeWidth="7" strokeLinejoin="round" />
+        {look.acc === "delantal" && (<>
+          <path d="M-70 -410 L70 -410 L84 -230 L-84 -230 Z" fill={look.accColor} stroke={sk} strokeWidth="7" strokeLinejoin="round" />
+          <path d="M-70 -410 L -46 -466 M70 -410 L 46 -466" stroke={sk} strokeWidth="6" />
+          <rect x="-36" y="-340" width="72" height="44" rx="8" fill="none" stroke={sk} strokeWidth="5" opacity="0.7" />
+        </>)}
+        {look.acc === "overol" && (<>
+          <path d="M-74 -390 L74 -390 L96 -228 L-96 -228 Z" fill={look.accColor} stroke={sk} strokeWidth="7" strokeLinejoin="round" />
+          <path d="M-60 -390 L -50 -466 M60 -390 L 50 -466" stroke={look.accColor} strokeWidth="16" />
+          <circle cx="-52" cy="-380" r="8" fill="#E5E7EB" stroke={sk} strokeWidth="4" /><circle cx="52" cy="-380" r="8" fill="#E5E7EB" stroke={sk} strokeWidth="4" />
+          <ellipse cx="40" cy="-290" rx="22" ry="12" fill="#111" opacity="0.35" />
+        </>)}
+        {look.acc === "bata" && (<>
+          <path d="M-100 -228 C -104 -420 -72 -472 -20 -472 L 0 -330 L -10 -228 Z" fill={look.accColor} stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+          <path d="M100 -228 C 104 -420 72 -472 20 -472 L 0 -330 L 10 -228 Z" fill={look.accColor} stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+          <rect x="-78" y="-330" width="40" height="30" rx="6" fill="none" stroke={sk} strokeWidth="5" />
+          <path d="M40 -420 q 30 40 10 90" fill="none" stroke="#4B5563" strokeWidth="6" />
+        </>)}
+        {look.acc === "chaleco" && (<>
+          <path d="M-100 -228 C -104 -410 -74 -466 -36 -470 L -18 -228 Z" fill={look.accColor} stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+          <path d="M100 -228 C 104 -410 74 -466 36 -470 L 18 -228 Z" fill={look.accColor} stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+          <path d="M-90 -300 L -24 -300 M90 -300 L 24 -300" stroke="#F8FAFC" strokeWidth="10" opacity="0.85" />
+        </>)}
+        {look.acc === "corbata" && <path d="M0 -458 L -16 -426 L 0 -318 L 16 -426 Z" fill={look.accColor} stroke={sk} strokeWidth="6" strokeLinejoin="round" />}
+        {brazos}
+        {pose === "celular" && (
+          <g transform="translate(-34 -404) rotate(-8)">
+            <rect width="68" height="116" rx="13" fill="#11151C" stroke={sk} strokeWidth="6" />
+            <rect x="7" y="10" width="54" height="94" rx="7" fill="#22C55E" opacity={0.35 + 0.25 * (0.5 + 0.5 * Math.sin(t * 2.5))} />
+            <rect x="14" y="22" width="40" height="12" rx="4" fill="#fff" opacity="0.8" />
+            <rect x="14" y="42" width="30" height="12" rx="4" fill="#fff" opacity="0.6" />
+          </g>
+        )}
+        {pose === "celular" && [mano(-44, -318, 0), mano(40, -322, 1)]}
+        {/* cabeza */}
+        <g transform="translate(0 -612)">
+          <Pelo look={look} capa="atras" />
+          <circle r="150" fill="#FBFAF7" stroke={sk} strokeWidth="9" />
+          <path d="M-150 10 A150 150 0 0 0 150 10 A150 118 0 0 1 -150 10 Z" fill="#000" opacity="0.07" />
+          <ellipse cx="-58" cy="-78" rx="38" ry="26" fill="#fff" opacity="0.8" />
+          {/* orejas */}
+          <path d="M-146 -6 q -30 6 -26 34 q 6 24 30 14" fill="#FBFAF7" stroke={sk} strokeWidth="7" />
+          <path d="M146 -6 q 30 6 26 34 q -6 24 -30 14" fill="#FBFAF7" stroke={sk} strokeWidth="7" />
+          <Pelo look={look} capa="frente" />
+          {look.acc === "gorro" && (<>
+            <path d="M-112 -96 C -156 -236 -40 -256 -8 -204 C 24 -266 156 -236 112 -96 Z" fill="#FFFFFF" stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+            <path d="M-60 -200 C -40 -170 -30 -130 -36 -104 M40 -210 C 54 -170 50 -130 40 -104" fill="none" stroke="#D1D5DB" strokeWidth="6" />
+            <rect x="-120" y="-114" width="240" height="36" rx="10" fill="#EDEBE6" stroke={sk} strokeWidth="7" />
+            <rect x="-120" y="-100" width="240" height="8" fill={look.accColor} opacity="0.8" />
+          </>)}
+          {look.acc === "gorra" && (<>
+            <path d="M-134 -56 C -134 -176 134 -176 134 -56 Z" fill={look.accColor} stroke={sk} strokeWidth="8" strokeLinejoin="round" />
+            <path d="M-40 -150 C -30 -120 -30 -80 -34 -60" fill="none" stroke="#000" strokeWidth="5" opacity="0.25" />
+            <path d="M70 -60 L 196 -46 Q 200 -30 70 -40 Z" fill={look.accColor} stroke={sk} strokeWidth="7" strokeLinejoin="round" />
+          </>)}
+          {/* cejas */}
+          <path d={`M-84 ${-50 + 8 * ceja - sube} L -24 ${-46 - 20 * ceja - sube}`} stroke={sk} strokeWidth="10" strokeLinecap="round" />
+          <path d={`M84 ${-50 + 8 * ceja - sube} L 24 ${-46 - 20 * ceja - sube}`} stroke={sk} strokeWidth="10" strokeLinecap="round" />
+          {/* ojos con brillo */}
+          {expr === "feliz" ? (<>
+            <path d="M-78 -4 Q -50 -30 -22 -4" fill="none" stroke={sk} strokeWidth="9" strokeLinecap="round" />
+            <path d="M22 -4 Q 50 -30 78 -4" fill="none" stroke={sk} strokeWidth="9" strokeLinecap="round" />
+          </>) : (<>
+            <ellipse cx="-50" cy="-6" rx="27" ry={ojoR * blink + 2} fill="#fff" stroke={sk} strokeWidth="6" />
+            <ellipse cx="50" cy="-6" rx="27" ry={ojoR * blink + 2} fill="#fff" stroke={sk} strokeWidth="6" />
+            {blink > 0.6 && (<>
+              <circle cx={-50 + 11 * mira} cy={-2 + 6 * Math.abs(mira)} r="10" fill={sk} />
+              <circle cx={50 + 11 * mira} cy={-2 + 6 * Math.abs(mira)} r="10" fill={sk} />
+              <circle cx={-46 + 11 * mira} cy={-6 + 6 * Math.abs(mira)} r="3.5" fill="#fff" />
+              <circle cx={54 + 11 * mira} cy={-6 + 6 * Math.abs(mira)} r="3.5" fill="#fff" />
+            </>)}
+          </>)}
+          {look.gafas && (<>
+            <circle cx="-50" cy="-6" r="38" fill="rgba(191,227,245,0.18)" stroke={sk} strokeWidth="6" />
+            <circle cx="50" cy="-6" r="38" fill="rgba(191,227,245,0.18)" stroke={sk} strokeWidth="6" />
+            <path d="M-12 -8 h24" stroke={sk} strokeWidth="6" />
+          </>)}
+          {/* nariz y mejillas */}
+          <path d="M-2 14 q 12 14 -2 22" fill="none" stroke={sk} strokeWidth="5" strokeLinecap="round" opacity="0.7" />
+          <ellipse cx="-92" cy="36" rx="22" ry="12" fill={look.mejillas ?? "#F4A3A3"} opacity={expr === "feliz" || expr === "alivio" ? 0.55 : 0.25} />
+          <ellipse cx="92" cy="36" rx="22" ry="12" fill={look.mejillas ?? "#F4A3A3"} opacity={expr === "feliz" || expr === "alivio" ? 0.55 : 0.25} />
+          {look.bigote && <path d="M-46 40 Q -20 26 0 38 Q 20 26 46 40 Q 30 50 0 44 Q -30 50 -46 40 Z" fill={look.colorPelo} stroke={sk} strokeWidth="5" strokeLinejoin="round" />}
+          {/* boca: cerrada según el gesto, o hablando con la voz */}
+          {hablando ? (
+            <g transform="translate(0 70)">
+              <ellipse rx={mw} ry={mh / 2 + 3} fill="#6B2525" stroke={sk} strokeWidth="6" />
+              {b.open > 0.35 && <path d={`M${-mw * 0.7} ${-mh / 2 + 4} h${mw * 1.4}`} stroke="#fff" strokeWidth="7" strokeLinecap="round" />}
+              {b.open > 0.5 && <ellipse cy={mh / 2 - 6} rx={mw * 0.5} ry={Math.max(3, mh * 0.18)} fill="#D9666B" />}
+            </g>
+          ) : bocaCerrada}
+          {/* gota de sudor */}
+          <path d="M118 -112 q-24 38 0 56 q24 -18 0 -56 z" fill="#7DD3FC" stroke={sk} strokeWidth="5" opacity={sudor} />
+          <path d="M112 -84 q -4 10 2 16" fill="none" stroke="#fff" strokeWidth="4" opacity={sudor} />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+// ───────────────────────── Escenarios (librería) ─────────────────────────
+// Habitación en perspectiva común + props por escenario en 3 capas: fondo (lento), piso y frente (rápido).
+
+type Paleta = { pared: [string, string]; lado: [string, string]; techo: string; piso: [string, string]; lineaPiso: string; zocalo: string; tipoPiso: "baldosa" | "madera" | "cemento"; detallePared: "ladrillo" | "baldosa" | "liso" };
+const PALETAS: Record<EscenarioId, Paleta> = {
+  panaderia: { pared: ["#F2D9A8", "#E3B877"], lado: ["#C8945A", "#E0B67A"], techo: "#D9B27C", piso: ["#C99A63", "#A9743F"], lineaPiso: "#7A5A3A", zocalo: "#9C6B3E", tipoPiso: "baldosa", detallePared: "ladrillo" },
+  taller: { pared: ["#B8C2CC", "#8C99A6"], lado: ["#6F7C89", "#94A1AD"], techo: "#7D8A96", piso: ["#8A8F96", "#5F656D"], lineaPiso: "#4B5058", zocalo: "#3F4650", tipoPiso: "cemento", detallePared: "ladrillo" },
+  consultorio: { pared: ["#E6F4F1", "#C9E6E1"], lado: ["#9CCFC6", "#BFE2DB"], techo: "#D7ECE8", piso: ["#E8EEF2", "#C7D2DA"], lineaPiso: "#9AA8B3", zocalo: "#5FA8A0", tipoPiso: "baldosa", detallePared: "liso" },
+  restaurante: { pared: ["#F4C7A1", "#E39E6F"], lado: ["#C4744A", "#DD9566"], techo: "#C98A60", piso: ["#B5835A", "#8A5C38"], lineaPiso: "#5E3B20", zocalo: "#6B3E23", tipoPiso: "madera", detallePared: "baldosa" },
+  ferreteria: { pared: ["#E9E2C9", "#CFC49F"], lado: ["#A99C70", "#C9BC92"], techo: "#BDB18A", piso: ["#9A9E8F", "#71766A"], lineaPiso: "#4E5248", zocalo: "#58603F", tipoPiso: "cemento", detallePared: "ladrillo" },
+};
+
+const Defs: React.FC<{ p: Paleta; id: string }> = ({ p, id }) => (
+  <defs>
+    <linearGradient id={`${id}pared`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.pared[0]} /><stop offset="1" stopColor={p.pared[1]} /></linearGradient>
+    <linearGradient id={`${id}piso`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.piso[0]} /><stop offset="1" stopColor={p.piso[1]} /></linearGradient>
+    <linearGradient id={`${id}ladoI`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={p.lado[0]} /><stop offset="1" stopColor={p.lado[1]} /></linearGradient>
+    <linearGradient id={`${id}ladoD`} x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor={p.lado[0]} /><stop offset="1" stopColor={p.lado[1]} /></linearGradient>
+    <linearGradient id={`${id}ao`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
+    <linearGradient id={`${id}aoPiso`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.25" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
+    <radialGradient id={`${id}luz`} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFF3C4" stopOpacity="0.6" /><stop offset="1" stopColor="#FFF3C4" stopOpacity="0" /></radialGradient>
+    <linearGradient id={`${id}cono`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF6D5" stopOpacity="0.35" /><stop offset="1" stopColor="#FFF6D5" stopOpacity="0" /></linearGradient>
+    <linearGradient id={`${id}vidrio`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F2FAFF" stopOpacity="0.75" /><stop offset="1" stopColor="#CBE7F5" stopOpacity="0.4" /></linearGradient>
+    <linearGradient id={`${id}madera`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9A6438" /><stop offset="1" stopColor="#6B4224" /></linearGradient>
+    <linearGradient id={`${id}metal`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9CA3AF" /><stop offset="1" stopColor="#4B5563" /></linearGradient>
+    <linearGradient id={`${id}cielo`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8FD3FF" /><stop offset="1" stopColor="#DDF3FF" /></linearGradient>
+    <linearGradient id={`${id}noche`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B1638" /><stop offset="1" stopColor="#273A73" /></linearGradient>
+  </defs>
+);
+
+const Habitacion: React.FC<{ p: Paleta; id: string; noche: boolean }> = ({ p, id, noche }) => {
+  const lineas: React.ReactNode[] = [];
+  // pared: ladrillos o baldosas
+  if (p.detallePared === "ladrillo") {
+    for (let r = 0; r < 26; r++) {
+      const y = 140 + r * 40;
+      if (y > FLOOR_Y - 80) break;
+      lineas.push(<line key={`lr${r}`} x1="150" y1={y} x2={W - 150} y2={y} stroke="#000" strokeOpacity="0.06" strokeWidth="3" />);
+      for (let c = 0; c < 10; c++) {
+        const x = 150 + c * 88 + (r % 2) * 44;
+        if (x < W - 150) lineas.push(<line key={`lc${r}-${c}`} x1={x} y1={y} x2={x} y2={y + 40} stroke="#000" strokeOpacity="0.06" strokeWidth="3" />);
+      }
+    }
+  } else if (p.detallePared === "baldosa") {
+    for (let r = 0; r < 6; r++) lineas.push(<line key={`b${r}`} x1="150" y1={FLOOR_Y - 360 + r * 60} x2={W - 150} y2={FLOOR_Y - 360 + r * 60} stroke="#fff" strokeOpacity="0.35" strokeWidth="3" />);
+    for (let c = 0; c < 13; c++) lineas.push(<line key={`bc${c}`} x1={150 + c * 60} y1={FLOOR_Y - 360} x2={150 + c * 60} y2={FLOOR_Y - 70} stroke="#fff" strokeOpacity="0.35" strokeWidth="3" />);
+  }
+  const piso: React.ReactNode[] = [];
+  const nV = p.tipoPiso === "madera" ? 12 : 8;
+  for (let i = -nV; i <= nV; i++) {
+    const xb = VP.x + i * (p.tipoPiso === "madera" ? 70 : 150);
+    const xf = VP.x + (xb - VP.x) * ((H - VP.y) / (FLOOR_Y - VP.y));
+    piso.push(<line key={`v${i}`} x1={xb} y1={FLOOR_Y} x2={xf} y2={H} stroke={p.lineaPiso} strokeWidth="3" opacity="0.45" />);
+  }
+  if (p.tipoPiso !== "madera")
+    [0.06, 0.15, 0.27, 0.43, 0.65, 0.95].forEach((f, n) => {
+      const y = FLOOR_Y + (H - FLOOR_Y) * f;
+      piso.push(<line key={`h${n}`} x1={0} y1={y} x2={W} y2={y} stroke={p.lineaPiso} strokeWidth="3" opacity="0.45" />);
+    });
+  if (p.tipoPiso === "cemento") piso.push(<ellipse key="mancha" cx="760" cy="1500" rx="120" ry="26" fill="#000" opacity="0.12" />);
+  return (
+    <g>
+      <rect x="-60" y="-60" width={W + 120} height={FLOOR_Y + 60} fill={`url(#${id}pared)`} />
+      {lineas}
+      <path d={`M-60 -60 L 150 120 L 150 ${FLOOR_Y} L -60 ${FLOOR_Y + 280} Z`} fill={`url(#${id}ladoI)`} />
+      <path d={`M${W + 60} -60 L ${W - 150} 120 L ${W - 150} ${FLOOR_Y} L ${W + 60} ${FLOOR_Y + 280} Z`} fill={`url(#${id}ladoD)`} />
+      <path d={`M-60 -60 L ${W + 60} -60 L ${W - 150} 120 L 150 120 Z`} fill={p.techo} />
+      <path d={`M150 120 L ${W - 150} 120`} stroke="#000" strokeOpacity="0.15" strokeWidth="6" />
+      {/* aristas de la habitación */}
+      <path d={`M150 120 L 150 ${FLOOR_Y} M${W - 150} 120 L ${W - 150} ${FLOOR_Y}`} stroke="#000" strokeOpacity="0.18" strokeWidth="5" />
+      <rect x="150" y={FLOOR_Y - 260} width={W - 300} height="260" fill={`url(#${id}ao)`} />
+      <rect x="150" y={FLOOR_Y - 60} width={W - 300} height="60" fill={p.zocalo} stroke={INK} strokeWidth="5" />
+      {/* piso */}
+      <path d={`M-60 ${FLOOR_Y + 280} L 150 ${FLOOR_Y} L ${W - 150} ${FLOOR_Y} L ${W + 60} ${FLOOR_Y + 280} L ${W + 60} ${H + 60} L -60 ${H + 60} Z`} fill={`url(#${id}piso)`} />
+      {piso}
+      <rect x="0" y={FLOOR_Y} width={W} height="90" fill={`url(#${id}aoPiso)`} />
+      {/* ventana lateral derecha (día o noche) */}
+      <path d={`M${W - 128} 330 L ${W - 30} 290 L ${W - 30} 760 L ${W - 128} 720 Z`} fill={noche ? `url(#${id}noche)` : `url(#${id}cielo)`} stroke={INK} strokeWidth="7" />
+      {noche ? [[W - 90, 380], [W - 60, 460], [W - 100, 560]].map(([x, y], n) => <circle key={n} cx={x} cy={y} r="4" fill="#FDE68A" />) : <path d={`M${W - 120} 420 q 30 -24 60 0 q 20 -10 30 6`} fill="#fff" opacity="0.8" />}
+      <path d={`M${W - 79} 310 L ${W - 79} 740 M${W - 128} 525 L ${W - 30} 525`} stroke={INK} strokeWidth="5" />
+    </g>
+  );
+};
+
+const Lampara: React.FC<{ x: number; id: string; t: number; n: number }> = ({ x, id, t, n }) => (
+  <g>
+    <line x1={x} y1="80" x2={x} y2="250" stroke={INK} strokeWidth="5" />
+    <path d={`M${x - 60} 302 Q ${x} 226 ${x + 60} 302 Z`} fill="#2F3B4A" stroke={INK} strokeWidth="6" />
+    <ellipse cx={x} cy="304" rx="22" ry="9" fill="#FFF7D6" />
+    <path d={`M${x - 52} 304 L ${x - 220} ${FLOOR_Y - 20} L ${x + 220} ${FLOOR_Y - 20} L ${x + 52} 304 Z`} fill={`url(#${id}cono)`} opacity={0.75 + 0.1 * Math.sin(t * 1.1 + n)} />
+    <ellipse cx={x} cy="400" rx="250" ry="220" fill={`url(#${id}luz)`} />
+  </g>
+);
+
+const Letrero: React.FC<{ txt: string; x: number; y: number; w: number; bg: string; fg: string }> = ({ txt, x, y, w, bg, fg }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="6" y="8" width={w} height="104" rx="20" fill="#000" opacity="0.18" />
+    <rect width={w} height="104" rx="20" fill={bg} stroke={INK} strokeWidth="7" />
+    <rect x="12" y="12" width={w - 24} height="80" rx="14" fill="none" stroke={fg} strokeOpacity="0.35" strokeWidth="3" />
+    <text x={w / 2} y="70" textAnchor="middle" fontSize="54" fontWeight="900" fill={fg} fontFamily="Liberation Sans, Arial" letterSpacing="4">{txt}</text>
+  </g>
+);
+
+// Props del FONDO por escenario (pared del fondo y laterales)
+const FondoProps: React.FC<{ esc: EscenarioId; id: string }> = ({ esc, id }) => {
+  if (esc === "panaderia") {
+    const pan = (x: number, y: number, k: number) => <g key={k}><ellipse cx={x} cy={y} rx="22" ry="15" fill={["#C98A3E", "#B8742E", "#D9A35A"][k % 3]} stroke={INK} strokeWidth="4" /><path d={`M${x - 10} ${y - 4} q 10 -6 20 0`} stroke="#F7D9A0" strokeWidth="3" fill="none" /></g>;
+    return (
+      <g>
+        <Letrero txt="PANADERÍA" x={330} y={170} w={420} bg="#7C3A1D" fg="#FDE7B0" />
+        {[440, 620].map((y, r) => (
+          <g key={r}>
+            <rect x="190" y={y} width="700" height="18" fill={`url(#${id}madera)`} stroke={INK} strokeWidth="5" />
+            <rect x="190" y={y + 18} width="700" height="12" fill="#000" opacity="0.14" />
+            {[0, 1, 2, 3].map((c) => (
+              <g key={c} transform={`translate(${212 + c * 170} ${y - 54})`}>
+                <path d="M0 12 L150 12 L134 54 L16 54 Z" fill="#B7854E" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+                <path d="M8 26 H142 M12 40 H138" stroke="#8A5A2B" strokeWidth="3" />
+                {[0, 1, 2, 3].map((k) => pan(24 + k * 34 + ((k + c) % 2) * 4, 12 - ((k + c + r) % 2) * 8, k + c + r))}
+              </g>
+            ))}
+          </g>
+        ))}
+        {/* horno en la pared izquierda */}
+        <g transform="translate(20 760)">
+          <path d="M0 0 L 120 60 L 120 330 L 0 360 Z" fill="#6B7280" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
+          <path d="M18 60 L 104 100 L 104 220 L 18 210 Z" fill="#1F2937" stroke={INK} strokeWidth="5" />
+          <path d="M26 150 L 96 170" stroke="#F97316" strokeWidth="10" opacity="0.8" />
+        </g>
+        {/* tablero de precios */}
+        <g transform="translate(800 760)">
+          <rect width="90" height="150" rx="8" fill="#1F2937" stroke={INK} strokeWidth="5" />
+          {[0, 1, 2, 3].map((k) => <rect key={k} x="14" y={20 + k * 32} width={50 - (k % 2) * 14} height="10" rx="4" fill="#F8FAFC" opacity="0.8" />)}
+        </g>
+      </g>
+    );
+  }
+  if (esc === "taller") {
+    return (
+      <g>
+        <Letrero txt="TALLER" x={360} y={170} w={360} bg="#1F2937" fg="#FBBF24" />
+        {/* tablero de herramientas */}
+        <rect x="220" y="330" width="640" height="330" rx="10" fill="#A16207" stroke={INK} strokeWidth="6" />
+        {Array.from({ length: 8 }).map((_, r) => Array.from({ length: 14 }).map((__, c) => <circle key={`${r}-${c}`} cx={250 + c * 44} cy={355 + r * 40} r="4" fill="#78350F" />))}
+        <g stroke={INK} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M290 380 L 290 560" stroke="#9CA3AF" strokeWidth="16" /><circle cx="290" cy="380" r="22" fill="none" stroke="#9CA3AF" strokeWidth="12" />
+          <path d="M380 380 L 380 580" stroke="#6B7280" strokeWidth="14" /><rect x="360" y="370" width="40" height="70" rx="8" fill="#DC2626" />
+          <path d="M470 380 L 520 600" stroke="#9CA3AF" strokeWidth="14" />
+          <path d="M600 400 h 90 v 40 h -90 z" fill="#2563EB" /><path d="M640 440 v 130" stroke="#4B5563" strokeWidth="18" />
+          <path d="M760 380 q 40 60 0 120 q -40 60 0 120" fill="none" stroke="#111827" strokeWidth="10" />
+        </g>
+        {/* llantas apiladas */}
+        {[0, 1, 2].map((k) => <g key={k}><ellipse cx="80" cy={1080 - k * 70} rx="70" ry="30" fill="#111827" stroke={INK} strokeWidth="6" /><ellipse cx="80" cy={1080 - k * 70} rx="30" ry="12" fill="#374151" /></g>)}
+        {/* moto en el fondo */}
+        <g transform="translate(610 880)">
+          <circle cx="0" cy="200" r="80" fill="none" stroke="#111827" strokeWidth="24" /><circle cx="300" cy="200" r="80" fill="none" stroke="#111827" strokeWidth="24" />
+          <circle cx="0" cy="200" r="20" fill="#9CA3AF" /><circle cx="300" cy="200" r="20" fill="#9CA3AF" />
+          <path d="M0 200 L 120 90 L 240 90 L 300 200 M120 90 L 150 200 L 240 200" fill="none" stroke="#6B7280" strokeWidth="14" strokeLinejoin="round" />
+          <path d="M110 60 h 140 q 20 0 10 30 h -150 z" fill="#DC2626" stroke={INK} strokeWidth="6" />
+          <path d="M240 90 L 270 20 L 300 20" fill="none" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+        </g>
+      </g>
+    );
+  }
+  if (esc === "consultorio") {
+    return (
+      <g>
+        <Letrero txt="CONSULTORIO" x={290} y={170} w={500} bg="#0F766E" fg="#ECFEFF" />
+        {/* diplomas */}
+        {[230, 380].map((x, k) => <g key={k}><rect x={x} y="350" width="120" height="90" rx="6" fill="#FFFFFF" stroke="#8B5E34" strokeWidth="10" /><path d={`M${x + 20} 380 h80 M${x + 20} 400 h60`} stroke="#9CA3AF" strokeWidth="5" /></g>)}
+        {/* sillón odontológico */}
+        <g transform="translate(560 640)">
+          <path d="M40 300 L 300 300 L 330 220 L 120 220 L 60 40 L 10 60 Z" fill="#14B8A6" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+          <path d="M150 300 L 170 440 L 220 440 L 220 300" fill="#9CA3AF" stroke={INK} strokeWidth="6" />
+          <path d="M120 440 h 160" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+          <path d="M220 -40 L 220 60 L 160 120" fill="none" stroke="#6B7280" strokeWidth="10" />
+          <ellipse cx="160" cy="130" rx="40" ry="20" fill="#E5E7EB" stroke={INK} strokeWidth="6" />
+        </g>
+        {/* mueble con cajones */}
+        <g transform="translate(190 820)">
+          <rect width="260" height="290" rx="10" fill="#F8FAFC" stroke={INK} strokeWidth="6" />
+          {[0, 1, 2].map((k) => <g key={k}><rect x="16" y={18 + k * 90} width="228" height="76" rx="8" fill="#E2E8F0" stroke={INK} strokeWidth="4" /><rect x="110" y={50 + k * 90} width="40" height="10" rx="5" fill="#64748B" /></g>)}
+          <rect x="30" y="-60" width="60" height="60" rx="8" fill="#60A5FA" stroke={INK} strokeWidth="5" />
+          <path d="M140 -10 q 20 -60 50 -50 q 10 30 -20 50 z" fill="#22C55E" stroke={INK} strokeWidth="5" />
+        </g>
+      </g>
+    );
+  }
+  if (esc === "restaurante") {
+    return (
+      <g>
+        {/* tablero de menú */}
+        <g transform="translate(300 160)">
+          <rect width="480" height="300" rx="16" fill="#1F2A24" stroke="#7C4A21" strokeWidth="14" />
+          <text x="240" y="70" textAnchor="middle" fontSize="50" fontWeight="900" fill="#FDE68A" fontFamily="Liberation Sans, Arial">MENÚ DEL DÍA</text>
+          {[0, 1, 2, 3].map((k) => <g key={k}><rect x="50" y={110 + k * 44} width={220 - (k % 2) * 50} height="14" rx="6" fill="#F8FAFC" opacity="0.8" /><rect x="360" y={110 + k * 44} width="70" height="14" rx="6" fill="#FDE68A" opacity="0.8" /></g>)}
+        </g>
+        {/* ventana de cocina */}
+        <g transform="translate(230 560)">
+          <rect width="620" height="200" fill="#4B5563" stroke={INK} strokeWidth="7" />
+          <rect x="20" y="20" width="580" height="140" fill="#9CA3AF" />
+          <path d="M60 120 q 40 -60 80 0 M440 110 q 30 -50 60 0" fill="#E5E7EB" stroke={INK} strokeWidth="5" />
+          <rect x="0" y="160" width="620" height="40" fill="#D1D5DB" stroke={INK} strokeWidth="6" />
+          {[100, 300, 480].map((x, k) => <g key={k}><ellipse cx={x} cy="160" rx="56" ry="14" fill="#fff" stroke={INK} strokeWidth="5" /><ellipse cx={x} cy="152" rx="34" ry="10" fill={["#F59E0B", "#84CC16", "#EF4444"][k]} /></g>)}
+        </g>
+        {/* mesas con sillas */}
+        {[150, 930].map((x, k) => (
+          <g key={k} transform={`translate(${x} 1000)`}>
+            <ellipse cx="0" cy="0" rx="110" ry="30" fill="#F8FAFC" stroke={INK} strokeWidth="6" />
+            <path d="M0 30 L 0 150 M -50 150 h 100" stroke={INK} strokeWidth="12" strokeLinecap="round" />
+            <path d="M-130 -60 v 200 M -130 40 h 50 v 100" fill="none" stroke="#7C2D12" strokeWidth="12" strokeLinecap="round" />
+            <path d="M-30 -10 q 10 -30 40 -14" fill="none" stroke="#9CA3AF" strokeWidth="5" />
+          </g>
+        ))}
+        {/* matas */}
+        <g transform="translate(40 860)"><rect x="10" y="120" width="90" height="100" rx="10" fill="#B45309" stroke={INK} strokeWidth="6" /><path d="M55 120 q -60 -80 -20 -140 q 20 60 20 140 q 10 -100 60 -150 q 10 90 -60 150" fill="#22C55E" stroke={INK} strokeWidth="6" /></g>
+      </g>
+    );
+  }
+  // ferretería
+  const cajas = ["#C98B2B", "#2F5FA8", "#B8452D", "#3C7A5A", "#7C3AED"];
+  return (
+    <g>
+      <Letrero txt="FERRETERÍA" x={300} y={170} w={480} bg="#1E3A8A" fg="#FDE68A" />
+      {[420, 600, 780].map((y, r) => (
+        <g key={r}>
+          <rect x="190" y={y} width="700" height="16" fill={`url(#${id}metal)`} stroke={INK} strokeWidth="5" />
+          <rect x="190" y={y + 16} width="700" height="10" fill="#000" opacity="0.14" />
+          {Array.from({ length: 7 }).map((_, i) => (
+            <g key={i}>
+              <rect x={204 + i * 98} y={y - 76 + ((i + r) % 3) * 10} width={80} height={76 - ((i + r) % 3) * 10} rx="6" fill={cajas[(i + r) % 5]} stroke={INK} strokeWidth="4" />
+              <rect x={214 + i * 98} y={y - 56 + ((i + r) % 3) * 10} width={44} height={14} rx="3" fill="#fff" opacity="0.6" />
+            </g>
+          ))}
+        </g>
+      ))}
+      {/* herramientas colgadas a la izquierda */}
+      <g stroke={INK} strokeWidth="6" strokeLinecap="round">
+        <path d="M40 400 L 40 560" stroke="#6B7280" strokeWidth="14" /><rect x="20" y="380" width="40" height="40" rx="6" fill="#DC2626" />
+        <path d="M100 420 L 120 600" stroke="#9CA3AF" strokeWidth="12" />
+        <path d="M60 680 q 40 40 0 80 q -40 40 0 80" fill="none" stroke="#F59E0B" strokeWidth="12" />
+      </g>
+      {/* tarros de pintura */}
+      {[0, 1, 2].map((k) => <g key={k} transform={`translate(${820 + k * 0} ${980 - k * 90})`}><rect width="110" height="80" rx="8" fill="#E5E7EB" stroke={INK} strokeWidth="5" /><rect y="24" width="110" height="30" fill={["#EF4444", "#3B82F6", "#22C55E"][k]} /></g>)}
+    </g>
+  );
+};
+
+// Mueble del FRENTE por escenario (tapa a los personajes en plano "torso")
+const Frente: React.FC<{ esc: EscenarioId; id: string }> = ({ esc, id }) => {
+  const x0 = 40;
+  const w = 720;
+  const top = COUNTER_Y;
+  const base = (fill: string) => (
+    <>
+      <ellipse cx={x0 + w / 2} cy={top + 400} rx={w / 2 + 20} ry="40" fill="#000" opacity="0.22" />
+      <path d={`M${x0} ${top} L ${x0 + w} ${top} L ${x0 + w - 40} ${top - 60} L ${x0 + 50} ${top - 60} Z`} fill="#EDE3D1" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+      <rect x={x0} y={top + 200} width={w} height="190" fill={fill} stroke={INK} strokeWidth="7" />
+      <path d={`M${x0} ${top + 260} H${x0 + w} M${x0} ${top + 320} H${x0 + w}`} stroke="#000" strokeOpacity="0.2" strokeWidth="4" />
+    </>
+  );
+  if (esc === "panaderia") {
+    return (
+      <g>
+        {base(`url(#${id}madera)`)}
+        <rect x={x0} y={top} width={w} height="200" fill={`url(#${id}vidrio)`} stroke={INK} strokeWidth="7" />
+        {Array.from({ length: 10 }).map((_, i) => (
+          <g key={i}>
+            <circle cx={x0 + 60 + i * 66} cy={top + 150 - (i % 2) * 34} r="30" fill={i % 3 === 0 ? "#D6A04E" : "#C88A3A"} stroke={INK} strokeWidth="5" />
+            <circle cx={x0 + 52 + i * 66} cy={top + 140 - (i % 2) * 34} r="8" fill="#fff" opacity="0.45" />
+          </g>
+        ))}
+        <path d={`M${x0 + 40} ${top + 20} L ${x0 + 160} ${top + 180} M ${x0 + 520} ${top + 20} L ${x0 + 620} ${top + 180}`} stroke="#fff" strokeWidth="10" opacity="0.35" strokeLinecap="round" />
+        {/* caja registradora */}
+        <g transform={`translate(${x0 + 520} ${top - 170})`}>
+          <rect width="170" height="110" rx="12" fill="#4B5563" stroke={INK} strokeWidth="6" />
+          <rect x="20" y="-60" width="110" height="64" rx="8" fill="#1F2937" stroke={INK} strokeWidth="5" />
+          <rect x="34" y="-46" width="80" height="22" rx="4" fill="#34D399" opacity="0.8" />
+          {[0, 1, 2].map((k) => <rect key={k} x={24 + k * 46} y="28" width="34" height="20" rx="4" fill="#9CA3AF" />)}
+        </g>
+      </g>
+    );
+  }
+  if (esc === "taller") {
+    return (
+      <g>
+        {base("#4B5563")}
+        <rect x={x0} y={top} width={w} height="200" fill="#6B7280" stroke={INK} strokeWidth="7" />
+        {[0, 1, 2].map((k) => <rect key={k} x={x0 + 30 + k * 230} y={top + 30} width="200" height="140" rx="8" fill="#9CA3AF" stroke={INK} strokeWidth="5" />)}
+        {[0, 1, 2].map((k) => <rect key={`h${k}`} x={x0 + 100 + k * 230} y={top + 90} width="60" height="14" rx="7" fill="#374151" />)}
+        {/* herramientas sobre el banco */}
+        <path d={`M${x0 + 120} ${top - 30} l 140 -10`} stroke="#9CA3AF" strokeWidth="16" strokeLinecap="round" />
+        <rect x={x0 + 440} y={top - 80} width="150" height="60" rx="8" fill="#DC2626" stroke={INK} strokeWidth="5" />
+        <path d={`M${x0 + 470} ${top - 80} q 45 -40 90 0`} fill="none" stroke={INK} strokeWidth="8" />
+      </g>
+    );
+  }
+  if (esc === "consultorio") {
+    return (
+      <g>
+        {base("#E2E8F0")}
+        <rect x={x0} y={top} width={w} height="200" fill="#F8FAFC" stroke={INK} strokeWidth="7" />
+        <rect x={x0} y={top + 70} width={w} height="24" fill="#14B8A6" />
+        {/* computador y agenda */}
+        <g transform={`translate(${x0 + 420} ${top - 250})`}>
+          <rect width="230" height="150" rx="10" fill="#1F2937" stroke={INK} strokeWidth="6" />
+          <rect x="12" y="12" width="206" height="112" rx="6" fill="#BFDBFE" />
+          <path d="M110 150 v 40 M70 190 h 90" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+        </g>
+        <rect x={x0 + 120} y={top - 40} width="160" height="30" rx="6" fill="#F59E0B" stroke={INK} strokeWidth="5" transform={`rotate(-4 ${x0 + 200} ${top - 25})`} />
+      </g>
+    );
+  }
+  if (esc === "restaurante") {
+    return (
+      <g>
+        {base(`url(#${id}madera)`)}
+        <rect x={x0} y={top} width={w} height="200" fill="#B45309" stroke={INK} strokeWidth="7" />
+        {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={x0 + 20 + k * 118} y={top + 20} width="100" height="160" rx="6" fill="#92400E" stroke="#78350F" strokeWidth="4" />)}
+        {[0, 1].map((k) => <g key={k} transform={`translate(${x0 + 140 + k * 320} ${top - 26})`}><ellipse rx="80" ry="18" fill="#fff" stroke={INK} strokeWidth="5" /><ellipse cy="-10" rx="50" ry="14" fill={["#F59E0B", "#EF4444"][k]} stroke={INK} strokeWidth="4" /></g>)}
+      </g>
+    );
+  }
+  return (
+    <g>
+      {base(`url(#${id}madera)`)}
+      <rect x={x0} y={top} width={w} height="200" fill="#A16207" stroke={INK} strokeWidth="7" />
+      <path d={`M${x0} ${top + 100} H${x0 + w}`} stroke="#78350F" strokeWidth="6" />
+      <g transform={`translate(${x0 + 470} ${top - 140})`}>
+        <rect width="200" height="120" rx="10" fill="#EA7A1F" stroke={INK} strokeWidth="6" />
+        <path d="M30 60 h 100 l 40 -20 v 40 l -40 -20" fill="#1F2937" stroke={INK} strokeWidth="5" />
+        <rect x="40" y="80" width="40" height="40" fill="#1F2937" />
+      </g>
+      <g transform={`translate(${x0 + 120} ${top - 60})`}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={k * 24} cy={-(k % 2) * 8} r="12" fill="#9CA3AF" stroke={INK} strokeWidth="4" />)}</g>
+    </g>
+  );
+};
+
+// ───────────────────────── Escena de historia (capas con paralaje) ─────────────────────────
+
+const Rotulo: React.FC<{ txt: string; t0: number }> = ({ txt, t0 }) => {
+  const t = useSec();
+  const o = pop(t, t0, 0.4);
+  return (
+    <div style={{ position: "absolute", left: SAFE.left + 10, top: SAFE.top + 20, opacity: o, translate: `0 ${interpolate(o, [0, 1], [-16, 0])}px`, rotate: "-3deg", background: "#FEF3C7", border: `5px solid ${INK}`, borderRadius: 14, padding: "12px 26px", fontFamily: T.font, fontSize: 46, fontWeight: 900, color: INK, boxShadow: "6px 8px 0 rgba(0,0,0,0.25)" }}>
+      {txt}
+    </div>
+  );
+};
+
+const CelularNoveka: React.FC<{ sc: Scene }> = ({ sc }) => {
+  const t = useSec();
+  const c = sc.celular;
+  if (!c) return null;
+  const s0 = c.mensajes.length ? at(c.mensajes[0].at, c.mensajes[0].nth ?? 0) - 0.5 : 0;
+  const o = pop(t, s0, 0.5);
+  return (
+    <div style={{ position: "absolute", left: 520, top: 330, width: 420, height: 760, opacity: o, translate: `0 ${interpolate(o, [0, 1], [40, 0])}px`, rotate: "3deg", borderRadius: 54, background: "#0A0F14", border: `8px solid ${INK}`, boxShadow: "14px 18px 0 rgba(0,0,0,0.25)", overflow: "hidden", fontFamily: T.font }}>
+      <div style={{ background: "#1F2C34", padding: "34px 24px 18px", display: "flex", alignItems: "center", gap: 14 }}>
+        <div style={{ width: 54, height: 54, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)" }} />
+        <div>
+          <div style={{ color: "#E9EDEF", fontSize: 28, fontWeight: 800 }}>{c.titulo}</div>
+          <div style={{ color: "#25D366", fontSize: 20 }}>en línea · asistente</div>
+        </div>
+      </div>
+      <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14, background: "#0B141A", height: "100%" }}>
+        {c.mensajes.map((m, n) => {
+          const p = pop(t, at(m.at, m.nth ?? 0) - 0.1, 0.35);
+          const bot = m.de === "bot";
+          return (
+            <div key={n} style={{ alignSelf: bot ? "flex-end" : "flex-start", maxWidth: "86%", opacity: p, translate: `0 ${interpolate(p, [0, 1], [18, 0])}px`, background: bot ? "#005C4B" : "#202C33", color: "#E9EDEF", borderRadius: 18, padding: "14px 18px", fontSize: 26, lineHeight: 1.25 }}>
+              {m.t}
+              {bot ? <span style={{ color: "#53BDEB", fontSize: 18, marginLeft: 8 }}>✓✓</span> : null}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const Escena: React.FC<{ i: number }> = ({ i }) => {
+  const t = useSec();
+  const sc = ESCENAS[i];
+  const esc = sc.escenario ?? "panaderia";
+  const id = `e${i}`;
+  const p = PALETAS[esc];
+  const noche = sc.hora === "noche";
+  const s = sceneStart(i);
+  const e = sceneEnd(i);
+  // cam: 0→1 durante la escena; el fondo se mueve menos que el frente (paralaje 2.5D)
+  const cam = sc.camara === "quieta" ? 0 : interpolate(t, [s, Math.max(s + 0.5, e)], sc.camara === "alejar" ? [1, 0] : [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
+  const capa = (k: number) => `translate(${-cam * 10 * k} ${-cam * 4 * k})`;
+  const atras = (sc.personajes ?? []).filter((x) => x.plano !== "cuerpo");
+  const adelante = (sc.personajes ?? []).filter((x) => x.plano === "cuerpo");
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+        <Defs p={p} id={id} />
+        <g transform={capa(0.4)}>
+          <Habitacion p={p} id={id} noche={noche} />
+          <FondoProps esc={esc} id={id} />
+          <Lampara x={300} id={id} t={t} n={0} />
+          <Lampara x={780} id={id} t={t} n={1} />
+        </g>
+        <g transform={capa(1)}>
+          {atras.map((x, n) => <Personaje key={n} e={x} t={t} seed={n + i * 3} />)}
+        </g>
+        <g transform={capa(1.6)}>
+          <Frente esc={esc} id={id} />
+        </g>
+        <g transform={capa(1.8)}>
+          {adelante.map((x, n) => <Personaje key={n} e={x} t={t} seed={n + 7 + i * 3} />)}
+        </g>
+        {/* tono de noche: capa plana azul (sin filtros) */}
+        {noche ? <rect width={W} height={H} fill="#0B1A4A" opacity="0.28" /> : null}
+      </svg>
+      {sc.kind === "solucion" ? <CelularNoveka sc={sc} /> : null}
+      {sc.rotulo ? <Rotulo txt={sc.rotulo} t0={s + 0.1} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ───────────────────────── CTA ─────────────────────────
+
+const Cta: React.FC<{ i: number }> = ({ i }) => {
+  const t = useSec();
+  const s0 = sceneStart(i);
+  const bubble = pop(t, Math.max(s0, at("comenta") - 0.1), 0.5);
+  const typedStart = at(BRAND.ctaWord);
+  const typed = Math.max(0, Math.min(BRAND.ctaWord.length, Math.floor((t - typedStart) * 9)));
+  const card = pop(t, s0 + 0.8, 0.5);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 40% 45%, #102A6B 0%, #0B0F17 45%, #05070B 100%)", fontFamily: T.font }}>
+      <div style={{ position: "absolute", left: SAFE.left, top: 480, width: W - SAFE.left - SAFE.right, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+        <div style={{ position: "relative", opacity: bubble, scale: `${interpolate(bubble, [0, 1], [0.85, 1])}`, background: T.text, color: T.bg0, borderRadius: 34, padding: "26px 44px", fontSize: 78, fontWeight: 900, letterSpacing: -2 }}>
+          Comenta <span style={{ color: T.sapphire }}>{BRAND.ctaWord}</span>
+        </div>
+        <div style={{ width: 800, borderRadius: 999, border: "1.5px solid rgba(59,130,246,0.55)", background: "#0E1422", padding: "22px 30px", display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ width: 52, height: 52, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)" }} />
+          <div style={{ flex: 1, fontSize: 40, fontWeight: 700, color: typed > 0 ? T.text : T.muted }}>{typed > 0 ? BRAND.ctaWord.slice(0, typed) : "Añade un comentario…"}</div>
+        </div>
+        <div style={{ width: 640, opacity: card, borderRadius: 30, border: "1px solid #1F2937", background: "#0E1422", padding: 30, textAlign: "center" }}>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 999, border: "1px solid rgba(96,165,250,0.5)", color: T.ice, fontSize: 24, letterSpacing: 4, fontWeight: 800 }}>GRATIS</div>
+          <div style={{ marginTop: 14, fontSize: 36, fontWeight: 800, color: T.text, lineHeight: 1.2 }}>{BRAND.ctaResource}</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ───────────────────────── Subtítulos grandes (1–3 palabras) ─────────────────────────
+
+type Chunk = { words: Word[]; start: number; end: number };
+const buildChunks = (): Chunk[] => {
+  const out: Chunk[] = [];
+  let cur: Word[] = [];
+  const letters = (ws: Word[]) => ws.reduce((a, w) => a + w.w.length, 0) + ws.length - 1;
+  VOZ.words.forEach((w, i) => {
+    cur.push(w);
+    const next = VOZ.words[i + 1];
+    const punct = /[,.:;?!]$/.test(w.w);
+    const sceneBreak = !next || next.scene !== w.scene;
+    const shortWord = norm(w.w).length <= 3 && !punct;
+    const long = letters(cur) >= 11 || cur.length >= 3;
+    const fits = next ? letters([...cur, next]) <= 16 : false;
+    if (sceneBreak || punct || (long && !shortWord) || (cur.length >= 2 && !shortWord) || (shortWord && !fits)) {
+      out.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
+      cur = [];
+    }
+  });
+  return out;
+};
+const CHUNKS = buildChunks();
+
+const Subtitles: React.FC = () => {
+  const t = useSec();
+  let idx = -1;
+  for (let i = 0; i < CHUNKS.length; i++) if (t >= CHUNKS[i].start - 0.04) idx = i;
+  if (idx < 0) return null;
+  const c = CHUNKS[idx];
+  const next = CHUNKS[idx + 1];
+  if (t > c.end + 0.6 && (!next || t < next.start - 0.04)) return null;
+  const k = currentScene(t);
+  if (ESCENAS[k]?.kind === "cta") return null; // el CTA ya tiene su texto grande
+  const pop1 = interpolate(t, [c.start - 0.04, c.start + 0.08], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: APPLE });
+  return (
+    <div style={{ position: "absolute", top: 1030, left: SAFE.left, width: W - SAFE.left - SAFE.right, textAlign: "center", fontFamily: T.font, scale: `${pop1}` }}>
+      <div style={{ fontSize: 104, lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
+        {c.words.map((w, i) => {
+          const key = KEYWORDS.includes(norm(w.w));
+          return (
+            <span key={i} style={{ color: key ? "#FDE047" : T.text, WebkitTextStroke: "14px #05070B", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(5,7,11,0.55)" }}>
+              {w.w.replace(/[,.:;]$/, "")}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ───────────────────────── Composición ─────────────────────────
+
+const SceneWrap: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
+  const t = useSec();
+  const s = sceneStart(i);
+  const e = sceneEnd(i);
+  if (t < s - 0.01 || t > e + 0.25) return null;
+  const o = i === 0 ? 1 : interpolate(t, [s, s + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p = interpolate(t, [s, Math.max(s + 0.5, e)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cam = ESCENAS[i]?.kind === "cta" ? "quieta" : ESCENAS[i]?.camara ?? "acercar"; // el CTA nunca escala: su degradado grande se rompía en el render
+  const scale = cam === "acercar" ? 1 + 0.03 * p : cam === "alejar" ? 1.03 - 0.03 * p : 1;
+  return <AbsoluteFill style={{ opacity: o, scale: `${scale}`, transformOrigin: "50% 55%" }}>{children}</AbsoluteFill>;
+};
+
+export const NovekaVideo: React.FC<NovekaVideoProps> = ({ hasAudio, audioFile }) => {
+  const t = useSec();
+  const k = currentScene(t);
+  return (
+    <AbsoluteFill style={{ backgroundColor: T.bg0, fontFamily: T.font }}>
+      {ESCENAS.map((sc, i) => (
+        <SceneWrap key={i} i={i}>
+          {sc.kind === "cta" ? <Cta i={i} /> : <Escena i={i} />}
+        </SceneWrap>
+      ))}
+      <Subtitles />
+      {ESCENAS[k]?.kind !== "cta" ? (
+        <div style={{ position: "absolute", left: SAFE.left, top: H - SAFE.bottom - 40, color: "rgba(248,250,252,0.85)", fontSize: 24, fontWeight: 700, fontFamily: T.font, background: "rgba(5,7,11,0.55)", borderRadius: 10, padding: "4px 12px" }}>{BRAND.etiqueta}</div>
+      ) : null}
+      {hasAudio ? <Audio src={staticFile(audioFile)} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+const DEFAULT_PROPS: NovekaVideoProps = { hasAudio: true, audioFile: "voz.mp3", scenes: [] };
+const calculateMetadata: CalculateMetadataFunction<NovekaVideoProps> = () => ({ durationInFrames: Math.ceil(TOTAL_SEC * FPS) });
+
+export const RemotionRoot: React.FC = () => (
+  <Composition id="NovekaVideo" component={NovekaVideo} durationInFrames={Math.ceil(TOTAL_SEC * FPS)} fps={FPS} width={W} height={H} defaultProps={DEFAULT_PROPS} calculateMetadata={calculateMetadata} />
+);
+
+registerRoot(RemotionRoot);

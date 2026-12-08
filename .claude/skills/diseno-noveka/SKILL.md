@@ -1,6 +1,6 @@
 ---
 name: diseno-noveka
-description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup, F11 diagrama paso a paso, cámara y fondo bokeh) según la estructura del guion para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
+description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup, F11 diagrama paso a paso, cámara y fondo bokeh) según la estructura del guion para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Tiene un segundo formato (F12): historias de emprendedores en cartoon 2.5D con escenarios y personajes de librería y boca sincronizada. Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
 ---
 
 # diseno-noveka — Agente Diseñador
@@ -40,6 +40,19 @@ El archivo debe:
 - `<Audio src={staticFile(audioFile)} />` solo si `hasAudio`.
 - Animar solo con `useCurrentFrame`/`interpolate`/`spring`. Nada de `Date.now()`, `Math.random()`, `setTimeout` ni CSS transitions.
 - Sin emojis (el servidor de render no tiene la fuente) y sin imágenes externas.
+
+## Formato 2: historias de emprendedores (F12, plantilla `NovekaHistoria.template.tsx`)
+
+Si el brief trae `por_que.formato_video = "historia"`, NO uses la plantilla v2: usa `templates/NovekaHistoria.template.tsx` poniendo `"plantilla": "historia"` en la config (ejemplo completo: `render/preview/tools/config-historia-panaderia.json`). Mismo contrato con el render, misma voz primero, mismos subtítulos grandes y misma revisión `qa-video`.
+
+- **Escenarios** (librería `ESCENARIOS`/`PALETAS`): `panaderia`, `taller`, `consultorio`, `restaurante`, `ferreteria`. Habitación en perspectiva con punto de fuga, pared con ladrillo o baldosa, piso con líneas que fugan, sombras de contacto, luces colgantes con cono de luz (degradados, nunca blur) y `hora`: `dia` o `noche` (ventana de noche y capa azul plana).
+- **Reparto** (librería `REPARTO`): `panadero`, `panadera`, `mecanico`, `odontologa`, `cocinera`, `mesero`, `ferretero`, `cliente`, `clienta`, `asesor`. Cada rol se ve **siempre igual** en todos los videos. Un rol nuevo se agrega a `REPARTO` (no se dibuja aparte en un video).
+- **Por personaje en escena:** `quien`, `x`, `plano` (`torso` detrás del mostrador, `cuerpo` de pie adelante), `expr` (`preocupado`, `estresado`, `sorpresa`, `alivio`, `feliz`, `neutral`), `exprDesde` (cambia de gesto en una palabra), `pose` (`celular`, `cabeza`, `caderas`, `saluda`, `senala`, `brazos`, `abajo`), `mira`, `voltear`, `escala`, `habla`.
+- **Boca sincronizada:** solo el personaje con `habla: true` mueve la boca, y solo si la voz es suya (primera persona). La boca abre una vez por sílaba (grupos de vocales de cada palabra con sus tiempos reales), la abertura depende de la vocal (a abre, i casi cierra, o/u redondean) y se suaviza con los cuadros vecinos. Con narrador, nadie mueve la boca: actúan con gestos.
+- **Escenas:** `historia` (escenario + personajes + `rotulo` de hora/lugar), `solucion` (igual, más el celular con el asistente de Noveka y mensajes anclados a palabras) y `cta`. Paralaje 2.5D: el fondo se mueve menos que los personajes y el mueble del frente, todo dentro del 3 % de cámara. El CTA nunca escala (su degradado grande se rompía en el render).
+- **Honestidad:** la etiqueta "Historia de ejemplo · personajes ficticios" se ve en todas las escenas menos el CTA. Mensajes del celular con datos de ejemplo.
+- **Ubicación:** subtítulos en y = 1030 (sobre el pecho de los personajes, como la referencia); personajes de pie entre x 120 y 880; el celular de `solucion` ocupa x 520–940, así que el protagonista va a la izquierda (x ≈ 270).
+- Fondos generados con IA local (ComfyUI en el computador de Juan José) son solo una opción para escenarios que no estén en la librería, y con su aprobación; la versión en código es la principal.
 
 ## Catálogo de escenas (lo que da la variedad)
 
@@ -82,6 +95,7 @@ El Guionista anota la estructura en `revision.estructura` (ver `.claude/skills/g
 | error-comun | `texto` (el error, grande) → `explica` (por qué empeora: pasos `causa`/`error`) → `ui` (qué hacer) → `cta` |
 | dato-curioso | `toon` con gag (props exagerados, `camara: acercar` en el remate) → `texto` → `cta` |
 | historia-pov | `toon` → `ui/reloj` → `toon` (cambia la cara) → `ui/ficha` → `cta` |
+| historia-emprendedor | **plantilla de historia (F12)**: `historia` (crisis, de noche) → `historia` (el giro) → `historia` (cliente que se va) → `solucion` (celular con el asistente) → `cta` |
 | contraste | `texto` (A o B) → `ui` (A) → `ui` (B) → `explica` (cuándo conviene cada una) → `cta` |
 | problema-solucion | la mezcla F7 de siempre |
 
@@ -116,6 +130,7 @@ Celular persistente con WhatsApp oscuro realista, subtítulos **grandes** de 1�
 | `cuota.mjs` | Muestra caracteres usados/límite de ElevenLabs sin imprimir la clave. |
 | `generar-voz.mjs` | Genera `public/voz.mp3` + `public/voz.json` desde un texto por párrafos. **Gasta cuota.** |
 | `armar.mjs` | Plantilla v2 + `voz.json` + config → `videos/NN.tsx`. Gratis, repetible. |
+| `config-historia-panaderia.json` | Ejemplo de config del formato 2 (historia 2.5D). |
 | `qa-video.mjs` | Revisa un MP4: parpadeos (brillo que cae y vuelve en ≤4 cuadros), saltos bruscos fuera de los cambios de escena y contenido pegado a los bordes. Sale con código 1 si encuentra problemas. Gratis, usa el ffmpeg de Remotion. |
 | `config-ferreteria.json` | Ejemplo completo de config (video de prueba). |
 
