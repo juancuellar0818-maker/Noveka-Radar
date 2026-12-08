@@ -4,6 +4,7 @@ import type { TemplateProps } from "../types";
 import { brandVars, whatsappHref, SECTION_IDS as ID } from "../comun/utils";
 import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
+import { Foto, Galeria } from "../comun/Foto";
 import { bricolage, nunito } from "../fonts";
 
 /** Estilo 4 · Colorido / juvenil: colores planos y vivos, bordes gruesos, sombras duras, formas redondeadas, rebote. */
@@ -35,10 +36,14 @@ export function Juvenil({ data }: TemplateProps) {
               <a className="jv-btn jv-btn-alt" href={`#${ID.services}`}>{data.hero.secondaryCta}</a>
             </div>
           </div>
-          <div className="jv-art" aria-hidden="true">
-            <i className="jv-b1" /><i className="jv-b2" /><i className="jv-b3" />
-            <span className="jv-big">{data.logo.initials}</span>
-          </div>
+          {data.hero.image ? (
+            <figure className="jv-photo" data-reveal><Foto img={data.hero.image} w={1200} eager /><i aria-hidden="true" /></figure>
+          ) : (
+            <div className="jv-art" aria-hidden="true">
+              <i className="jv-b1" /><i className="jv-b2" /><i className="jv-b3" />
+              <span className="jv-big">{data.logo.initials}</span>
+            </div>
+          )}
         </section>
 
         <div className="jv-marquee" aria-hidden="true"><span>{Array.from({ length: 8 }).map(() => `${data.category} • ${data.city} • `).join("")}</span></div>
@@ -54,6 +59,14 @@ export function Juvenil({ data }: TemplateProps) {
             ))}
           </div>
         </section>
+
+        {data.gallery && data.gallery.items.length > 0 && (
+          <section id="galeria" className="jv-sec jv-band">
+            <h2 data-reveal>{data.gallery.title}</h2>
+            <Galeria p="jv" items={data.gallery.items} />
+            {data.gallery.credit && <p className="jv-credit">{data.gallery.credit}</p>}
+          </section>
+        )}
 
         <section id={ID.services} className="jv-sec jv-dark">
           <h2 data-reveal>{data.services.title}</h2>
@@ -80,7 +93,7 @@ export function Juvenil({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.faq} className="jv-sec">
+        <section id={ID.faq} className="jv-sec jv-band jv-split">
           <h2 data-reveal>{data.faq.title}</h2>
           <div className="jv-faq">
             {data.faq.items.map((f) => (
@@ -91,9 +104,11 @@ export function Juvenil({ data }: TemplateProps) {
 
         <section id={ID.contact} className="jv-sec jv-contact">
           <div className="jv-cbox" data-reveal>
+            <div>
             <h2>{data.contact.title}</h2>
             <p>{data.contact.text}</p>
             <a className="jv-btn jv-btn-dark" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="jv-ico" />Escribir por WhatsApp</a>
+            </div>
             <ul className="jv-info">
               <li>📍 {data.contact.address}</li>
               {data.contact.hours.map((h) => <li key={h}>🕒 {h}</li>)}
@@ -176,4 +191,33 @@ const CSS = `
 .tpl-jv [data-reveal][data-visible="true"]{opacity:1;transform:none}
 .tpl-jv .jv-tilt-l[data-visible="true"]{transform:rotate(-1.5deg)}.tpl-jv .jv-tilt-r[data-visible="true"]{transform:rotate(1.5deg)}
 @media(prefers-reduced-motion:reduce){.tpl-jv [data-reveal]{opacity:1;transform:none;transition:none}.jv-marquee span{animation:none}.jv-btn,.jv-services li{transition:none}}
+/* Escritorio: todo el ancho, fondos de borde a borde y foto grande con sombra dura. */
+.tpl-jv{--gut:max(clamp(16px,4vw,48px),calc((100% - 1260px)/2))}
+.jv-head,.jv-foot{padding-left:var(--gut);padding-right:var(--gut)}
+.jv-hero{max-width:none;margin:0;padding:clamp(32px,6vw,80px) var(--gut)}
+.jv-sec{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
+.jv-dark>*{max-width:none;margin-left:0;margin-right:0}
+.jv-band{background:#FFEBC2;border-block:3px solid var(--ink)}
+.jv-photo{margin:0;position:relative;width:100%;aspect-ratio:4/3;justify-self:center}
+.jv-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 var(--ink);background:#fff}
+.jv-photo i{position:absolute;z-index:2;right:-14px;top:-18px;width:64px;height:64px;border-radius:50%;background:#FFD23F;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.jv-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+.jv-gal figure{margin:0;aspect-ratio:1;overflow:hidden;border:3px solid var(--ink);border-radius:26px;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.jv-gal figure:nth-child(odd){transform:rotate(-1.5deg)}.jv-gal figure:nth-child(even){transform:rotate(1.5deg)}
+.tpl-jv .jv-gal figure[data-visible="true"]:nth-child(odd){transform:rotate(-1.5deg)}.tpl-jv .jv-gal figure[data-visible="true"]:nth-child(even){transform:rotate(1.5deg)}
+.jv-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.jv-credit{margin:18px 0 0;font-size:14px;font-weight:700}
+.jv-info li{overflow-wrap:anywhere}
+.jv-cbox div>p{max-width:46ch;margin:16px 0 26px;font-size:20px}
+@media(min-width:900px){
+  .jv-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+  .jv-photo{aspect-ratio:5/4}
+  .jv-gal{grid-template-columns:repeat(4,1fr);gap:22px}
+  .jv-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .jv-split h2{position:sticky;top:100px}
+  .jv-split .jv-faq{margin-top:0}
+  .jv-quotes{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+  .jv-cbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .jv-cbox .jv-info{margin:0;padding-left:clamp(24px,4vw,56px);border-left:3px dashed var(--ink)}
+}
 `;

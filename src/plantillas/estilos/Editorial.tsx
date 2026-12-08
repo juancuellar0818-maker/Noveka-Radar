@@ -4,6 +4,7 @@ import type { TemplateProps } from "../types";
 import { brandVars, whatsappHref, SECTION_IDS as ID } from "../comun/utils";
 import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
+import { Foto, Galeria } from "../comun/Foto";
 import { newsreader, workSans } from "../fonts";
 
 /** Estilo 2 · Editorial / revista: papel crema, serif grande, filetes, columnas y numeración como en una revista. */
@@ -39,11 +40,18 @@ export function Editorial({ data }: TemplateProps) {
               <a className="ed-under" href={`#${ID.services}`}>{data.hero.secondaryCta}</a>
             </div>
           </div>
-          <aside className="ed-plate" aria-hidden="true" data-reveal>
-            <span className="ed-plate-n">N.º 01</span>
-            <span className="ed-plate-big">{data.logo.initials}</span>
-            <span className="ed-plate-s">{data.city} · {data.category}</span>
-          </aside>
+          {data.hero.image ? (
+            <figure className="ed-photo" data-reveal>
+              <Foto img={data.hero.image} w={1200} eager />
+              <figcaption>{data.name} · {data.city}</figcaption>
+            </figure>
+          ) : (
+            <aside className="ed-plate" aria-hidden="true" data-reveal>
+              <span className="ed-plate-n">N.º 01</span>
+              <span className="ed-plate-big">{data.logo.initials}</span>
+              <span className="ed-plate-s">{data.city} · {data.category}</span>
+            </aside>
+          )}
         </section>
 
         <section id={ID.value} className="ed-sec">
@@ -56,7 +64,15 @@ export function Editorial({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.services} className="ed-sec ed-tinted">
+        {data.gallery && data.gallery.items.length > 0 && (
+          <section id="galeria" className="ed-sec ed-tinted">
+            <header className="ed-sechead"><span>◆</span><h2 data-reveal>{data.gallery.title}</h2></header>
+            <Galeria p="ed" items={data.gallery.items} />
+            {data.gallery.credit && <p className="ed-credit">{data.gallery.credit}</p>}
+          </section>
+        )}
+
+        <section id={ID.services} className="ed-sec">
           <header className="ed-sechead"><span>II</span><h2 data-reveal>{data.services.title}</h2></header>
           <p className="ed-note" data-reveal>{data.services.intro}</p>
           <ul className="ed-menu">
@@ -69,7 +85,7 @@ export function Editorial({ data }: TemplateProps) {
           </ul>
         </section>
 
-        <section id={ID.proof} className="ed-sec">
+        <section id={ID.proof} className="ed-sec ed-tinted">
           <header className="ed-sechead"><span>III</span><h2 data-reveal>{data.testimonials.title}</h2></header>
           <div className="ed-pull">
             {data.testimonials.items.map((t) => (
@@ -81,7 +97,7 @@ export function Editorial({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.faq} className="ed-sec ed-tinted">
+        <section id={ID.faq} className="ed-sec ed-split">
           <header className="ed-sechead"><span>IV</span><h2 data-reveal>{data.faq.title}</h2></header>
           <div className="ed-faq">
             {data.faq.items.map((f) => (
@@ -91,9 +107,11 @@ export function Editorial({ data }: TemplateProps) {
         </section>
 
         <section id={ID.contact} className="ed-sec ed-contact">
+          <div className="ed-contact-main">
           <header className="ed-sechead"><span>V</span><h2 data-reveal>{data.contact.title}</h2></header>
           <p className="ed-dek" data-reveal>{data.contact.text}</p>
           <a className="ed-btn" href={wa} target="_blank" rel="noopener noreferrer" data-reveal><WhatsAppIcon className="ed-ico" />Escribir por WhatsApp</a>
+          </div>
           <div className="ed-info" data-reveal>
             <p><b>Dirección</b>{data.contact.address}</p>
             <p><b>Horario</b>{data.contact.hours.join(" · ")}</p>
@@ -172,4 +190,32 @@ const CSS = `
 .tpl-ed [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .tpl-ed [data-reveal][data-visible="true"]{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.tpl-ed [data-reveal]{opacity:1;transform:none;transition:none}.ed-btn{transition:none}}
+/* Escritorio: todo el ancho, fondos de borde a borde y foto que sangra hasta el margen derecho. */
+.tpl-ed{--gut:max(clamp(18px,5vw,64px),calc((100% - 1280px)/2))}
+.ed-mast,.ed-foot{padding-left:var(--gut);padding-right:var(--gut)}
+.ed-hero{max-width:none;margin:0;padding:clamp(32px,6vw,80px) var(--gut) 0;gap:clamp(24px,4vw,56px)}
+.ed-sec{padding-left:var(--gut);padding-right:var(--gut)}
+.ed-sec>*{max-width:none;margin-left:0;margin-right:0}
+.ed-dropcap{max-width:48ch!important;display:flow-root}
+.ed-photo{margin:0;display:flex;flex-direction:column;gap:10px}
+.ed-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--rule);padding:8px;background:var(--paper2)}
+.ed-photo figcaption{font-family:var(--f-work),sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ed-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ed-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--rule);padding:6px;background:var(--paper)}
+.ed-gal img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+.ed-credit{font-family:var(--f-work),sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 0!important}
+@media(min-width:900px){
+  .ed-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;padding-top:clamp(32px,4vw,64px);padding-right:0;padding-bottom:clamp(32px,4vw,64px)}
+  .ed-hero-text{align-self:center}
+  .ed-photo{align-self:stretch}
+  .ed-photo img{flex:1;aspect-ratio:auto;min-height:420px;border-right:0}
+  .ed-gal{grid-template-columns:repeat(4,1fr);gap:18px}
+  .ed-gal figure:nth-child(odd){transform:translateY(22px)}
+  .ed-split{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .ed-split .ed-sechead{display:block;border-bottom:0;position:sticky;top:24px}
+  .ed-split .ed-sechead span{display:block;margin-bottom:10px}
+  .ed-contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .ed-contact .ed-info{grid-template-columns:1fr;margin-top:0!important;border-top:0;border-left:1px solid var(--rule);padding:0 0 0 36px}
+  .ed-pull{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+}
 `;

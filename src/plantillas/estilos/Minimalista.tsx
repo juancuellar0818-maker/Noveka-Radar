@@ -4,6 +4,7 @@ import type { TemplateProps } from "../types";
 import { brandVars, whatsappHref, SECTION_IDS as ID } from "../comun/utils";
 import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
+import { Foto, Galeria } from "../comun/Foto";
 import { dmSans } from "../fonts";
 
 /** Estilo 1 · Minimalista claro: blanco, mucho aire, una sola línea de acento, tipografía sans ligera. */
@@ -28,6 +29,7 @@ export function Minimalista({ data }: TemplateProps) {
       <main>
         {data.isDemo && <p className="min-demo">DEMO · textos de ejemplo</p>}
         <section id={ID.top} className="min-hero">
+          <div className="min-hero-text">
           <p className="min-eyebrow" data-reveal>{data.hero.eyebrow}</p>
           <h1 data-reveal>{data.hero.title}</h1>
           <p className="min-lead" data-reveal>{data.hero.subtitle}</p>
@@ -37,6 +39,15 @@ export function Minimalista({ data }: TemplateProps) {
             </a>
             <a className="min-link" href={`#${ID.services}`}>{data.hero.secondaryCta} →</a>
           </div>
+          </div>
+          {data.hero.image ? (
+            <figure className="min-hero-photo" data-reveal><Foto img={data.hero.image} w={1400} eager /></figure>
+          ) : (
+            <div className="min-hero-panel" aria-hidden="true" data-reveal>
+              <span>{data.logo.initials}</span>
+              <small>{data.city} · {data.category}</small>
+            </div>
+          )}
         </section>
 
         <section id={ID.value} className="min-sec">
@@ -53,6 +64,14 @@ export function Minimalista({ data }: TemplateProps) {
           </ol>
         </section>
 
+        {data.gallery && data.gallery.items.length > 0 && (
+          <section id="galeria" className="min-sec min-alt">
+            <h2 data-reveal>{data.gallery.title}</h2>
+            <Galeria p="min" items={data.gallery.items} />
+            {data.gallery.credit && <p className="min-credit">{data.gallery.credit}</p>}
+          </section>
+        )}
+
         <section id={ID.services} className="min-sec">
           <h2 data-reveal>{data.services.title}</h2>
           <p className="min-intro" data-reveal>{data.services.intro}</p>
@@ -66,7 +85,7 @@ export function Minimalista({ data }: TemplateProps) {
           </ul>
         </section>
 
-        <section id={ID.proof} className="min-sec">
+        <section id={ID.proof} className="min-sec min-proof">
           <h2 data-reveal>{data.testimonials.title}</h2>
           <div className="min-quotes">
             {data.testimonials.items.map((t) => (
@@ -81,7 +100,7 @@ export function Minimalista({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.faq} className="min-sec">
+        <section id={ID.faq} className="min-sec min-alt min-split">
           <h2 data-reveal>{data.faq.title}</h2>
           <div className="min-faq">
             {data.faq.items.map((f) => (
@@ -93,12 +112,14 @@ export function Minimalista({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.contact} className="min-sec min-contact">
+        <section id={ID.contact} className="min-sec min-contact min-alt">
+          <div>
           <h2 data-reveal>{data.contact.title}</h2>
           <p className="min-intro" data-reveal>{data.contact.text}</p>
           <a className="min-btn" href={wa} target="_blank" rel="noopener noreferrer" data-reveal>
             <WhatsAppIcon className="min-ico" />Escribir por WhatsApp
           </a>
+          </div>
           <dl className="min-info" data-reveal>
             <div><dt>Teléfono</dt><dd>{data.contact.phoneLabel}</dd></div>
             <div><dt>Dirección</dt><dd>{data.contact.address}</dd></div>
@@ -173,4 +194,39 @@ const CSS = `
 .tpl-min [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .tpl-min [data-reveal][data-visible="true"]{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.tpl-min [data-reveal]{opacity:1;transform:none;transition:none}.min-btn{transition:none}}
+/* Escritorio: el contenido usa todo el ancho; los fondos y filetes llegan a los bordes de la pantalla. */
+.tpl-min{--gut:max(clamp(20px,6vw,72px),calc((100% - 1280px)/2))}
+.min-head,.min-demo,.min-foot{padding-left:var(--gut);padding-right:var(--gut)}
+.min-sec{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
+.min-alt{background:#F4F8F7}
+.min-hero{max-width:none;margin:0;padding:clamp(40px,8vw,96px) var(--gut) 0;display:grid;gap:40px;align-items:center}
+.min-hero h1{max-width:14ch}
+.min-hero-photo{margin:0 calc(var(--gut) * -1);aspect-ratio:4/3;overflow:hidden;background:#E6EBEA}
+.min-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.min-hero-panel{margin:0 calc(var(--gut) * -1);aspect-ratio:16/9;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#fff));color:var(--on-brand);display:flex;flex-direction:column;justify-content:space-between;padding:28px var(--gut)}
+.min-hero-panel span{font-size:clamp(72px,18vw,180px);font-weight:300;line-height:1;letter-spacing:-.04em}
+.min-hero-panel small{font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.min-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+.min-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#E6EBEA}
+.min-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.min-gal figure:hover img{transform:scale(1.04)}
+.min-credit{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.min-contact .min-info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:32px 0 0;grid-template-columns:1fr}
+@media(min-width:900px){
+  .min-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:0;padding-right:0;min-height:min(80vh,780px)}
+  .min-hero-text{padding:clamp(48px,6vw,96px) 0}
+  .min-hero-photo,.min-hero-panel{margin:0;aspect-ratio:auto;align-self:stretch;min-height:480px;border-radius:0}
+  .min-hero-panel{padding:40px 48px}
+  .min-gal{grid-template-columns:repeat(4,1fr);gap:16px}
+  .min-gal figure:nth-child(even){aspect-ratio:4/6}
+  .min-gal{align-items:end}
+  .min-list{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+  .min-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:72px;align-items:start}
+  .min-split h2{position:sticky;top:110px}
+  .min-split .min-faq{margin-top:0}
+  .min-proof .min-quotes{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+  .min-proof blockquote{font-size:clamp(26px,2.6vw,36px)!important}
+  .min-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:72px;align-items:center}
+  .min-contact .min-info{margin:0}
+}
 `;

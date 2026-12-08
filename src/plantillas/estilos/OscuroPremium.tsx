@@ -4,6 +4,7 @@ import type { TemplateProps } from "../types";
 import { brandVars, whatsappHref, SECTION_IDS as ID } from "../comun/utils";
 import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
+import { Foto, Galeria } from "../comun/Foto";
 import { cormorant, manrope } from "../fonts";
 
 /** Estilo 3 · Oscuro premium: negro cálido, dorado, serif de alto contraste, filetes finos, luz suave. Sin vidrio ni blur. */
@@ -25,13 +26,20 @@ export function OscuroPremium({ data }: TemplateProps) {
       <main>
         <section id={ID.top} className="dk-hero">
           <div className="dk-glow" aria-hidden="true" />
-          <p className="dk-eyebrow" data-reveal>{data.hero.eyebrow}{data.isDemo ? " · DEMO" : ""}</p>
-          <h1 data-reveal>{data.hero.title}</h1>
-          <p className="dk-lead" data-reveal>{data.hero.subtitle}</p>
-          <div className="dk-actions" data-reveal>
-            <a className="dk-btn" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="dk-ico" />{data.hero.primaryCta}</a>
-            <a className="dk-ghost" href={`#${ID.services}`}>{data.hero.secondaryCta}</a>
+          <div className="dk-hero-text">
+            <p className="dk-eyebrow" data-reveal>{data.hero.eyebrow}{data.isDemo ? " · DEMO" : ""}</p>
+            <h1 data-reveal>{data.hero.title}</h1>
+            <p className="dk-lead" data-reveal>{data.hero.subtitle}</p>
+            <div className="dk-actions" data-reveal>
+              <a className="dk-btn" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="dk-ico" />{data.hero.primaryCta}</a>
+              <a className="dk-ghost" href={`#${ID.services}`}>{data.hero.secondaryCta}</a>
+            </div>
           </div>
+          {data.hero.image ? (
+            <figure className="dk-photo" data-reveal><Foto img={data.hero.image} w={1400} eager /></figure>
+          ) : (
+            <div className="dk-mono" aria-hidden="true">{data.logo.initials}</div>
+          )}
           <div className="dk-rule" aria-hidden="true"><i /></div>
         </section>
 
@@ -47,6 +55,14 @@ export function OscuroPremium({ data }: TemplateProps) {
             ))}
           </div>
         </section>
+
+        {data.gallery && data.gallery.items.length > 0 && (
+          <section id="galeria" className="dk-sec dk-alt">
+            <h2 data-reveal>{data.gallery.title}</h2>
+            <Galeria p="dk" items={data.gallery.items} />
+            {data.gallery.credit && <p className="dk-credit">{data.gallery.credit}</p>}
+          </section>
+        )}
 
         <section id={ID.services} className="dk-sec">
           <h2 data-reveal>{data.services.title}</h2>
@@ -74,7 +90,7 @@ export function OscuroPremium({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.faq} className="dk-sec">
+        <section id={ID.faq} className="dk-sec dk-alt dk-split">
           <h2 data-reveal>{data.faq.title}</h2>
           <div className="dk-faq">
             {data.faq.items.map((f) => (
@@ -84,9 +100,11 @@ export function OscuroPremium({ data }: TemplateProps) {
         </section>
 
         <section id={ID.contact} className="dk-sec dk-contact">
+          <div>
           <h2 data-reveal>{data.contact.title}</h2>
           <p className="dk-intro" data-reveal>{data.contact.text}</p>
           <a className="dk-btn" href={wa} target="_blank" rel="noopener noreferrer" data-reveal><WhatsAppIcon className="dk-ico" />Escribir por WhatsApp</a>
+          </div>
           <div className="dk-info" data-reveal>
             <p><b>Dirección</b>{data.contact.address}</p>
             <p><b>Horario</b>{data.contact.hours.map((h) => <span key={h}>{h}<br /></span>)}</p>
@@ -156,4 +174,35 @@ const CSS = `
 .tpl-dk [data-reveal]{opacity:0;transform:translateY(22px);filter:blur(0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
 .tpl-dk [data-reveal][data-visible="true"]{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.tpl-dk [data-reveal]{opacity:1;transform:none;transition:none}.dk-btn,.dk-card{transition:none}}
+/* Escritorio: todo el ancho, fondos de borde a borde y foto que sangra hasta el margen derecho. */
+.tpl-dk{--gut:max(clamp(20px,6vw,72px),calc((100% - 1240px)/2))}
+.dk-head,.dk-foot{padding-left:var(--gut);padding-right:var(--gut)}
+.dk-hero{max-width:none;margin:0;padding:clamp(56px,10vw,120px) var(--gut) 0;display:grid;gap:36px}
+.dk-sec{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
+.dk-alt{background:var(--bg2);border-block:1px solid var(--line)}
+.dk-hero .dk-rule{grid-column:1/-1;margin-top:clamp(24px,4vw,48px)}
+.dk-photo{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative;border:1px solid var(--line)}
+.dk-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82) contrast(1.05)}
+.dk-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,12,9,.7));pointer-events:none}
+.dk-mono{display:none}
+.dk-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px}
+.dk-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.dk-gal img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.88);transition:filter .8s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.dk-gal figure:hover img{filter:brightness(1.05);transform:scale(1.04)}
+.dk-credit{margin:16px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(min-width:900px){
+  .dk-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-right:0;padding-top:clamp(40px,6vw,88px)}
+  .dk-hero h1{font-size:clamp(46px,6.4vw,104px)}
+  .dk-photo{aspect-ratio:auto;align-self:stretch;min-height:520px;border-right:0}
+  .dk-photo{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%);mask-image:linear-gradient(to right,transparent 0,#000 18%)}
+  .dk-mono{display:grid;place-items:center;font-family:var(--f-corm),serif;font-size:clamp(160px,24vw,360px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--brand);opacity:.55;position:relative;padding-right:var(--gut)}
+  .dk-gal{grid-template-columns:repeat(4,1fr);gap:16px}
+  .dk-gal figure:nth-child(even){transform:translateY(24px)}
+  .dk-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .dk-split h2{position:sticky;top:110px}
+  .dk-split .dk-faq{margin-top:0}
+  .dk-quotes{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+  .dk-contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .dk-contact .dk-info{grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;border-left:1px solid var(--line);padding-left:clamp(24px,4vw,56px)}
+}
 `;

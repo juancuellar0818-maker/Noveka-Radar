@@ -9,6 +9,7 @@ import { azusa } from "./azusa";
 import { casaDelCemento } from "./casa-del-cemento";
 import { santhonet } from "./santhonet";
 import { centroFerretero } from "./centro-ferretero";
+import { FOTOS } from "./fotos";
 
 /**
  * Demos personalizadas para prospectos, servidas en /demo/[slug].
@@ -22,7 +23,22 @@ export interface DemoEntry {
   data: BusinessData;
 }
 
-export const DEMOS: DemoEntry[] = [
+/** Pone la primera foto en el hero y el resto en la galería. Si no hay fotos, deja el negocio igual. */
+function conFotos(d: BusinessData): BusinessData {
+  const fotos = FOTOS[d.slug];
+  if (!fotos || fotos.length === 0) return d;
+  return {
+    ...d,
+    hero: { ...d.hero, image: fotos[0] },
+    gallery: {
+      title: "Conócenos",
+      credit: "Fotos de la ficha pública de Google Maps",
+      items: fotos.slice(1),
+    },
+  };
+}
+
+const BASE: DemoEntry[] = [
   { style: "minimalista", data: sharpey },
   { style: "minimalista", data: elCampin },
   { style: "juvenil", data: mundoMascotas },
@@ -34,6 +50,8 @@ export const DEMOS: DemoEntry[] = [
   { style: "editorial", data: santhonet },
   { style: "oscuro-premium", data: centroFerretero },
 ];
+
+export const DEMOS: DemoEntry[] = BASE.map((d) => ({ ...d, data: conFotos(d.data) }));
 
 export function getDemo(slug: string): DemoEntry | undefined {
   return DEMOS.find((d) => d.data.slug === slug);

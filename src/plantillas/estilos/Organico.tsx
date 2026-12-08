@@ -4,6 +4,7 @@ import type { TemplateProps } from "../types";
 import { brandVars, whatsappHref, SECTION_IDS as ID } from "../comun/utils";
 import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
+import { Foto, Galeria } from "../comun/Foto";
 import { fraunces, karla } from "../fonts";
 
 /** Estilo 5 · Orgánico / artesanal: tierra y salvia, formas de piedra, ondas, grano de papel y trazo manual. */
@@ -34,14 +35,18 @@ export function Organico({ data }: TemplateProps) {
               <a className="og-link" href={`#${ID.services}`}>{data.hero.secondaryCta}</a>
             </div>
           </div>
-          <div className="og-stone" aria-hidden="true" data-reveal>
-            <svg viewBox="0 0 400 400" role="presentation">
-              <path d="M70 200c0-90 70-150 150-150s120 70 110 150-60 150-140 150S70 290 70 200Z" fill="var(--brand)" />
-              <path d="M150 120c30-30 90-30 110 10M130 170c40-20 100-20 130 10M140 230c40 20 90 20 120-10" fill="none" stroke="#F8EFDF" strokeWidth="7" strokeLinecap="round" />
-              <circle cx="310" cy="95" r="34" fill="var(--brand-2)" />
-              <path d="M320 320c20-30 50-40 70-30-10 30-40 50-70 30Z" fill="var(--brand-2)" />
-            </svg>
-          </div>
+          {data.hero.image ? (
+            <figure className="og-photo" data-reveal><Foto img={data.hero.image} w={1200} eager /></figure>
+          ) : (
+            <div className="og-stone" aria-hidden="true" data-reveal>
+              <svg viewBox="0 0 400 400" role="presentation">
+                <path d="M70 200c0-90 70-150 150-150s120 70 110 150-60 150-140 150S70 290 70 200Z" fill="var(--brand)" />
+                <path d="M150 120c30-30 90-30 110 10M130 170c40-20 100-20 130 10M140 230c40 20 90 20 120-10" fill="none" stroke="#F8EFDF" strokeWidth="7" strokeLinecap="round" />
+                <circle cx="310" cy="95" r="34" fill="var(--brand-2)" />
+                <path d="M320 320c20-30 50-40 70-30-10 30-40 50-70 30Z" fill="var(--brand-2)" />
+              </svg>
+            </div>
+          )}
         </section>
 
         <svg className="og-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0Z" /></svg>
@@ -56,7 +61,15 @@ export function Organico({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.services} className="og-sec">
+        {data.gallery && data.gallery.items.length > 0 && (
+          <section id="galeria" className="og-sec">
+            <h2 data-reveal>{data.gallery.title}</h2>
+            <Galeria p="og" items={data.gallery.items} />
+            {data.gallery.credit && <p className="og-credit">{data.gallery.credit}</p>}
+          </section>
+        )}
+
+        <section id={ID.services} className="og-sec og-warm">
           <h2 data-reveal>{data.services.title}</h2>
           <p className="og-intro" data-reveal>{data.services.intro}</p>
           <ul className="og-list">
@@ -81,7 +94,7 @@ export function Organico({ data }: TemplateProps) {
           </div>
         </section>
 
-        <section id={ID.faq} className="og-sec">
+        <section id={ID.faq} className="og-sec og-split">
           <h2 data-reveal>{data.faq.title}</h2>
           <div className="og-faq">
             {data.faq.items.map((f) => (
@@ -171,4 +184,34 @@ const CSS = `
 .tpl-og [data-reveal]{opacity:0;transform:translateY(24px) rotate(-.6deg);transition:opacity .9s ease,transform 1.1s cubic-bezier(.3,1.2,.4,1)}
 .tpl-og [data-reveal][data-visible="true"]{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.tpl-og [data-reveal]{opacity:1;transform:none;transition:none}.og-stone svg{animation:none}.og-btn,.og-list li{transition:none}}
+/* Escritorio: todo el ancho, fondos de borde a borde y foto orgánica que llena la columna. */
+.tpl-og{--gut:max(clamp(18px,5vw,64px),calc((100% - 1240px)/2))}
+.og-head,.og-foot{padding-left:var(--gut);padding-right:var(--gut)}
+.og-hero{max-width:none;margin:0;padding:clamp(28px,6vw,80px) var(--gut) clamp(32px,5vw,64px)}
+.og-sec,.og-sand,.og-sage{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
+.og-sand>*,.og-sage>*{max-width:none;margin-left:0;margin-right:0}
+.og-warm{background:#FBF4E6 ${GRAIN}}
+.og-photo{margin:0;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;overflow:hidden;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;border:6px solid var(--brand);background:var(--sand)}
+.og-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.og-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+.og-gal figure{margin:0;aspect-ratio:1;overflow:hidden;background:var(--sand)}
+.og-gal figure:nth-child(1){border-radius:60px 24px 60px 24px}.og-gal figure:nth-child(2){border-radius:24px 60px 24px 60px}
+.og-gal figure:nth-child(3){border-radius:24px 60px 24px 60px}.og-gal figure:nth-child(4){border-radius:60px 24px 60px 24px}
+.og-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.3,1.2,.4,1)}
+.og-gal figure:hover img{transform:scale(1.05)}
+.og-credit{margin:14px 0 0;font-size:14px;color:var(--muted)}
+@media(min-width:900px){
+  .og-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+  .og-photo{max-width:none;aspect-ratio:5/4;border-radius:120px 40px 120px 40px}
+  .og-gal{grid-template-columns:repeat(4,1fr);gap:20px}
+  .og-gal figure:nth-child(even){transform:translateY(28px)}
+  .og-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .og-split h2{position:sticky;top:96px}
+  .og-split .og-faq{margin-top:0!important}
+  .og-quotes{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+  .og-cbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:center}
+  .og-cbox>h2,.og-cbox>p,.og-cbox>a{grid-column:1}
+  .og-cbox>.og-info{grid-column:2;grid-row:1/4;grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;border-left:2px dashed rgba(255,255,255,.5);padding-left:clamp(24px,4vw,56px)}
+  .og-cbox>a{justify-self:start}
+}
 `;

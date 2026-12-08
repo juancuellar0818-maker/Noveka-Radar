@@ -75,6 +75,13 @@ export interface BusinessData {
     /** Foto local opcional en /public. Si falta, cada estilo dibuja su propia ilustración. */
     image?: { src: string; alt: string };
   };
+  /** Galería de fotos del negocio (opcional). Si falta, la sección no se dibuja. */
+  gallery?: {
+    title: string;
+    /** Línea de crédito bajo la galería, ej. "Fotos de la ficha pública de Google Maps". */
+    credit?: string;
+    items: { src: string; alt: string }[];
+  };
   valueProposition: {
     title: string;
     intro: string;
