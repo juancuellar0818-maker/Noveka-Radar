@@ -1,5 +1,8 @@
 const MAX_REPLY_CHARS = 700;
+const MAX_BOOKING_FIELD = 120;
 const SAFE_FALLBACK = "Esa información prefiero confirmarla con el equipo de Noveka para no darte un dato equivocado. Ya les paso tu mensaje y te escriben pronto.";
+const ERROR_FALLBACK = "Gracias por escribirnos. Ya le avisé al equipo de Noveka y te responden por aquí en cuanto puedan.";
+// ───────────── Salida ─────────────
 const ALLOWED_AMOUNTS = new Set([1500000, 2800000, 3500000, 5000000]);
 const ALLOWED_HOSTS = ["noveka-ai.vercel.app", "wa.me"];
 const NOVEKA_PHONE_DIGITS = "3178638976";
@@ -19,6 +22,7 @@ const LEAK_PATTERNS = [
 function parseAmounts(text) {
     const out = [];
     const t = text.toLowerCase();
+    // 1.500.000 | 1,500,000 | $2.8M | 1,5 millones | 1500000
     const re = /\$?\s?(\d{1,3}(?:[.,]\d{3}){1,3}|\d+(?:[.,]\d+)?)\s*(millones|millon|mm|m\b|mil\b|k\b)?/g;
     let m;
     while ((m = re.exec(t))) {
@@ -35,6 +39,7 @@ function parseAmounts(text) {
         }
         else {
             if (!hasDollar && !/cop|pesos/.test(t.slice(m.index + m[0].length, m.index + m[0].length + 8))) {
+                // número sin $ ni "pesos": solo se evalúa si es grande
                 const digits = raw.replace(/[.,]/g, "");
                 if (digits.length < 6)
                     continue;
@@ -79,17 +84,48 @@ function filterOutput(reply) {
 }
 
 const prev = $('Reglas de entrada').first().json;
-const base = { conversationId: prev.conversationId, accountId: prev.accountId, conversationUuid: prev.conversationUuid, eventId: prev.eventId };
-const fallback = (reason) => [{ json: Object.assign({}, base, { reply: SAFE_FALLBACK, escalate: true, reason, source: 'fallback' }) }];
-if (prev.mode === 'rule') return [{ json: Object.assign({}, base, { reply: prev.reply, escalate: prev.escalate, reason: prev.reason, source: 'rule' }) }];
+const base = { conversationId: prev.conversationId, accountId: prev.accountId, conversationUuid: prev.conversationUuid, eventId: prev.eventId, bookingReady: false };
+const out = (o) => [{ json: Object.assign({}, base, o) }];
+const fail = (fb, reason) => out({ reply: fb, escalate: true, reason, source: 'fallback' });
+if (prev.mode === 'rule') return out({ reply: prev.reply, escalate: prev.escalate, reason: prev.reason, source: 'rule' });
+
+function readModel(g) {
+  if (!g || g.error) return null;
+  let o = null;
+  if (typeof g.reply === 'string') o = g;
+  else {
+    let t = '';
+    const parts = (g.content && g.content.parts) || (g.candidates && g.candidates[0] && g.candidates[0].content && g.candidates[0].content.parts);
+    if (parts) t = parts.map((p) => p.text || '').join('');
+    else if (typeof g.content === 'string') t = g.content;
+    else if (typeof g.text === 'string') t = g.text;
+    else if (typeof g.output === 'string') t = g.output;
+    else if (g.output && typeof g.output === 'object') o = g.output;
+    if (!o) {
+      t = String(t).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+      o = JSON.parse(t);
+    }
+  }
+  return o;
+}
 try {
-  const g = $input.first().json;
-  if (g.error) return fallback('error IA');
-  const parts = (g.candidates && g.candidates[0] && g.candidates[0].content && g.candidates[0].content.parts) || [];
-  const parsed = JSON.parse(parts.map((p) => p.text || '').join(''));
+  const parsed = readModel($input.first().json);
+  if (!parsed) return fail(ERROR_FALLBACK, 'error IA');
+  const cl = (v) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, MAX_BOOKING_FIELD);
+  const b = parsed.booking || {};
+  const booking = { name: cl(b.name), phone: cl(b.phone), business: cl(b.business), email: cl(b.email), date: cl(b.date), time: cl(b.time) };
+  const reason = String(parsed.reason || '').slice(0, 200);
+  const digits = booking.phone.replace(/\D/g, '');
+  if (b.ready === true) {
+    const missing = booking.name.length < 2 || digits.length < 7;
+    const badSlot = !/^\d{4}-\d{2}-\d{2}$/.test(booking.date) || !/^\d{2}:00$/.test(booking.time);
+    if (missing) return out({ reply: 'Para dejarte la llamada agendada me falta tu nombre y un número de contacto. ¿Me los compartes?', escalate: false, reason: 'cita: faltan datos', source: 'llm' });
+    if (badSlot) return out({ reply: 'Cuéntame qué día y a qué hora te queda mejor para la llamada de 15 minutos y la dejo agendada.', escalate: false, reason: 'cita: horario inválido', source: 'llm' });
+    return out({ reply: '', escalate: true, reason: 'cita solicitada', source: 'llm', bookingReady: true, booking });
+  }
   const f = filterOutput(String(parsed.reply || ''));
-  if (!f.ok) return fallback('filtro de salida: ' + f.why);
-  return [{ json: Object.assign({}, base, { reply: f.text, escalate: Boolean(parsed.escalate), reason: String(parsed.reason || '').slice(0, 200), source: 'llm' }) }];
+  if (!f.ok) return fail(SAFE_FALLBACK, 'filtro de salida: ' + f.why);
+  return out({ reply: f.text, escalate: Boolean(parsed.escalate), reason, source: 'llm' });
 } catch (e) {
-  return fallback('error al leer la IA');
+  return fail(ERROR_FALLBACK, 'error al leer la IA');
 }

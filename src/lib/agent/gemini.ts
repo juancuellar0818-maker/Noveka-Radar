@@ -1,20 +1,28 @@
-import { SYSTEM_PROMPT } from "./knowledge";
+import { buildSystemPrompt } from "./knowledge";
 import {
   classifyInput, filterOutput, sanitizeInput,
-  HUMAN_HANDOFF, REFUSE_SENSITIVE, SAFE_FALLBACK,
+  ERROR_FALLBACK, HUMAN_HANDOFF, MAX_BOOKING_FIELD, REFUSE_SENSITIVE, SAFE_FALLBACK,
 } from "./guard";
 
 export interface ChatTurn { role: "customer" | "assistant"; text: string }
+export interface Booking {
+  ready: boolean; name: string; phone: string; business: string; email: string; date: string; time: string;
+}
 export interface AgentResult {
   reply: string;
+  booking?: Booking;
   escalate: boolean;
   reason: string;
   source: "rule" | "llm" | "fallback";
 }
+export interface AgentContext {
+  nowLabel?: string;
+  slotsText?: string;
+}
 
 const MODEL = () => process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-async function callGemini(history: ChatTurn[], userText: string): Promise<{ reply: string; escalate: boolean; reason: string }> {
+async function callGemini(history: ChatTurn[], userText: string, ctx: AgentContext): Promise<{ reply: string; escalate: boolean; reason: string; booking: Booking }> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY no configurada");
 
@@ -26,10 +34,10 @@ async function callGemini(history: ChatTurn[], userText: string): Promise<{ repl
     { role: "user", parts: [{ text: `[Mensaje del cliente] ${userText}` }] },
   ];
   const body = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    systemInstruction: { parts: [{ text: buildSystemPrompt(ctx.nowLabel || "", ctx.slotsText || "(sin horarios cargados)") }] },
     contents,
     generationConfig: {
-      temperature: 0.2,
+      temperature: 0.5,
       maxOutputTokens: 700,
       responseMimeType: "application/json",
       responseSchema: {
@@ -38,6 +46,13 @@ async function callGemini(history: ChatTurn[], userText: string): Promise<{ repl
           reply: { type: "STRING" },
           escalate: { type: "BOOLEAN" },
           reason: { type: "STRING" },
+          booking: {
+            type: "OBJECT",
+            properties: {
+              ready: { type: "BOOLEAN" }, name: { type: "STRING" }, phone: { type: "STRING" },
+              business: { type: "STRING" }, email: { type: "STRING" }, date: { type: "STRING" }, time: { type: "STRING" },
+            },
+          },
         },
         required: ["reply", "escalate", "reason"],
       },
@@ -60,6 +75,7 @@ async function callGemini(history: ChatTurn[], userText: string): Promise<{ repl
         reply: String(parsed.reply ?? ""),
         escalate: Boolean(parsed.escalate),
         reason: String(parsed.reason ?? "").slice(0, 200),
+        booking: cleanBooking(parsed.booking),
       };
     }
     lastErr = new Error(`Gemini HTTP ${res.status}`);
@@ -69,8 +85,14 @@ async function callGemini(history: ChatTurn[], userText: string): Promise<{ repl
   throw lastErr;
 }
 
+function cleanBooking(b: Record<string, unknown> | undefined): Booking {
+  const f = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, MAX_BOOKING_FIELD);
+  const o = b || {};
+  return { ready: o.ready === true, name: f(o.name), phone: f(o.phone), business: f(o.business), email: f(o.email), date: f(o.date), time: f(o.time) };
+}
+
 /** Punto único de entrada: reglas → IA → filtro de salida. Nunca lanza. */
-export async function respond(history: ChatTurn[], rawText: string): Promise<AgentResult> {
+export async function respond(history: ChatTurn[], rawText: string, ctx: AgentContext = {}): Promise<AgentResult> {
   const text = sanitizeInput(rawText);
   if (!text) return { reply: "", escalate: false, reason: "mensaje vacío", source: "rule" };
 
@@ -81,11 +103,11 @@ export async function respond(history: ChatTurn[], rawText: string): Promise<Age
     return { reply: HUMAN_HANDOFF, escalate: true, reason: "pide persona o queja", source: "rule" };
 
   try {
-    const out = await callGemini(history, text);
+    const out = await callGemini(history, text, ctx);
     const f = filterOutput(out.reply);
     if (!f.ok) return { reply: SAFE_FALLBACK, escalate: true, reason: `filtro de salida: ${f.why}`, source: "fallback" };
-    return { reply: f.text, escalate: out.escalate, reason: out.reason, source: "llm" };
+    return { reply: f.text, escalate: out.escalate, reason: out.reason, booking: out.booking, source: "llm" };
   } catch (e) {
-    return { reply: SAFE_FALLBACK, escalate: true, reason: `error IA: ${(e as Error).message}`, source: "fallback" };
+    return { reply: ERROR_FALLBACK, escalate: true, reason: `error IA: ${(e as Error).message}`, source: "fallback" };
   }
 }
