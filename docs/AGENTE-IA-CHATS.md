@@ -1,0 +1,31 @@
+# Agente de IA para Instagram y TikTok + Bandeja de chats
+
+Todo el agente corre en **n8n** (dos flujos). El repo solo tiene la bandeja web, la migración SQL, la base de conocimiento y las pruebas. Las claves de Zernio, Gemini y Supabase viven como **credenciales de n8n**, nunca en el repo ni en Vercel.
+
+## Flujo 1: "Noveka · Agente IA de chats (Instagram y TikTok)"
+URL de producción (cuando se active): `https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-zernio-inbox`
+
+1. Webhook (POST, cuerpo crudo) → `Configuración` (aquí se pega el secreto del webhook) → `Verificar firma y filtrar`: HMAC-SHA256 del cuerpo crudo contra `X-Zernio-Signature` (comparación en tiempo constante). Firma mala → 401. Ignora eventos que no son `message.received`, mensajes salientes/propios y redes distintas a IG/TikTok.
+2. Responde 200 enseguida y sigue trabajando.
+3. `Registrar mensaje y aplicar topes` (función SQL `chat_ingest`): evita duplicados por id de evento y de mensaje, crea/actualiza el chat, respeta la pausa de IA y los topes (8 respuestas de IA por chat por hora, 400 por día) y devuelve el historial.
+4. `Reglas de entrada`: recorta a 1000 caracteres; frena prompt injection y pedidos de claves o datos internos con respuesta fija (sin llamar a la IA); pide persona o queja → responde y marca "requiere persona".
+5. `Gemini` (gratis, `gemini-2.5-flash`, temperatura 0,2, salida JSON) con la base de conocimiento.
+6. `Filtro de salida`: bloquea claves, proveedores, URLs fuera de noveka-ai.vercel.app y wa.me, teléfonos ajenos, montos distintos a los publicados (1,5 M; 2,8–3,5 M; 5 M) y descuentos; máximo 700 caracteres. Si falla, responde el mensaje seguro y escala a una persona.
+7. `Enviar respuesta por Zernio` (con `Idempotency-Key`) y `Guardar respuesta de la IA`. Si Zernio falla, el chat queda marcado "requiere persona".
+
+## Flujo 2: "Noveka · Bandeja: enviar mensaje como humano"
+URL (cuando se active): `https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-inbox-send`. La bandeja `/aliados/bandeja` lo llama con el token de sesión de Supabase; el flujo comprueba la sesión, que la persona esté activa en `profiles`, envía por Zernio y guarda. Solo acepta origen noveka-ai.vercel.app y localhost:3000.
+
+## Código de los nodos
+`n8n/agente-ia/*.js` son copias del código de los nodos Code de n8n. La fuente de verdad de las reglas y la base de conocimiento es `src/lib/agent/guard.ts` y `knowledge.ts`; si se cambian, hay que pegar el cambio también en los nodos.
+
+## Base de datos
+`supabase/migrations/20261208150000_chat_inbox.sql`: tablas `chat_conversations`, `chat_messages`, `chat_webhook_events` (RLS: solo equipo activo, lectura; el equipo solo puede cambiar `ai_paused`, `needs_human` y `unread_count`), funciones `chat_*` solo para `service_role` y tiempo real. Probada en un Postgres 16 local con casos de duplicado, pausa, tope y permisos.
+
+## Pruebas
+`GEMINI_API_KEY=... npm run agent:eval` corre 103 preguntas de clientes y 25 casos adversarios (`scripts/agent-eval/cases.json`). Con `-- --offline` prueba solo las capas sin IA.
+
+## Pendiente conocido
+- El esquema exacto del objeto `conversation` del webhook no está en la documentación pública; se usan `message.sender` y `account.accountId`.
+- Los mensajes que una persona envía desde la app nativa de IG/TikTok (no desde la bandeja) no se registran: haría falta suscribir `message.sent`.
+- TikTok: Zernio solo permite responder (no iniciar chats) y requiere cuenta Business fuera de EEE, Reino Unido y Suiza.
