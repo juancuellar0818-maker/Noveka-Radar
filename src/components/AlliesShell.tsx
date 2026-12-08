@@ -8,6 +8,7 @@ import {
   Bot,
   Calendar,
   Clapperboard,
+  LayoutTemplate,
   FileText,
   Lock,
   Radar,
@@ -37,6 +38,7 @@ export function AlliesShell({ children }: AlliesShellProps) {
         "/aliados",
         "/aliados/calendario",
         "/aliados/estudio-video",
+        "/aliados/plantillas",
       ];
       const prevIdx = routeOrder.indexOf(prev);
       const nextIdx = routeOrder.indexOf(pathname);
@@ -83,12 +85,14 @@ export function AlliesShell({ children }: AlliesShellProps) {
   }, [pathname]);
 
   const isLoginRoute = pathname === "/aliados/login";
-  const showFloatingIsland = !isLoginRoute && hasSession;
+  const isTemplatePreview = pathname.startsWith("/aliados/plantillas/");
+  const showFloatingIsland = !isLoginRoute && !isTemplatePreview && hasSession;
   const owner = isCalendarOwner(userEmail);
 
   const isRadarActive = pathname === "/aliados";
   const isCalendarActive = pathname === "/aliados/calendario";
   const isVideoStudioActive = pathname === "/aliados/estudio-video";
+  const isTemplatesActive = pathname === "/aliados/plantillas";
 
   const slideAnimationClass =
     slideDir === "right"
@@ -170,6 +174,22 @@ export function AlliesShell({ children }: AlliesShellProps) {
                 <span>Estudio de Video</span>
                 <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
                   Activo
+                </span>
+              </Link>
+
+              {/* 3b. Plantillas web */}
+              <Link
+                href="/aliados/plantillas"
+                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all duration-300 ease-apple shrink-0 ${
+                  isTemplatesActive
+                    ? "bg-gradient-to-r from-blue-600/35 to-blue-500/25 border border-blue-400/50 text-white shadow-[0_0_18px_-4px_rgba(59,130,246,0.55)]"
+                    : "bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[#94A3B8] hover:text-white"
+                }`}
+              >
+                <LayoutTemplate className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <span>Plantillas web</span>
+                <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
+                  Nuevo
                 </span>
               </Link>
 

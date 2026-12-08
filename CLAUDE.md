@@ -7,7 +7,7 @@ Guía de trabajo para Claude en este repositorio. La arquitectura detallada est�
 Agencia en Cali, Colombia: desarrollo web, automatización con IA, chatbots y CRM para negocios locales. Este repo es la plataforma `noveka-crm-radar`:
 
 - `/` landing pública (`NovekaLandingPage`, `AppointmentModal` para agendar citas).
-- `/aliados` portal privado: Radar B2B + CRM de leads, Mi Calendario, Estudio de Video.
+- `/aliados` portal privado: Radar B2B + CRM de leads, Mi Calendario, Estudio de Video, Plantillas web (`/aliados/plantillas`).
 
 ## Stack
 
@@ -56,6 +56,7 @@ Pendientes conocidos (revisión del commit b529cf7):
 
 - `docs/CONTEXTO.md`: arquitectura, webhooks n8n y tablas.
 - `docs/ESTRATEGIA-MARKETING.md`: metas 30/60/90, embudo, pilares, nichos, horarios, métricas y revisión de honestidad de la landing.
+- `docs/PLANTILLAS.md`: herramienta Plantillas web (5 estilos, rutas, cómo clonar y agregar estilos).
 - `docs/referencias/ANALISIS-VIDEOS.md`: análisis de los 4 TikToks de referencia.
 - `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F6 que usa el agente Diseñador.
 - `docs/referencias/REVISION-SKILLS-GITHUB.md`: por qué no se instalaron skills de terceros.
