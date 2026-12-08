@@ -24,6 +24,7 @@ Lee antes:
 3. **Config del video** en JSON (`tools/config-<tema>.json`): `keywords`, `brand`, `chat`, `escenas`. Todo se ancla a palabras de la voz con `at: "palabra"` (y `nth` si se repite). Si la voz cambia, los tiempos se realinean solos.
 4. **Armar:** `node tools/armar.mjs tools/config-<tema>.json videos/NN.tsx` (mete la voz y la config en la plantilla).
 5. **Probar:** typecheck, stills de gancho/medio/final y render con audio (ver "Cómo probarlo"). Primero una vista rápida a media resolución (`--scale=0.5`) y solo después el render final.
+5b. **Revisión objetiva obligatoria:** `node tools/qa-video.mjs out/x.mp4 public/voz.json` sobre el MP4 renderizado. Debe responder `OK` (sin parpadeos, saltos ni contenido en los bordes). Si falla, **no se entrega**: se corrige y se vuelve a renderizar. Mirar stills no basta: el parpadeo del 2026-12-08 no se veía en un still suelto.
 6. **Entregar** el `.tsx`, el MP4 de prueba, la `portada.png` y cuántos caracteres de ElevenLabs se gastaron.
 
 ## El contrato con el render (no se negocia)
@@ -54,8 +55,9 @@ La plantilla v2 trae `ui` (celular + tarjeta lateral + ranuras), `toon` (ilustra
 | `texto` | Texto cinético (F9): frases grandes ancladas a palabras de la voz | `lines` (`t`, `at`, `big`, `accent`) |
 | `explica` | **Nuevo (F11)**: diagrama paso a paso "cómo funciona por dentro". Rótulo arriba y 2–5 tarjetas que entran en su palabra, unidas por una línea que crece | `titulo`, `pasos` (`t`, `at`, `tipo`: `causa`, `efecto`, `error` tachado con ×, `solucion` con ✓) |
 
-Dos campos nuevos sirven en **cualquier** escena y dan variedad sin tocar el contenido:
-- `camara`: `quieta` (por defecto), `acercar` (sube 5 % durante la escena), `alejar` o `paneo` (desliza 48 px). Máximo 1 de cada 2 escenas con cámara: si todo se mueve, nada destaca.
+Campos que sirven en **cualquier** escena y dan variedad sin tocar el contenido:
+- `camara`: `quieta` (por defecto), `acercar` (sube 3 % durante la escena) o `alejar`. `paneo` ya no desliza (se deja quieto): sacaba elementos del cuadro. Máximo 1 de cada 2 escenas con cámara: si todo se mueve, nada destaca.
+- `gesto` (solo `toon`): `preocupado` (ceño y sudor, para el problema), `alivio` (sonrisa, para la solución) o `neutral`.
 - `fondo`: `rejilla` (por defecto) o `bokeh` (luces azules desenfocadas que flotan; da profundidad). Úsalo en escenas de explicación o de cierre, no en todas.
 
 Probado el 2026-12-08: typecheck y stills con la voz de la ferretería (escena `explica` con fondo `bokeh` y cámara `acercar`).
@@ -67,7 +69,7 @@ Burbujas del chat: `from`, `product`, `verdict: "good" | "bad"` (la mala se tach
 2. Cambia el **orden** de escenas: no todos arrancan en chat; alterna gancho en `toon`, en `ui` o en texto cinético.
 3. Cambia el **número de piezas** (3–6) y los **nombres de las ranuras** según el guion.
 4. No más de 3 de 10 videos con la misma mezcla de escenas.
-4b. Varía también la **puesta en escena**: cámara (`acercar`, `paneo`…), fondo (`rejilla`/`bokeh`), personaje y props del `toon`, colores del escenario ilustrado (`pared`, `mostrador`) y número de pasos de `explica`. Dos videos del mismo nicho no comparten personaje ni escenario.
+4b. Varía también la **puesta en escena**: cámara (`acercar`, `alejar`), gesto del personaje, fondo (`rejilla`/`bokeh`), personaje y props del `toon`, colores del escenario ilustrado (`pared`, `mostrador`) y número de pasos de `explica`. Dos videos del mismo nicho no comparten personaje ni escenario.
 5. Si el brief pide F9 (texto cinético) o F10 (mockup de app) y la plantilla no lo trae, **agrega un componente nuevo en el mismo archivo** (mismo tema `T`, sin dependencias) y súmalo a la plantilla v2 como escena nueva para los siguientes lotes. Dilo en el reporte.
 
 ## Qué escena para qué estructura de guion
@@ -94,11 +96,11 @@ Si el guion pide algo que ninguna escena hace (por ejemplo un corte transversal 
 
 ## Base común (se mantiene siempre)
 
-Celular persistente con WhatsApp oscuro realista, subtítulos **arriba** palabra a palabra con palabra clave enmarcada (`KEYWORDS`), contador "Piezas n/6" con ranuras, tarjeta lateral que entra de lado, burbuja de CTA. Es lo que hace que se sienta una misma cuenta aunque los videos varíen.
+Celular persistente con WhatsApp oscuro realista, subtítulos **grandes** de 1–3 palabras sincronizados con la voz (104 px, peso 900, borde oscuro grueso, palabra clave en azul hielo; arriba en escenas de celular y abajo, sobre la ilustración, en escenas `toon`), contador "Piezas n/6" con ranuras, tarjeta lateral que entra de lado, burbuja de CTA. Las ranuras se dibujan una sola vez (capa global) y se ocultan en escenas `toon`. Es lo que hace que se sienta una misma cuenta aunque los videos varíen. Estilo de referencia de Juan José: cartoon 2D con escenas ilustradas y subtítulos grandes; por eso conviene usar `toon` en el gancho y en al menos otra escena.
 
 ## Paleta, tipografía y movimiento (fijos de marca)
 
-- Fondo `#05070B` → `#0B0F17` con glow azul; vidrio con borde 1 px y blur 20 px. Acentos `#1D4ED8`, `#3B82F6`, `#60A5FA`. Texto `#F8FAFC`, apoyo `#94A3B8`. Rojo solo error, verde solo "listo".
+- Fondo `#05070B` → `#0B0F17` con glow azul; vidrio con borde 1 px y fondo casi opaco `rgba(11,15,23,0.94)`. **En el video no se usa `backdropFilter` ni `blur`**: en el Chrome sin pantalla del render hace que cuadros enteros pierdan el contenido y la pantalla titila (causa del parpadeo del 2026-12-08). El blur 20 px es solo para la web. Acentos `#1D4ED8`, `#3B82F6`, `#60A5FA`. Texto `#F8FAFC`, apoyo `#94A3B8`. Rojo solo error, verde solo "listo".
 - WhatsApp en modo oscuro (`#0B141A`, entrada `#202C33`, salida `#005C4B`) solo dentro del celular.
 - Fuente `Inter` con respaldo `Liberation Sans`. Curva `Easing.bezier(0.16, 1, 0.3, 1)`.
 - Titular/subtítulo visible desde el frame 0.
@@ -114,6 +116,7 @@ Celular persistente con WhatsApp oscuro realista, subtítulos **arriba** palabra
 | `cuota.mjs` | Muestra caracteres usados/límite de ElevenLabs sin imprimir la clave. |
 | `generar-voz.mjs` | Genera `public/voz.mp3` + `public/voz.json` desde un texto por párrafos. **Gasta cuota.** |
 | `armar.mjs` | Plantilla v2 + `voz.json` + config → `videos/NN.tsx`. Gratis, repetible. |
+| `qa-video.mjs` | Revisa un MP4: parpadeos (brillo que cae y vuelve en ≤4 cuadros), saltos bruscos fuera de los cambios de escena y contenido pegado a los bordes. Sale con código 1 si encuentra problemas. Gratis, usa el ffmpeg de Remotion. |
 | `config-ferreteria.json` | Ejemplo completo de config (video de prueba). |
 
 ## Cómo probarlo en local (gratis)
@@ -126,7 +129,7 @@ npx remotion still videos/11.tsx NovekaVideo out/f.png --frame=150 --props='{"ha
 npx remotion render videos/11.tsx NovekaVideo out/prueba.mp4 --props='{"hasAudio":true,"audioFile":"voz.mp3","scenes":[]}' --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"
 ```
 
-Revisa mínimo un cuadro del gancho, uno del medio y uno del final, y **mira los cuadros** (texto cortado, solapes, subtítulo que cambia tarde).
+Luego `node tools/qa-video.mjs out/prueba.mp4 public/voz.json` (debe decir `OK`). Revisa mínimo un cuadro del gancho, uno del medio y uno del final, y **mira los cuadros** (texto cortado, solapes, subtítulo que cambia tarde).
 
 ## Guardar en Supabase (solo si te lo piden)
 
@@ -144,14 +147,14 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 {
   "formato": "F7",
   "mezcla_de_escenas": ["ui/ficha", "toon", "explica", "ui/ficha", "ui/aviso", "cta"],
-  "puesta_en_escena": { "camaras": ["acercar", "paneo"], "fondos": ["bokeh"], "personaje": "ferretero con chaleco" },
+  "puesta_en_escena": { "camaras": ["acercar", "alejar"], "fondos": ["bokeh"], "personaje": "ferretero con chaleco" },
   "musica_sugerida": "energía media, sin letra, volumen bajo (se agrega al publicar)",
   "portada": "out/portada.png (frame 90)",
   "por_que_formato": "una línea",
   "filename": "NovekaVideo.tsx",
   "code": "…archivo .tsx completo…",
   "elevenlabs_caracteres": 500,
-  "qa": ["checklist marcado"]
+  "qa": ["checklist marcado", "qa-video: OK"]
 }
 ```
 
@@ -169,6 +172,9 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - [ ] Todo dato de ejemplo dice "ejemplo" en pantalla; cero cifras, clientes o logos inventados.
 - [ ] Dentro de safe zones y sin texto cortado en los stills.
 - [ ] `tsc` sin errores y el render con audio termina.
+- [ ] `qa-video.mjs` responde `OK` sobre el MP4 final.
+- [ ] Ningún `backdropFilter`/`blur` en el código del video; cámara ≤ 3 % y nada sale del cuadro.
+- [ ] Subtítulos grandes legibles en celular (1–3 palabras a la vez) y sincronizados con la voz.
 
 ## Lo que NO debe hacer
 
@@ -178,3 +184,5 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - Inventar cifras, clientes, logos o testimonios; copiar marca, guion o teléfono de las referencias (solo estilo).
 - Cambiar el texto del guion: si algo no cabe, se reporta para que el Guionista lo ajuste.
 - Hacer commit, push o tocar Supabase sin aprobación.
+- Usar `backdropFilter`/`blur` en el video, paneos o zooms de más de 3 %, o vibraciones continuas: titila y saca cosas del cuadro.
+- Entregar un video sin pasar `qa-video.mjs`.

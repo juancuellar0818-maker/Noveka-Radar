@@ -69,8 +69,9 @@ type Scene = {
   lines?: Linea[]; // solo kind "texto" (texto cinético, anclado a palabras de la voz)
   titulo?: string; // solo kind "explica": rótulo arriba del diagrama
   pasos?: Paso[]; // solo kind "explica" (F11, diagrama paso a paso)
-  camara?: "quieta" | "acercar" | "alejar" | "paneo"; // movimiento de cámara de la escena (por defecto, quieta)
+  camara?: "quieta" | "acercar" | "alejar" | "paneo"; // cámara lenta de la escena, máx. 3 % (por defecto, quieta; "paneo" ya no mueve)
   fondo?: "rejilla" | "bokeh"; // fondo de la escena (por defecto, rejilla)
+  gesto?: "preocupado" | "alivio" | "neutral"; // solo kind "toon": cara del personaje (por defecto, preocupado)
   slotsFilled: number[]; // ranuras (0-5) ya llenas al final de la escena
 };
 
@@ -181,7 +182,7 @@ const Background: React.FC = () => {
       <div style={{ position: "absolute", width: 900, height: 900, right: -260 - drift, top: 1000, borderRadius: "50%", background: "radial-gradient(circle, rgba(59,130,246,0.18) 0%, rgba(59,130,246,0) 65%)" }} />
       {bokeh > 0
         ? BOKEH.map((b, n) => (
-            <div key={n} style={{ position: "absolute", left: b.x - b.r + Math.sin(t / 2.5 + n) * 18, top: b.y - b.r + Math.cos(t / 3 + n * 1.7) * 14, width: b.r * 2, height: b.r * 2, borderRadius: "50%", background: `radial-gradient(circle, rgba(${b.c},0.30) 0%, rgba(${b.c},0.10) 55%, rgba(${b.c},0) 72%)`, opacity: bokeh * (0.6 + 0.4 * Math.sin(t * 1.3 + n * 2.1) ** 2) }} />
+            <div key={n} style={{ position: "absolute", left: b.x - b.r + Math.sin(t / 6 + n) * 8, top: b.y - b.r + Math.cos(t / 7 + n * 1.7) * 6, width: b.r * 2, height: b.r * 2, borderRadius: "50%", background: `radial-gradient(circle, rgba(${b.c},0.30) 0%, rgba(${b.c},0.10) 55%, rgba(${b.c},0) 72%)`, opacity: bokeh * 0.8 }} />
           ))
         : null}
     </AbsoluteFill>
@@ -191,67 +192,55 @@ const Background: React.FC = () => {
 // ───────────────────────── Subtítulos (arriba, palabra por palabra) ─────────────────────────
 
 type Chunk = { words: Word[]; start: number; end: number };
+// Subtítulos grandes de 1 a 3 palabras (estilo cartoon): se corta en la puntuación, nunca se cruza
+// de escena y las palabras cortas ("y", "el", "de"…) se pegan a la siguiente.
 const buildChunks = (): Chunk[] => {
   const out: Chunk[] = [];
   let cur: Word[] = [];
+  const letters = (ws: Word[]) => ws.reduce((a, w) => a + w.w.length, 0) + ws.length - 1;
   VOZ.words.forEach((w, i) => {
     cur.push(w);
-    const last = /[,.:;?!]$/.test(w.w);
-    const long = cur.length >= 6;
-    const sceneBreak = VOZ.words[i + 1] && VOZ.words[i + 1].scene !== w.scene;
-    if (last || long || sceneBreak || i === VOZ.words.length - 1) {
-      // no dejar cortes de una sola palabra suelta salvo al final de oración
+    const next = VOZ.words[i + 1];
+    const punct = /[,.:;?!]$/.test(w.w);
+    const sceneBreak = !next || next.scene !== w.scene;
+    const shortWord = norm(w.w).length <= 3 && !punct;
+    const long = letters(cur) >= 11 || cur.length >= 3;
+    const fits = next ? letters([...cur, next]) <= 16 : false;
+    if (sceneBreak || punct || (long && !shortWord) || (cur.length >= 2 && !shortWord) || (shortWord && !fits)) {
       out.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
       cur = [];
     }
   });
-  // unir fragmentos de 1-2 palabras con el siguiente si caben (<=7 palabras) y no cruzan escena
-  const merged: Chunk[] = [];
-  for (const c of out) {
-    const prev = merged[merged.length - 1];
-    if (prev && prev.words.length <= 2 && prev.words.length + c.words.length <= 7 && prev.words[0].scene === c.words[0].scene && !/[.?!]$/.test(prev.words[prev.words.length - 1].w)) {
-      prev.words = prev.words.concat(c.words);
-      prev.end = c.end;
-    } else merged.push({ ...c, words: [...c.words] });
-  }
-  return merged;
+  return out;
 };
 const CHUNKS = buildChunks();
 
 const Subtitles: React.FC = () => {
   const t = useSec();
-  let idx = CHUNKS.findIndex((c, i) => t >= c.start - 0.05 && (i === CHUNKS.length - 1 || t < CHUNKS[i + 1].start - 0.05));
-  if (idx < 0) idx = 0;
+  let idx = -1;
+  for (let i = 0; i < CHUNKS.length; i++) if (t >= CHUNKS[i].start - 0.04) idx = i;
+  if (idx < 0) return null;
   const c = CHUNKS[idx];
-  if (!c) return null;
-  const enter = pop(t, c.start - 0.05, 0.25);
+  const next = CHUNKS[idx + 1];
+  // se queda en pantalla hasta el siguiente (o 0,6 s después de la última palabra en una pausa larga)
+  if (t > c.end + 0.6 && (!next || t < next.start - 0.04)) return null;
+  const pop1 = interpolate(t, [c.start - 0.04, c.start + 0.08], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: APPLE });
+  const k = currentScene(t);
+  const sobreIlustracion = ESCENAS[k]?.kind === "toon";
+  const top = sobreIlustracion ? 1300 : SAFE.top + 10;
   return (
-    <div style={{ position: "absolute", top: SAFE.top, left: SAFE.left, width: SAFE_W, textAlign: "center", fontFamily: T.font, opacity: enter, translate: `0 ${interpolate(enter, [0, 1], [14, 0])}px` }}>
-      <div style={{ fontSize: 60, lineHeight: 1.2, fontWeight: 800, letterSpacing: -1, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 14px" }}>
+    <div style={{ position: "absolute", top, left: SAFE.left, width: SAFE_W, textAlign: "center", fontFamily: T.font, scale: `${pop1}`, transformOrigin: "50% 50%" }}>
+      <div style={{ fontSize: 104, lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
         {c.words.map((w, i) => {
-          const spoken = t >= w.start - 0.02;
           const key = KEYWORDS.includes(norm(w.w));
           return (
-            <span key={i} style={{ position: "relative", padding: key ? "0 10px" : 0, color: spoken ? T.text : "rgba(148,163,184,0.55)" }}>
-              {w.w}
-              {key && spoken ? <KeyBox /> : null}
+            <span key={i} style={{ color: key ? T.ice : T.text, WebkitTextStroke: "14px #05070B", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(5,7,11,0.55)" }}>
+              {w.w.replace(/[,.:;]$/, "")}
             </span>
           );
         })}
       </div>
     </div>
-  );
-};
-
-const KeyBox: React.FC = () => {
-  const corner = (s: React.CSSProperties) => <span style={{ position: "absolute", width: 10, height: 10, background: T.ice, ...s }} />;
-  return (
-    <span style={{ position: "absolute", inset: -2, border: `2.5px solid ${T.ice}`, borderRadius: 4, pointerEvents: "none" }}>
-      {corner({ left: -6, top: -6 })}
-      {corner({ right: -6, top: -6 })}
-      {corner({ left: -6, bottom: -6 })}
-      {corner({ right: -6, bottom: -6 })}
-    </span>
   );
 };
 
@@ -394,7 +383,7 @@ const Reloj: React.FC<{ t0: number }> = ({ t0 }) => {
   const r = 120, c = 2 * Math.PI * r;
   return (
     <div style={{ width: 400, fontFamily: T.font, opacity: e, translate: `${interpolate(e, [0, 1], [-40, 0])}px 0` }}>
-      <div style={{ borderRadius: 32, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(11,15,23,0.8)", padding: 36, backdropFilter: "blur(20px)" }}>
+      <div style={{ borderRadius: 32, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(11,15,23,0.94)", padding: 36 }}>
         <div style={{ color: T.muted, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", fontWeight: 700 }}>{BRAND.reloj.titulo}</div>
         <div style={{ position: "relative", width: 280, height: 280, margin: "22px auto 0" }}>
           <svg width={280} height={280} viewBox="0 0 280 280">
@@ -540,14 +529,16 @@ const Toon: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
   const s0 = sceneStart(sceneIdx);
   const bob = Math.sin(t * 2.2) * 6;
   const speaking = VOZ.words.some((w) => t >= w.start && t <= w.end);
-  const mouth = speaking ? 10 + 14 * Math.abs(Math.sin(t * 17)) : 6;
+  const mouth = speaking ? 12 + 10 * (0.5 + 0.5 * Math.sin(t * 11)) : 6;
   const blink = Math.floor(t * 10) % 37 === 0 ? 0.1 : 1;
-  const worry = pop(t, s0 + 0.3, 0.6);
+  const gesto = ESCENAS[sceneIdx]?.gesto ?? "preocupado";
+  const worry = gesto === "preocupado" ? pop(t, s0 + 0.3, 0.6) : 0;
   const TN = BRAND.toon;
   const look = pop(t, at(TN.mirarEn, 0) - 0.2, 0.5); // mira al celular cuando dicen esa palabra
-  const zoom = interpolate(t, [s0, sceneEnd(sceneIdx)], [1, 1.09]);
-  const sweat = pop(t, at(TN.sudarEn, 0), 0.5);
-  const phoneBuzz = t > at(TN.mirarEn, 0) ? Math.sin(t * 30) * 5 * Math.exp(-((t - at(TN.mirarEn, 0)) % 1.2) * 3) : 0;
+  const zoom = interpolate(t, [s0, sceneEnd(sceneIdx)], [1, 1.03], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sweat = gesto === "preocupado" ? pop(t, at(TN.sudarEn, 0), 0.5) : 0;
+  const tb = t - at(TN.mirarEn, 0);
+  const phoneBuzz = tb > 0 && tb < 1.2 ? Math.sin(t * 30) * 5 * Math.exp(-tb * 3) : 0; // vibra una sola vez
   const stroke = "#0B0F17";
   return (
     <AbsoluteFill style={{ scale: `${zoom}`, transformOrigin: "50% 62%" }}>
@@ -615,7 +606,11 @@ const Toon: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
             <circle cx={625 - 14 * look} cy={778 + 10 * look} r="13" fill={stroke} />
           </g>
           {/* boca */}
-          <ellipse cx="540" cy="900" rx={30 + 4 * worry} ry={mouth} fill="#3B1D14" stroke={stroke} strokeWidth="9" />
+          {gesto === "alivio" && !speaking ? (
+            <path d="M470 885 Q540 955 610 885" fill="none" stroke={stroke} strokeWidth="14" strokeLinecap="round" />
+          ) : (
+            <ellipse cx="540" cy="900" rx={30 + 4 * worry} ry={mouth} fill="#3B1D14" stroke={stroke} strokeWidth="9" />
+          )}
           {/* gota de sudor */}
           <path d="M760 640 q-24 40 0 56 q24 -16 0 -56 z" fill="#8FD3FF" stroke={stroke} strokeWidth="7" opacity={sweat} />
         </g>
@@ -725,7 +720,7 @@ const Explica: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
             <div style={{ flexShrink: 0, width: 96, height: 96, borderRadius: "50%", border: `3px solid ${col}`, background: "rgba(11,15,23,0.9)", color: col, fontSize: 44, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: activo ? `0 0 28px ${col}` : "none" }}>
               {p.tipo === "error" ? "×" : p.tipo === "solucion" ? "✓" : k + 1}
             </div>
-            <div style={{ flex: 1, borderRadius: 26, border: `1px solid ${activo ? T.borderActiveColor : "rgba(255,255,255,0.10)"}`, background: "rgba(11,15,23,0.72)", backdropFilter: "blur(20px)", padding: "22px 28px", color: T.text, fontSize: n > 4 ? 40 : 46, fontWeight: 800, lineHeight: 1.15, textDecoration: p.tipo === "error" && !activo ? "line-through" : "none" }}>{p.t}</div>
+            <div style={{ flex: 1, borderRadius: 26, border: `1px solid ${activo ? T.borderActiveColor : "rgba(255,255,255,0.10)"}`, background: "rgba(11,15,23,0.72)", padding: "22px 28px", color: T.text, fontSize: n > 4 ? 40 : 46, fontWeight: 800, lineHeight: 1.15, textDecoration: p.tipo === "error" && !activo ? "line-through" : "none" }}>{p.t}</div>
           </div>
         );
       })}
@@ -769,18 +764,30 @@ const Cta: React.FC<{ sceneIdx: number }> = ({ sceneIdx }) => {
 
 // ───────────────────────── Composición ─────────────────────────
 
+// Ranuras de piezas: una sola capa para todo el video (si fuera por escena, se duplicaban en el cruce).
+const SlotsLayer: React.FC = () => {
+  const t = useSec();
+  const k = currentScene(t);
+  const visible = (i: number) => (ESCENAS[i] && ESCENAS[i].kind !== "toon" ? 1 : 0);
+  const o = interpolate(t, [sceneStart(k), sceneStart(k) + 0.2], [k > 0 ? visible(k - 1) : visible(k), visible(k)], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (o <= 0) return null;
+  return <AbsoluteFill style={{ opacity: o }}><Slots sceneIdx={k} /></AbsoluteFill>;
+};
+
 const SceneWrap: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
   const t = useSec();
   const s = sceneStart(i);
   const e = sceneEnd(i);
-  const o = interpolate(t, [s - 0.1, s + 0.12, e - 0.1, e + 0.12], [0, 1, 1, i === nScenes - 1 ? 1 : 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (o <= 0) return null;
+  // La escena entra en 6 cuadros ENCIMA de la anterior y la anterior sigue visible debajo hasta que
+  // la nueva está opaca: así nunca se ve el fondo entre escenas (eso se veía como parpadeo).
+  if (t < s - 0.01 || t > e + 0.25) return null;
+  const o = i === 0 ? 1 : interpolate(t, [s, s + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // Cámara: movimiento lento y continuo durante la escena (nada de saltos).
   const p = interpolate(t, [s, Math.max(s + 0.5, e)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const cam = ESCENAS[i]?.camara ?? "quieta";
-  const scale = cam === "acercar" ? 1 + 0.05 * p : cam === "alejar" ? 1.05 - 0.05 * p : 1;
-  const dx = cam === "paneo" ? interpolate(p, [0, 1], [24, -24]) : 0;
-  return <AbsoluteFill style={{ opacity: o, scale: `${scale}`, translate: `${dx}px 0`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
+  // Máximo 3 % y sin desplazamientos laterales: nada se sale de cuadro. "paneo" queda como "quieta".
+  const scale = cam === "acercar" ? 1 + 0.03 * p : cam === "alejar" ? 1.03 - 0.03 * p : 1;
+  return <AbsoluteFill style={{ opacity: o, scale: `${scale}`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
 const SceneBody: React.FC<{ i: number }> = ({ i }) => {
@@ -788,9 +795,9 @@ const SceneBody: React.FC<{ i: number }> = ({ i }) => {
   const t0 = sceneStart(i) + 0.15;
   if (!sc) return null;
   if (sc.kind === "toon") return <Toon sceneIdx={i} />;
-  if (sc.kind === "texto") return (<><Cinetico sceneIdx={i} /><Slots sceneIdx={i} /></>);
-  if (sc.kind === "explica") return (<><Explica sceneIdx={i} /><Slots sceneIdx={i} /></>);
-  if (sc.kind === "cta") return (<><Cta sceneIdx={i} /><Slots sceneIdx={i} /></>);
+  if (sc.kind === "texto") return <Cinetico sceneIdx={i} />;
+  if (sc.kind === "explica") return <Explica sceneIdx={i} />;
+  if (sc.kind === "cta") return <Cta sceneIdx={i} />;
   return (
     <>
       <div style={{ position: "absolute", left: SAFE.left, top: 590 }}>
@@ -799,7 +806,6 @@ const SceneBody: React.FC<{ i: number }> = ({ i }) => {
         {sc.left === "aviso" ? <Aviso t0={sc.leftAt ? at(sc.leftAt, 0) - 0.2 : t0} /> : null}
       </div>
       <Phone sceneIdx={i} clockText={sc.hora ?? "6:02"} x={sc.left ? PH.x : Math.round((W - PH.w) / 2)} />
-      <Slots sceneIdx={i} />
     </>
   );
 };
@@ -813,6 +819,7 @@ export const NovekaVideo: React.FC<NovekaVideoProps> = ({ hasAudio, audioFile })
           <SceneBody i={i} />
         </SceneWrap>
       ))}
+      <SlotsLayer />
       <Subtitles />
       {hasAudio ? <Audio src={staticFile(audioFile)} /> : null}
     </AbsoluteFill>
