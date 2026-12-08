@@ -119,7 +119,7 @@ export function Minimalista({ data }: TemplateProps) {
 const CSS = `
 .tpl-min{--ink:#14201F;--muted:#4B5B59;--line:#E6EBEA;--bg:#FFFFFF;background:var(--bg);color:var(--ink);font-family:var(--f-dm),system-ui,sans-serif;font-size:17px;line-height:1.65;min-height:100%}
 .tpl-min *{box-sizing:border-box}
-.tpl-min a{color:inherit}
+:where(.tpl-min) a{color:inherit}
 .tpl-min :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:4px}
 .tpl-min h1,.tpl-min h2,.tpl-min h3{font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0}
 .min-head{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,6vw,72px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);z-index:5}

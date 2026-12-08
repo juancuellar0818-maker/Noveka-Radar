@@ -380,3 +380,27 @@ input[type="range"].noveka-slider::-webkit-slider-thumb:hover {
     transition: none !important;
   }
 }
+
+/* Landing: foco visible y tarjetas con elevación suave (accesibilidad y pulido) */
+main a:focus-visible,
+main button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.web-example-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.web-example-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -24px rgba(59, 130, 246, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-example-card,
+  .web-example-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

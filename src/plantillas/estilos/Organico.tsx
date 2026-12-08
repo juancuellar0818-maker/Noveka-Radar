@@ -116,7 +116,8 @@ const GRAIN = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 
 const CSS = `
 .tpl-og{--cream:#F8EFDF;--sand:#EEDFC4;--sage:#DCE3CF;--ink:#2B2218;--muted:#5A4B3A;background:var(--cream) ${GRAIN};color:var(--ink);font-family:var(--f-karla),system-ui,sans-serif;font-size:18px;line-height:1.65}
-.tpl-og *{box-sizing:border-box}.tpl-og a{color:inherit}
+.tpl-og *{box-sizing:border-box}
+:where(.tpl-og) a{color:inherit}
 .tpl-og :focus-visible{outline:3px dashed var(--brand);outline-offset:4px;border-radius:10px}
 .tpl-og h1,.tpl-og h2,.tpl-og h3{font-family:var(--f-fraunces),Georgia,serif;font-weight:600;margin:0;line-height:1.08;font-variation-settings:"SOFT" 100,"WONK" 1}
 .og-head{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,64px);position:sticky;top:0;z-index:5;background:var(--cream)}

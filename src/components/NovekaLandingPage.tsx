@@ -20,6 +20,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { AppointmentModal } from "./AppointmentModal";
+import { WebExamplesSection } from "./WebExamplesSection";
 import { whatsappLink } from "@/lib/site";
 import {
   DiamondFacetIcon,
@@ -377,13 +378,20 @@ export function NovekaLandingPage() {
           </a>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#94A3B8]">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#94A3B8] whitespace-nowrap">
             <a
               href="#soluciones"
               onClick={(e) => handleSmoothScroll(e, "soluciones")}
               className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple"
             >
               Soluciones
+            </a>
+            <a
+              href="#ejemplos-web"
+              onClick={(e) => handleSmoothScroll(e, "ejemplos-web")}
+              className="hover:text-[#F8FAFC] transition-colors duration-300 ease-apple"
+            >
+              Ejemplos de web
             </a>
             <a
               href="#demo-interactiva"
@@ -486,6 +494,17 @@ export function NovekaLandingPage() {
                 <ChevronDown className="w-4 h-4 text-[#60A5FA]" />
               </a>
             </div>
+
+            <p className="reveal-up reveal-delay-5 mt-6 text-sm text-[#94A3B8]">
+              ¿Quieres ver cómo se vería tu web?{" "}
+              <a
+                href="#ejemplos-web"
+                onClick={(e) => handleSmoothScroll(e, "ejemplos-web")}
+                className="inline-flex items-center min-h-[44px] font-semibold text-[#60A5FA] underline underline-offset-4 hover:text-[#93C5FD]"
+              >
+                Mira los ejemplos
+              </a>
+            </p>
 
             {/* Trust Metrics Bar */}
             <div className="reveal-up reveal-delay-5 grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
@@ -595,6 +614,9 @@ export function NovekaLandingPage() {
             </div>
           </div>
         </section>
+
+        {/* EJEMPLOS DE WEB (plantillas públicas) */}
+        <WebExamplesSection />
 
         {/* 3. DEMO INTERACTIVA EN VIVO (WHATSAPP IA + MINI CRM) */}
         <section

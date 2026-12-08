@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { STYLES } from "@/plantillas/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,5 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...STYLES.map((st) => ({
+      url: `${SITE_URL}/ejemplos/${st.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }

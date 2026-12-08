@@ -105,7 +105,8 @@ export function OscuroPremium({ data }: TemplateProps) {
 
 const CSS = `
 .tpl-dk{--bg:#0E0C09;--bg2:#17130E;--ink:#F2EBDD;--muted:#B5AA95;--line:#3A3226;background:var(--bg);color:var(--ink);font-family:var(--f-manrope),system-ui,sans-serif;font-size:17px;line-height:1.7}
-.tpl-dk *{box-sizing:border-box}.tpl-dk a{color:inherit}
+.tpl-dk *{box-sizing:border-box}
+:where(.tpl-dk) a{color:inherit}
 .tpl-dk :focus-visible{outline:2px solid var(--brand);outline-offset:4px}
 .tpl-dk h1,.tpl-dk h2,.tpl-dk h3{font-family:var(--f-corm),Georgia,serif;font-weight:500;margin:0;line-height:1.05}
 .dk-head{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,6vw,72px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}

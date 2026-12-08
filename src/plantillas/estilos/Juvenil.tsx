@@ -113,7 +113,8 @@ export function Juvenil({ data }: TemplateProps) {
 
 const CSS = `
 .tpl-jv{--ink:#161616;--paper:#FFF8EC;background:var(--paper);color:var(--ink);font-family:var(--f-nunito),system-ui,sans-serif;font-size:18px;line-height:1.55;font-weight:500}
-.tpl-jv *{box-sizing:border-box}.tpl-jv a{color:inherit}
+.tpl-jv *{box-sizing:border-box}
+:where(.tpl-jv) a{color:inherit}
 .tpl-jv :focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:8px}
 .tpl-jv h1,.tpl-jv h2,.tpl-jv h3{font-family:var(--f-brico),sans-serif;font-weight:800;margin:0;line-height:1;letter-spacing:-.02em}
 .jv-head{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
