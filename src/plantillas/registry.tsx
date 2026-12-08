@@ -5,6 +5,7 @@ import { Editorial } from "./estilos/Editorial";
 import { OscuroPremium } from "./estilos/OscuroPremium";
 import { Juvenil } from "./estilos/Juvenil";
 import { Organico } from "./estilos/Organico";
+import { LiquidGlass } from "./estilos/LiquidGlass";
 
 export interface TemplateStyle extends TemplateStyleMeta {
   Component: ComponentType<TemplateProps>;
@@ -94,6 +95,22 @@ export const STYLES: TemplateStyle[] = [
     bestFor: ["Panaderías", "Cafés", "Floristerías", "Productos artesanales"],
     defaultBusiness: "la-espiga",
     Component: Organico,
+  },
+  {
+    slug: "liquid-glass",
+    name: "Liquid glass / elegante",
+    summary: "Azul noche, paneles de vidrio esmerilado, aurora zafiro y serif en cursiva con acento champaña.",
+    mood: "Elegante, moderno, de lujo silencioso",
+    fonts: "Manrope + Cormorant Garamond (cursiva)",
+    palette: [
+      { label: "Fondo", hex: "#05070B" },
+      { label: "Vidrio", hex: "#0B0F17" },
+      { label: "Zafiro", hex: "#3B82F6" },
+      { label: "Marca", hex: "#D9BC85" },
+    ],
+    bestFor: ["Centros de estética", "Spas", "Consultorios premium", "Inmobiliarias y estudios"],
+    defaultBusiness: "aura-estetica",
+    Component: LiquidGlass,
   },
 ];
 

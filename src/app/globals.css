@@ -355,6 +355,18 @@ input[type="range"].noveka-slider::-webkit-slider-thumb:hover {
   display: none;
 }
 
+/* Isla de herramientas en modo ordenar: leve vaivén para indicar que se pueden mover */
+@keyframes islandWiggle {
+  0%, 100% { transform: rotate(-0.6deg); }
+  50% { transform: rotate(0.6deg); }
+}
+.animate-island-wiggle {
+  animation: islandWiggle 0.9s ease-in-out infinite;
+}
+.animate-island-wiggle:nth-child(even) {
+  animation-delay: -0.45s;
+}
+
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -367,7 +379,8 @@ input[type="range"].noveka-slider::-webkit-slider-thumb:hover {
   .animate-drawer-slide,
   .animate-diamond-breath,
   .animate-slide-in-right,
-  .animate-slide-in-left {
+  .animate-slide-in-left,
+  .animate-island-wiggle {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
