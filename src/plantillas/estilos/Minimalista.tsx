@@ -21,7 +21,7 @@ export function Minimalista({ data }: TemplateProps) {
         <nav aria-label="Secciones" className="min-nav">
           <a href={`#${ID.services}`}>Servicios</a>
           <a href={`#${ID.faq}`}>Preguntas</a>
-          <a href={`#${ID.contact}`} className="min-btn min-btn-sm">Agendar</a>
+          <a href={`#${ID.contact}`} className="min-btn min-btn-sm">{data.hero.navCta ?? "Agendar"}</a>
         </nav>
       </header>
 

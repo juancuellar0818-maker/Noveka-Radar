@@ -19,7 +19,7 @@ export function Juvenil({ data }: TemplateProps) {
         <nav aria-label="Secciones" className="jv-nav">
           <a href={`#${ID.services}`} className="jv-hide">Servicios</a>
           <a href={`#${ID.faq}`} className="jv-hide">Preguntas</a>
-          <a href={`#${ID.contact}`} className="jv-btn jv-btn-sm">Pedir cita</a>
+          <a href={`#${ID.contact}`} className="jv-btn jv-btn-sm">{data.hero.navCta ?? "Pedir cita"}</a>
         </nav>
       </header>
 

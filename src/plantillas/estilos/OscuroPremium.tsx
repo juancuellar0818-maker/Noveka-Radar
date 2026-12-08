@@ -18,7 +18,7 @@ export function OscuroPremium({ data }: TemplateProps) {
         <nav aria-label="Secciones" className="dk-nav">
           <a href={`#${ID.services}`}>Servicios</a>
           <a href={`#${ID.faq}`}>Preguntas</a>
-          <a href={`#${ID.contact}`} className="dk-btn dk-btn-sm">Reservar</a>
+          <a href={`#${ID.contact}`} className="dk-btn dk-btn-sm">{data.hero.navCta ?? "Reservar"}</a>
         </nav>
       </header>
 

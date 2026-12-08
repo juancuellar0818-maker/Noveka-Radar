@@ -18,7 +18,7 @@ export function Organico({ data }: TemplateProps) {
         <nav aria-label="Secciones" className="og-nav">
           <a href={`#${ID.services}`} className="og-hide">Del horno</a>
           <a href={`#${ID.faq}`} className="og-hide">Preguntas</a>
-          <a href={`#${ID.contact}`} className="og-btn og-btn-sm">Pedir</a>
+          <a href={`#${ID.contact}`} className="og-btn og-btn-sm">{data.hero.navCta ?? "Pedir"}</a>
         </nav>
       </header>
 

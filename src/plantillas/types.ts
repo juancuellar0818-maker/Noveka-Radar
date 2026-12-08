@@ -70,6 +70,8 @@ export interface BusinessData {
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
+    /** Texto opcional del botón pequeño del encabezado. Si falta, cada estilo usa el suyo. */
+    navCta?: string;
     /** Foto local opcional en /public. Si falta, cada estilo dibuja su propia ilustración. */
     image?: { src: string; alt: string };
   };
