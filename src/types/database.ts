@@ -310,6 +310,11 @@ export interface VideoCode {
 
 // ───────────── Lotes de video (migración 20261207120000_video_batches) ─────────────
 
+export const VIDEO_BATCH_FORMATS = ["publicidad", "historia", "mixto"] as const;
+
+/** publicidad = formato 1 (explicativo), historia = formato 2 (2.5D de emprendedores), mixto = ambos. */
+export type VideoBatchFormat = (typeof VIDEO_BATCH_FORMATS)[number];
+
 export const VIDEO_BATCH_STATES = [
   "pendiente_briefs",
   "briefs_listos",
@@ -350,6 +355,8 @@ export interface VideoBatch {
   objetivo: string;
   semana_inicio: string | null;
   cantidad?: number;
+  /** Migración 20261209120000_video_batches_formato; si falta, se asume 'publicidad'. */
+  formato?: VideoBatchFormat;
   metrica_principal: string | null;
   estrategia: string | null;
   estado: VideoBatchState;
