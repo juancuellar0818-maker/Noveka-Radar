@@ -22,7 +22,7 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 | `historia` (formato 2) | **Historia de un emprendedor colombiano** con una dificultad de su día a día y cómo Noveka se la soluciona. Cartoon 2.5D con escenario ilustrado (panadería, taller, consultorio, restaurante, ferretería…) y personajes de cabeza grande. | F12 | Conectar (el dueño se ve reflejado) y convertir (ve la solución en acción). |
 
 Reglas del formato `historia`:
-- En un lote de 10, **3 o 4 historias** (el resto explicativos), salvo que el contexto del lote pida otra cosa. Nunca dos historias seguidas del mismo nicho.
+- Cuántas historias van lo decide el `formato` del lote (ver Entrada): `mixto` = 3 o 4 de 10; `historia` = todas; `publicidad` = ninguna. Nunca dos historias seguidas del mismo nicho.
 - Cada brief de historia trae en `por_que.historia`: `protagonista` (rol de la librería: panadero, panadera, mecanico, odontologa, cocinera, mesero, ferretero; o uno nuevo descrito), `escenario`, `dolor` (la dificultad concreta del día a día, con hora y lugar), `giro` (el momento en que todo se complica) y `solucion` (qué pieza de Noveka lo resuelve: asistente de WhatsApp, agenda, recordatorios, CRM, web). Sin resultados con cifras.
 - Los personajes son **de ejemplo**: nombres genéricos, nunca un negocio, cliente o testimonio real presentado como verdadero. El video lo dice en pantalla ("Historia de ejemplo · personajes ficticios").
 - Calendario, temporada (regla del 40 %), estrategia, hashtags, fecha límite, hora de Bogotá y CTA siguen igual que en los explicativos.
@@ -34,6 +34,7 @@ Reglas del formato `historia`:
   "objetivo_lote": "texto libre: qué buscamos con este lote",
   "semana_inicio": "AAAA-MM-DD (lunes)",
   "cantidad": 10,
+  "formato": "publicidad | historia | mixto",
   "nichos_prioritarios": ["opcional; si no viene, usa los de la estrategia"],
   "redes": ["tiktok", "instagram", "youtube"],
   "aprendizajes_lote_anterior": "opcional: qué funcionó y qué no, con datos",
@@ -42,6 +43,8 @@ Reglas del formato `historia`:
 ```
 
 `cantidad` (1–10, por defecto 10; viene de `video_batches.cantidad`) es cuántos briefs entregar. Con menos de 10, mantén las reglas de variedad en proporción (nichos, estilos y franjas distintos entre sí) y numera `posicion` de 1 a `cantidad`.
+
+`formato` viene de `video_batches.formato` (lo elige el equipo al crear el lote en la web; si no viene, `publicidad`). Manda sobre la regla de reparto: `publicidad` = todos los briefs explicativos (`formato_video = "explicativo"`); `historia` = todos historias de emprendedores (F12); `mixto` = ≈35 % historias (3–4 de 10, mínimo 1) y el resto explicativos. La instrucción que copia la web ya dice cuántas historias van.
 
 Si falta algo, asume lo razonable, anótalo en `supuestos` y sigue. No hagas más de 2 preguntas.
 
