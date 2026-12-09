@@ -9,6 +9,16 @@ import { azusa } from "./azusa";
 import { casaDelCemento } from "./casa-del-cemento";
 import { santhonet } from "./santhonet";
 import { centroFerretero } from "./centro-ferretero";
+import { petMarket } from "./pet-market";
+import { faunaCentroVeterinario } from "./fauna-centro-veterinario";
+import { dentSaine } from "./dent-saine";
+import { elPalacioDelTenis } from "./el-palacio-del-tenis";
+import { apolosTechnology } from "./apolos-technology";
+import { accionAnimal } from "./accion-animal";
+import { criticalCare } from "./critical-care";
+import { clinipet } from "./clinipet";
+import { unimedVeterinaria24Horas } from "./unimed-veterinaria-24-horas";
+import { jdcelllocal59 } from "./jdcelllocal59";
 import { FOTOS } from "./fotos";
 
 /**
@@ -49,6 +59,16 @@ const BASE: DemoEntry[] = [
   { style: "organico", data: casaDelCemento },
   { style: "editorial", data: santhonet },
   { style: "oscuro-premium", data: centroFerretero },
+  { style: "organico", data: petMarket },
+  { style: "juvenil", data: faunaCentroVeterinario },
+  { style: "minimalista", data: dentSaine },
+  { style: "editorial", data: elPalacioDelTenis },
+  { style: "oscuro-premium", data: apolosTechnology },
+  { style: "juvenil", data: accionAnimal },
+  { style: "minimalista", data: criticalCare },
+  { style: "organico", data: clinipet },
+  { style: "minimalista", data: unimedVeterinaria24Horas },
+  { style: "oscuro-premium", data: jdcelllocal59 },
 ];
 
 export const DEMOS: DemoEntry[] = BASE.map((d) => ({ ...d, data: conFotos(d.data) }));
