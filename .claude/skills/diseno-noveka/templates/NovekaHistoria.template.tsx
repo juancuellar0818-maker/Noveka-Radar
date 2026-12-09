@@ -361,7 +361,7 @@ type Paleta = { pared: [string, string]; lado: [string, string]; techo: string; 
 const PALETAS: Record<EscenarioId, Paleta> = {
   panaderia: { pared: ["#F2D9A8", "#E3B877"], lado: ["#C8945A", "#E0B67A"], techo: "#D9B27C", piso: ["#C99A63", "#A9743F"], lineaPiso: "#7A5A3A", zocalo: "#9C6B3E", tipoPiso: "baldosa", detallePared: "ladrillo" },
   taller: { pared: ["#B8C2CC", "#8C99A6"], lado: ["#6F7C89", "#94A1AD"], techo: "#7D8A96", piso: ["#8A8F96", "#5F656D"], lineaPiso: "#4B5058", zocalo: "#3F4650", tipoPiso: "cemento", detallePared: "ladrillo" },
-  consultorio: { pared: ["#E6F4F1", "#C9E6E1"], lado: ["#9CCFC6", "#BFE2DB"], techo: "#D7ECE8", piso: ["#E8EEF2", "#C7D2DA"], lineaPiso: "#9AA8B3", zocalo: "#5FA8A0", tipoPiso: "baldosa", detallePared: "liso" },
+  consultorio: { pared: ["#E6F4F1", "#C9E6E1"], lado: ["#6FAFA5", "#97CBC1"], techo: "#9CC2BB", piso: ["#B8C6D0", "#93A3AF"], lineaPiso: "#9AA8B3", zocalo: "#5FA8A0", tipoPiso: "baldosa", detallePared: "liso" },
   restaurante: { pared: ["#F4C7A1", "#E39E6F"], lado: ["#C4744A", "#DD9566"], techo: "#C98A60", piso: ["#B5835A", "#8A5C38"], lineaPiso: "#5E3B20", zocalo: "#6B3E23", tipoPiso: "madera", detallePared: "baldosa" },
   ferreteria: { pared: ["#E9E2C9", "#CFC49F"], lado: ["#A99C70", "#C9BC92"], techo: "#BDB18A", piso: ["#9A9E8F", "#71766A"], lineaPiso: "#4E5248", zocalo: "#58603F", tipoPiso: "cemento", detallePared: "ladrillo" },
 };
@@ -654,8 +654,8 @@ const Frente: React.FC<{ esc: EscenarioId; id: string }> = ({ esc, id }) => {
   if (esc === "consultorio") {
     return (
       <g>
-        {base("#E2E8F0")}
-        <rect x={x0} y={top} width={w} height="200" fill="#F8FAFC" stroke={INK} strokeWidth="7" />
+        {base("#B6C2CE")}
+        <rect x={x0} y={top} width={w} height="200" fill="#D3DCE5" stroke={INK} strokeWidth="7" />
         <rect x={x0} y={top + 70} width={w} height="24" fill="#14B8A6" />
         {/* computador y agenda */}
         <g transform={`translate(${x0 + 420} ${top - 250})`}>
