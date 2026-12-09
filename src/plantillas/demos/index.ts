@@ -19,6 +19,16 @@ import { criticalCare } from "./critical-care";
 import { clinipet } from "./clinipet";
 import { unimedVeterinaria24Horas } from "./unimed-veterinaria-24-horas";
 import { jdcelllocal59 } from "./jdcelllocal59";
+import { celutodo } from "./celutodo";
+import { animalVet } from "./animal-vet";
+import { villaAnimal } from "./villa-animal";
+import { draVanesaGutierrez } from "./dra-vanesa-gutierrez";
+import { draJulianaRojas } from "./dra-juliana-rojas";
+import { celuantioquia } from "./celuantioquia";
+import { ferreteriaTamayo } from "./ferreteria-tamayo";
+import { ferreteriaLa65 } from "./ferreteria-la-65";
+import { drCarlosPadilla } from "./dr-carlos-padilla";
+import { mobiliarioCali } from "./mobiliario-cali";
 import { FOTOS } from "./fotos";
 
 /**
@@ -69,6 +79,16 @@ const BASE: DemoEntry[] = [
   { style: "organico", data: clinipet },
   { style: "minimalista", data: unimedVeterinaria24Horas },
   { style: "oscuro-premium", data: jdcelllocal59 },
+  { style: "oscuro-premium", data: celutodo },
+  { style: "juvenil", data: animalVet },
+  { style: "minimalista", data: villaAnimal },
+  { style: "editorial", data: draVanesaGutierrez },
+  { style: "minimalista", data: draJulianaRojas },
+  { style: "juvenil", data: celuantioquia },
+  { style: "organico", data: ferreteriaTamayo },
+  { style: "oscuro-premium", data: ferreteriaLa65 },
+  { style: "minimalista", data: drCarlosPadilla },
+  { style: "editorial", data: mobiliarioCali },
 ];
 
 export const DEMOS: DemoEntry[] = BASE.map((d) => ({ ...d, data: conFotos(d.data) }));
