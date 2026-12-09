@@ -31,7 +31,6 @@ create index if not exists cta_comment_events_created_idx on public.cta_comment_
 create index if not exists cta_comment_events_author_idx on public.cta_comment_events (post_id, author_id, created_at desc);
 
 alter table public.cta_comment_events enable row level security;
-drop policy if exists cta_comment_events_team_read on public.cta_comment_events;
 create policy cta_comment_events_team_read on public.cta_comment_events
   for select to authenticated using (public.chat_is_team());
 
