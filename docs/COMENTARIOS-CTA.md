@@ -1,6 +1,6 @@
 # Respuesta automática a comentarios con palabra CTA
 
-Flujo n8n **"Noveka · Responder comentarios con palabra CTA (Instagram y TikTok)"** (id `4ZILu8AArH4dz2b3`, **sin activar**). `n8n/comentarios-cta/flujo-sdk.ts` es el código con el que se creó.
+Flujo n8n **"Noveka · Responder comentarios con palabra CTA (Instagram y TikTok)"** (id `4ZILu8AArH4dz2b3`, **sin activar**). `n8n/comentarios-cta/flujo-sdk.ts.txt` es el código con el que se creó.
 
 ## Cómo funciona
 1. Webhook `POST https://n8n-with-ai-assistant-yrxg.srv1263528.hstgr.cloud/webhook/noveka-zernio-comments`. Verifica la firma `X-Zernio-Signature` (HMAC-SHA256 del cuerpo crudo). Solo procesa el evento `comment.received` de Instagram y TikTok.
