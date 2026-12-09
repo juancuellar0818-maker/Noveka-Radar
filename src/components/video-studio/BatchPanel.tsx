@@ -26,6 +26,7 @@ import {
 } from "@/lib/videoStudio/api";
 import type {
   VideoBatch,
+  VideoBatchFormat,
   VideoBatchState,
   VideoBrief,
   VideoBriefState,
@@ -36,6 +37,27 @@ import { useToast } from "../ToastProvider";
 interface BatchPanelProps {
   jobs: VideoJob[];
   onSelectJob: (jobId: string) => void;
+}
+
+const FORMAT_OPTIONS: { value: VideoBatchFormat; label: string; hint: string }[] = [
+  { value: "publicidad", label: "Publicidad", hint: "Explicativos: celular, tarjetas y diagramas" },
+  { value: "historia", label: "Historia", hint: "Emprendedores en cartoon 2.5D" },
+  { value: "mixto", label: "Mixto", hint: "Unas historias y el resto publicidad" },
+];
+const FORMAT_LABEL: Record<VideoBatchFormat, string> = { publicidad: "Publicidad", historia: "Historia", mixto: "Mixto" };
+
+/** Cuántas historias lleva un lote mixto (≈35 %, mínimo 1 si hay más de un video). */
+const historiasEnMixto = (cantidad: number) => (cantidad <= 1 ? 0 : Math.max(1, Math.round(cantidad * 0.35)));
+
+function formatoInstruccion(formato: VideoBatchFormat, cantidad: number): string {
+  if (formato === "historia") {
+    return `Formato historia: los ${cantidad} briefs son historias de emprendedores en cartoon 2.5D (F12, por_que.formato_video = "historia").`;
+  }
+  if (formato === "mixto") {
+    const h = historiasEnMixto(cantidad);
+    return `Formato mixto: ${h} ${h === 1 ? "brief es historia" : "briefs son historias"} de emprendedores en 2.5D (F12, por_que.formato_video = "historia") y el resto publicidad explicativa (F7–F11).`;
+  }
+  return `Formato publicidad: los ${cantidad} briefs son explicativos (F7–F11, por_que.formato_video = "explicativo").`;
 }
 
 const BATCH_STATE_LABEL: Record<VideoBatchState, string> = {
@@ -96,6 +118,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
   const [objetivo, setObjetivo] = useState("");
   const [semanaInicio, setSemanaInicio] = useState(nextMondayISO);
   const [cantidad, setCantidad] = useState(10);
+  const [formato, setFormato] = useState<VideoBatchFormat>("publicidad");
   const [creating, setCreating] = useState(false);
 
   const [batches, setBatches] = useState<VideoBatch[]>([]);
@@ -179,7 +202,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
     }
     setCreating(true);
     try {
-      const batch = await createVideoBatch({ objetivo, semana_inicio: semanaInicio || null, cantidad });
+      const batch = await createVideoBatch({ objetivo, semana_inicio: semanaInicio || null, cantidad, formato });
       setBatches((prev) => [batch, ...prev.filter((b) => b.id !== batch.id)]);
       setSelectedBatchId(batch.id);
       setObjetivo("");
@@ -241,7 +264,7 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
   };
 
   const agentInstruction = selectedBatch
-    ? `Usa la skill marketing-noveka para el lote ${selectedBatch.id} (objetivo: "${selectedBatch.objetivo}", semana ${selectedBatch.semana_inicio ?? "sin fecha"}). Inserta los ${selectedBatch.cantidad ?? 10} briefs en video_briefs y pasa el lote a briefs_listos.`
+    ? `Usa la skill marketing-noveka para el lote ${selectedBatch.id} (objetivo: "${selectedBatch.objetivo}", semana ${selectedBatch.semana_inicio ?? "sin fecha"}). ${formatoInstruccion(selectedBatch.formato ?? "publicidad", selectedBatch.cantidad ?? 10)} Inserta los ${selectedBatch.cantidad ?? 10} briefs en video_briefs y pasa el lote a briefs_listos.`
     : "";
 
   const copyInstruction = async () => {
@@ -279,6 +302,34 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
             El agente de Marketing elige nichos, ángulos, estilos y horas. Tú apruebas todos de una vez.
           </p>
         </div>
+        <fieldset className="space-y-1.5">
+          <legend className="text-sm font-medium text-[#F8FAFC] mb-1.5">Tipo de videos</legend>
+          <div role="radiogroup" aria-label="Tipo de videos" className="grid grid-cols-3 gap-2">
+            {FORMAT_OPTIONS.map((o) => {
+              const active = formato === o.value;
+              return (
+                <button
+                  key={o.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setFormato(o.value)}
+                  className={`rounded-2xl border px-2.5 py-2.5 min-h-[56px] text-left cursor-pointer transition-colors ${
+                    active ? "border-blue-400/60 bg-blue-500/15" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <span className={`block text-sm font-semibold ${active ? "text-[#F8FAFC]" : "text-[#CBD5E1]"}`}>{o.label}</span>
+                  <span className="block text-[11px] leading-tight text-[#94A3B8] mt-0.5">{o.hint}</span>
+                </button>
+              );
+            })}
+          </div>
+          {formato === "mixto" && cantidad > 1 && (
+            <p className="text-xs text-[#94A3B8]">
+              {historiasEnMixto(cantidad)} de {cantidad} serán historias.
+            </p>
+          )}
+        </fieldset>
         <div className="flex flex-col sm:flex-row sm:items-end gap-3">
           <div className="space-y-1.5 sm:w-48">
             <label htmlFor="batch-semana" className="text-sm font-medium text-[#F8FAFC]">
@@ -358,7 +409,9 @@ export function BatchPanel({ jobs, onSelectJob }: BatchPanelProps) {
                     : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
                 }`}
               >
-                <span className="block text-xs text-[#94A3B8]">{BATCH_STATE_LABEL[b.estado]}</span>
+                <span className="block text-xs text-[#94A3B8]">
+                  {BATCH_STATE_LABEL[b.estado]} · {FORMAT_LABEL[b.formato ?? "publicidad"]}
+                </span>
                 <span className="block text-sm text-[#F8FAFC] truncate">{b.objetivo}</span>
               </button>
             ))}

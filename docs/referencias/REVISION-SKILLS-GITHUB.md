@@ -26,3 +26,19 @@ Fecha: 2026-12-07. Se clonaron en una carpeta temporal (fuera del repo), se leye
 - **Revisar stills del gancho, medio y final antes de renderizar todo el lote** (iart) → checklist de `diseno-noveka`.
 - **Lead magnet específico y de consumo rápido** (coreyhaines `lead-magnets`) → checklist de 6 piezas en `docs/recursos/`.
 - **El CTA debe prometer algo que existe y que el video sí entrega** (vyral) → reglas de `marketing-noveka`.
+
+---
+
+# Revisión del 2026-12-08 (videos de YouTube)
+
+Skills y herramientas que mencionan los 5 videos de `ANALISIS-VIDEOS-YOUTUBE.md`. Se leyeron sin ejecutar nada (repos clonados en una carpeta temporal fuera del repo; el script de la plantilla se leyó como texto).
+
+| Nombre | Fuente | Licencia | Qué hace | Hallazgos | Riesgo | Decisión |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| Plantilla "Curiosidades Animadas" | yss.ale-ferr.com/gratis/curiosidades-animadas | Ninguna publicada | Shorts animados 2D de curiosidades | Se instala con `curl … \| bash`. El script es corto y comprueba un SHA-256, pero baja un zip de ~80 MB en partes `.bin` que no se puede revisar antes, y luego el agente sigue instrucciones de un `CLAUDE.md` desconocido. Es la entrada a una comunidad de pago | Alto | No instalar. Se tomó la idea de formato |
+| Skill de videos explicativos (Viegas) | Comunidad Skool "Viegas Academy Free" | No publicada | Explicativos animados con voz de ElevenLabs | Para descargarla hay que crear cuenta en Skool y unirse a un grupo de WhatsApp; no hay código público que revisar | Sin revisar | No instalar. Se tomó el método |
+| skill-creator | github.com/anthropics/skills | Oficial de Anthropic | Crear y mejorar skills | Ya viene disponible en Claude | Bajo | Nada que instalar |
+| ai-marketing-claude | github.com/zubair-trabzada/ai-marketing-claude | MIT | 15 skills `/market-*`: auditoría web, copy, anuncios, SEO, voz de marca, reportes PDF | Skills en Markdown limpias. Sus scripts Python (solo librería estándar) **desactivan la verificación SSL**; el instalador copia a `~/.claude` y se ofrece por `curl \| bash`. En inglés y orientadas a SaaS/e-commerce; competirían con `marketing-noveka` | Medio | Juan José eligió dejarla como guía (2026-12-08). Ideas pasadas a `marketing-noveka` |
+| coreyhaines31/marketingskills (`social`, `copywriting`) | github.com/coreyhaines31/marketingskills | MIT | Referencias de video corto y señales de texto escrito por IA | Solo Markdown en esas dos carpetas; ya revisado el 2026-12-07 | Bajo | No instalar el paquete; se adaptaron ideas a `guion-noveka` y `marketing-noveka` citando la fuente |
+| fal.ai | fal.ai | Servicio de pago | Generación de imágenes por API | Requiere clave y créditos | — | Descartado (de pago) |
+| Biblioteca de anuncios de Meta | facebook.com/ads/library | Gratis | Ver anuncios activos de la competencia | Sin cuenta | Bajo | Se usa como método en `marketing-noveka` |

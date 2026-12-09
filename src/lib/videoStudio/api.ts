@@ -7,6 +7,7 @@ import type {
   VideoJob,
   VideoJobInsert,
   VideoScript,
+  VideoBatchFormat,
 } from "@/types/database";
 
 /**
@@ -398,19 +399,27 @@ export async function createVideoBatch(input: {
   objetivo: string;
   semana_inicio: string | null;
   cantidad: number;
+  formato: VideoBatchFormat;
 }): Promise<VideoBatch> {
   const supabase = requireSupabase();
-  const { data, error } = await supabase
-    .from("video_batches")
-    .insert({
-      objetivo: input.objetivo.trim(),
-      semana_inicio: input.semana_inicio,
-      cantidad: input.cantidad,
-      estado: "pendiente_briefs",
-    })
-    .select("*")
-    .single();
-  if (error) throw batchError(error.message);
+  const row: Record<string, unknown> = {
+    objetivo: input.objetivo.trim(),
+    semana_inicio: input.semana_inicio,
+    cantidad: input.cantidad,
+    estado: "pendiente_briefs",
+  };
+  // 'publicidad' es el valor por defecto de la columna: no se envía, así el lote se puede
+  // crear aunque la migración del formato todavía no esté aplicada.
+  if (input.formato !== "publicidad") row.formato = input.formato;
+  const { data, error } = await supabase.from("video_batches").insert(row).select("*").single();
+  if (error) {
+    if (/formato/.test(error.message) && /column|schema cache|does not exist/i.test(error.message)) {
+      throw new Error(
+        "Para elegir formato historia o mixto falta aplicar la migración 20261209120000_video_batches_formato en Supabase."
+      );
+    }
+    throw batchError(error.message);
+  }
   return data as VideoBatch;
 }
 
@@ -479,6 +488,7 @@ export async function notifyBatchCreated(batch: VideoBatch): Promise<boolean> {
         objetivo: batch.objetivo,
         semana_inicio: batch.semana_inicio,
         cantidad: batch.cantidad ?? 10,
+        formato: batch.formato ?? "publicidad",
       }),
     });
     return response.ok;

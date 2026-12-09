@@ -1,5 +1,6 @@
 // Arma un video: plantilla v2 + voz real (public/voz.json) + configuración (JSON) -> videos/<salida>.tsx
 // Uso: node tools/armar.mjs tools/config-ferreteria.json videos/11.tsx [voces/<carpeta>/voz.json]
+// Con "plantilla": "historia" en la config usa NovekaHistoria.template.tsx (formato 2, historias de emprendedores).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,9 +12,11 @@ if (!cfgPath || !outPath) {
   console.error("Uso: node tools/armar.mjs <config.json> <salida.tsx>");
   process.exit(1);
 }
-const tpl = fs.readFileSync(path.resolve(root, "../../.claude/skills/diseno-noveka/templates/NovekaVideo.v2.template.tsx"), "utf8").split("\r\n").join("\n");
-const voz = JSON.parse(fs.readFileSync(path.resolve(root, vozPath), "utf8"));
 const cfg = JSON.parse(fs.readFileSync(path.resolve(root, cfgPath), "utf8"));
+const historia = cfg.plantilla === "historia";
+const tplName = historia ? "NovekaHistoria.template.tsx" : "NovekaVideo.v2.template.tsx";
+const tpl = fs.readFileSync(path.resolve(root, "../../.claude/skills/diseno-noveka/templates", tplName), "utf8").split("\r\n").join("\n");
+const voz = JSON.parse(fs.readFileSync(path.resolve(root, vozPath), "utf8"));
 
 const vozData = { durationSec: voz.durationSec, words: voz.words.map((w) => ({ w: w.w, start: w.start, end: w.end, scene: w.scene })) };
 const DEFAULT_BRAND = {
@@ -28,7 +31,8 @@ const DEFAULT_BRAND = {
   toon: { piel: "#F3B27A", pelo: "#4A2E22", camisa: "#2F5FA8", acc: "chaleco", accColor: "#EA7A1F", pared: ["#1A2547", "#0E1630"], mostrador: ["#D9AE78", "#8A5A32"], estante: true, prop: "caja", mirarEn: "mensaje", sudarEn: "cobrando", mensajeCel: "¿Tienen…?" },
 };
 const merge = (a, b) => Object.fromEntries(Object.keys({ ...a, ...b }).map((k) => [k, a[k] && b?.[k] && typeof a[k] === "object" && !Array.isArray(a[k]) ? merge(a[k], b[k]) : b?.[k] ?? a[k]]));
-cfg.brand = merge(DEFAULT_BRAND, cfg.brand);
+const DEFAULT_BRAND_HISTORIA = { ctaWord: "PIEZA", ctaResource: "Checklist gratis: las 6 piezas de un WhatsApp que vende", etiqueta: "Historia de ejemplo · personajes ficticios" };
+cfg.brand = historia ? merge(DEFAULT_BRAND_HISTORIA, cfg.brand) : merge(DEFAULT_BRAND, cfg.brand);
 const j = (v) => JSON.stringify(v, null, 2);
 const block = `// ▼▼▼ El Diseñador cambia esto por video ▼▼▼
 const VOZ: VozData = ${JSON.stringify(vozData)};
@@ -37,9 +41,7 @@ const KEYWORDS: string[] = ${JSON.stringify(cfg.keywords)};
 
 const BRAND = ${j(cfg.brand)};
 
-const CHAT: Msg[] = ${j(cfg.chat)};
-
-const ESCENAS: Scene[] = ${j(cfg.escenas)};
+${historia ? "" : `const CHAT: Msg[] = ${j(cfg.chat)};\n\n`}const ESCENAS: Scene[] = ${j(cfg.escenas)};
 // ▲▲▲ Fin de lo que cambia por video ▲▲▲`;
 
 const a = tpl.indexOf("// ▼▼▼");

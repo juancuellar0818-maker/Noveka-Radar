@@ -49,7 +49,7 @@ export function TemplateGallery() {
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#60A5FA]">Herramienta para aliados</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#F8FAFC]">Plantillas web</h1>
         <p className="mt-2 text-sm text-[#94A3B8] max-w-2xl">
-          Cinco estilos distintos para mostrar a un prospecto y usar de base en la web de cada cliente. Todo el texto es de ejemplo.
+          Seis estilos distintos para mostrar a un prospecto y usar de base en la web de cada cliente. Todo el texto es de ejemplo.
         </p>
       </header>
 

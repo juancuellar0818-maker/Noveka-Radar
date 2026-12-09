@@ -7,7 +7,7 @@ import { STYLES } from "@/plantillas/registry";
 import { getBusiness } from "@/plantillas/negocios";
 import { whatsappLink } from "@/lib/site";
 
-/** Sección pública "Ejemplos de web": muestra los 5 estilos de plantilla con datos ficticios. */
+/** Sección pública "Ejemplos de web": muestra los estilos de plantilla con datos ficticios. */
 export function WebExamplesSection() {
   const wa = whatsappLink("Hola Noveka, vi los ejemplos de web y quiero una para mi negocio.");
   return (
@@ -24,7 +24,7 @@ export function WebExamplesSection() {
           Tu web no tiene que parecerse a la de nadie
         </h2>
         <p className="text-[#94A3B8]">
-          Cinco estilos distintos para negocios locales. Entra a cada uno y míralo en tu celular o en el computador.
+          Seis estilos distintos para negocios locales. Entra a cada uno y míralo en tu celular o en el computador.
           Los negocios y los textos son ficticios, hechos para mostrar el diseño.
         </p>
       </div>
@@ -76,17 +76,19 @@ export function WebExamplesSection() {
             </li>
           );
         })}
-        <li className="flex">
-          <div className="liquid-glass-bevel rounded-3xl p-6 sm:p-7 flex flex-col justify-center w-full text-center sm:text-left">
-            <h3 className="text-xl font-bold text-[#F8FAFC]">¿Cuál va con tu negocio?</h3>
-            <p className="mt-2 text-sm text-[#94A3B8] leading-relaxed">
-              Te mostramos el estilo con tus colores y tus servicios. Escríbenos y lo armamos contigo.
-            </p>
+        <li className="flex md:col-span-2 lg:col-span-3">
+          <div className="liquid-glass-bevel rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 w-full text-center sm:text-left">
+            <div>
+              <h3 className="text-xl font-bold text-[#F8FAFC]">¿Cuál va con tu negocio?</h3>
+              <p className="mt-2 text-sm text-[#94A3B8] leading-relaxed">
+                Te mostramos el estilo con tus colores y tus servicios. Escríbenos y lo armamos contigo.
+              </p>
+            </div>
             <a
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-sapphire glass-sheen mt-5 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl text-sm font-semibold text-white"
+              className="btn-sapphire glass-sheen md:shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" /> Quiero una web así
             </a>

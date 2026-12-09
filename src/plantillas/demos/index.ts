@@ -29,7 +29,7 @@ import { FOTOS } from "./fotos";
  */
 export interface DemoEntry {
   /** slug del estilo en registry.tsx */
-  style: "minimalista" | "editorial" | "oscuro-premium" | "juvenil" | "organico";
+  style: "minimalista" | "editorial" | "oscuro-premium" | "juvenil" | "organico" | "liquid-glass";
   data: BusinessData;
 }
 

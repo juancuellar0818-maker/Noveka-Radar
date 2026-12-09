@@ -58,12 +58,13 @@ Pendientes conocidos (revisión del commit b529cf7):
 - `docs/ESTRATEGIA-MARKETING.md`: metas 30/60/90, embudo, pilares, nichos, horarios, métricas y revisión de honestidad de la landing.
 - `docs/PLANTILLAS.md`: herramienta Plantillas web (5 estilos, rutas, cómo clonar y agregar estilos).
 - `docs/referencias/ANALISIS-VIDEOS.md`: análisis de los 4 TikToks de referencia.
-- `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F6 que usa el agente Diseñador.
-- `docs/referencias/REVISION-SKILLS-GITHUB.md`: por qué no se instalaron skills de terceros.
+- `docs/referencias/ANALISIS-VIDEOS-YOUTUBE.md`: 5 videos de YouTube sobre contenido con Claude (2026-12-08) y qué se tomó.
+- `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F11 que usa el agente Diseñador.
+- `docs/referencias/REVISION-SKILLS-GITHUB.md`: revisión de skills de terceros (riesgo, licencia, decisión).
 - `docs/recursos/checklist-6-piezas.md`: recurso gratis del CTA "Comenta PALABRA".
 
 ## Agentes (skills del proyecto en `.claude/skills/`)
 
 1. `marketing-noveka`: contexto del lote → estrategia + 10 briefs (JSON).
-2. `guion-noveka`: brief → `script_json` (VideoScriptV2, pasa `validator.ts`) + `voice_text`.
-3. `diseno-noveka`: brief + guion → archivo Remotion completo para `video_code.code` + `props_json`. Parte de `templates/NovekaVideo.template.tsx` (probada: typecheck y render a 30 fps).
+2. `guion-noveka`: brief → `script_json` (VideoScriptV2, pasa `validator.ts`) + `voice_text`. Lee `references/perfil-voz.md` y `references/correcciones.md`; cada corrección de Juan José se agrega a ese archivo.
+3. `diseno-noveka`: brief + guion → archivo Remotion completo para `video_code.code` + `props_json`. Parte de `templates/NovekaVideo.template.tsx` (probada: typecheck y render a 30 fps). Formato 2 (historias de emprendedores, cartoon 2.5D): `templates/NovekaHistoria.template.tsx` con `"plantilla": "historia"` en la config de `armar.mjs`. Todo video pasa `render/preview/tools/qa-video.mjs` antes de entregarse.
