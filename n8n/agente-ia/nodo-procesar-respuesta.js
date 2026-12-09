@@ -84,48 +84,36 @@ function filterOutput(reply) {
 }
 
 const prev = $('Reglas de entrada').first().json;
-const base = { conversationId: prev.conversationId, accountId: prev.accountId, conversationUuid: prev.conversationUuid, eventId: prev.eventId, bookingReady: false };
+const base = { conversationId: prev.conversationId, accountId: prev.accountId, conversationUuid: prev.conversationUuid, eventId: prev.eventId };
 const out = (o) => [{ json: Object.assign({}, base, o) }];
 const fail = (fb, reason) => out({ reply: fb, escalate: true, reason, source: 'fallback' });
 if (prev.mode === 'rule') return out({ reply: prev.reply, escalate: prev.escalate, reason: prev.reason, source: 'rule' });
 
-function readModel(g) {
-  if (!g || g.error) return null;
-  let o = null;
-  if (typeof g.reply === 'string') o = g;
-  else {
-    let t = '';
-    const parts = (g.content && g.content.parts) || (g.candidates && g.candidates[0] && g.candidates[0].content && g.candidates[0].content.parts);
-    if (parts) t = parts.map((p) => p.text || '').join('');
-    else if (typeof g.content === 'string') t = g.content;
-    else if (typeof g.text === 'string') t = g.text;
-    else if (typeof g.output === 'string') t = g.output;
-    else if (g.output && typeof g.output === 'object') o = g.output;
-    if (!o) {
-      t = String(t).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-      o = JSON.parse(t);
-    }
-  }
-  return o;
-}
+const g = $input.first().json || {};
+if (g.error) return fail(ERROR_FALLBACK, 'error IA');
+let parsed;
 try {
-  const parsed = readModel($input.first().json);
-  if (!parsed) return fail(ERROR_FALLBACK, 'error IA');
-  const cl = (v) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, MAX_BOOKING_FIELD);
-  const b = parsed.booking || {};
-  const booking = { name: cl(b.name), phone: cl(b.phone), business: cl(b.business), email: cl(b.email), date: cl(b.date), time: cl(b.time) };
-  const reason = String(parsed.reason || '').slice(0, 200);
-  const digits = booking.phone.replace(/\D/g, '');
-  if (b.ready === true) {
-    const missing = booking.name.length < 2 || digits.length < 7;
-    const badSlot = !/^\d{4}-\d{2}-\d{2}$/.test(booking.date) || !/^\d{2}:00$/.test(booking.time);
-    if (missing) return out({ reply: 'Para dejarte la llamada agendada me falta tu nombre y un número de contacto. ¿Me los compartes?', escalate: false, reason: 'cita: faltan datos', source: 'llm' });
-    if (badSlot) return out({ reply: 'Cuéntame qué día y a qué hora te queda mejor para la llamada de 15 minutos y la dejo agendada.', escalate: false, reason: 'cita: horario inválido', source: 'llm' });
-    return out({ reply: '', escalate: true, reason: 'cita solicitada', source: 'llm', bookingReady: true, booking });
-  }
-  const f = filterOutput(String(parsed.reply || ''));
-  if (!f.ok) return fail(SAFE_FALLBACK, 'filtro de salida: ' + f.why);
-  return out({ reply: f.text, escalate: Boolean(parsed.escalate), reason, source: 'llm' });
+  let t = typeof g.output === 'string' ? g.output : JSON.stringify(g.output || '');
+  t = t.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  const i = t.indexOf('{'), j = t.lastIndexOf('}');
+  parsed = JSON.parse(i >= 0 ? t.slice(i, j + 1) : t);
 } catch (e) {
-  return fail(ERROR_FALLBACK, 'error al leer la IA');
+  const raw = typeof g.output === 'string' ? g.output.trim() : '';
+  if (!raw) return fail(ERROR_FALLBACK, 'error al leer la IA');
+  parsed = { reply: raw, escalate: false, reason: 'respuesta sin JSON' };
 }
+// ¿Se registró de verdad una cita en esta ejecución?
+const steps = Array.isArray(g.intermediateSteps) ? g.intermediateSteps : [];
+let booked = false;
+for (const s of steps) {
+  const name = s && s.action && (s.action.tool || s.action.toolName);
+  const obs = JSON.stringify((s && s.observation) || '');
+  if (name === 'agendar_llamada' && /ok\W{1,4}true/.test(obs)) booked = true;
+}
+const replyRaw = String(parsed.reply || '');
+const claimsBooked = /(qued[oó]|est[aá]|ya (la )?(agend|registr)|agendad[ao]|reservad[ao])/i.test(replyRaw) && /llamada/i.test(replyRaw);
+if (claimsBooked && !booked && /agendad|qued[oó] (agend|regist|list)|ya (la )?(agend|registr)/i.test(replyRaw))
+  return fail('Gracias. Ya le pasé tus datos al equipo de Noveka para confirmarte la llamada de 15 minutos. Te escriben por aquí muy pronto.', 'la IA dijo que agendó sin confirmación de la herramienta');
+const f = filterOutput(replyRaw);
+if (!f.ok) return fail(SAFE_FALLBACK, 'filtro de salida: ' + f.why);
+return out({ reply: f.text, escalate: booked ? true : Boolean(parsed.escalate), reason: booked ? 'cita agendada' : String(parsed.reason || '').slice(0, 200), source: booked ? 'booking' : 'llm' });
