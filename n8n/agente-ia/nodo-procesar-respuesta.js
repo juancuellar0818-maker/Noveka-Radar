@@ -91,16 +91,26 @@ if (prev.mode === 'rule') return out({ reply: prev.reply, escalate: prev.escalat
 
 const g = $input.first().json || {};
 if (g.error) return fail(ERROR_FALLBACK, 'error IA');
-let parsed;
-try {
-  let t = typeof g.output === 'string' ? g.output : JSON.stringify(g.output || '');
-  t = t.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+let parsed = null;
+const rawOut = typeof g.output === 'string' ? g.output : JSON.stringify(g.output || '');
+{
+  let t = rawOut.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   const i = t.indexOf('{'), j = t.lastIndexOf('}');
-  parsed = JSON.parse(i >= 0 ? t.slice(i, j + 1) : t);
-} catch (e) {
-  const raw = typeof g.output === 'string' ? g.output.trim() : '';
-  if (!raw) return fail(ERROR_FALLBACK, 'error al leer la IA');
-  parsed = { reply: raw, escalate: false, reason: 'respuesta sin JSON' };
+  if (i >= 0 && j > i) { try { parsed = JSON.parse(t.slice(i, j + 1)); } catch (e) { parsed = null; } }
+  if (!parsed || typeof parsed.reply !== 'string') {
+    // JSON cortado o mal formado: se rescata solo el campo reply, completo y cerrado
+    const m = t.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    if (m) {
+      let r = m[1];
+      try { r = JSON.parse('"' + m[1] + '"'); } catch (e) {}
+      const e = t.match(/"escalate"\s*:\s*(true|false)/);
+      parsed = { reply: r, escalate: e ? e[1] === 'true' : false, reason: 'JSON reparado' };
+    } else if (/[{}"]|```|"reply"/.test(t) || !t) {
+      return fail(ERROR_FALLBACK, 'salida de la IA sin formato válido');
+    } else {
+      parsed = { reply: t, escalate: false, reason: 'respuesta sin JSON' };
+    }
+  }
 }
 // ¿Se registró de verdad una cita en esta ejecución?
 const steps = Array.isArray(g.intermediateSteps) ? g.intermediateSteps : [];
