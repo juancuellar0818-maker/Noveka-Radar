@@ -36,6 +36,7 @@ interface Conversation {
   participant_picture?: string | null;
   ai_paused: boolean;
   needs_human: boolean;
+  is_bot?: boolean;
   unread_count: number;
   last_message_at: string;
   last_message_preview: string | null;
@@ -194,6 +195,13 @@ function Avatar({ c, size = 44 }: { c: Conversation; size?: number }) {
 }
 
 function StatusPill({ c, compact = false }: { c: Conversation; compact?: boolean }) {
+  if (c.is_bot)
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-violet-400/12 border border-violet-300/35 px-2 py-0.5 text-[10px] font-semibold text-violet-200 whitespace-nowrap">
+        <Bot className="h-3 w-3" aria-hidden="true" />
+        {compact ? "Bot" : "Es un bot"}
+      </span>
+    );
   if (c.needs_human)
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/12 border border-amber-300/35 px-2 py-0.5 text-[10px] font-semibold text-amber-200 whitespace-nowrap">
