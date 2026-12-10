@@ -158,7 +158,21 @@ async function prepararChrome() {
   const { getRevisionInfo } = require("@remotion/renderer/dist/browser/BrowserFetcher.js");
   const info = getRevisionInfo();
   const exe = info.executablePath;
-  if (fs.existsSync(exe)) return exe;
+  // Un intento anterior pudo dejar el .exe a medio escribir (en Windows da "spawn EFTYPE"):
+  // solo se confía en él si arranca y responde a --version.
+  const arranca = () => {
+    if (!fs.existsSync(exe)) return false;
+    // Solo importa que Windows lo acepte como programa: si arranca (aunque no termine en 20 s), sirve.
+    const r = spawnSync(exe, ["--no-sandbox", "--version"], { encoding: "utf8", windowsHide: true, timeout: 20000 });
+    const tiempo = r.error && r.error.code === "ETIMEDOUT";
+    if (!tiempo && (r.error || r.status !== 0)) {
+      console.error(`El Chrome que había no arranca (${r.error?.code || r.signal || "salida " + r.status}): se reinstala.`);
+      return false;
+    }
+    console.error(`Chrome verificado${r.stdout ? ": " + String(r.stdout).trim() : ""}`);
+    return true;
+  };
+  if (arranca()) return exe;
   const carpeta = path.dirname(info.folderPath);
   const zip = path.join(carpeta, info.url.split("/").pop());
   fs.mkdirSync(carpeta, { recursive: true });
@@ -186,8 +200,8 @@ async function prepararChrome() {
       const r = spawnSync(cmd, a, { stdio: "ignore", windowsHide: true, timeout: 10 * 60 * 1000 });
       if (r.status === 0 && fs.existsSync(exe)) break;
     }
-    if (fs.existsSync(exe)) {
-      if (process.platform !== "win32") fs.chmodSync(exe, 0o755);
+    if (fs.existsSync(exe) && process.platform !== "win32") fs.chmodSync(exe, 0o755);
+    if (arranca()) {
       try { fs.rmSync(zip); } catch {}
       return exe;
     }
@@ -278,6 +292,7 @@ for (const [gl, conc] of matriz) {
   } catch (e) {
     mon.parar();
     r.error = String(e.message || e).split("\n").slice(0, 3).join(" | ");
+    if (!resultados.some((x) => x.detalle_error)) r.detalle_error = String(e.stack || "").split("\n").slice(0, 8).join(" | ");
     r.veredicto = "FALLA: no renderizó";
   }
   resultados.push(r);
