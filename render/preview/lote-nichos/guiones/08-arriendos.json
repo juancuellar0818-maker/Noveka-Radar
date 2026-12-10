@@ -1,0 +1,118 @@
+{
+  "script_json": {
+    "title": "Atender clientes de arriendos por WhatsApp sin repetir",
+    "niche": "Inmobiliaria / arriendos",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Responder lo mismo por el mismo apartamento todo el día",
+    "estimated_duration_sec": 27,
+    "hook_3s": {
+      "spoken": "Cinco chats sin contestar: ¿todavía está disponible?",
+      "on_screen_text": "¿Todavía está disponible?",
+      "visual_concept": "Cinco burbujas iguales: '¿Todavía está disponible?'."
+    },
+    "ab_test_hooks": [
+      "¿Todavía está disponible?, cinco veces seguidas.",
+      "Contestar lo mismo por el mismo apartamento todo el día.",
+      "POV: eres el asesor y tu celular repite."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 3,
+        "role": "hook",
+        "voiceover": "Cinco chats sin contestar: ¿todavía está disponible?",
+        "on_screen_headline": "¿Todavía está disponible?",
+        "highlight_keyword": "disponible",
+        "visual_direction": "Cinco burbujas iguales que llegan una tras otra.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "mensajes"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 3,
+        "end_sec": 10,
+        "role": "tension",
+        "voiceover": "Después: cuánto vale, qué piden y si reciben mascotas. Lo mismo, por el mismo apartamento, todo el día.",
+        "on_screen_headline": "Todo el día",
+        "highlight_keyword": "día",
+        "visual_direction": "Tres preguntas en tarjetas (precio, requisitos, mascotas); reloj que avanza todo el día.",
+        "sound_fx_cue": "tic",
+        "ui_or_media_elements": [
+          "tarjetas",
+          "reloj"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 10,
+        "end_sec": 19,
+        "role": "payoff",
+        "voiceover": "Pero un asistente responde con la ficha del apartamento. Siempre igual, sin olvidar un requisito. Y ofrece las visitas libres de esta semana.",
+        "on_screen_headline": "La ficha responde",
+        "highlight_keyword": "ficha",
+        "visual_direction": "Ficha del apartamento con datos de ejemplo; celular 3D con la respuesta; visitas libres de la semana.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "ficha",
+          "celular 3D",
+          "agenda"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 19,
+        "end_sec": 22,
+        "role": "beat",
+        "voiceover": "Tú solo vas a mostrar el apartamento.",
+        "on_screen_headline": "Tú solo muestras",
+        "highlight_keyword": "muestras",
+        "visual_direction": "Llaves con llavero de casa en 3D, solas.",
+        "sound_fx_cue": "llaves",
+        "ui_or_media_elements": [
+          "llaves 3D"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 22,
+        "end_sec": 27,
+        "role": "cta",
+        "voiceover": "¿Cuál es la pregunta que más te repiten? Cuéntanos en los comentarios.",
+        "on_screen_headline": "¿Cuál te repiten?",
+        "highlight_keyword": "repiten",
+        "visual_direction": "Llaves 3D desde otro ángulo y la pregunta: 'Cuéntanos: ¿CUÁL?'.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "llaves 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Atender clientes de arriendos por WhatsApp es contestar precio, requisitos y si reciben mascotas por el mismo apartamento una y otra vez. ¿Cuál es la pregunta que más te repiten?",
+      "cta_keyword": "",
+      "hashtags": [
+        "#inmobiliaria",
+        "#cali",
+        "#arriendos",
+        "#atencionalcliente"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 27 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 27 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:03.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"disponible\".\n\"Cinco chats sin contestar: ... ¿todavía está disponible?\"\n\n[00:03.0 – 00:10.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"día\".\n\"Después: ... cuánto vale, qué piden y si reciben mascotas. ... Lo mismo, por el mismo apartamento, todo el día.\"\n\n[00:10.0 – 00:19.0] ESCENA 3 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"ficha\".\n\"Pero un asistente responde con la ficha del apartamento. ... Siempre igual, sin olvidar un requisito. ... Y ofrece las visitas libres de esta semana.\"\n\n[00:19.0 – 00:22.0] ESCENA 4 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"muestras\".\n\"Tú solo vas a mostrar el apartamento.\"\n\n[00:22.0 – 00:27.0] ESCENA 5 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"repiten\". Termina antes de 00:27.0.\n\"¿Cuál es la pregunta que más te repiten? ... Cuéntanos en los comentarios.\"",
+  "revision": {
+    "estructura": "historia-pov",
+    "tono": "educativo",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+    "palabra_busqueda": "arriendos por WhatsApp (post_copy)",
+    "cta_tipo": "pregunta",
+    "fuentes": [],
+    "notas": "CTA del brief: pregunta abierta, sin palabra.",
+    "caracteres_voz": 419,
+    "palabras": 67,
+    "tiempos": "estimados"
+  }
+}

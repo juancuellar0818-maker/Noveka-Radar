@@ -1,0 +1,133 @@
+{
+  "script_json": {
+    "title": "Chatbot para hostal: reservas de la Feria de Cali de noche",
+    "niche": "Hotel / hostal",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Turistas de la Feria de Cali preguntan disponibilidad a las 2 a. m. y en inglés",
+    "estimated_duration_sec": 41,
+    "hook_3s": {
+      "spoken": "Dos de la mañana: escriben en inglés, y nadie contesta.",
+      "on_screen_text": "2:13 a. m.",
+      "visual_concept": "Notificación a las 2:13 a. m.: 'Do you have a room for Dec 27?'."
+    },
+    "ab_test_hooks": [
+      "¿Quién contesta en tu hostal a las dos de la mañana?",
+      "En la Feria de Cali reservan a cualquier hora.",
+      "Do you have a room? Y en tu hostal todos duermen."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 5,
+        "role": "hook",
+        "voiceover": "Dos de la mañana: un turista escribe en inglés, y nadie contesta.",
+        "on_screen_headline": "2:13 a. m.",
+        "highlight_keyword": "2:13",
+        "visual_direction": "Notificación en inglés que crece: 'Do you have a room for Dec 27?'.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "notificación"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 5,
+        "end_sec": 14,
+        "role": "tension",
+        "voiceover": "En la recepción, la campana está quieta: la familia duerme. Es la Feria de Cali: si no le contestas, reserva en otro lado.",
+        "on_screen_headline": "Nadie en la recepción",
+        "highlight_keyword": "Nadie",
+        "visual_direction": "Campana de recepción en 3D, sola, sin nadie que la toque; luego la pregunta salta a otro hostal.",
+        "sound_fx_cue": "silencio",
+        "ui_or_media_elements": [
+          "campana 3D",
+          "dos chats"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 14,
+        "end_sec": 21.5,
+        "role": "payoff",
+        "voiceover": "Un asistente le contesta en inglés, con la disponibilidad real. Mira tu calendario: el veintisiete libre, el veintiocho lleno.",
+        "on_screen_headline": "Disponibilidad real",
+        "highlight_keyword": "real",
+        "visual_direction": "Chat: respuesta en inglés \"Yes! Dec 27 is available (ejemplo). Can I have your name?\"; calendario con el 27 libre y el 28 lleno.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "chat",
+          "calendario"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 21.5,
+        "end_sec": 30,
+        "role": "beat",
+        "voiceover": "Le pide el nombre y separa la habitación por unas horas. Pero no cobra ni confirma solo: eso lo decides tú.",
+        "on_screen_headline": "Lo decides tú",
+        "highlight_keyword": "tú",
+        "visual_direction": "Ficha de la reserva separada por unas horas; el caso viaja a tu tarjeta.",
+        "sound_fx_cue": "click",
+        "ui_or_media_elements": [
+          "ficha",
+          "traspaso"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 30,
+        "end_sec": 34,
+        "role": "beat",
+        "voiceover": "En la mañana, el celular te muestra la reserva lista.",
+        "on_screen_headline": "Reserva lista",
+        "highlight_keyword": "lista",
+        "visual_direction": "Celular 3D en la mesa de noche vibra con 'Reserva pendiente'.",
+        "sound_fx_cue": "vibración",
+        "ui_or_media_elements": [
+          "celular 3D"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 34,
+        "end_sec": 41,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta HOSTAL y te decimos cómo.",
+        "on_screen_headline": "Comenta HOSTAL",
+        "highlight_keyword": "HOSTAL",
+        "visual_direction": "Seis barras; cierre con la campana 3D que suena una vez.",
+        "sound_fx_cue": "campana",
+        "ui_or_media_elements": [
+          "barras",
+          "campana 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Chatbot para hostal: en la Feria de Cali escriben a cualquier hora y no siempre en español. Así contesta con la disponibilidad real y separa la habitación mientras la familia duerme. Comenta HOSTAL y te decimos cómo.",
+      "cta_keyword": "HOSTAL",
+      "hashtags": [
+        "#hostal",
+        "#cali",
+        "#feriadecali",
+        "#inteligenciaartificial"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 41 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 41 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:05.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"2:13\".\n\"Dos de la mañana: ... un turista escribe en inglés, y nadie contesta.\"\n\n[00:05.0 – 00:14.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"Nadie\".\n\"En la recepción, la campana está quieta: ... la familia duerme. ... Es la Feria de Cali: ... si no le contestas, reserva en otro lado.\"\n\n[00:14.0 – 00:21.5] ESCENA 3 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"real\".\n\"Un asistente le contesta en inglés, con la disponibilidad real. ... Mira tu calendario: ... el veintisiete libre, el veintiocho lleno.\"\n\n[00:21.5 – 00:30.0] ESCENA 4 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"tú\".\n\"Le pide el nombre y separa la habitación por unas horas. ... Pero no cobra ni confirma solo: ... eso lo decides tú.\"\n\n[00:30.0 – 00:34.0] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"lista\".\n\"En la mañana, el celular te muestra la reserva lista.\"\n\n[00:34.0 – 00:41.0] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"HOSTAL\". Termina antes de 00:41.0.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta HOSTAL y te decimos cómo.\"",
+  "revision": {
+    "estructura": "problema-solucion",
+    "tono": "tecnico",
+    "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+    "palabra_busqueda": "chatbot para hostal (post_copy)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "Datos de disponibilidad marcados como ejemplo en pantalla. El asistente no cobra ni confirma solo.",
+    "caracteres_voz": 578,
+    "palabras": 103,
+    "tiempos": "estimados"
+  }
+}

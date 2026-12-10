@@ -1,0 +1,182 @@
+{
+  "nicho": "calzado",
+  "semilla": 63429,
+  "voz": "../../render/preview/voces/lote-nichos-03-zapato",
+  "cta": {
+    "palabra": "ZAPATO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Diez de la noche, ya es tarde: ¿lo tienes en treinta y ocho?",
+      "visual": "objeto-nicho",
+      "sujeto": "zapato",
+      "ancla": [
+        "treinta",
+        "ocho"
+      ],
+      "rol": "gancho",
+      "porque": "El zapato que la clienta quiere aparece girando: es el par por el que pregunta, en talla treinta y ocho.",
+      "titular": {
+        "texto": "¿Lo tienes en 38?",
+        "cursiva": "38"
+      }
+    },
+    {
+      "frase": "Ya cerraste, y el mensaje se queda sin respuesta hasta mañana.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "cerraste",
+        "respuesta"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre de la noche a la mañana y el mensaje sigue en visto, sin respuesta.",
+      "textos": {
+        "reloj": [
+          "10:00 p. m.",
+          "8:00 a. m."
+        ],
+        "visto": "Sin respuesta desde las 10:00 p. m."
+      }
+    },
+    {
+      "frase": "Ella quería estrenar el veinticuatro. En la mañana contestas, pero ya compró en otra tienda.",
+      "visual": "dos-chats",
+      "ancla": [
+        "otra",
+        "compro"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats lado a lado: el tuyo llega tarde y el de otra tienda ya le contestó y le vendió.",
+      "textos": {
+        "nombres": [
+          "Tu tienda",
+          "Otra tienda"
+        ],
+        "pregunta": "¿Lo tienes en 38? Es para el 24",
+        "respuesta": "¡Sí! Te lo enviamos hoy"
+      }
+    },
+    {
+      "frase": "Ahora, el mismo mensaje con un asistente. Revisa tu inventario y contesta con la foto y las tallas.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "contesta"
+      ],
+      "relacion": "revela",
+      "porque": "El mismo mensaje de las diez de la noche, ahora contestado por el asistente con la foto y las tallas que hay.",
+      "textos": {
+        "nombre": "Tu tienda de calzado",
+        "cliente": "¿Lo tienes en 38?",
+        "respuesta": "Te mando la foto. Hoy hay en 36, 37 y 39.",
+        "hora": "10:00 p. m.",
+        "horaRespuesta": "10:00 p. m.",
+        "palabraRespuesta": "contesta",
+        "icono": "foto",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Si no hay treinta y ocho, no inventa: ofrece el que sí hay.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "inventa",
+        "ofrece"
+      ],
+      "relacion": "foco",
+      "porque": "En las tallas, la treinta y ocho se tacha: el asistente no la inventa y ofrece las que sí hay.",
+      "textos": {
+        "titulo": [
+          "Tallas",
+          "de hoy"
+        ],
+        "items": [
+          [
+            "Talla 36",
+            true
+          ],
+          [
+            "Talla 37",
+            true
+          ],
+          [
+            "Talla 38",
+            false
+          ],
+          [
+            "Talla 39",
+            true
+          ]
+        ],
+        "sello": "NO HAY"
+      },
+      "titular": {
+        "texto": "No inventa",
+        "cursiva": "inventa"
+      }
+    },
+    {
+      "frase": "Y te deja el par apartado hasta mañana.",
+      "visual": "ficha",
+      "ancla": [
+        "par",
+        "apartado"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del par apartado: talla, clienta y hasta cuándo se guarda, con el sello de apartado.",
+      "textos": {
+        "etiqueta": "Par apartado",
+        "titulo": "Hasta",
+        "tituloCursiva": "mañana",
+        "filas": [
+          [
+            "Talla",
+            "37 (ejemplo)",
+            true,
+            "par"
+          ],
+          [
+            "Para",
+            "Clienta del chat",
+            true,
+            "apartado"
+          ],
+          [
+            "Vence",
+            "Mañana",
+            true,
+            "manana"
+          ]
+        ],
+        "sello": "APARTADO",
+        "selloAt": "manana"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis barras, una por pieza; se ilumina la del asistente que contesta de noche.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta ZAPATO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "zapato",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El zapato vuelve desde otro ángulo, listo para estrenar, y la palabra ZAPATO se compone a su lado."
+    }
+  ]
+}

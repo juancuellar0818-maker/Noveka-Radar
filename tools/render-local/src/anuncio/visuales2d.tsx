@@ -10,7 +10,8 @@ const fuenteUI = "Inter Tight";
 
 /** Momento (s, relativo al plano) en que la voz dice una palabra del plano. */
 export function cuando(ctx: Ctx, palabra: string, defecto = 0.3) {
-  const w = (ctx.p.palabras ?? []).find((x: any) => norm(x.w) === norm(palabra));
+  if (typeof palabra !== "string" || !palabra) return defecto * ctx.dur;
+  const w = (ctx.p.palabras ?? []).find((x: any) => norm(String(x.w ?? "")) === norm(String(palabra ?? "")));
   return w ? w.t0 : defecto * ctx.dur;
 }
 const Texto: React.FC<{ children: React.ReactNode; tam: number; color?: string; peso?: number; style?: React.CSSProperties }> = ({ children, tam, color = TEXTO.alto, peso = 600, style }) => (
@@ -273,15 +274,15 @@ const Traspaso: React.FC<Props> = ({ ctx, caja }) => {
         <Vidrio style={{ left: X(10, 420), top: 40, width: 420, height: 300 }} radio={36} fuerte>
           <div style={{ position: "absolute", left: 36, top: 34 }}><Icono nombre="bot" tam={96} color={TEXTO.alto} k={tramo(t, 0, 0.6)} /></div>
           <Texto tam={44} peso={800} style={{ position: "absolute", left: 36, top: 150 }}>Asistente</Texto>
-          <Texto tam={32} color={TEXTO.medio} style={{ position: "absolute", left: 36, top: 206, opacity: tramo(t, 0.25, 0.5) }}>“No lo sé con certeza”</Texto>
+          <Texto tam={32} color={TEXTO.medio} style={{ position: "absolute", left: 36, top: 206, opacity: tramo(t, 0.25, 0.5) }}>{ctx.p.textos?.cita ?? "“No lo sé con certeza”"}</Texto>
         </Vidrio>
         <Vidrio style={{ left: X(320, 430), top: 530, width: 430, height: 300, border: `1px solid ${hexA(paleta.acento, 0.3 + 0.6 * llega)}`, boxShadow: `0 0 ${70 * llega}px ${hexA(paleta.acento, 0.35 * llega)}, 0 30px 60px rgba(0,0,0,0.45)` }} radio={36} tinte={paleta.acento} fuerte>
           <div style={{ position: "absolute", left: 36, top: 32 }}><Icono nombre="persona" tam={96} color={llega > 0.5 ? paleta.acento : TEXTO.alto} k={tramo(t, 0.1, 0.6)} /></div>
           <div style={{ position: "absolute", right: 36, top: 40, transform: `rotate(${Math.sin(clamp(llega) * Math.PI * 2) * 14 * (1 - llega)}deg)` }}><Icono nombre="campana" tam={64} color={paleta.acento} k={llega} /></div>
           <Texto tam={30} color={TEXTO.medio} style={{ position: "absolute", left: 36, top: 156 }}>{ctx.p.textos?.dueno ?? "Tú, el dueño"}</Texto>
           <div style={{ position: "absolute", left: 36, top: 206, opacity: llega, transform: `translateY(${(1 - llega) * 16}px)` }}>
-            <span style={{ fontFamily: tip.sans, fontSize: 48, color: TEXTO.alto }}>Te toca </span>
-            <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 54, color: paleta.acento }}>a ti</span>
+            <span style={{ fontFamily: tip.sans, fontSize: 48, color: TEXTO.alto }}>{ctx.p.textos?.toca?.[0] ?? "Te toca "}</span>
+            <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 54, color: paleta.acento }}>{ctx.p.textos?.toca?.[1] ?? "a ti"}</span>
           </div>
         </Vidrio>
       </div>
@@ -434,7 +435,7 @@ const DosChats: React.FC<Props> = ({ ctx, caja }) => {
           </div>
         </Vidrio>
         <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${mezclar(-3, 2, k)}deg)` }}>
-          <div style={{ padding: "18px 26px", borderRadius: 26, background: "rgba(255,255,255,0.92)", color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 32, boxShadow: "0 20px 40px rgba(0,0,0,0.4)", whiteSpace: "nowrap" }}>{tx.pregunta ?? "¿Tienen mesa para cuatro?"}</div>
+          <div style={{ padding: "18px 26px", borderRadius: 26, background: "rgba(255,255,255,0.92)", color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 32, boxShadow: "0 20px 40px rgba(0,0,0,0.4)", whiteSpace: (tx.pregunta ?? "").length > 24 ? "normal" : "nowrap", maxWidth: 420 }}>{tx.pregunta ?? "¿Tienen mesa para cuatro?"}</div>
         </div>
       </div>
     </Caja>
@@ -491,10 +492,10 @@ const RelojEspera: React.FC<Props> = ({ ctx, caja }) => {
         {k > 0.001 && <path d={arco} fill="none" stroke={paleta.acento} strokeWidth={22} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 16px ${hexA(paleta.acento, 0.6)})` }} />}
         <line x1={cx} y1={cy} x2={cx + Math.sin(ang) * (R - 70)} y2={cy - Math.cos(ang) * (R - 70)} stroke={TEXTO.alto} strokeWidth={6} strokeLinecap="round" />
       </svg>
-      <div style={{ position: "absolute", left: 0, width: caja.w, top: cy - tip.escala.L * 0.6, textAlign: "center", fontFamily: tip.sans, fontSize: tip.escala.L * 0.8, color: TEXTO.alto, fontVariantNumeric: "tabular-nums" }}>7:{String(min).padStart(2, "0")}</div>
+      <div style={{ position: "absolute", left: 0, width: caja.w, top: cy - tip.escala.L * 0.6, textAlign: "center", fontFamily: tip.sans, fontSize: tip.escala.L * 0.8, color: TEXTO.alto, fontVariantNumeric: "tabular-nums" }}>{ctx.p.textos?.reloj ? (k < 0.5 ? ctx.p.textos.reloj[0] : ctx.p.textos.reloj[1]) : `7:${String(min).padStart(2, "0")}`}</div>
       <div style={{ position: "absolute", left: cx - 220, top: cy + R + 40, opacity: clamp(visto * 1.5), transform: `scale(${0.85 + 0.15 * visto})` }}>
         <Vidrio style={{ position: "relative", width: 440, height: 96 }} radio={28}>
-          <Texto tam={32} style={{ position: "absolute", left: 30, top: 26 }}>Visto 7:32 p. m.</Texto>
+          <Texto tam={32} style={{ position: "absolute", left: 30, top: 26 }}>{ctx.p.textos?.visto ?? "Visto 7:32 p. m."}</Texto>
           <div style={{ position: "absolute", right: 26, top: 22, display: "flex" }}><Icono nombre="check" tam={44} color={paleta.acento} k={visto} /><Icono nombre="check" tam={44} color={paleta.acento} k={visto} style={{ marginLeft: -26 }} /></div>
         </Vidrio>
       </div>
@@ -547,14 +548,14 @@ export const BurbujasChat: React.FC<Props> = ({ ctx, caja }) => {
     <Caja caja={caja}>
       <div style={{ position: "absolute", left: 0, top: caja.h * 0.08, opacity: clamp(kP * 1.5), transform: `translateX(${(1 - kP) * -60}px)` }}>
         <Vidrio style={{ position: "relative", width: 520, height: 110 }} radio={30} fuerte>
-          <Texto tam={34} style={{ position: "absolute", left: 28, top: 22 }}>¿Tienen mesa para 4?</Texto>
+          <Texto tam={34} style={{ position: "absolute", left: 28, top: 22 }}>{ctx.p.textos?.chatPregunta ?? "¿Tienen mesa para 4?"}</Texto>
           <Texto tam={22} color={TEXTO.medio} style={{ position: "absolute", right: 24, bottom: 10 }}>7:00:01</Texto>
         </Vidrio>
       </div>
       {escribiendo && <div style={{ position: "absolute", right: 0, top: caja.h * 0.3, fontFamily: fuenteUI, fontSize: 30, color: TEXTO.medio }}>escribiendo…</div>}
       <div style={{ position: "absolute", right: 0, top: caja.h * 0.28, opacity: clamp(kR * 1.5), transform: `translateX(${(1 - kR) * 60}px)` }}>
         <div style={{ position: "relative", width: 560, padding: "22px 28px 40px", borderRadius: 30, background: `linear-gradient(150deg, ${hexA(paleta.acento, 0.95)}, ${hexA(paleta.acento2, 0.95)})`, boxShadow: `0 20px 50px rgba(0,0,0,0.45), 0 0 40px ${hexA(paleta.acento, 0.35)}` }}>
-          <Texto tam={34} color="#0B0F17" peso={700}>Sí, a las 7:30 hay mesa para 4. ¿Te la aparto?</Texto>
+          <Texto tam={34} color="#0B0F17" peso={700}>{ctx.p.textos?.chatRespuesta ?? "Sí, a las 7:30 hay mesa para 4. ¿Te la aparto?"}</Texto>
           <Texto tam={22} color="#0B0F17" style={{ position: "absolute", right: 24, bottom: 10, opacity: 0.7 }}>7:00:04</Texto>
         </div>
       </div>
@@ -661,11 +662,11 @@ const RecordatorioCita: React.FC<Props> = ({ ctx, caja }) => {
         </div>
         <div style={{ position: "absolute", left: 0, top: 660, width: 760, display: "flex", alignItems: "center", gap: 28 }}>
           <div style={{ width: 170, height: 170, borderRadius: 34, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${hexA(paleta.acento, 0.2 + 0.7 * kSilla)}`, background: hexA(paleta.acento, 0.05 + 0.2 * kSilla), boxShadow: `0 0 ${50 * kSilla}px ${hexA(paleta.acento, 0.4 * kSilla)}` }}>
-            <Icono nombre="silla" tam={110} color={kSilla > 0.5 ? paleta.acento : hexA(TEXTO.alto, 0.5)} k={tramo(t, 0.2, 0.6)} ancho={1.3} />
+            <Icono nombre={tx.icono ?? "silla"} tam={110} color={kSilla > 0.5 ? paleta.acento : hexA(TEXTO.alto, 0.5)} k={tramo(t, 0.2, 0.6)} ancho={1.3} />
           </div>
           <div>
-            <Texto tam={30} color={TEXTO.medio}>{kSilla > 0.5 ? "La silla" : "La silla de las 4:00"}</Texto>
-            <div style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 58, color: kSilla > 0.5 ? paleta.acento : TEXTO.medio }}>{kSilla > 0.5 ? (tx.reservada ?? "está reservada") : "¿quedará vacía?"}</div>
+            <Texto tam={30} color={TEXTO.medio}>{kSilla > 0.5 ? (tx.objeto ?? "La silla") : (tx.objetoAntes ?? "La silla de las 4:00")}</Texto>
+            <div style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 58, color: kSilla > 0.5 ? paleta.acento : TEXTO.medio }}>{kSilla > 0.5 ? (tx.reservada ?? "está reservada") : (tx.vacia ?? "¿quedará vacía?")}</div>
           </div>
         </div>
       </div>

@@ -1,0 +1,29 @@
+{
+  "nicho": "comidas-rapidas",
+  "semilla": 96753,
+  "voz": "../../render/preview/voces/lote-nichos-06-comidas",
+  "cta": { "antes": "Mándaselo a quien tenga un", "palabra": "PUESTO", "sub": "de comidas rápidas" },
+  "planos": [
+    { "frase": "Sábado en la noche: el perro salió con cebolla, y lo pidieron sin.", "visual": "objeto-nicho", "sujeto": "perro", "ancla": ["perro", "cebolla"], "rol": "gancho",
+      "porque": "El perro caliente que salió con cebolla, en primer plano: era justo lo que el cliente pidió sin.",
+      "titular": { "texto": "Lo pidieron sin cebolla", "cursiva": "sin" } },
+    { "frase": "Anotaste el pedido de memoria, entre la plancha y el celular.", "visual": "fila-clientes", "ancla": ["memoria", "plancha"], "relacion": "causa",
+      "porque": "Estás en la plancha y los pedidos entran al celular: los anotas de memoria mientras cocinas.",
+      "textos": { "estado": "En la plancha", "sub": "anotando de memoria", "mensajes": ["2 perros, uno sin cebolla", "¿Me lo mandas a domicilio?", "¿Cuánto es todo?"] } },
+    { "frase": "El domicilio salió sin barrio, y nadie preguntó con cuánto pagan.", "visual": "ficha", "ancla": ["pagan"], "relacion": "contraste",
+      "porque": "La ficha del domicilio sale con huecos: sin barrio y sin saber con cuánto pagan.",
+      "textos": { "etiqueta": "Domicilio", "titulo": "Pedido", "tituloCursiva": "incompleto", "filas": [ ["Barrio", "Sin anotar", false, "barrio"], ["Paga con", "Nadie preguntó", false, "pagan"] ], "sello": "INCOMPLETO", "selloAt": "pagan" } },
+    { "frase": "Un asistente toma el pedido y pregunta lo que falta.", "visual": "chat-respuesta", "ancla": ["asistente", "toma"], "relacion": "revela",
+      "porque": "El asistente toma el pedido en el chat y pregunta lo que falta: barrio y con cuánto pagan.",
+      "textos": { "nombre": "Tu puesto de comidas", "cliente": "2 perros, uno sin cebolla, a domicilio", "respuesta": "¡Listo! Uno sin cebolla. ¿En qué barrio estás y con cuánto pagas?", "hora": "8:40 p. m.", "palabraRespuesta": "falta", "ejemplo": true } },
+    { "frase": "Te llega armado: salsas, dirección y con cuánto pagan.", "visual": "comanda-imprime", "sujeto": "comanda", "ancla": ["pagan"], "relacion": "continua",
+      "porque": "La comanda sale impresa y armada: salsas, dirección y con cuánto pagan, lista para la plancha.",
+      "textos": { "comanda": ["SÁB 8:41 P. M.", "2 perros · 1 sin cebolla", "Salsas: rosada y piña", "Dirección con barrio", "Paga con $50.000"] } },
+    { "frase": "Si piden algo que se acabó, lo dice de una.", "visual": "menu-agotado", "ancla": ["piden", "acabo"], "relacion": "foco",
+      "porque": "En el menú de la noche, lo que se acabó se tacha: el asistente lo dice de una y no lo vende.",
+      "textos": { "titulo": ["Menú de", "esta noche"], "items": [["Perro sencillo", true], ["Perro especial", true], ["Salchipapa", false], ["Gaseosa", true]], "sello": "SE ACABÓ" },
+      "titular": { "texto": "Lo dice de una", "cursiva": "de una" } },
+    { "frase": "Mándaselo a alguien que tenga un puesto de comidas rápidas.", "visual": "producto-cierre", "sujeto": "perro", "ancla": ["mandaselo"], "rol": "cta", "relacion": "cierre",
+      "porque": "El perro caliente vuelve, esta vez bien hecho, y aparece el llamado a mandárselo a alguien con un puesto." }
+  ]
+}

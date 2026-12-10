@@ -13,7 +13,29 @@ import { clamp, mezclar, paramsModelo, rng, W, H } from "./diseno.js";
 import { Celular, CajaCelular, Comanda, Etiqueta, Hamburguesa, TazonTinte, Tijeras, texturaPantalla } from "./modelos3d";
 import { dibujarVitrina, cuando } from "./visuales2d";
 import { Ctx, ease, hexA, rect, tramo } from "./ui";
-import { camaraPlano, FOV, luzPlano, poseCamara, sueloDe, sujetoProtagonista } from "./camara3d.js";
+import { armadoDe, camaraPlano, FOV, luzPlano, poseCamara, sueloDe, sujetoProtagonista } from "./camara3d.js";
+import { RECETAS } from "./piezas.js";
+import { texturaRuido } from "./modelos3d";
+
+/** Objeto de receta declarativa: la misma geometría que recibe Blender. */
+const ObjetoPiezas: React.FC<{ p: any; grupos: Record<string, any>; semilla: number }> = ({ p, grupos, semilla }) => {
+  const b = armadoDe(p);
+  const mats = useMemo(() => b.partes.map((x: any, i: number) => {
+    const m = x.mat;
+    const mat = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: m.rough ?? 0.5, metalness: m.metal ?? 0, clearcoat: m.coat ?? 0, sheen: m.sheen ?? 0, anisotropy: m.aniso ?? 0, side: THREE.DoubleSide,
+      transmission: m.trans ?? 0, ior: m.ior ?? 1.5, thickness: m.espesor ?? (m.trans ? 0.2 : 0), attenuationColor: m.trans ? new THREE.Color(m.color) : undefined, attenuationDistance: m.trans ? 0.6 : undefined,
+      emissive: m.emisivo ? new THREE.Color(m.color) : undefined, emissiveIntensity: m.emisivo ?? 0 });
+    if (m.ruido) mat.roughnessMap = texturaRuido(semilla + i, m.ruido * 2);
+    return mat;
+  }), [b, semilla]);
+  const hijos: Record<string, any[]> = {};
+  b.partes.forEach((x: any, i: number) => { (hijos[x.g ?? "_"] ??= []).push(<mesh key={x.id} geometry={x.geo} material={mats[i]} position={x.pos} rotation={x.rot} scale={x.esc} castShadow receiveShadow />); });
+  const grupo = (id: string): React.ReactNode => {
+    const g = grupos[id];
+    return <group key={id} position={g.pos} rotation={g.rot} scale={g.esc}>{hijos[id]}{b.grupos.filter((x: any) => x.padre === id).map((x: any) => grupo(x.id))}</group>;
+  };
+  return <group>{hijos._}{b.grupos.filter((x: any) => !x.padre).map((x: any) => grupo(x.id))}</group>;
+};
 
 const Camara: React.FC<{ p: any; u: number; caja: ReturnType<typeof rect>; foco: THREE.Vector3 }> = ({ p, u, caja, foco }) => {
   const { camera } = useThree();
@@ -121,7 +143,7 @@ export const Escena3D: React.FC<{ ctx: Ctx; caja: ReturnType<typeof rect> }> = (
     foco = new THREE.Vector3(0, 0.1, 0);
   } else if (p.sujeto === "comanda") {
     const sale = ease("cubic-inout", clamp((t - 0.1) / (ctx.dur * 0.75)));
-    sujeto = <group rotation={[0, THREE.MathUtils.degToRad(pose.yaw) * 0.6 - 0.15 * luz.lado, 0]}><Comanda m={m} sale={sale} semilla={p.semilla} texto={["SÁB 7:00 P. M.", "Mesa 4 · Pedido #24"]} /></group>;
+    sujeto = <group rotation={[0, THREE.MathUtils.degToRad(pose.yaw) * 0.6 - 0.15 * luz.lado, 0]}><Comanda m={m} sale={sale} semilla={p.semilla} texto={p.textos?.comanda ?? ["SÁB 7:00 P. M.", "Mesa 4 · Pedido #24"]} /></group>;
     foco = new THREE.Vector3(0, 0, 0.2);
   } else if (p.sujeto === "etiqueta") {
     // Se balancea una sola vez y se asienta (amortiguado, no en bucle).
@@ -132,7 +154,7 @@ export const Escena3D: React.FC<{ ctx: Ctx; caja: ReturnType<typeof rect> }> = (
 
   const prot = sujetoProtagonista(p, t, ctx.dur, u);
   if (prot) {
-    const modelo = p.sujeto === "tazon-tinte" ? <TazonTinte m={m} mezcla={prot.anim.mezcla} semilla={p.semilla} /> : <Tijeras m={m} abre={prot.anim.abre} semilla={p.semilla} />;
+    const modelo = RECETAS[p.sujeto] ? <ObjetoPiezas p={p} grupos={prot.anim.grupos} semilla={p.semilla} /> : p.sujeto === "tazon-tinte" ? <TazonTinte m={m} mezcla={prot.anim.mezcla} semilla={p.semilla} /> : <Tijeras m={m} abre={prot.anim.abre} semilla={p.semilla} />;
     sujeto = <group position={prot.pos as any} rotation={prot.rot as any}><SoloSombra activo={!!blender}>{modelo}</SoloSombra></group>;
     foco = new THREE.Vector3(...prot.foco);
   }

@@ -7,7 +7,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { clamp, rng } from "./diseno.js";
 
 // ── Texturas procedurales (ruido para desgaste y micro-rugosidad) ──
-function texturaRuido(semilla: number, fuerza: number, base = 0.5, tam = 256) {
+export function texturaRuido(semilla: number, fuerza: number, base = 0.5, tam = 256) {
   const r = rng(semilla);
   const data = new Uint8Array(tam * tam * 4);
   // ruido de valor con 3 octavas (suave, no granulado)
@@ -93,7 +93,7 @@ export const Celular: React.FC<{ m: any; colorK: number; pantalla?: THREE.Textur
       <mesh geometry={g.cuerpo} material={mats.marco} castShadow receiveShadow />
       <mesh geometry={g.dorso} material={mats.dorso} position={[0, 0, zDorso + D * 0.08]} castShadow />
       <mesh geometry={g.vidrioFrente} material={mats.negro} position={[0, 0, D / 2 - D * 0.04]} />
-      <mesh position={[0, 0, D / 2 + 0.0015]} material={pantallaMat}><planeGeometry args={[W * 0.9, H * 0.94]} /></mesh>
+      <mesh position={[0, 0, D / 2 + D * 0.02 + 0.0015]} material={pantallaMat}><planeGeometry args={[W * 0.9, H * 0.94]} /></mesh>
       {/* Cámaras en el dorso (el dorso mira a -Z) */}
       {islaGeo && <mesh geometry={islaGeo} material={mats.dorso} position={[modulo.isla.x, modulo.isla.y, zDorso - D * 0.05]} castShadow />}
       {modulo.lentes.map((l, i) => (

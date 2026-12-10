@@ -10,6 +10,7 @@
 //  - Animaciones diseñadas para la duración exacta del plano (sin ciclos), y un mismo tipo de
 //    movimiento no se repite en el video.
 
+import { RECETAS, SUJETOS_DECLARATIVOS } from "./piezas.js";
 export const FPS = 30, W = 1080, H = 1920;
 /** Zona segura 9:16: 8 % de margen, fuera del 20 % inferior y de la franja de botones (derecha). */
 export const SEGURA = { x0: 86, x1: 930, y0: 154, y1: 1536 };
@@ -68,6 +69,57 @@ export const PALETAS = {
     { clave: "naranja", fondo: ["#1A0B04", "#43220F"], acento: "#FFA057", acento2: "#C2410C", superficie: "#552B14" },
     { clave: "cian", fondo: ["#06131A", "#12303B"], acento: "#58DCF4", acento2: "#0E7490", superficie: "#18404D" },
   ],
+  // Lote "Nichos variados" (2026-12-10)
+  "natilla": [
+    { clave: "canela", fondo: ["#140C07", "#2E1C10"], acento: "#F3B267", acento2: "#B45309", superficie: "#3A2415" },
+    { clave: "panela", fondo: ["#120A06", "#2B1A0E"], acento: "#FFC98A", acento2: "#C2410C", superficie: "#382213" },
+    { clave: "novena", fondo: ["#0E0A12", "#22162B"], acento: "#FFB4C8", acento2: "#BE185D", superficie: "#2C1C36" },
+  ],
+  "videojuegos": [
+    { clave: "neon", fondo: ["#07060F", "#141029"], acento: "#8B7CFF", acento2: "#5B21B6", superficie: "#1C1736" },
+    { clave: "cian-arcade", fondo: ["#04101A", "#0B2233"], acento: "#4FE0FF", acento2: "#0E7490", superficie: "#112C40" },
+    { clave: "verde-led", fondo: ["#050E08", "#0D2214"], acento: "#5CF28C", acento2: "#15803D", superficie: "#122C1A" },
+  ],
+  "calzado": [
+    { clave: "cuero", fondo: ["#110C08", "#261B13"], acento: "#FFB37A", acento2: "#C2410C", superficie: "#30231A" },
+    { clave: "estreno", fondo: ["#0A0B10", "#171A26"], acento: "#9CC3FF", acento2: "#2563EB", superficie: "#1E2232" },
+    { clave: "vino", fondo: ["#120709", "#2A1015"], acento: "#FF8FA3", acento2: "#BE123C", superficie: "#36151C" },
+  ],
+  "barberia": [
+    { clave: "navaja", fondo: ["#08090B", "#15181D"], acento: "#E3C27A", acento2: "#A16207", superficie: "#1D2026" },
+    { clave: "poste", fondo: ["#0B0709", "#1E1216"], acento: "#FF6B6B", acento2: "#B91C1C", superficie: "#28171C" },
+    { clave: "menta-barber", fondo: ["#060C0B", "#10201D"], acento: "#7FE3C8", acento2: "#0F766E", superficie: "#152A26" },
+  ],
+  "hostal": [
+    { clave: "noche-cali", fondo: ["#060814", "#101631"], acento: "#7AA7FF", acento2: "#1D4ED8", superficie: "#161E40" },
+    { clave: "feria", fondo: ["#120A04", "#2D1708"], acento: "#FFB347", acento2: "#C2410C", superficie: "#3A1E0C" },
+    { clave: "salsa", fondo: ["#11060B", "#2A0F1C"], acento: "#FF7FB0", acento2: "#BE185D", superficie: "#361424" },
+  ],
+  "comidas-rapidas": [
+    { clave: "ketchup", fondo: ["#160807", "#33120E"], acento: "#FF7A5C", acento2: "#C2410C", superficie: "#421914" },
+    { clave: "mostaza2", fondo: ["#141005", "#2F240C"], acento: "#FFD45E", acento2: "#A16207", superficie: "#3C2F11" },
+    { clave: "guacamole", fondo: ["#0B1206", "#1B2C10"], acento: "#B6F06A", acento2: "#4D7C0F", superficie: "#243A15" },
+  ],
+  "mascotas": [
+    { clave: "huella", fondo: ["#0C0A07", "#221B12"], acento: "#FFC27A", acento2: "#B45309", superficie: "#2C2318" },
+    { clave: "cielo-pet", fondo: ["#060B12", "#0F1C2C"], acento: "#7CC4FF", acento2: "#0369A1", superficie: "#14263A" },
+    { clave: "hierba", fondo: ["#070D08", "#132416"], acento: "#8EE6A0", acento2: "#15803D", superficie: "#1A2F1D" },
+  ],
+  "arriendos": [
+    { clave: "ladrillo", fondo: ["#120A08", "#2A1812"], acento: "#FF9E7A", acento2: "#C2410C", superficie: "#36201A" },
+    { clave: "plano", fondo: ["#060A10", "#101A26"], acento: "#8EC5FF", acento2: "#1D4ED8", superficie: "#162233" },
+    { clave: "salvia2", fondo: ["#080D0B", "#15231E"], acento: "#A3E4C9", acento2: "#0F766E", superficie: "#1C2F28" },
+  ],
+  "drogueria": [
+    { clave: "cruz", fondo: ["#050D0B", "#0C201B"], acento: "#5EE6B8", acento2: "#0F766E", superficie: "#122B24" },
+    { clave: "ambar-farma", fondo: ["#120C05", "#2B1C0A"], acento: "#FFC266", acento2: "#B45309", superficie: "#38250E" },
+    { clave: "hospital", fondo: ["#060A11", "#0F1A2B"], acento: "#86C0FF", acento2: "#1D4ED8", superficie: "#152338" },
+  ],
+  "gimnasio": [
+    { clave: "energia", fondo: ["#0F0605", "#2A0F0B"], acento: "#FF8552", acento2: "#DC2626", superficie: "#371510" },
+    { clave: "volt", fondo: ["#0A0D05", "#1D250B"], acento: "#D6F25C", acento2: "#65A30D", superficie: "#26310F" },
+    { clave: "acero", fondo: ["#07090C", "#131820"], acento: "#A8C1E0", acento2: "#475569", superficie: "#1A212B" },
+  ],
 };
 export const TEXTO = { alto: "#F8FAFC", medio: "#A9B4C6" };
 
@@ -102,7 +154,25 @@ export const LEXICO = {
   tinte: ["tinte", "manos", "martes", "tarde", "salon"],
   agenda: ["cupos", "libres", "cita", "agenda", "hoy", "manana", "horario", "precios", "lista"],
   recordatorio: ["recuerda", "confirma", "cita", "antes", "silla", "vacia"],
+  // Lote "Nichos variados" (2026-12-10): objetos 3D por sujeto y visuales 2D nuevos.
+  "obj-olla": ["natilla","olla","cuchara","revuelves","antojo"],
+  "obj-consola": ["consola","rayada","vale","das"],
+  "obj-zapato": ["treinta","ocho","zapato","tienes","par"],
+  "obj-maquina": ["hora","motilado","maquina","barbero","llega"],
+  "obj-campana": ["recepcion","campana","quieta","hostal"],
+  "obj-perro": ["perro","cebolla","pidieron","salio","puesto","comidas","rapidas"],
+  "obj-plato": ["siempre","croqueta","bulto","pide"],
+  "obj-llaves": ["apartamento","mostrar","llaves","repiten"],
+  "obj-frasco": ["formula","drogueria","cerro","receta","medicamento"],
+  "obj-mancuerna": ["clase","prueba","entrenar","gimnasio","precio","suelto","agenda"],
+  "ficha": ["calendario","libre","lleno","veintisiete","apartado","par","tabla","modelo","estado","controles","lista","ordenada","ficha","armado","salsas","direccion","tallas","foto","guarda","marca","peso","mascota","separa","nombre","habitacion","requisito","igual","inventario","pagan","compra"],
+  "proceso": ["dentro","primero","luego","despues","lee","busca","revisa","tabla","fotos","lado","cada","regla","dosis","salta","sale","solo","arma","funciona","modelo","estado","controles"],
+  "opciones": ["tres","bultos","parecidos","cuaderno","chat","misma","cita","dos","clientes","cuanto","piden","mascotas","vale","seis","tarde","quien"],
+  "literal": [],
+  "error": ["error","agenda","lados"],
 };
+// Palabras nuevas de los conceptos existentes (mismo significado, otros nichos).
+for (const [k, v] of Object.entries({"ocupado":["cuchara","mano","contestas","encargos","natillas","bunuelos","diciembre","nueva","cambiarla","chats","pregunta","espera","pie","bravo","memoria","plancha","anotaste","pedido","sin","contestar"],"tiempo":["cerraste","manana","respuesta","dia","todo","acaba","conversacion","lee","mismo","lo"],"competencia":["otra","reserva","compro","otro"],"verdad":["alcanza","olla","acabo","hay","tomada","aparece","inventa","ofrece","tabla","lista","vale","modelo","estado"],"agenda":["calendario","libre","lleno","veintisiete","horarios","semana","visitas","cupos","escoge"],"recordatorio":["avisa","acepta","acabe","clase","dia","le"],"traspaso":["apruebas","cotizacion","toque","decides","farmaceutico","responde","cobra","confirma","llega"],"producto":["mensaje","whatsapp","novena","manana","reserva","muestra","celular","asistente"],"pregunta":["turista","ingles","formula","llega","escribe","disponible","chats"],"asistente":["contesta","anota","toma","falta","oferta","recibe","ingles","disponibilidad","real","acaba"],"cta":["mandaselo","cuentanos","comentarios","agenda","link","bio","cual","repiten"],"cocina":["memoria","plancha","anotaste","pedido"],"cliente":["domicilio","barrio","pagan","turista"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
 
 /** Visuales disponibles (cada uno es una RECETA de código, no un archivo): técnica, qué ilustra,
  *  dónde puede ir el sujeto y si es un recurso "de una vez por video". */
@@ -134,7 +204,16 @@ export const VISUALES = {
   "agenda-cupos": { tecnica: "2d", ilustra: ["asistente", "agenda"] },
   "recordatorio-cita": { tecnica: "2d", ilustra: ["recordatorio", "tiempo"] },
   "chat-vidrio": { tecnica: "mixto", ilustra: ["asistente", "atributos", "pregunta"], unaVez: "chat", sujetos: ["celular"] },
+  // Lote "Nichos variados": objeto 3D del nicho (protagonista: lo rueda Blender) y 2D genéricos.
+  "objeto-nicho": { tecnica: "3d", ilustra: ["objeto"], porSujeto: true, sujetos: [...SUJETOS_DECLARATIVOS] },
+  "frase-grande": { tecnica: "2d", ilustra: ["literal"], literal: true },
+  "chat-respuesta": { tecnica: "2d", ilustra: ["asistente", "pregunta", "atributos"] },
+  "ficha": { tecnica: "2d", ilustra: ["ficha", "inventario"] },
+  "diagrama-pasos": { tecnica: "2d", ilustra: ["proceso"] },
+  "tarjetas": { tecnica: "2d", ilustra: ["opciones", "pregunta"] },
 };
+VISUALES["producto-cierre"].sujetos.push(...SUJETOS_DECLARATIVOS);
+VISUALES["producto-cierre"].porSujetoCta = true;
 
 // ── Transiciones de editor, por la relación entre planos ──
 export const TRANSICIONES = ["corte-seco", "match-forma", "match-color", "corte-movimiento", "mascara-circulo", "mascara-forma", "zoom-a-traves", "barrido-luz", "whip-pan", "whip-tilt", "cinta", "enfoque", "empuje-paralaje"];
@@ -201,7 +280,7 @@ export function paramsModelo(tipo, r) {
       colorAnillo: uno(r, ["#111114", "#B0466A", "#D7DADF", "#2E3A4F"]), anilloMetal: r() > 0.5,
       colorPeine: uno(r, ["#111114", "#E6DCD3", "#B0466A", "#33302E"]), peineLargo: rango(r, 0.85, 1.1),
     };
-    default: return {};
+    default: return RECETAS[tipo] ? RECETAS[tipo].params(r) : {};
   }
 }
 
@@ -255,8 +334,11 @@ export function revisarCoherencia(plano) {
   if (!anclas.length) return { ok: false, motivo: "el plano no dice qué palabras ilustra" };
   if (faltan.length) return { ok: false, motivo: `el ancla no está en la frase: ${faltan.join(", ")}` };
   const cruces = [];
-  for (const c of v.ilustra) for (const a of anclas) if ((LEXICO[c] ?? []).includes(a)) cruces.push(`${a}→${c}`);
-  if (!cruces.length) return { ok: false, motivo: `"${plano.visual}" ilustra ${v.ilustra.join("/")}, pero el ancla es ${anclas.join(", ")}` };
+  const conceptos = v.porSujeto ? [`obj-${plano.sujeto}`] : v.porSujetoCta && SUJETOS_DECLARATIVOS.has(plano.sujeto) ? [...v.ilustra, `obj-${plano.sujeto}`] : v.ilustra;
+  // El texto cinético muestra la frase misma: cualquier palabra del ancla está en pantalla.
+  if (v.literal) for (const a of anclas) cruces.push(`${a}→texto`);
+  for (const c of conceptos) for (const a of anclas) if ((LEXICO[c] ?? []).includes(a)) cruces.push(`${a}→${c}`);
+  if (!cruces.length) return { ok: false, motivo: `"${plano.visual}" ilustra ${conceptos.join("/")}, pero el ancla es ${anclas.join(", ")}` };
   if (v.sujetos && plano.sujeto && !v.sujetos.includes(plano.sujeto)) return { ok: false, motivo: `el sujeto ${plano.sujeto} no es de este visual` };
   if (!plano.porque || plano.porque.length < 20) return { ok: false, motivo: "falta el porqué del plano" };
   return { ok: true, cruces };
@@ -316,6 +398,7 @@ export function crearPlan({ config, voz, semilla, evitar = {} }) {
       p.modelo = vistos3d[p.sujeto];
       p.luz = { lado: uno(r, [-1, 1]), altura: +rango(r, 0.4, 1).toFixed(2), rimFuerza: +rango(r, 2.2, 4.5).toFixed(2), temperatura: uno(r, ["fria", "neutra", "calida"]) };
       p.fondo3d = uno(r, ["estudio-infinito", "superficie", "ambiente-local", "degradado"]);
+      p.acento = paleta.acento;
     } else {
       p.fondo2d = uno(r, ["degradado-radial", "reticula", "ambiente-local", "cinta-fondo"]);
     }

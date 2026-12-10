@@ -1,0 +1,105 @@
+{
+  "script_json": {
+    "title": "Chatbot para droguería: la fórmula que llega a medianoche",
+    "niche": "Droguería",
+    "format_type": "Desmontaje Técnico de Flujo",
+    "angle_type": "La foto de la fórmula a medianoche: qué responde el asistente y qué le deja siempre al farmacéutico",
+    "estimated_duration_sec": 31,
+    "hook_3s": {
+      "spoken": "Medianoche, y llega la foto de una fórmula.",
+      "on_screen_text": "11:58 p. m.",
+      "visual_concept": "Notificación a las 11:58 p. m. con la foto borrosa de una fórmula y '¿Tiene esto?'."
+    },
+    "ab_test_hooks": [
+      "La fórmula que llega a medianoche.",
+      "Lo que el asistente de la droguería nunca responde.",
+      "¿Tiene esto?, y la droguería ya cerró."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 6,
+        "role": "hook",
+        "voiceover": "Medianoche, y llega la foto de una fórmula: ¿tiene esto? Y la droguería ya cerró.",
+        "on_screen_headline": "11:58 p. m.",
+        "highlight_keyword": "11:58",
+        "visual_direction": "Notificación con foto de fórmula (ilustración borrosa) y '¿Tiene esto?'; luego frasco ámbar en 3D con 'Cerrado'.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "notificación",
+          "frasco 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 6,
+        "end_sec": 17,
+        "role": "beat",
+        "voiceover": "Así funciona por dentro. Primero, el asistente lee la foto. Después busca cada medicamento en tu inventario. Contesta si hay y cuánto vale, con tu lista de precios.",
+        "on_screen_headline": "Así funciona por dentro",
+        "highlight_keyword": "dentro",
+        "visual_direction": "Diagrama paso a paso: lee la foto, busca en el inventario; etiqueta 3D contra la lista de precios (ejemplo).",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "diagrama",
+          "etiqueta 3D"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 17,
+        "end_sec": 24,
+        "role": "payoff",
+        "voiceover": "Pero hay una regla que no se salta: no dice dosis. Eso siempre lo responde el farmacéutico.",
+        "on_screen_headline": "No dice dosis",
+        "highlight_keyword": "dosis",
+        "visual_direction": "Diagrama paso 3 en el acento: 'Dosis = farmacéutico'; el caso viaja al farmacéutico.",
+        "sound_fx_cue": "click",
+        "ui_or_media_elements": [
+          "diagrama",
+          "traspaso"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 24,
+        "end_sec": 31,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta RECETA y te decimos cómo.",
+        "on_screen_headline": "Comenta RECETA",
+        "highlight_keyword": "RECETA",
+        "visual_direction": "Seis barras; cierre con el frasco 3D desde otro ángulo.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "barras",
+          "frasco 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Chatbot para droguería: lee la foto de la fórmula, dice si hay en inventario y nunca recomienda dosis; eso siempre lo responde una persona. Comenta RECETA y te decimos cómo se arma.",
+      "cta_keyword": "RECETA",
+      "hashtags": [
+        "#drogueria",
+        "#colombia",
+        "#chatbot",
+        "#automatizacion"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 31 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 31 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:06.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"11:58\".\n\"Medianoche, y llega la foto de una fórmula: ... ¿tiene esto? ... Y la droguería ya cerró.\"\n\n[00:06.0 – 00:17.0] ESCENA 2 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"dentro\".\n\"Así funciona por dentro. ... Primero, el asistente lee la foto. ... Después busca cada medicamento en tu inventario. ... Contesta si hay y cuánto vale, con tu lista de precios.\"\n\n[00:17.0 – 00:24.0] ESCENA 3 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"dosis\".\n\"Pero hay una regla que no se salta: ... no dice dosis. ... Eso siempre lo responde el farmacéutico.\"\n\n[00:24.0 – 00:31.0] ESCENA 4 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"RECETA\". Termina antes de 00:31.0.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta RECETA y te decimos cómo.\"",
+  "revision": {
+    "estructura": "explicativo",
+    "tono": "tecnico",
+    "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+    "palabra_busqueda": "chatbot para droguería (post_copy)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "Regla de seguridad: el asistente no da dosis; eso lo responde siempre el farmacéutico. Sin promesas de inventario ni tiempos.",
+    "caracteres_voz": 440,
+    "palabras": 78,
+    "tiempos": "estimados"
+  }
+}

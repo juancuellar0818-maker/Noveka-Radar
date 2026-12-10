@@ -1,0 +1,171 @@
+{
+  "nicho": "hostal",
+  "semilla": 85642,
+  "voz": "../../render/preview/voces/lote-nichos-05-hostal",
+  "cta": {
+    "palabra": "HOSTAL",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Dos de la mañana: un turista escribe en inglés, y nadie contesta.",
+      "visual": "notificacion",
+      "ancla": [
+        "turista",
+        "ingles"
+      ],
+      "rol": "gancho",
+      "porque": "A las dos de la mañana entra el mensaje del turista, en inglés, y se queda sin contestar.",
+      "textos": {
+        "titulo": "Turista · 2:00 a. m.",
+        "pregunta": "Hi! Do you have a room for December 27?",
+        "palabraEscribe": "escribe"
+      },
+      "titular": {
+        "texto": "2:00 a. m.",
+        "cursiva": "a. m."
+      }
+    },
+    {
+      "frase": "En la recepción, la campana está quieta: la familia duerme.",
+      "visual": "objeto-nicho",
+      "sujeto": "campana",
+      "ancla": [
+        "recepcion",
+        "campana"
+      ],
+      "relacion": "causa",
+      "porque": "La campana de la recepción, quieta en el mostrador oscuro: nadie la toca porque la familia duerme."
+    },
+    {
+      "frase": "Es la Feria de Cali: si no le contestas, reserva en otro lado.",
+      "visual": "dos-chats",
+      "ancla": [
+        "reserva",
+        "otro"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: el tuyo sin respuesta y el de otro hostal que sí contesta y se queda con la reserva.",
+      "textos": {
+        "nombres": [
+          "Tu hostal",
+          "Otro hostal"
+        ],
+        "pregunta": "Do you have a room for December 27?",
+        "respuesta": "Yes! It's booked for you"
+      }
+    },
+    {
+      "frase": "Un asistente le contesta en inglés, con la disponibilidad real.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "ingles"
+      ],
+      "relacion": "revela",
+      "porque": "El asistente le contesta al turista en inglés, con lo que de verdad está libre.",
+      "textos": {
+        "nombre": "Tu hostal",
+        "cliente": "Hi! Do you have a room for December 27?",
+        "respuesta": "Hi! Yes, we have a room on the 27th. The 28th is full.",
+        "hora": "2:00 a. m.",
+        "horaRespuesta": "2:00 a. m.",
+        "palabraRespuesta": "ingles",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Mira tu calendario: el veintisiete libre, el veintiocho lleno.",
+      "visual": "ficha",
+      "ancla": [
+        "calendario",
+        "libre"
+      ],
+      "relacion": "continua",
+      "porque": "El calendario del hostal como ficha: el veintisiete se marca libre y el veintiocho lleno.",
+      "textos": {
+        "etiqueta": "Tu calendario",
+        "titulo": "Diciembre",
+        "tituloCursiva": "Feria",
+        "filas": [
+          [
+            "27 dic",
+            "Libre",
+            true,
+            "veintisiete"
+          ],
+          [
+            "28 dic",
+            "Lleno",
+            false,
+            "veintiocho"
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Le pide el nombre y separa la habitación por unas horas. Pero no cobra ni confirma solo: eso lo decides tú.",
+      "visual": "traspaso",
+      "ancla": [
+        "cobra",
+        "decides"
+      ],
+      "relacion": "contraste",
+      "porque": "La habitación queda separada y la decisión viaja del asistente a ti: cobrar y confirmar lo decides tú.",
+      "textos": {
+        "cita": "“Habitación separada por unas horas”",
+        "dueno": "Tú, el dueño del hostal",
+        "toca": [
+          "Lo decides ",
+          "tú"
+        ]
+      }
+    },
+    {
+      "frase": "En la mañana, el celular te muestra la reserva lista.",
+      "visual": "celular-vibra",
+      "sujeto": "celular",
+      "ancla": [
+        "celular",
+        "reserva"
+      ],
+      "relacion": "tiempo",
+      "porque": "En la mañana, el celular en el mesón muestra la reserva lista para que la apruebes.",
+      "textos": {
+        "hora": "7:00",
+        "titulo": "Reserva lista",
+        "linea1": "Habitación · 27 dic",
+        "linea2": "Falta tu confirmación"
+      },
+      "layouts": [
+        "sujeto-centro",
+        "sujeto-abajo"
+      ]
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas en retícula; se enciende la del asistente que contesta de madrugada.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta HOSTAL y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "campana",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "La campana vuelve desde otro ángulo y suena una vez, y la palabra HOSTAL se compone a su lado."
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+[
+ {
+  "pos": 1,
+  "voz": "01-natilla",
+  "hook": "Revuelves la natilla, y el celular no para de vibrar.",
+  "visualGancho": "Olla de natilla en 3D con la cuchara de palo que da una vuelta; titular 'Encargos para la Novena'.",
+  "ab": [
+   "Dos natillas para el viernes, ¿y a quién le dijiste que sí?",
+   "Los encargos de la Novena llegan por el estado, no por el pedido.",
+   "Con la cuchara en la mano no se contesta WhatsApp."
+  ],
+  "revision": {
+   "estructura": "problema-solucion",
+   "tono": "maravilla",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+   "palabra_busqueda": "natilla por WhatsApp (frases 1 y 2)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "Sin cifras. Duración del brief 22 s; el estándar Anuncio Pro pide 25–30 s y el guion queda cerca de 30 s."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "Encargos para la Novena",
+    "clave": "Novena",
+    "visual": "Olla de natilla (3D) con la cuchara de palo dando una vuelta; el titular entra con la palabra natilla.",
+    "sfx": "burbujeo suave",
+    "ui": [
+     "olla 3D"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Dos natillas para el viernes",
+    "clave": "viernes",
+    "visual": "Celular en el mesón vibra con 'Encargos para la Novena'; luego se acumulan mensajes de natilla y buñuelos.",
+    "sfx": "notificación",
+    "ui": [
+     "celular 3D",
+     "mensajes"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "¿A quién le dijiste que sí?",
+    "clave": "sí",
+    "visual": "Texto cinético: 'Con la cuchara en la mano' y luego la pregunta '¿A quién le dijiste que sí?'.",
+    "sfx": "golpe seco",
+    "ui": [
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Lista por día",
+    "clave": "Lista",
+    "visual": "Chat: la clienta pide dos natillas y el asistente contesta \"Quedan anotadas: 2 natillas para el viernes. ¿A nombre de quién?\"; luego la lista ordenada por día.",
+    "sfx": "tick",
+    "ui": [
+     "chat",
+     "lista por día"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "No promete más",
+    "clave": "promete",
+    "visual": "Lista de cupos de la semana: domingo se tacha con el sello 'Cupo lleno'.",
+    "sfx": "sello",
+    "ui": [
+     "lista con sello"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta ANTOJO",
+    "clave": "ANTOJO",
+    "visual": "Seis barras, se ilumina la del asistente; cierre con la olla en 3D desde otro ángulo y la palabra ANTOJO.",
+    "sfx": "barrido",
+    "ui": [
+     "barras",
+     "olla 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 2,
+  "voz": "02-consola",
+  "hook": "Te mandan la foto de una consola rayada.",
+  "visualGancho": "Consola en 3D con su control, gira y se revela; titular '¿Cuánto me das?'.",
+  "ab": [
+   "¿Cuánto me das por mi consola usada?",
+   "Si cotizas a ojo, pierdes plata o pierdes el cambio.",
+   "El precio no lo pone la IA: lo apruebas tú."
+  ],
+  "revision": {
+   "estructura": "explicativo",
+   "tono": "tecnico",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+   "palabra_busqueda": "cuánto me das por mi consola (frase 1)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "Técnico: flujo foto → tabla del local → aprobación del dueño → oferta. Sin tiempos ni porcentajes. Brief de 40 s; queda en el estándar de ~32 s."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "¿Cuánto me das?",
+    "clave": "das",
+    "visual": "Consola 3D con control; gira una vez y se revela con luz de contorno.",
+    "sfx": "whoosh",
+    "ui": [
+     "consola 3D"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Pierdes plata o el cambio",
+    "clave": "plata",
+    "visual": "Mensajes de diciembre que se acumulan; luego texto cinético con las dos pérdidas.",
+    "sfx": "notificación",
+    "ui": [
+     "mensajes",
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Así se arma por dentro",
+    "clave": "dentro",
+    "visual": "Diagrama paso a paso: 1 fotos de cada lado, 2 tabla del local (etiqueta 3D contra la tabla con datos de ejemplo).",
+    "sfx": "tick",
+    "ui": [
+     "diagrama",
+     "etiqueta 3D",
+     "tabla"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Lo apruebas tú",
+    "clave": "apruebas",
+    "visual": "Diagrama paso 3: 'Aprobación del dueño'; la cotización viaja a tu tarjeta.",
+    "sfx": "click",
+    "ui": [
+     "diagrama",
+     "traspaso"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "La oferta sale después",
+    "clave": "oferta",
+    "visual": "Chat: el asistente manda \"Te podemos recibir la consola por $X (ejemplo). ¿Puedes traerla el sábado?\"",
+    "sfx": "tick",
+    "ui": [
+     "chat"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta CONSOLA",
+    "clave": "CONSOLA",
+    "visual": "Seis barras; cierre con la consola 3D desde otro ángulo.",
+    "sfx": "barrido",
+    "ui": [
+     "barras",
+     "consola 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 3,
+  "voz": "03-zapato",
+  "hook": "Diez de la noche, ya es tarde: ¿hay en 38?",
+  "visualGancho": "Zapato 3D que cae y se asienta; titular '¿Hay en 38?'.",
+  "ab": [
+   "Vender zapatos por WhatsApp de noche, cuando ya cerraste.",
+   "La que quiere estrenar el 24 no espera hasta mañana.",
+   "¿Hay en 38? Y tú ya estás contando la caja."
+  ],
+  "revision": {
+   "estructura": "contraste",
+   "tono": "educativo",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+   "palabra_busqueda": "zapatos por WhatsApp (post_copy; en la voz: tienes en treinta y ocho)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "La pérdida se nombra sin drama ('ya compró en otra tienda')."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "¿Hay en 38?",
+    "clave": "38",
+    "visual": "Zapato 3D que se asienta en el piso con una sola caída amortiguada.",
+    "sfx": "golpe suave",
+    "ui": [
+     "zapato 3D"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Quería estrenar el 24",
+    "clave": "24",
+    "visual": "Reloj de espera de la noche a la mañana; luego texto cinético 'Estrenar el 24'.",
+    "sfx": "tic de reloj",
+    "ui": [
+     "reloj",
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Compró en otra tienda",
+    "clave": "otra",
+    "visual": "La misma pregunta salta de tu chat sin responder al de otra tienda que sí contesta.",
+    "sfx": "whoosh",
+    "ui": [
+     "dos chats"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Foto y tallas",
+    "clave": "tallas",
+    "visual": "Celular 3D vibra con el mismo mensaje; ficha del zapato con tallas 36, 37, 38 y 39 (ejemplo).",
+    "sfx": "notificación",
+    "ui": [
+     "celular 3D",
+     "ficha de tallas"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "No inventa",
+    "clave": "inventa",
+    "visual": "Lista de tallas: la 38 en otro color se tacha 'No hay'; el asistente ofrece la que sí hay y aparta el par: \"Te lo aparto hasta mañana a las 10. ¿A nombre de quién?\"",
+    "sfx": "tick",
+    "ui": [
+     "lista",
+     "chat"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta ZAPATO",
+    "clave": "ZAPATO",
+    "visual": "Seis barras; cierre con el zapato 3D desde otro ángulo.",
+    "sfx": "barrido",
+    "ui": [
+     "barras",
+     "zapato 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 4,
+  "voz": "04-barberia",
+  "hook": "Seis de la tarde: dos clientes con la misma cita.",
+  "visualGancho": "Dos tarjetas '6:00 p. m.' con dos nombres distintos que chocan.",
+  "ab": [
+   "El cuaderno no avisa cuando dos citas se cruzan.",
+   "Dos clientes, una silla, la misma hora.",
+   "Si tu barbero anota en dos lados, mándale esto."
+  ],
+  "revision": {
+   "estructura": "error-comun",
+   "tono": "maravilla",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+   "palabra_busqueda": "agenda para barbería (post_copy; en la voz: agenda)",
+   "cta_tipo": "enviar",
+   "fuentes": [],
+   "notas": "CTA del brief (envío): 'Mándaselo a tu barbero'. No hay palabra para comentar, por eso no lleva la frase de las seis piezas ni 'Comenta'."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "6:00 p. m. × 2",
+    "clave": "6:00",
+    "visual": "Texto cinético: '6:00 p. m.' dos veces con dos nombres distintos; chocan.",
+    "sfx": "golpe seco",
+    "ui": [
+     "tarjetas"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Cuaderno y chat",
+    "clave": "chat",
+    "visual": "Tarjeta del cuaderno y tarjeta del chat con la misma hora; un cliente espera de pie y los mensajes se acumulan.",
+    "sfx": "notificación",
+    "ui": [
+     "tarjetas",
+     "fila"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "El error: dos agendas",
+    "clave": "error",
+    "visual": "Texto cinético; 'dos lados' se tacha.",
+    "sfx": "tachón",
+    "ui": [
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Cupos libres",
+    "clave": "libres",
+    "visual": "Agenda con cupos libres; la hora tomada desaparece; recordatorio de la cita el día antes.",
+    "sfx": "tick",
+    "ui": [
+     "agenda",
+     "lista",
+     "recordatorio"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Cada uno a su hora",
+    "clave": "hora",
+    "visual": "Máquina de cortar en 3D, sola, con luz de contorno.",
+    "sfx": "zumbido corto",
+    "ui": [
+     "máquina 3D"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Mándaselo a tu barbero",
+    "clave": "barbero",
+    "visual": "La máquina 3D desde otro ángulo y 'Mándaselo a tu BARBERO'.",
+    "sfx": "barrido",
+    "ui": [
+     "máquina 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 5,
+  "voz": "05-hostal",
+  "hook": "Dos de la mañana: escriben en inglés, y nadie contesta.",
+  "visualGancho": "Notificación a las 2:13 a. m.: 'Do you have a room for Dec 27?'.",
+  "ab": [
+   "¿Quién contesta en tu hostal a las dos de la mañana?",
+   "En la Feria de Cali reservan a cualquier hora.",
+   "Do you have a room? Y en tu hostal todos duermen."
+  ],
+  "revision": {
+   "estructura": "problema-solucion",
+   "tono": "tecnico",
+   "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+   "palabra_busqueda": "chatbot para hostal (post_copy)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "Datos de disponibilidad marcados como ejemplo en pantalla. El asistente no cobra ni confirma solo."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "2:13 a. m.",
+    "clave": "2:13",
+    "visual": "Notificación en inglés que crece: 'Do you have a room for Dec 27?'.",
+    "sfx": "notificación",
+    "ui": [
+     "notificación"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Nadie en la recepción",
+    "clave": "Nadie",
+    "visual": "Campana de recepción en 3D, sola, sin nadie que la toque; luego la pregunta salta a otro hostal.",
+    "sfx": "silencio",
+    "ui": [
+     "campana 3D",
+     "dos chats"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Disponibilidad real",
+    "clave": "real",
+    "visual": "Chat: respuesta en inglés \"Yes! Dec 27 is available (ejemplo). Can I have your name?\"; calendario con el 27 libre y el 28 lleno.",
+    "sfx": "tick",
+    "ui": [
+     "chat",
+     "calendario"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Lo decides tú",
+    "clave": "tú",
+    "visual": "Ficha de la reserva separada por unas horas; el caso viaja a tu tarjeta.",
+    "sfx": "click",
+    "ui": [
+     "ficha",
+     "traspaso"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Reserva lista",
+    "clave": "lista",
+    "visual": "Celular 3D en la mesa de noche vibra con 'Reserva pendiente'.",
+    "sfx": "vibración",
+    "ui": [
+     "celular 3D"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta HOSTAL",
+    "clave": "HOSTAL",
+    "visual": "Seis barras; cierre con la campana 3D que suena una vez.",
+    "sfx": "campana",
+    "ui": [
+     "barras",
+     "campana 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 6,
+  "voz": "06-comidas",
+  "hook": "Sábado en la noche: el perro salió con cebolla.",
+  "visualGancho": "Perro caliente en 3D; titular 'Sin cebolla'.",
+  "ab": [
+   "El perro salió con cebolla, y lo pidieron sin.",
+   "Anotar de memoria un sábado en la noche.",
+   "El domicilio salió sin barrio."
+  ],
+  "revision": {
+   "estructura": "error-comun",
+   "tono": "educativo",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+   "palabra_busqueda": "pedidos por WhatsApp en comidas rápidas (post_copy)",
+   "cta_tipo": "enviar",
+   "fuentes": [],
+   "notas": "CTA del brief (envío), sin palabra para comentar."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "Lo pidieron sin cebolla",
+    "clave": "cebolla",
+    "visual": "Perro caliente 3D girando una vez con luz de contorno.",
+    "sfx": "chisporroteo",
+    "ui": [
+     "perro 3D"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Sin barrio",
+    "clave": "barrio",
+    "visual": "Comandas que se acumulan en el riel; luego la comanda 3D sale de la impresora con el barrio y el pago en blanco.",
+    "sfx": "impresora",
+    "ui": [
+     "riel",
+     "comanda 3D"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Llega armado",
+    "clave": "armado",
+    "visual": "Chat: el asistente pregunta \"¿Con o sin cebolla? ¿En qué barrio? ¿Con cuánto pagas?\"; ficha del pedido completa.",
+    "sfx": "tick",
+    "ui": [
+     "chat",
+     "ficha"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Lo dice de una",
+    "clave": "una",
+    "visual": "Carta del puesto: lo agotado se tacha 'Se acabó'.",
+    "sfx": "sello",
+    "ui": [
+     "lista con sello"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Mándaselo",
+    "clave": "Mándaselo",
+    "visual": "Perro caliente 3D desde otro ángulo y 'Mándaselo a quien tenga un PUESTO'.",
+    "sfx": "barrido",
+    "ui": [
+     "perro 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 7,
+  "voz": "07-mascotas",
+  "hook": "El cliente pide el de siempre, y nadie sabe cuál.",
+  "visualGancho": "Plato con croquetas en 3D; titular '¿El de siempre?'.",
+  "ab": [
+   "¿Cuál era el concentrado de siempre?",
+   "Tres bultos parecidos y nadie se acuerda del peso.",
+   "El asistente se acuerda por ti."
+  ],
+  "revision": {
+   "estructura": "contraste",
+   "tono": "maravilla",
+   "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+   "palabra_busqueda": "WhatsApp para tienda de mascotas (post_copy)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "El recordatorio solo si el cliente acepta (se dice en la voz). Sin marcas reales."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "¿El de siempre?",
+    "clave": "siempre",
+    "visual": "Plato de mascota en 3D; las croquetas caen una sola vez.",
+    "sfx": "croquetas",
+    "ui": [
+     "plato 3D"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Tres bultos parecidos",
+    "clave": "bultos",
+    "visual": "Tres tarjetas de bultos con signo de pregunta; luego texto cinético 'toca devolverlo'.",
+    "sfx": "tick",
+    "ui": [
+     "tarjetas",
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Marca, peso y mascota",
+    "clave": "peso",
+    "visual": "Ficha del cliente con datos de ejemplo; celular 3D con el chat \"El de siempre es el de pollo, de 8 kilos. ¿Te lo mando?\"",
+    "sfx": "tick",
+    "ui": [
+     "ficha",
+     "celular 3D con chat"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Si el cliente acepta",
+    "clave": "acepta",
+    "visual": "Aviso con permiso: \"¿Te aviso cuando se esté acabando?\" → \"Sí, avísame\".",
+    "sfx": "click",
+    "ui": [
+     "recordatorio"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta CROQUETA",
+    "clave": "CROQUETA",
+    "visual": "Seis barras; el plato 3D desde otro ángulo.",
+    "sfx": "barrido",
+    "ui": [
+     "barras",
+     "plato 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 8,
+  "voz": "08-arriendos",
+  "hook": "Cinco chats sin contestar: ¿todavía está disponible?",
+  "visualGancho": "Cinco burbujas iguales: '¿Todavía está disponible?'.",
+  "ab": [
+   "¿Todavía está disponible?, cinco veces seguidas.",
+   "Contestar lo mismo por el mismo apartamento todo el día.",
+   "POV: eres el asesor y tu celular repite."
+  ],
+  "revision": {
+   "estructura": "historia-pov",
+   "tono": "educativo",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+   "palabra_busqueda": "arriendos por WhatsApp (post_copy)",
+   "cta_tipo": "pregunta",
+   "fuentes": [],
+   "notas": "CTA del brief: pregunta abierta, sin palabra."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "¿Todavía está disponible?",
+    "clave": "disponible",
+    "visual": "Cinco burbujas iguales que llegan una tras otra.",
+    "sfx": "notificación",
+    "ui": [
+     "mensajes"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Todo el día",
+    "clave": "día",
+    "visual": "Tres preguntas en tarjetas (precio, requisitos, mascotas); reloj que avanza todo el día.",
+    "sfx": "tic",
+    "ui": [
+     "tarjetas",
+     "reloj"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "La ficha responde",
+    "clave": "ficha",
+    "visual": "Ficha del apartamento con datos de ejemplo; celular 3D con la respuesta; visitas libres de la semana.",
+    "sfx": "tick",
+    "ui": [
+     "ficha",
+     "celular 3D",
+     "agenda"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Tú solo muestras",
+    "clave": "muestras",
+    "visual": "Llaves con llavero de casa en 3D, solas.",
+    "sfx": "llaves",
+    "ui": [
+     "llaves 3D"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "¿Cuál te repiten?",
+    "clave": "repiten",
+    "visual": "Llaves 3D desde otro ángulo y la pregunta: 'Cuéntanos: ¿CUÁL?'.",
+    "sfx": "barrido",
+    "ui": [
+     "llaves 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 9,
+  "voz": "09-drogueria",
+  "hook": "Medianoche, y llega la foto de una fórmula.",
+  "visualGancho": "Notificación a las 11:58 p. m. con la foto borrosa de una fórmula y '¿Tiene esto?'.",
+  "ab": [
+   "La fórmula que llega a medianoche.",
+   "Lo que el asistente de la droguería nunca responde.",
+   "¿Tiene esto?, y la droguería ya cerró."
+  ],
+  "revision": {
+   "estructura": "explicativo",
+   "tono": "tecnico",
+   "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+   "palabra_busqueda": "chatbot para droguería (post_copy)",
+   "cta_tipo": "recurso",
+   "fuentes": [],
+   "notas": "Regla de seguridad: el asistente no da dosis; eso lo responde siempre el farmacéutico. Sin promesas de inventario ni tiempos."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "11:58 p. m.",
+    "clave": "11:58",
+    "visual": "Notificación con foto de fórmula (ilustración borrosa) y '¿Tiene esto?'; luego frasco ámbar en 3D con 'Cerrado'.",
+    "sfx": "notificación",
+    "ui": [
+     "notificación",
+     "frasco 3D"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Así funciona por dentro",
+    "clave": "dentro",
+    "visual": "Diagrama paso a paso: lee la foto, busca en el inventario; etiqueta 3D contra la lista de precios (ejemplo).",
+    "sfx": "tick",
+    "ui": [
+     "diagrama",
+     "etiqueta 3D"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "No dice dosis",
+    "clave": "dosis",
+    "visual": "Diagrama paso 3 en el acento: 'Dosis = farmacéutico'; el caso viaja al farmacéutico.",
+    "sfx": "click",
+    "ui": [
+     "diagrama",
+     "traspaso"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Comenta RECETA",
+    "clave": "RECETA",
+    "visual": "Seis barras; cierre con el frasco 3D desde otro ángulo.",
+    "sfx": "barrido",
+    "ui": [
+     "barras",
+     "frasco 3D",
+     "CTA"
+    ]
+   }
+  ]
+ },
+ {
+  "pos": 10,
+  "voz": "10-gimnasio",
+  "hook": "¿Cuánto vale el plan? Y el chat contesta un número.",
+  "visualGancho": "Texto grande '¿Cuánto vale el plan?' y debajo '$X'.",
+  "ab": [
+   "No respondas solo el precio.",
+   "Un precio suelto cierra el chat.",
+   "La clase de prueba abre la conversación."
+  ],
+  "revision": {
+   "estructura": "problema-solucion",
+   "tono": "maravilla",
+   "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+   "palabra_busqueda": "chatbot para gimnasio (post_copy)",
+   "cta_tipo": "llamada",
+   "fuentes": [],
+   "notas": "Sin precios reales ('$X'). CTA del brief: link de la bio."
+  },
+  "escenas": [
+   {
+    "rol": "hook",
+    "titular": "¿Cuánto vale el plan?",
+    "clave": "plan",
+    "visual": "Texto cinético: la pregunta grande y debajo la respuesta seca '$X'.",
+    "sfx": "golpe seco",
+    "ui": [
+     "texto cinético"
+    ]
+   },
+   {
+    "rol": "tension",
+    "titular": "Ahí se acaba",
+    "clave": "acaba",
+    "visual": "Reloj de espera: el chat queda en visto.",
+    "sfx": "tic",
+    "ui": [
+     "reloj"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "Clase de prueba",
+    "clave": "prueba",
+    "visual": "Mancuerna 3D que se levanta una vez y se asienta.",
+    "sfx": "golpe metálico",
+    "ui": [
+     "mancuerna 3D"
+    ]
+   },
+   {
+    "rol": "payoff",
+    "titular": "Horarios libres",
+    "clave": "libres",
+    "visual": "Chat: \"El plan mensual es de $X (ejemplo). ¿Quieres venir a una clase de prueba?\"; horarios libres; recordatorio el día antes.",
+    "sfx": "tick",
+    "ui": [
+     "chat",
+     "agenda",
+     "recordatorio"
+    ]
+   },
+   {
+    "rol": "beat",
+    "titular": "A entrenar",
+    "clave": "entrenar",
+    "visual": "Barras en perspectiva: de preguntar a entrenar.",
+    "sfx": "whoosh",
+    "ui": [
+     "barras"
+    ]
+   },
+   {
+    "rol": "cta",
+    "titular": "Agenda en la bio",
+    "clave": "Agenda",
+    "visual": "Mancuerna 3D desde otro ángulo y 'AGENDA en el link de la bio'.",
+    "sfx": "barrido",
+    "ui": [
+     "mancuerna 3D",
+     "CTA"
+    ]
+   }
+  ]
+ }
+]

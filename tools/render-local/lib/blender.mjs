@@ -5,7 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import * as THREE from "three";
-import { cajaPlano, camaraPlano, FOV, luzPlano, sueloDe, sujetoProtagonista, SUJETOS_BLENDER } from "../src/anuncio/camara3d.js";
+import { armadoDe, cajaPlano, camaraPlano, FOV, luzPlano, sueloDe, sujetoProtagonista, SUJETOS_BLENDER } from "../src/anuncio/camara3d.js";
+import { exportarBlender, SUJETOS_DECLARATIVOS } from "../src/anuncio/piezas.js";
 import { clamp, rng, W, H } from "../src/anuncio/diseno.js";
 import { AQUI } from "./motor.mjs";
 
@@ -34,6 +35,8 @@ export function especPlano(plan, p, extra = {}) {
     sujeto: p.sujeto, modelo: p.modelo, semilla: p.semilla, suelo: sueloDe(p),
     luz, temp, acento: plan.paleta.acento, fondo: plan.paleta.fondo[0],
     extra: { giro: 2 + rng(p.semilla + 5)() * 3 }, cuadros, ...extra,
+    // Recetas declarativas: la malla exacta de three.js (mismas piezas, grupos y materiales).
+    piezas: SUJETOS_DECLARATIVOS.has(p.sujeto) ? exportarBlender(armadoDe(p)) : undefined,
   };
 }
 

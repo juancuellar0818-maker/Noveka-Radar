@@ -1,0 +1,28 @@
+{
+  "nicho": "mascotas",
+  "semilla": 17864,
+  "voz": "../../render/preview/voces/lote-nichos-07-mascotas",
+  "cta": { "palabra": "CROQUETA", "sub": "y te decimos cómo" },
+  "planos": [
+    { "frase": "El cliente pide el de siempre, y nadie sabe cuál era.", "visual": "objeto-nicho", "sujeto": "plato", "ancla": ["pide", "siempre"], "rol": "gancho",
+      "porque": "El plato de la mascota con sus croquetas: el cliente pide el de siempre para llenarlo y nadie sabe cuál es.",
+      "titular": { "texto": "¿El de siempre?", "cursiva": "siempre" } },
+    { "frase": "Hay tres bultos parecidos, y nadie se acuerda del peso. Si mandas el equivocado, toca devolverlo.", "visual": "tarjetas", "ancla": ["tres", "bultos"], "relacion": "contraste",
+      "porque": "Tres bultos parecidos como tarjetas, todos con duda en el peso: si mandas el equivocado, toca devolverlo.",
+      "textos": { "items": [ { "t": "Pollo", "sub": "¿4 u 8 kg?", "icono": "stock", "at": "tres", "duda": true }, { "t": "Carne", "sub": "¿4 u 8 kg?", "icono": "stock", "at": "bultos", "duda": true }, { "t": "Cordero", "sub": "¿4 u 8 kg?", "icono": "stock", "at": "parecidos", "duda": true } ], "pie": "¿Cuál era?" } },
+    { "frase": "Un asistente guarda lo que compra cada cliente: marca, peso y mascota.", "visual": "ficha", "ancla": ["guarda", "marca", "peso"], "relacion": "revela",
+      "porque": "La ficha del cliente se llena fila por fila cuando la voz nombra marca, peso y mascota.",
+      "textos": { "etiqueta": "Cliente de siempre", "titulo": "Lo que", "tituloCursiva": "compra", "filas": [ ["Marca", "Croqueta de pollo", true, "marca"], ["Peso", "8 kg", true, "peso"], ["Mascota", "Perro adulto", true, "mascota"] ] } },
+    { "frase": "Y contesta: el de siempre es el de pollo, de ocho kilos.", "visual": "chat-respuesta", "ancla": ["contesta"], "relacion": "continua",
+      "porque": "En el chat, el cliente pide el de siempre y el asistente contesta con el bulto exacto: pollo, ocho kilos.",
+      "textos": { "nombre": "Tu tienda de mascotas", "cliente": "Hola, ¿me mandas el de siempre?", "respuesta": "¡Claro! El de siempre: croqueta de pollo, de 8 kilos.", "hora": "10:15 a. m.", "palabraRespuesta": "contesta", "ejemplo": true } },
+    { "frase": "Si el cliente acepta, le avisa antes de que se acabe el bulto.", "visual": "recordatorio-cita", "ancla": ["acepta", "avisa"], "relacion": "tiempo",
+      "porque": "Antes de que se acabe el bulto, al cliente le llega el aviso y lo confirma.",
+      "textos": { "etiqueta": "Aviso del bulto", "hora": "8", "periodo": "kg", "recordatorio": "Hola, al bulto de 8 kg le quedan pocos días. ¿Te mandamos otro?", "confirma": "Sí, mándalo", "icono": "stock", "objetoAntes": "El bulto de 8 kg", "objeto": "El bulto", "vacia": "¿se acabará?", "reservada": "va en camino" } },
+    { "frase": "Es una de las seis piezas de un WhatsApp que sí vende.", "visual": "barras-perspectiva", "ancla": ["seis", "piezas"], "relacion": "lista",
+      "porque": "Seis barras, una por pieza; se ilumina la del asistente que recuerda lo que compra cada cliente.",
+      "titular": { "texto": "1 de 6 piezas", "cursiva": "piezas" } },
+    { "frase": "Comenta CROQUETA y te decimos cómo.", "visual": "producto-cierre", "sujeto": "plato", "ancla": ["comenta"], "rol": "cta", "relacion": "cierre",
+      "porque": "El plato vuelve lleno desde otro ángulo y la palabra CROQUETA se compone a su lado." }
+  ]
+}

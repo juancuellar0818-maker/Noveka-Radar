@@ -106,7 +106,7 @@ def caja_redonda(nombre, sx, sy, sz, radio, seg=3):
     return o
 
 
-def material(nombre, color, rough=0.5, metal=0.0, coat=0.0, sheen=0.0, aniso=0.0, ruido=0.0):
+def material(nombre, color, rough=0.5, metal=0.0, coat=0.0, sheen=0.0, aniso=0.0, ruido=0.0, trans=0.0, ior=1.5, emisivo=0.0):
     mt = bpy.data.materials.new(nombre); mt.use_nodes = True
     nt = mt.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = lin(color)
@@ -119,6 +119,14 @@ def material(nombre, color, rough=0.5, metal=0.0, coat=0.0, sheen=0.0, aniso=0.0
     if aniso:
         try: b.inputs["Anisotropic"].default_value = aniso
         except Exception: pass
+    if trans:
+        b.inputs["Transmission Weight"].default_value = trans
+        b.inputs["IOR"].default_value = ior
+        try: mt.surface_render_method = "DITHERED"; mt.use_raytrace_refraction = True
+        except Exception: pass
+    if emisivo:
+        b.inputs["Emission Color"].default_value = lin(color)
+        b.inputs["Emission Strength"].default_value = emisivo
     if ruido:  # rugosidad con ruido fino (como el roughnessMap de three.js)
         tx = nt.nodes.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = 60
         mr = nt.nodes.new("ShaderNodeMapRange")
@@ -236,6 +244,34 @@ elif SPEC["sujeto"] == "tijeras":
     def animar(an):
         a = math.radians(m["aperturaMax"]) * an["abre"]
         for g, signo in mitades: g.rotation_euler = (0, 0, signo * a / 2)
+elif SPEC.get("piezas"):
+    # Receta declarativa (src/anuncio/piezas.js): grupos y piezas con la malla exacta de three.js.
+    PZ = SPEC["piezas"]
+    grupos_b = {}
+    for g in PZ["grupos"]:  # los padres vienen antes que los hijos
+        e = vacio("g_" + g["id"], grupos_b.get(g["padre"], sujeto), tuple(g["pos"]), tuple(g["rot"]))
+        e.scale = tuple(g["esc"])
+        grupos_b[g["id"]] = e
+    cache_mat = {}
+    for x in PZ["partes"]:
+        mm = x["mat"]
+        clave = json.dumps(mm, sort_keys=True)
+        if clave not in cache_mat:
+            cache_mat[clave] = material("m%d" % len(cache_mat), mm["color"], mm.get("rough", 0.5), mm.get("metal", 0.0), mm.get("coat", 0.0), mm.get("sheen", 0.0), mm.get("aniso", 0.0), mm.get("ruido", 0.0), mm.get("trans", 0.0), mm.get("ior", 1.5), mm.get("emisivo", 0.0))
+        v, ix = x["malla"]["v"], x["malla"]["i"]
+        verts = [(v[k], v[k + 1], v[k + 2]) for k in range(0, len(v), 3)]
+        caras = [(ix[k], ix[k + 1], ix[k + 2]) for k in range(0, len(ix), 3)]
+        o = objeto_malla(x["id"], verts, caras)
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(o.data); bm.free()
+        hijo(o, grupos_b.get(x["g"], sujeto), tuple(x["pos"]), tuple(x["rot"]))
+        o.scale = tuple(x["esc"])
+        suavizar(o, 40, aplicar=False)
+        poner(o, cache_mat[clave])
+
+    def animar(an):
+        for gid, tr in an["grupos"].items():
+            e = grupos_b[gid]
+            e.location = tuple(tr["pos"]); e.rotation_euler = tuple(tr["rot"]); e.scale = tuple(tr["esc"])
 else:
     raise SystemExit(f"sujeto sin modelo Blender: {SPEC['sujeto']}")
 

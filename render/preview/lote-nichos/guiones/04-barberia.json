@@ -1,0 +1,132 @@
+{
+  "script_json": {
+    "title": "Agenda para barbería: dos clientes a la misma hora",
+    "niche": "Barbería",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Dos clientes con la misma cita en la semana del corte de fin de año",
+    "estimated_duration_sec": 34.5,
+    "hook_3s": {
+      "spoken": "Seis de la tarde: dos clientes con la misma cita.",
+      "on_screen_text": "6:00 p. m. × 2",
+      "visual_concept": "Dos tarjetas '6:00 p. m.' con dos nombres distintos que chocan."
+    },
+    "ab_test_hooks": [
+      "El cuaderno no avisa cuando dos citas se cruzan.",
+      "Dos clientes, una silla, la misma hora.",
+      "Si tu barbero anota en dos lados, mándale esto."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 4,
+        "role": "hook",
+        "voiceover": "Seis de la tarde: dos clientes con la misma cita.",
+        "on_screen_headline": "6:00 p. m. × 2",
+        "highlight_keyword": "6:00",
+        "visual_direction": "Texto cinético: '6:00 p. m.' dos veces con dos nombres distintos; chocan.",
+        "sound_fx_cue": "golpe seco",
+        "ui_or_media_elements": [
+          "tarjetas"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 4,
+        "end_sec": 12,
+        "role": "tension",
+        "voiceover": "Uno lo anotaste en el cuaderno, y el otro en el chat. Uno espera de pie, y se va bravo.",
+        "on_screen_headline": "Cuaderno y chat",
+        "highlight_keyword": "chat",
+        "visual_direction": "Tarjeta del cuaderno y tarjeta del chat con la misma hora; un cliente espera de pie y los mensajes se acumulan.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "tarjetas",
+          "fila"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 12,
+        "end_sec": 15.5,
+        "role": "beat",
+        "voiceover": "El error es llevar la agenda en dos lados.",
+        "on_screen_headline": "El error: dos agendas",
+        "highlight_keyword": "error",
+        "visual_direction": "Texto cinético; 'dos lados' se tacha.",
+        "sound_fx_cue": "tachón",
+        "ui_or_media_elements": [
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 15.5,
+        "end_sec": 26,
+        "role": "payoff",
+        "voiceover": "Con una agenda, el cliente escoge entre los cupos libres. La hora que ya está tomada no aparece. Y el día antes, le recuerda la cita.",
+        "on_screen_headline": "Cupos libres",
+        "highlight_keyword": "libres",
+        "visual_direction": "Agenda con cupos libres; la hora tomada desaparece; recordatorio de la cita el día antes.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "agenda",
+          "lista",
+          "recordatorio"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 26,
+        "end_sec": 29.5,
+        "role": "beat",
+        "voiceover": "Cada uno llega a su hora, y sale motilado.",
+        "on_screen_headline": "Cada uno a su hora",
+        "highlight_keyword": "hora",
+        "visual_direction": "Máquina de cortar en 3D, sola, con luz de contorno.",
+        "sound_fx_cue": "zumbido corto",
+        "ui_or_media_elements": [
+          "máquina 3D"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 29.5,
+        "end_sec": 34.5,
+        "role": "cta",
+        "voiceover": "Mándaselo a tu barbero, antes de que se le crucen las citas.",
+        "on_screen_headline": "Mándaselo a tu barbero",
+        "highlight_keyword": "barbero",
+        "visual_direction": "La máquina 3D desde otro ángulo y 'Mándaselo a tu BARBERO'.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "máquina 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Agenda para barbería en diciembre: todos quieren motilarse antes del 24 y el cuaderno no avisa cuando dos citas se cruzan. Mándaselo a tu barbero.",
+      "cta_keyword": "",
+      "hashtags": [
+        "#barberia",
+        "#cali",
+        "#agendadecitas",
+        "#navidad"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 34.5 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 34.5 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:04.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"6:00\".\n\"Seis de la tarde: ... dos clientes con la misma cita.\"\n\n[00:04.0 – 00:12.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"chat\".\n\"Uno lo anotaste en el cuaderno, y el otro en el chat. ... Uno espera de pie, y se va bravo.\"\n\n[00:12.0 – 00:15.5] ESCENA 3 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"error\".\n\"El error es llevar la agenda en dos lados.\"\n\n[00:15.5 – 00:26.0] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"libres\".\n\"Con una agenda, el cliente escoge entre los cupos libres. ... La hora que ya está tomada no aparece. ... Y el día antes, le recuerda la cita.\"\n\n[00:26.0 – 00:29.5] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"hora\".\n\"Cada uno llega a su hora, y sale motilado.\"\n\n[00:29.5 – 00:34.5] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"barbero\". Termina antes de 00:34.5.\n\"Mándaselo a tu barbero, antes de que se le crucen las citas.\"",
+  "revision": {
+    "estructura": "error-comun",
+    "tono": "maravilla",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+    "palabra_busqueda": "agenda para barbería (post_copy; en la voz: agenda)",
+    "cta_tipo": "enviar",
+    "fuentes": [],
+    "notas": "CTA del brief (envío): 'Mándaselo a tu barbero'. No hay palabra para comentar, por eso no lleva la frase de las seis piezas ni 'Comenta'.",
+    "caracteres_voz": 444,
+    "palabras": 86,
+    "tiempos": "estimados"
+  }
+}

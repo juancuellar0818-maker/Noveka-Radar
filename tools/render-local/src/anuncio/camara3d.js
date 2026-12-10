@@ -3,6 +3,10 @@
 // cámara, la misma luz y la misma animación que three.js.
 import * as THREE from "three";
 import { CURVAS, LAYOUTS, clamp, mezclar, W, H } from "./diseno.js";
+import { gruposEn, modeloDe, SUJETOS_DECLARATIVOS, tamDeclarativo } from "./piezas.js";
+const esDecl = (p) => SUJETOS_DECLARATIVOS.has(p.sujeto);
+/** Modelo declarativo armado del plano (con el acento del video). */
+export const armadoDe = (p) => modeloDe(p, p.acento ?? "#5B9BFF");
 
 export const FOV = 30;
 export const ease = (nombre, x) => CURVAS[nombre](clamp(x));
@@ -21,7 +25,7 @@ export function tamSujeto(p) {
     case "etiqueta": return [m.ancho * 1.4, m.alto + 1.2];
     case "tazon-tinte": return [m.radio * 2.25, m.alto * 1.9 + 0.25];
     case "tijeras": return [m.largo * 0.95, m.largo * 0.95 + 0.25];
-    default: return [1.5, 1.5];
+    default: return esDecl(p) ? tamDeclarativo(p) : [1.5, 1.5];
   }
 }
 
@@ -29,7 +33,7 @@ export function tamSujeto(p) {
 export function poseCamara(p, u) {
   const a = p.anim; const k = ease(a.easing, u);
   let az = mezclar(a.ang0, a.ang1, k) * 0.5, el = mezclar(a.elev0, a.elev1, k), dist = 1, lat = 0, yaw = 0;
-  const elBase = p.sujeto === "caja-celular" ? 34 : p.visual === "celular-vibra" ? 52 : 0; // la caja y el celular acostado se miran desde arriba
+  const elBase = p.sujeto === "caja-celular" ? 34 : p.visual === "celular-vibra" ? 52 : ({ consola: 24, llaves: 30, plato: 26 })[p.sujeto] ?? 0; // la caja y el celular acostado se miran desde arriba
   switch (a.tipo) {
     case "giro-revela": az = 0; yaw = mezclar(a.ang0, a.ang1, ease("back-suave", u)) * 1.4; break; // gira el objeto, no la cámara
     case "dolly-arco": dist = mezclar(1.18, 0.96, k); break;
@@ -47,6 +51,7 @@ export function poseCamara(p, u) {
 /** Altura del piso según el sujeto. */
 export function sueloDe(p) {
   const m = p.modelo ?? {};
+  if (esDecl(p)) return -armadoDe(p).alto * 0.5;
   return p.sujeto === "hamburguesa" ? -0.56 : p.sujeto === "comanda" ? -(m.largo * 0.6) - 0.2 : p.sujeto === "etiqueta" ? -m.alto / 2 - 0.6 : p.sujeto === "tazon-tinte" ? -m.alto * 0.6 : p.sujeto === "tijeras" ? -0.78 : -0.95;
 }
 
@@ -77,7 +82,7 @@ export function luzPlano(p, u) {
 }
 
 /** Sujetos que Blender sabe armar (el resto de protagonistas cae a three.js). */
-export const SUJETOS_BLENDER = new Set(["tazon-tinte", "tijeras"]);
+export const SUJETOS_BLENDER = new Set(["tazon-tinte", "tijeras", ...SUJETOS_DECLARATIVOS]);
 
 /**
  * Pose y animación del sujeto protagonista en el tiempo t (s) del plano: grupo exterior
@@ -96,6 +101,12 @@ export function sujetoProtagonista(p, t, dur, u) {
     // Se abren una vez y quedan entreabiertas: el gesto de cortar, sin repetirse.
     const abre = ease("back-suave", clamp((t - 0.2) / 0.9)) * (1 - 0.45 * ease("cubic-inout", clamp((t - 1.3) / 0.8)));
     return { pos: [0, 0, 0], rot: [0.35, -0.5 * luz.lado + yaw * 0.4, 0.95], foco: [0, 0, 0], anim: { abre } };
+  }
+  if (esDecl(p)) {
+    // Recetas declarativas: el objeto apoya en el piso, gira con la cámara y anima sus grupos.
+    const b = armadoDe(p); const suelo = -b.alto * 0.5;
+    const giro = p.visual === "producto-cierre" ? 0.75 * luz.lado : 0.35 * luz.lado;
+    return { pos: [0, suelo, 0], rot: [0, yaw * 0.5 + giro, 0], foco: [0, suelo + b.alto * 0.45, 0], anim: { grupos: gruposEn(p, b, t, dur) } };
   }
   return null;
 }

@@ -16,6 +16,7 @@ import dmSerif from "@fontsource/dm-serif-display/files/dm-serif-display-latin-4
 import { clamp, LAYOUTS, norm, SEGURA, SUBS, W, H } from "./diseno.js";
 import { camara2D, Ctx, ease, Fondo2D, hexA, rect, suave, TEXTO, tramo } from "./ui";
 import { BurbujasChat, ListaPrecios, VISUALES_2D } from "./visuales2d";
+import { VISUALES_EXTRA } from "./visuales2d-extra";
 import { Escena3D } from "./Escena3D";
 
 const FUENTES: [string, string, FontFaceDescriptors][] = [
@@ -35,7 +36,7 @@ const Plano: React.FC<{ ctx: Ctx; entrada?: { tipo: string; k: number; prev?: an
   const otro = rect(lay.titular);
   let contenido: React.ReactNode;
   if (p.tecnica === "2d") {
-    const V = VISUALES_2D[p.visual];
+    const V = VISUALES_2D[p.visual] ?? VISUALES_EXTRA[p.visual];
     contenido = (
       <AbsoluteFill>
         <Fondo2D tipo={p.fondo2d} paleta={paleta} semilla={p.semilla} t={ctx.t} u={ctx.u} />
@@ -157,7 +158,7 @@ const Cta: React.FC<{ ctx: Ctx; caja: ReturnType<typeof rect> }> = ({ ctx, caja 
   const tam = tip.escala.L * 1.15;
   return (
     <div style={{ position: "absolute", left: caja.x, top: caja.y, width: caja.w, height: caja.h, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start" }}>
-      <div style={{ fontFamily: tip.sans, fontSize: tip.escala.S, color: TEXTO.medio, opacity: k1, transform: `translateY(${(1 - k1) * 20}px)` }}>Comenta</div>
+      <div style={{ fontFamily: tip.sans, fontSize: tip.escala.S, color: TEXTO.medio, opacity: k1, transform: `translateY(${(1 - k1) * 20}px)` }}>{plan.cta.antes ?? "Comenta"}</div>
       <div style={{ position: "relative", fontFamily: tip.sans, fontSize: tam, color: TEXTO.alto, lineHeight: 1, letterSpacing: -tam * 0.02, transform: `scale(${0.9 + 0.1 * k2})`, transformOrigin: "0 50%", opacity: clamp(k2 * 2), textShadow: `0 10px 40px rgba(0,0,0,0.5)`,
         WebkitMaskImage: `linear-gradient(90deg, #000 ${k2 * 130 - 30}%, transparent ${k2 * 130}%)` }}>
         {palabra}
