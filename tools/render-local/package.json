@@ -1,0 +1,24 @@
+{
+  "name": "noveka-render-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Render 3D local de Noveka (benchmark de la Fase 1A). Corre en Windows, macOS y Linux.",
+  "scripts": {
+    "benchmark": "node benchmark.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@react-three/postprocessing": "2.19.1",
+    "@remotion/bundler": "4.0.242",
+    "@remotion/cli": "4.0.242",
+    "@remotion/renderer": "4.0.242",
+    "@remotion/three": "4.0.242",
+    "postprocessing": "6.39.6",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242",
+    "three": "0.171.0"
+  }
+}
