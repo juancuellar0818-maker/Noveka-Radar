@@ -9,7 +9,7 @@ import { Bloom, ChromaticAberration, DepthOfField, EffectComposer, N8AO, Noise, 
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import { clamp, mezclar, paramsModelo, rng, W, H } from "./diseno.js";
-import { Celular, CajaCelular, Comanda, Etiqueta, Hamburguesa, texturaPantalla } from "./modelos3d";
+import { Celular, CajaCelular, Comanda, Etiqueta, Hamburguesa, TazonTinte, Tijeras, texturaPantalla } from "./modelos3d";
 import { dibujarVitrina, cuando } from "./visuales2d";
 import { Ctx, ease, hexA, rect, tramo } from "./ui";
 
@@ -18,11 +18,13 @@ const FOV = 30;
 function tamSujeto(p: any): [number, number] {
   const m = p.modelo ?? {};
   switch (p.sujeto) {
-    case "celular": return [m.ancho * 1.15, m.alto * 1.08];
+    case "celular": return p.visual === "celular-vibra" ? [m.alto * 0.72, m.alto * 0.7] : [m.ancho * 1.15, m.alto * 1.08];
     case "caja-celular": return [m.ancho * 1.5, m.alto * 1.25];
     case "hamburguesa": return [m.radio * 2.3, 1.7];
     case "comanda": return [m.ancho * 1.5, m.largo + 0.7];
     case "etiqueta": return [m.ancho * 1.4, m.alto + 1.2];
+    case "tazon-tinte": return [m.radio * 2.25, m.alto * 1.9 + 0.25];
+    case "tijeras": return [m.largo * 0.95, m.largo * 0.95 + 0.25];
     default: return [1.5, 1.5];
   }
 }
@@ -31,7 +33,7 @@ function tamSujeto(p: any): [number, number] {
 function poseCamara(p: any, u: number) {
   const a = p.anim; const k = ease(a.easing, u);
   let az = mezclar(a.ang0, a.ang1, k) * 0.5, el = mezclar(a.elev0, a.elev1, k), dist = 1, lat = 0, yaw = 0;
-  const elBase = p.sujeto === "caja-celular" ? 34 : 0; // la caja se mira desde arriba
+  const elBase = p.sujeto === "caja-celular" ? 34 : p.visual === "celular-vibra" ? 52 : 0; // la caja y el celular acostado se miran desde arriba
   switch (a.tipo) {
     case "giro-revela": az = 0; yaw = mezclar(a.ang0, a.ang1, ease("back-suave", u)) * 1.4; break; // gira el objeto, no la cámara
     case "dolly-arco": dist = mezclar(1.18, 0.96, k); break;
@@ -116,14 +118,21 @@ export const Escena3D: React.FC<{ ctx: Ctx; caja: ReturnType<typeof rect> }> = (
   const temp = { fria: "#DCE8FF", neutra: "#FFFFFF", calida: "#FFE6C7" }[luz.temperatura as "fria"] ?? "#FFFFFF";
   const recorre = p.anim.secundarias?.includes("luz-recorre") || p.anim.tipo === "inclinacion-luz";
   const azLuz = recorre ? mezclar(-0.9, 0.9, ease("cubic-inout", u)) * luz.lado : 0.6 * luz.lado;
-  const suelo = p.sujeto === "hamburguesa" ? -0.56 : p.sujeto === "comanda" ? -(m.largo * 0.6) - 0.2 : p.sujeto === "etiqueta" ? -m.alto / 2 - 0.6 : -0.95;
-  const pantalla = useMemo(() => (p.sujeto === "celular" ? texturaPantalla(m, paleta.acento, p.visual === "chat-vidrio" ? "chat" : "fondo") : null), [p.sujeto, p.visual, m, paleta.acento]);
+  const suelo = p.sujeto === "hamburguesa" ? -0.56 : p.sujeto === "comanda" ? -(m.largo * 0.6) - 0.2 : p.sujeto === "etiqueta" ? -m.alto / 2 - 0.6 : p.sujeto === "tazon-tinte" ? -m.alto * 0.6 : p.sujeto === "tijeras" ? -0.78 : -0.95;
+  const pantalla = useMemo(() => (p.sujeto === "celular" ? texturaPantalla(m, paleta.acento, p.visual === "chat-vidrio" ? "chat" : p.visual === "celular-vibra" ? "aviso" : "fondo", p.textos ?? {}) : null), [p.sujeto, p.visual, m, paleta.acento, p.textos]);
   const movil = useMemo(() => paramsModelo("celular", rng(p.semilla + 77)), [p.semilla]);
   const aviso = useMemo(() => (p.visual === "hamburguesa-arma" ? texturaPantalla(movil, paleta.acento, "chat") : null), [p.visual, movil, paleta.acento]);
 
   let sujeto: React.ReactNode = null;
   let foco = new THREE.Vector3(0, 0, 0);
-  if (p.sujeto === "celular") {
+  if (p.sujeto === "celular" && p.visual === "celular-vibra") {
+    // El celular está boca arriba en el mesón y vibra una vez cuando entra el mensaje (amortiguado).
+    const tV = cuando(ctx, "vibra", 0.2);
+    const dt = Math.max(0, t - tV);
+    const vib = t >= tV ? Math.exp(-4.5 * dt) * Math.sin(dt * 70) : 0;
+    sujeto = <group position={[vib * 0.025, suelo + m.grosor / 2 + 0.002, 0]} rotation={[-Math.PI / 2, 0, 0.35 * luz.lado + vib * 0.05 + THREE.MathUtils.degToRad(pose.yaw) * 0.4]}><Celular m={m} colorK={0} pantalla={pantalla} semilla={p.semilla} /></group>;
+    foco = new THREE.Vector3(0, suelo, 0);
+  } else if (p.sujeto === "celular") {
     const tAzul = p.visual === "producto-color" ? cuando(ctx, "azul", 0.6) : -1;
     const colorK = p.visual === "producto-color" ? tramo(t, tAzul - 0.2, 0.7, "cubic-inout") : 1;
     const base = p.visual === "chat-vidrio" ? -0.35 : p.visual === "producto-cierre" ? Math.PI + 0.55 * luz.lado : Math.PI - 0.25;
@@ -145,8 +154,20 @@ export const Escena3D: React.FC<{ ctx: Ctx; caja: ReturnType<typeof rect> }> = (
   } else if (p.sujeto === "etiqueta") {
     // Se balancea una sola vez y se asienta (amortiguado, no en bucle).
     const amort = Math.exp(-3.2 * t) * Math.cos(t * 4.2);
-    sujeto = <group position={[0, -0.4, 0]} rotation={[0, m.giro0 * amort + THREE.MathUtils.degToRad(pose.yaw) * 0.4, 0.12 * amort]}><Etiqueta m={m} semilla={p.semilla} precio="$1.299.000" acento={paleta.acento} /></group>;
+    sujeto = <group position={[0, -0.4, 0]} rotation={[0, m.giro0 * amort + THREE.MathUtils.degToRad(pose.yaw) * 0.4, 0.12 * amort]}><Etiqueta m={m} semilla={p.semilla} precio={p.textos?.precio ?? "$1.299.000"} texto={p.textos?.producto} acento={paleta.acento} /></group>;
     foco = new THREE.Vector3(0, -0.3, 0);
+  }
+
+  if (p.sujeto === "tazon-tinte") {
+    // La brocha remueve la mezcla una sola vez a lo largo del plano.
+    const mezcla = ease("cubic-inout", clamp(t / (ctx.dur * 0.9)));
+    sujeto = <group position={[0, -m.alto * 0.6, 0]} rotation={[0, THREE.MathUtils.degToRad(pose.yaw) * 0.5 + 0.4 * luz.lado, 0]}><TazonTinte m={m} mezcla={mezcla} semilla={p.semilla} /></group>;
+    foco = new THREE.Vector3(0, -m.alto * 0.1, 0);
+  } else if (p.sujeto === "tijeras") {
+    // Se abren una vez y quedan entreabiertas: el gesto de cortar, sin repetirse.
+    const abre = ease("back-suave", clamp((t - 0.2) / 0.9)) * (1 - 0.45 * ease("cubic-inout", clamp((t - 1.3) / 0.8)));
+    sujeto = <group rotation={[0.35, -0.5 * luz.lado + THREE.MathUtils.degToRad(pose.yaw) * 0.4, 0.95]}><Tijeras m={m} abre={abre} semilla={p.semilla} /></group>;
+    foco = new THREE.Vector3(0, 0, 0);
   }
 
   const vitrina = p.visual === "caja-abre" ? clamp(t / (ctx.dur * 0.7)) : undefined;

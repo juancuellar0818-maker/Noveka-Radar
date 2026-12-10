@@ -26,7 +26,7 @@ const Badge: React.FC<{ n: number; color: string; tam?: number; style?: React.CS
 // ── Fila de clientes: tú atiendes; las notificaciones se acumulan ──
 const FilaClientes: React.FC<Props> = ({ ctx, caja }) => {
   const { t, dur, paleta } = ctx;
-  const mensajes = ["¿Lo tienen en azul?", "¿Cuánto vale?", "¿Hola? 👀"];
+  const mensajes: string[] = ctx.p.textos?.mensajes ?? ["¿Lo tienen en azul?", "¿Cuánto vale?", "¿Hola? 👀"];
   const n = mensajes.filter((_, i) => t > dur * (0.12 + i * 0.24)).length;
   const s = caja.w / 760;
   return (
@@ -38,8 +38,8 @@ const FilaClientes: React.FC<Props> = ({ ctx, caja }) => {
             <Icono nombre="persona" tam={110} color={TEXTO.medio} k={tramo(t, 0.15, 0.7)} ancho={1.3} />
           </div>
           <svg width={400} height={60} style={{ position: "absolute", left: 0, top: 230 }}><Trazo d="M30 30 H370" k={tramo(t, 0.2, 0.6)} color={hexA("#FFFFFF", 0.35)} ancho={2} /></svg>
-          <Texto tam={40} peso={800} style={{ position: "absolute", left: 40, top: 300 }}>Atendiendo</Texto>
-          <Texto tam={30} color={TEXTO.medio} style={{ position: "absolute", left: 40, top: 352 }}>en el mostrador</Texto>
+          <Texto tam={40} peso={800} style={{ position: "absolute", left: 40, top: 300 }}>{ctx.p.textos?.estado ?? "Atendiendo"}</Texto>
+          <Texto tam={30} color={TEXTO.medio} style={{ position: "absolute", left: 40, top: 352 }}>{ctx.p.textos?.sub ?? "en el mostrador"}</Texto>
         </Vidrio>
       </div>
       <div style={{ position: "absolute", left: caja.w * 0.53, top: caja.h * 0.04, transform: `scale(${s})`, transformOrigin: "0 0" }}>
@@ -226,7 +226,7 @@ const CintaIconos: React.FC<Props> = ({ ctx, caja }) => {
 // ── Lista de precios oficial (va junto a la etiqueta 3D) ──
 export const ListaPrecios: React.FC<Props> = ({ ctx, caja }) => {
   const { t, dur, paleta } = ctx;
-  const filas = [["Celular 128 GB", "$1.299.000", true], ["Celular 128 GB", "$1.150.000", false], ["Funda", "$49.000", true]] as const;
+  const filas: [string, string, boolean][] = ctx.p.textos?.filas ?? [["Celular 128 GB", "$1.299.000", true], ["Celular 128 GB", "$1.150.000", false], ["Funda", "$49.000", true]];
   const s = Math.min(caja.w / 780, caja.h / 340);
   return (
     <Caja caja={caja}>
@@ -278,7 +278,7 @@ const Traspaso: React.FC<Props> = ({ ctx, caja }) => {
         <Vidrio style={{ left: X(320, 430), top: 530, width: 430, height: 300, border: `1px solid ${hexA(paleta.acento, 0.3 + 0.6 * llega)}`, boxShadow: `0 0 ${70 * llega}px ${hexA(paleta.acento, 0.35 * llega)}, 0 30px 60px rgba(0,0,0,0.45)` }} radio={36} tinte={paleta.acento} fuerte>
           <div style={{ position: "absolute", left: 36, top: 32 }}><Icono nombre="persona" tam={96} color={llega > 0.5 ? paleta.acento : TEXTO.alto} k={tramo(t, 0.1, 0.6)} /></div>
           <div style={{ position: "absolute", right: 36, top: 40, transform: `rotate(${Math.sin(clamp(llega) * Math.PI * 2) * 14 * (1 - llega)}deg)` }}><Icono nombre="campana" tam={64} color={paleta.acento} k={llega} /></div>
-          <Texto tam={30} color={TEXTO.medio} style={{ position: "absolute", left: 36, top: 156 }}>Tú, el dueño</Texto>
+          <Texto tam={30} color={TEXTO.medio} style={{ position: "absolute", left: 36, top: 156 }}>{ctx.p.textos?.dueno ?? "Tú, el dueño"}</Texto>
           <div style={{ position: "absolute", left: 36, top: 206, opacity: llega, transform: `translateY(${(1 - llega) * 16}px)` }}>
             <span style={{ fontFamily: tip.sans, fontSize: 48, color: TEXTO.alto }}>Te toca </span>
             <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 54, color: paleta.acento }}>a ti</span>
@@ -370,9 +370,11 @@ const ReticulaPiezas: React.FC<Props> = ({ ctx, caja }) => {
 // ── Notificación con la pregunta exacta ──
 const Notificacion: React.FC<Props> = ({ ctx, caja }) => {
   const { t, dur, paleta } = ctx;
-  const pregunta: string = ctx.p.texto2d ?? "¿Tienen mesa para cuatro?";
+  const tx = ctx.p.textos ?? {};
+  const pregunta: string = tx.pregunta ?? ctx.p.texto2d ?? "¿Tienen mesa para cuatro?";
   const kIn = tramo(t, 0.05, 0.6, "back-suave");
-  const tEscribe = cuando(ctx, "tienen", 0.35);
+  const tEscribe = cuando(ctx, tx.palabraEscribe ?? "tienen", 0.35);
+  const kFoto = tx.foto ? tramo(t, cuando(ctx, "foto", 0.3) - 0.1, 0.5, "back-suave") : 0;
   const letras = Math.round(clamp((t - tEscribe + 0.1) / 0.7) * pregunta.length);
   const s = Math.min(caja.w / 760, 1.2);
   return (
@@ -382,9 +384,20 @@ const Notificacion: React.FC<Props> = ({ ctx, caja }) => {
           <div style={{ position: "absolute", left: 36, top: 36, width: 84, height: 84, borderRadius: 22, background: `linear-gradient(140deg, ${paleta.acento}, ${paleta.acento2})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icono nombre="chat" tam={52} color="#0B0F17" ancho={2} />
           </div>
-          <Texto tam={34} peso={800} style={{ position: "absolute", left: 146, top: 40 }}>Cliente nuevo</Texto>
+          <Texto tam={34} peso={800} style={{ position: "absolute", left: 146, top: 40 }}>{tx.titulo ?? "Cliente nuevo"}</Texto>
           <Texto tam={26} color={TEXTO.medio} style={{ position: "absolute", right: 40, top: 46 }}>ahora</Texto>
-          <Texto tam={46} peso={600} style={{ position: "absolute", left: 146, top: 100, width: 560 }}>
+          {tx.foto && (
+            <div style={{ position: "absolute", right: 36, top: 96, width: 150, height: 170, borderRadius: 20, overflow: "hidden", transform: `scale(${0.6 + 0.4 * kFoto})`, opacity: clamp(kFoto * 1.5), background: `linear-gradient(160deg, ${hexA(paleta.acento, 0.85)}, ${paleta.acento2})`, boxShadow: "0 14px 30px rgba(0,0,0,0.4)" }}>
+              {/* Silueta de un corte (dibujo propio, no una foto real) */}
+              <svg viewBox="0 0 150 170" width={150} height={170}>
+                <path d="M75 36c-26 0-42 18-42 44 0 22 6 40 2 62h80c-4-22 2-40 2-62 0-26-16-44-42-44z" fill="#1A0F14" opacity={0.85} />
+                <ellipse cx={75} cy={86} rx={22} ry={27} fill="#F2D3C2" />
+                <path d="M53 80c6-20 38-26 46-2-14-8-30-8-46 2z" fill="#1A0F14" />
+                <path d="M40 170c4-26 18-36 35-36s31 10 35 36z" fill="#F2D3C2" opacity={0.9} />
+              </svg>
+            </div>
+          )}
+          <Texto tam={46} peso={600} style={{ position: "absolute", left: 146, top: 100, width: tx.foto ? 390 : 560 }}>
             {letras > 0 ? pregunta.slice(0, letras) : <span style={{ color: TEXTO.medio }}>escribiendo…</span>}
           </Texto>
         </Vidrio>
@@ -400,6 +413,8 @@ const Notificacion: React.FC<Props> = ({ ctx, caja }) => {
 // ── Dos chats: la pregunta salta al otro restaurante ──
 const DosChats: React.FC<Props> = ({ ctx, caja }) => {
   const { t, dur, paleta } = ctx;
+  const tx = ctx.p.textos ?? {};
+  const [nomA, nomB] = tx.nombres ?? ["Tu restaurante", "Otro restaurante"];
   const s = Math.min(caja.w / 780, caja.h / 900);
   const k = ease("quint-inout", clamp((t - dur * 0.2) / (dur * 0.45)));
   const resp = tramo(t, dur * 0.7, 0.4, "back-suave");
@@ -408,18 +423,18 @@ const DosChats: React.FC<Props> = ({ ctx, caja }) => {
     <Caja caja={caja}>
       <div style={{ position: "absolute", left: caja.w / 2, top: caja.h / 2, width: 780, height: 900, transform: `translate(-50%,-50%) scale(${s})` }}>
         <Vidrio style={{ left: 0, top: 60, width: 420, height: 380, opacity: 1 - 0.4 * k }} radio={36}>
-          <Texto tam={30} peso={800} style={{ position: "absolute", left: 30, top: 26 }}>Tu restaurante</Texto>
+          <Texto tam={30} peso={800} style={{ position: "absolute", left: 30, top: 26 }}>{nomA}</Texto>
           <Texto tam={24} color={TEXTO.medio} style={{ position: "absolute", left: 30, top: 66 }}>sin responder · 12 min</Texto>
         </Vidrio>
         <Vidrio style={{ left: 360, top: 420, width: 420, height: 420, border: `1px solid ${hexA(paleta.acento, 0.2 + 0.6 * resp)}` }} radio={36} tinte={paleta.acento}>
-          <Texto tam={30} peso={800} style={{ position: "absolute", left: 30, top: 26 }}>Otro restaurante</Texto>
+          <Texto tam={30} peso={800} style={{ position: "absolute", left: 30, top: 26 }}>{nomB}</Texto>
           <Texto tam={24} color={paleta.acento} style={{ position: "absolute", left: 30, top: 66, opacity: resp }}>en línea</Texto>
           <div style={{ position: "absolute", left: 30, top: 300, opacity: clamp(resp * 1.5), transform: `scale(${0.8 + 0.2 * resp})`, transformOrigin: "0 100%" }}>
-            <div style={{ padding: "16px 24px", borderRadius: 24, background: hexA(paleta.acento, 0.9), color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 30 }}>¡Sí, te esperamos!</div>
+            <div style={{ padding: "16px 24px", borderRadius: 24, background: hexA(paleta.acento, 0.9), color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 30 }}>{tx.respuesta ?? "¡Sí, te esperamos!"}</div>
           </div>
         </Vidrio>
         <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${mezclar(-3, 2, k)}deg)` }}>
-          <div style={{ padding: "18px 26px", borderRadius: 26, background: "rgba(255,255,255,0.92)", color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 32, boxShadow: "0 20px 40px rgba(0,0,0,0.4)", whiteSpace: "nowrap" }}>¿Tienen mesa para cuatro?</div>
+          <div style={{ padding: "18px 26px", borderRadius: 26, background: "rgba(255,255,255,0.92)", color: "#0B0F17", fontFamily: fuenteUI, fontWeight: 700, fontSize: 32, boxShadow: "0 20px 40px rgba(0,0,0,0.4)", whiteSpace: "nowrap" }}>{tx.pregunta ?? "¿Tienen mesa para cuatro?"}</div>
         </div>
       </div>
     </Caja>
@@ -490,7 +505,9 @@ const RelojEspera: React.FC<Props> = ({ ctx, caja }) => {
 // ── Carta con plato agotado ──
 const MenuAgotado: React.FC<Props> = ({ ctx, caja }) => {
   const { t, dur, paleta, tip } = ctx;
-  const items = [["Hamburguesa clásica", true], ["Combo doble", false], ["Papas grandes", true], ["Malteada", true]] as const;
+  const tx = ctx.p.textos ?? {};
+  const items: [string, boolean][] = tx.items ?? [["Hamburguesa clásica", true], ["Combo doble", false], ["Papas grandes", true], ["Malteada", true]];
+  const [tit1, tit2] = tx.titulo ?? ["La", "carta"];
   const s = Math.min(caja.w / 640, caja.h / 700);
   const tTacha = cuando(ctx, "no", 0.45);
   const kT = tramo(t, tTacha, 0.4);
@@ -500,8 +517,8 @@ const MenuAgotado: React.FC<Props> = ({ ctx, caja }) => {
       <div style={{ position: "absolute", left: caja.w / 2, top: caja.h / 2, transform: `translate(-50%,-50%) scale(${s})` }}>
         <Vidrio style={{ position: "relative", width: 620, height: 660 }} radio={38}>
           <div style={{ position: "absolute", left: 44, top: 40 }}>
-            <span style={{ fontFamily: tip.sans, fontSize: 52, color: TEXTO.alto }}>La </span>
-            <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 60, color: paleta.acento }}>carta</span>
+            <span style={{ fontFamily: tip.sans, fontSize: 52, color: TEXTO.alto }}>{tit1} </span>
+            <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 60, color: paleta.acento }}>{tit2}</span>
           </div>
           {items.map(([n, hay], i) => (
             <div key={i} style={{ position: "absolute", left: 44, top: 170 + i * 112, width: 532, opacity: tramo(t, i * 0.08, 0.4) }}>
@@ -509,7 +526,7 @@ const MenuAgotado: React.FC<Props> = ({ ctx, caja }) => {
               <div style={{ height: 1, background: hexA("#FFFFFF", 0.1), marginTop: 26 }} />
               {!hay && <svg width={420} height={60} style={{ position: "absolute", left: -8, top: -4 }}><Trazo d="M0 28 L 330 24" k={kT} color={paleta.acento} ancho={4} /></svg>}
               {!hay && (
-                <div style={{ position: "absolute", right: 0, top: -14, padding: "8px 18px", border: `3px solid ${paleta.acento}`, borderRadius: 12, color: paleta.acento, fontFamily: fuenteUI, fontWeight: 800, fontSize: 28, transform: `rotate(-6deg) scale(${sello})`, opacity: clamp(sello) }}>HOY NO HAY</div>
+                <div style={{ position: "absolute", right: 0, top: -14, padding: "8px 18px", border: `3px solid ${paleta.acento}`, borderRadius: 12, color: paleta.acento, fontFamily: fuenteUI, fontWeight: 800, fontSize: 28, transform: `rotate(-6deg) scale(${sello})`, opacity: clamp(sello) }}>{tx.sello ?? "HOY NO HAY"}</div>
               )}
             </div>
           ))}
@@ -565,7 +582,99 @@ export function dibujarVitrina(g: CanvasRenderingContext2D, w: number, h: number
   }
 }
 
+
+// ── Agenda con cupos: la respuesta del asistente trae precios (ejemplo) y los cupos libres se encienden ──
+const AgendaCupos: React.FC<Props> = ({ ctx, caja }) => {
+  const { t, dur, paleta, tip } = ctx;
+  const tx = ctx.p.textos ?? {};
+  const r = rng(ctx.p.semilla + 31);
+  const precios: [string, string][] = tx.precios ?? [];
+  const dias: string[] = tx.dias ?? ["Hoy", "Mañana"];
+  const horas = ["9:00", "10:30", "12:00", "2:00", "3:30", "5:00"];
+  const libres = dias.map(() => horas.map(() => r() > 0.55));
+  libres.forEach((d) => { if (!d.some(Boolean)) d[Math.floor(r() * horas.length)] = true; });
+  const s = Math.min(caja.w / 760, caja.h / 900);
+  const kResp = tramo(t, 0.1, 0.55, "back-suave");
+  const tCupos = cuando(ctx, tx.palabraCupos ?? "cupos", dur * 0.45);
+  return (
+    <Caja caja={caja}>
+      <div style={{ position: "absolute", left: caja.w / 2, top: caja.h / 2, width: 760, height: 900, transform: `translate(-50%,-50%) scale(${s})` }}>
+        <Vidrio style={{ left: 0, top: 0, width: 760, height: precios.length ? 330 : 230, opacity: clamp(kResp * 1.4), transform: `translateY(${(1 - kResp) * 40}px)` }} radio={40} fuerte tinte={paleta.acento}>
+          <div style={{ position: "absolute", left: 36, top: 30 }}><Icono nombre="bot" tam={64} color={paleta.acento} k={kResp} /></div>
+          <Texto tam={32} peso={800} style={{ position: "absolute", left: 120, top: 38 }}>Asistente</Texto>
+          <div style={{ position: "absolute", right: 34, top: 34, padding: "4px 14px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.3)", fontFamily: fuenteUI, fontSize: 22, color: TEXTO.medio }}>Ejemplo</div>
+          {!precios.length && <Texto tam={40} peso={600} style={{ position: "absolute", left: 36, top: 140, width: 680, opacity: tramo(t, 0.3, 0.4) }}>{tx.respuesta ?? "Tengo estos cupos libres:"}</Texto>}
+          {precios.map(([n, v], i) => (
+            <div key={i} style={{ position: "absolute", left: 36, right: 36, top: 130 + i * 86, display: "flex", justifyContent: "space-between", opacity: tramo(t, 0.35 + i * 0.18, 0.4), transform: `translateX(${(1 - tramo(t, 0.35 + i * 0.18, 0.5, "expo-out")) * 30}px)` }}>
+              <Texto tam={38}>{n}</Texto><Texto tam={38} peso={800} color={paleta.acento}>{v}</Texto>
+            </div>
+          ))}
+        </Vidrio>
+        {dias.map((d, j) => (
+          <div key={j} style={{ position: "absolute", left: 0, top: 400 + j * 250, width: 760 }}>
+            <div style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 46, color: TEXTO.alto, opacity: tramo(t, tCupos - 0.3 + j * 0.15, 0.4) }}>{d}</div>
+            <div style={{ display: "flex", gap: 14, marginTop: 18 }}>
+              {horas.map((h, i) => {
+                const on = libres[j][i] ? tramo(t, tCupos + j * 0.25 + i * 0.07, 0.35, "back-suave") : 0;
+                const k0 = tramo(t, tCupos - 0.3 + j * 0.15 + i * 0.03, 0.35);
+                return (
+                  <div key={i} style={{ width: 112, height: 112, borderRadius: 22, border: `1px solid ${libres[j][i] ? hexA(paleta.acento, 0.25 + 0.7 * on) : "rgba(255,255,255,0.1)"}`, background: libres[j][i] ? hexA(paleta.acento, 0.08 + 0.3 * on) : "rgba(255,255,255,0.03)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: k0, transform: `scale(${0.9 + 0.1 * k0 + 0.04 * on})`, boxShadow: on ? `0 0 ${30 * on}px ${hexA(paleta.acento, 0.35 * on)}` : "none" }}>
+                    <Texto tam={28} peso={700} color={libres[j][i] ? TEXTO.alto : hexA(TEXTO.medio, 0.5)} style={{ textDecoration: libres[j][i] ? "none" : "line-through" }}>{h}</Texto>
+                    <Texto tam={18} color={libres[j][i] ? paleta.acento : hexA(TEXTO.medio, 0.5)} style={{ marginTop: 4 }}>{libres[j][i] ? "libre" : "ocupado"}</Texto>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Caja>
+  );
+};
+
+// ── Recordatorio de cita: el asistente recuerda, la clienta confirma y la silla queda reservada ──
+const RecordatorioCita: React.FC<Props> = ({ ctx, caja }) => {
+  const { t, dur, paleta, tip } = ctx;
+  const tx = ctx.p.textos ?? {};
+  const s = Math.min(caja.w / 760, caja.h / 900);
+  const tRec = cuando(ctx, "recuerda", 0.3), tConf = cuando(ctx, "confirma", dur * 0.55);
+  const kTarj = tramo(t, 0.05, 0.5, "back-suave");
+  const kRec = tramo(t, tRec - 0.15, 0.45, "back-suave");
+  const kConf = tramo(t, tConf - 0.1, 0.45, "back-suave");
+  const kSilla = tramo(t, tConf + 0.2, 0.6, "cubic-inout");
+  return (
+    <Caja caja={caja}>
+      <div style={{ position: "absolute", left: caja.w / 2, top: caja.h / 2, width: 760, height: 900, transform: `translate(-50%,-50%) scale(${s})` }}>
+        <Vidrio style={{ left: 0, top: 0, width: 760, height: 210, opacity: clamp(kTarj * 1.4), transform: `translateY(${(1 - kTarj) * -40}px)` }} radio={38} fuerte>
+          <div style={{ position: "absolute", left: 36, top: 44 }}><Icono nombre="calendario" tam={110} color={paleta.acento} k={kTarj} ancho={1.4} /></div>
+          <Texto tam={28} color={TEXTO.medio} style={{ position: "absolute", left: 180, top: 50 }}>{tx.etiqueta ?? "Cita de mañana"}</Texto>
+          <div style={{ position: "absolute", left: 180, top: 92 }}>
+            <span style={{ fontFamily: tip.sans, fontSize: 62, color: TEXTO.alto }}>{tx.hora ?? "4:00"} </span>
+            <span style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 62, color: paleta.acento }}>{tx.periodo ?? "p. m."}</span>
+          </div>
+        </Vidrio>
+        <div style={{ position: "absolute", left: 0, top: 270, maxWidth: 600, opacity: clamp(kRec * 1.4), transform: `translateX(${(1 - kRec) * -60}px)` }}>
+          <div style={{ padding: "22px 30px", borderRadius: "30px 30px 30px 8px", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", fontFamily: fuenteUI, fontSize: 36, fontWeight: 600, color: TEXTO.alto, lineHeight: 1.25 }}>{tx.recordatorio ?? "Hola, te recordamos tu cita de mañana a las 4:00 p. m. ¿Nos confirmas?"}</div>
+        </div>
+        <div style={{ position: "absolute", right: 0, top: 500, opacity: clamp(kConf * 1.4), transform: `translateX(${(1 - kConf) * 60}px) scale(${0.85 + 0.15 * kConf})`, transformOrigin: "100% 100%" }}>
+          <div style={{ padding: "22px 30px", borderRadius: "30px 30px 8px 30px", background: hexA(paleta.acento, 0.92), fontFamily: fuenteUI, fontSize: 38, fontWeight: 800, color: "#0B0F17" }}>{tx.confirma ?? "Sí, confirmo"} ✓</div>
+        </div>
+        <div style={{ position: "absolute", left: 0, top: 660, width: 760, display: "flex", alignItems: "center", gap: 28 }}>
+          <div style={{ width: 170, height: 170, borderRadius: 34, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${hexA(paleta.acento, 0.2 + 0.7 * kSilla)}`, background: hexA(paleta.acento, 0.05 + 0.2 * kSilla), boxShadow: `0 0 ${50 * kSilla}px ${hexA(paleta.acento, 0.4 * kSilla)}` }}>
+            <Icono nombre="silla" tam={110} color={kSilla > 0.5 ? paleta.acento : hexA(TEXTO.alto, 0.5)} k={tramo(t, 0.2, 0.6)} ancho={1.3} />
+          </div>
+          <div>
+            <Texto tam={30} color={TEXTO.medio}>{kSilla > 0.5 ? "La silla" : "La silla de las 4:00"}</Texto>
+            <div style={{ fontFamily: tip.serif, fontStyle: "italic", fontSize: 58, color: kSilla > 0.5 ? paleta.acento : TEXTO.medio }}>{kSilla > 0.5 ? (tx.reservada ?? "está reservada") : "¿quedará vacía?"}</div>
+          </div>
+        </div>
+      </div>
+    </Caja>
+  );
+};
+
 export const VISUALES_2D: Record<string, React.FC<Props>> = {
+  "agenda-cupos": AgendaCupos, "recordatorio-cita": RecordatorioCita,
   "fila-clientes": FilaClientes, "inventario-lupa": InventarioLupa, "calle-frente": CalleFrente, "catalogo-escaneo": CatalogoEscaneo,
   "cinta-iconos": CintaIconos, traspaso: Traspaso, "barras-perspectiva": BarrasPerspectiva, "reticula-piezas": ReticulaPiezas,
   notificacion: Notificacion, "dos-chats": DosChats, "riel-comandas": RielComandas, "reloj-espera": RelojEspera, "menu-agotado": MenuAgotado,

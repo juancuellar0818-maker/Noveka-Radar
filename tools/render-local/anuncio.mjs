@@ -40,7 +40,7 @@ const sal = {};
 for (let k = 0; k < 60; k++) {
   intentos++;
   const semilla = cfg.semilla + k * 1009;
-  plan = crearPlan({ config: cfg, voz, semilla, evitar: { paleta: anterior?.adn?.paleta, transiciones: anterior?.adn?.transiciones, sans: anterior?.adn?.tipografia?.split("|")[0], serif: anterior?.adn?.tipografia?.split("|")[1], sal } });
+  plan = crearPlan({ config: cfg, voz, semilla, evitar: { paleta: anterior?.adn?.paleta, paletas: previos.map((h) => h.adn?.paleta), transiciones: anterior?.adn?.transiciones, sans: anterior?.adn?.tipografia?.split("|")[0], serif: anterior?.adn?.tipografia?.split("|")[1], sal } });
   distancias = previos.map((h) => ({ contra: h.id, ...compararAdn(plan.adn, h.adn) }));
   const peor = (campo) => Math.max(0, ...distancias.map((d) => d[campo]));
   // Modelos: si un modelo se parece, solo ese modelo cambia de sal (el resto del plan se queda).
@@ -136,7 +136,7 @@ const MUSICAS = ["pulso", "ambiente", "tension"];
 const musica = MUSICAS.filter((m) => m !== anterior?.musica)[plan.semilla % 2];
 const musicaWav = path.join(pub, "musica", `${musica}.wav`);
 if (!fs.existsSync(musicaWav)) spawnSync(process.execPath, [path.join(AQUI, "musica.mjs")], { stdio: "inherit" });
-const audio = mezclar({ video: mp4, musica: musicaWav, salida: mp4, duracion: plan.total, volMusica: 0.26 });
+const audio = mezclar({ video: mp4, musica: musicaWav, salida: mp4, duracion: plan.total, volMusica: 0.12 }); // música de fondo baja: acompaña sin distraer (Juan José, 2026-12-10)
 console.log(`Audio: música "${musica}", ${audio.lufs} LUFS, pico ${audio.pico_dbtp} dBTP.`);
 
 // Portada, cuadros del storyboard y hoja del storyboard.

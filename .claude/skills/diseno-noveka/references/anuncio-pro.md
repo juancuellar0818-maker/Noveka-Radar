@@ -1,5 +1,7 @@
 # Anuncio Pro: recetas del diseñador
 
+> **Estándar oficial v1** (etiqueta `anuncio-pro-v1-aprobado`). Ejemplos de referencia de calidad: `docs/anuncio-pro-v1/` (2 videos, storyboards, contact sheets, ADN y reporte). Aplica solo al formato anuncio.
+
 Un anuncio de motion graphics profesional tiene:
 - coherencia;
 - 2D elegante;
@@ -209,6 +211,8 @@ Los cortes (seco, match o movimiento) caen en el inicio de una palabra. Las tran
 - Píldora de vidrio para el contraste. Páginas de unas 24 letras, siempre dentro de un plano.
 
 **Contraste:** siempre alto. Texto #F8FAFC y acentos claros, nunca verde apagado sobre negro.
+
+**Sonido:** la voz manda. La música de fondo va baja (`volMusica` 0,12 en `anuncio.mjs`) y se hunde aún más cuando habla la voz (sidechain, ratio 12). Debe acompañar, nunca distraer (corrección de Juan José, 2026-12-10). Los efectos (whoosh, tick) se quedan como están. Todo se normaliza a -14 LUFS.
 
 **CTA:** "Comenta", luego la PALABRA en grande con barrido de luz y subrayado que se dibuja, y debajo la promesa en serif cursiva.
 
