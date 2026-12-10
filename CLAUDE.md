@@ -61,6 +61,7 @@ Pendientes conocidos (revisión del commit b529cf7):
 - `docs/PLANTILLAS.md`: herramienta Plantillas web (5 estilos, rutas, cómo clonar y agregar estilos).
 - `docs/referencias/ANALISIS-VIDEOS.md`: análisis de los 4 TikToks de referencia.
 - `docs/referencias/ANALISIS-VIDEOS-YOUTUBE.md`: 5 videos de YouTube sobre contenido con Claude (2026-12-08) y qué se tomó.
+- `docs/anuncio-pro-v1/`: referencia de calidad del formato anuncio (estándar oficial, etiqueta `anuncio-pro-v1-aprobado`).
 - `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F14 que usa el agente Diseñador (F13 serie, F14 anuncio motion graphics).
 - `docs/referencias/NICHOS.md`: librería de más de 30 nichos (dolor, escenario, reparto, palabra CTA y ángulo por tono).
 - `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red (con fuentes y nivel de evidencia) y diagnóstico del lote de 10 historias (10 dic 2026).

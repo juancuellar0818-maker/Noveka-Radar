@@ -324,3 +324,17 @@ node .claude/skills/guion-noveka/scripts/revisar-guion.mjs guion.json
 ```
 
 Rechaza tono de folleto, promesas sin respaldo, más de 2 frases de marca en historias, la marca en el gancho y la falta de conflicto en la primera frase. Avisa si falta la cuarta pared o el giro.
+
+## Formato anuncio: estándar Anuncio Pro v1 (desde 2026-12-10)
+
+Cuando el brief es `formato_video = "anuncio"`, el guion se escribe **para un storyboard**: cada frase se convierte en un plano. Referencia de calidad: los dos anuncios aprobados en `docs/anuncio-pro-v1/` (lee sus `storyboard-*.md` y las voces con las que se hicieron). Esto aplica solo al formato anuncio; historias y series siguen como estaban.
+
+- **Beats.** Entre 9 y 12 beats de 1,5 a 3,5 s: gancho (qué pasa y duele), consecuencia, giro (la solución en acción), prueba (qué hace y qué no hace) y CTA. Un beat = una idea = un plano.
+- **Frase por plano.** Cada beat es una frase corta que se puede ilustrar con **una** imagen. Marca en `script_json` la frase de cada plano (`frase`) y las palabras que la imagen ilustra (`ancla`: dos o tres palabras que están dentro de la frase). Esas palabras son las que el Diseñador usa para sincronizar la imagen con la voz.
+- **Chequeo de coherencia: "¿la imagen ilustra la frase?"** Para cada beat escribe en una línea qué se ve y por qué eso ilustra lo que se dice (`porque`, al menos 20 caracteres), y su relación con el beat anterior (`relacion`: mismo-objeto, causa, contraste, revela, continua, lista, tiempo, foco o cierre). Ejemplo bueno: "¿tienen este celular en azul?" → el celular cambia a azul. Ejemplo malo: la misma frase con unos audífonos. Si no puedes decir qué se ve, reescribe la frase.
+- **Objeto del nicho.** El gancho y el cierre llevan un objeto 3D de la frase (celular, hamburguesa, comanda, etiqueta…). El resto se resuelve en 2D (chat, lista, reloj, barras, iconos). No más de un 40 % del tiempo en 3D: si todos tus beats piden un objeto, convierte varios en gráficos.
+- **Escrito para la voz.** Frases de 6 a 14 palabras, números en letras, pausas con punto, sin siglas raras. Duración total de 25 a 30 s.
+- **Cierre.** "Es una de las seis piezas de un WhatsApp que sí vende. Comenta PALABRA y te mando la lista." (la palabra, una sola, viene del brief).
+- **No inventes cifras ni resultados:** se dice lo que el asistente hace, no lo que consigue.
+
+Además del revisor de siempre, el chequeo real lo hace `tools/render-local/anuncio.mjs`: rechaza el storyboard si algún plano no ilustra su frase.

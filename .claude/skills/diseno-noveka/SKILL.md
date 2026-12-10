@@ -93,26 +93,24 @@ Para videos "de publicidad" de Noveka (lo que hace el asistente o la automatizac
 - **Mezcla por tono** (lo anota el Guionista en `revision.tono`): `maravilla` = golpe(gancho) → chat(problema, foco) → golpe+numero → chat(solución, zoom) → flujo → cta. `tecnico` = golpe → flujo (5 nodos) → comparar → dato → chat → cta. Nunca dos videos seguidos del lote con la misma mezcla.
 - Ritmo de motion graphics pro: una sola curva de animación, entradas de 0,3–0,6 s, escalonado de 0,05–0,1 s entre elementos, algo cambia cada 1,5–2,5 s.
 
-## Formato 4: Anuncio Pro (F15, motion graphics con storyboard, desde 2026-12-10)
+## Formato 4: Anuncio Pro v1 (F15, estándar oficial de todo anuncio, desde 2026-12-10)
 
-Este formato junta cinco cosas: coherencia, 2D elegante, 3D puntual de alta calidad, transiciones de editor, y texto y subtítulos impecables. **Lee `references/anuncio-pro.md` antes de diseñar uno**: trae las recetas de 3D, 2D, transiciones, texto y animación, y las reglas de coherencia y ADN.
+**Por defecto, todo video de formato `anuncio` sigue este estándar.** Está congelado en la etiqueta `anuncio-pro-v1-aprobado` (rama de respaldo `respaldo/anuncio-pro-v1`, que no se modifica nunca). La **referencia de calidad** son los dos anuncios aprobados en `docs/anuncio-pro-v1/` (celulares y comida rápida): MP4, contact sheets, storyboards, ADN y reporte. Míralos antes de diseñar uno. Este estándar vale **solo para el formato anuncio**: las historias (F12/F13) y la plantilla F14 siguen como estaban.
 
-- **Primero el storyboard** (`tools/render-local/storyboards/<video>.json`). Cada plano lleva:
-  - la frase exacta de la voz;
-  - el visual;
-  - las palabras que ilustra (`ancla`);
-  - el porqué;
-  - la relación con el plano anterior.
+Lee `references/anuncio-pro.md` antes de diseñar: trae las recetas completas. Reglas que no se negocian:
 
-  El chequeo de coherencia rechaza el storyboard si algún plano no ilustra su frase.
-- **El 3D es puntual:** producto, revelación, gancho, giro o cierre. Ocupa del 30 % al 40 % del tiempo, con un objeto 3D protagonista por plano. El resto es 2D elegante o mixto.
-- **Sin caché:** no hay librería de piezas ni planos prerenderizados. Cada video modela, anima y renderiza todo desde cero con su semilla. La skill guarda recetas, no archivos.
-- **Render en el PC** (RTX 4060): `node anuncio.mjs storyboards/<video>.json [--job=<uuid>]`. Entrega:
-  - el MP4 con música propia a -14 LUFS;
-  - `storyboard.png`;
-  - la hoja de cuadros;
-  - la portada;
-  - `metricas.json`, con el ADN, la coherencia, los bucles, la similitud y el porcentaje de 3D.
+1. **Storyboard obligatorio antes de renderizar** (`tools/render-local/storyboards/<video>.json`). Una fila por plano con: la frase exacta y sus tiempos, qué se ve y por qué, técnica (2D, 3D o mixto), composición, movimiento, transición de entrada y salida, y el chequeo de coherencia. `anuncio.mjs` lo muestra como tabla en `storyboard.png` y `storyboard.md`.
+2. **La imagen ilustra la frase.** Si un plano no pasa el chequeo de coherencia, el storyboard se rechaza y no se renderiza nada.
+3. **3D solo cuando aporta** (producto, revelación, gancho, giro, cierre): del 30 % al 40 % del tiempo y máximo **un** objeto protagonista por plano. El chat de vidrio y el celular con mensajes, una vez por video como máximo.
+4. **2D elegante:** UI, barras en perspectiva con desenfoque, iconos de vidrio, trazos que se dibujan, retícula y espacio negativo.
+5. **Transiciones motivadas** por la relación entre planos, de un catálogo de 13. Sin fundidos genéricos. No se repiten dentro del video ni la misma secuencia en videos seguidos.
+6. **Animación calculada a la duración exacta del plano.** Nunca bucles: `anuncio.mjs` detecta ciclos y saltos y el video no queda listo si hay alguno.
+7. **Texto en dos capas:** titulares (sans pesada más una palabra en serif cursiva, escala fija de 3 tamaños) y subtítulos palabra por palabra con la activa en el acento.
+8. **Sin caché:** nada de librerías de modelos ni planos prerenderizados. Cada video modela, anima y renderiza desde cero con su semilla. Esta skill guarda recetas, nunca archivos renderizados.
+9. **ADN por video** en `metricas.anuncio` (`--job=<uuid>` lo guarda en `video_briefs.metricas`). Se compara con los últimos 10 videos: si una parte se parece más de 20 %, se regenera esa parte. La similitud de cuadros debe quedar por debajo de 10 %.
+10. **Cero reciclaje dentro del video y entre videos:** el mismo tipo de movimiento no se repite en un video ni en dos seguidos, un objeto que vuelve lo hace con otro ángulo, otra luz y otra acción, y los modelos varían por semilla.
+
+Salida: `node anuncio.mjs storyboards/<video>.json` en el PC de Juan José (RTX 4060). Entrega MP4 a -14 LUFS, storyboard, contact sheet, portada y `metricas.json` con % de 3D y 2D, coherencia por plano, bucles, similitud y tiempo de render.
 
 ### Elegir estilo y objetos 3D por nicho y franja
 

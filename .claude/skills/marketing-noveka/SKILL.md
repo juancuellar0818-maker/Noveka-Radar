@@ -33,11 +33,19 @@ Reglas del formato `historia`:
 - Los personajes son **de ejemplo**: nombres genéricos, nunca un negocio, cliente o testimonio real presentado como verdadero. El video lo dice en pantalla ("Historia de ejemplo · personajes ficticios").
 - Calendario, temporada (regla del 40 %), estrategia, hashtags, fecha límite, hora de Bogotá y CTA siguen igual que en los explicativos.
 
+## Estándar del formato anuncio (Anuncio Pro v1, desde 2026-12-10)
+
+Vale solo para briefs con `formato_video = "anuncio"`; historias y series quedan como estaban. Referencia: `docs/anuncio-pro-v1/`.
+- **CTA:** "Comenta PALABRA y te mando la lista." Una palabra única por video (mayúsculas, sin tildes, fácil de escribir) y que **no se repita** en el lote. La lista prometida tiene que existir y entregarse (hoy: la checklist "6 piezas de un WhatsApp que vende"); si el flujo de comentarios no la entrega, el brief usa "link en el perfil" y lo dice en `supuestos`.
+- **Ventana horaria del anuncio:** almuerzo (12:15 p. m., zona 12:00–1:30) o cena (7:45 p. m.); el cierre de 9:45 p. m. solo para la variante técnica. Hora de Bogotá, guardada en UTC en `scheduled_at`.
+- **Brief que el Diseñador necesita:** nicho (con una escena de `NICHOS-ESCENAS.md`), el objeto del nicho para el gancho y el cierre, el dolor en una frase, la palabra del CTA y la franja. Un anuncio nuevo de un nicho que no se haya usado en los últimos lotes vale más que uno repetido.
+- **Un video = una idea**, y con la prueba honesta: se dice lo que el asistente hace, nunca cifras de resultados.
+
 ## Franjas, nichos y formato (desde 2026-12-11)
 
 - **Un video por día**, rotando franjas: almuerzo (12:00–1:30 p. m., piezas de 15–25 s), noche (6:30–9:30 p. m., historias de 40–60 s) y tarde-noche (9:30–11 p. m., el dolor del dueño al cerrar). `scheduled_at` en UTC (Bogotá + 5 h). Tabla y reglas en `references/psicologia-y-horarios.md`.
 - **Nichos:** elige de `docs/referencias/NICHOS.md` (dolor, palabra, ángulos) y toma una de las 3 escenas de `docs/referencias/NICHOS-ESCENAS.md` (escenario, props, ícono 3D y gancho). **Ningún nicho se repite en la misma semana**; rota A → B → C entre lotes.
-- **Formato por franja:** almuerzo → Anuncio Pro (F15) o F14; noche → historia 2.5D o serie; tarde-noche → variante Técnica o historia corta. Anótalo en el brief para que el Diseñador lo use.
+- **Formato por franja:** almuerzo → Anuncio Pro v1 (F15); noche → historia 2.5D o serie; tarde-noche → variante Técnica o historia corta. Anótalo en el brief para que el Diseñador lo use.
 - **Psicología honesta:** un recurso por video, de la tabla con evidencia; nada de escasez, prueba social ni cifras que no sean reales.
 
 ## Entrada

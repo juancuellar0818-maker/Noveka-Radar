@@ -1,5 +1,7 @@
 # Anuncio Pro: recetas del diseñador
 
+> **Estándar oficial v1** (etiqueta `anuncio-pro-v1-aprobado`). Ejemplos de referencia de calidad: `docs/anuncio-pro-v1/` (2 videos, storyboards, contact sheets, ADN y reporte). Aplica solo al formato anuncio.
+
 Un anuncio de motion graphics profesional tiene:
 - coherencia;
 - 2D elegante;
