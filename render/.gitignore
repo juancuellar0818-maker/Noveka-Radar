@@ -4,3 +4,11 @@ public/audio.mp3
 **/public/audio.mp3
 __pycache__/
 *.pyc
+# Fase 1 (2026-12-10): la librería 3D pesa y se regenera con tools/render-local (npm run libreria).
+# El índice y el seguimiento del teléfono sí van a git.
+remotion/public/lib3d/**/*.webm
+remotion/public/planos3d/
+remotion/public/audio*
+remotion/out/
+preview/public/*.mp3
+remotion/src/_prueba*.tsx

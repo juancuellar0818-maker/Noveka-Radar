@@ -5,9 +5,15 @@
   "type": "module",
   "description": "Render 3D local de Noveka (benchmark de la Fase 1A). Corre en Windows, macOS y Linux.",
   "scripts": {
-    "benchmark": "node benchmark.mjs"
+    "benchmark": "node benchmark.mjs",
+    "libreria": "node libreria.mjs",
+    "worker": "node worker.mjs",
+    "plano": "node plano.mjs",
+    "sfx": "node sfx.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@react-three/fiber": "8.17.10",
     "@react-three/postprocessing": "2.19.1",

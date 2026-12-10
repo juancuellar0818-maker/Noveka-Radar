@@ -4,7 +4,7 @@
 // 2. Reporta el ritmo: planos quietos de más de 1,2 s (nada se mueve) y cuadros "pobres"
 //    (casi sin detalle: pantalla vacía o un solo bloque de color).
 // Usa el ffmpeg que trae Remotion (solo tiene el filtro scale), por eso el PNG se arma aquí.
-import { spawnSync } from "node:child_process";
+import { ffmpeg } from "./ff.mjs";
 import fs from "node:fs";
 import zlib from "node:zlib";
 
@@ -19,7 +19,7 @@ const FPS = 30;
 const CW = 180, CH = 320; // celda 9:16 (180*3 bytes = múltiplo de 4, sin relleno en AVI)
 
 function frames(w, h, pix, rate) {
-  const r = spawnSync("npx", ["remotion", "ffmpeg", "-v", "error", "-i", file, "-vf", `scale=${w}:${h},format=${pix}`, ...(rate ? ["-r", String(rate)] : []), "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 2 ** 30 });
+  const r = ffmpeg(["-v", "error", "-i", file, "-vf", `scale=${w}:${h},format=${pix}`, ...(rate ? ["-r", String(rate)] : []), "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 2 ** 30 });
   if (r.status !== 0) {
     console.error(r.stderr.toString());
     process.exit(2);
@@ -78,7 +78,9 @@ for (const [x, y] of quietos) console.log(`  quieto ${x.toFixed(1)}–${y.toFixe
 console.log(`Cuadros pobres (casi sin detalle), muestreo cada 0,5 s: ${pobres.length ? pobres.join(", ") + " s" : "ninguno"}`);
 
 // ── Hoja (RGB) ──
-const rgb = frames(CW, CH, "rgb24", 1 / CADA); // AVI rawvideo rgb24: RGB de arriba hacia abajo
+// Se decodifica todo a 30 fps y se toma 1 de cada CADA*30 cuadros: con "-r" ffmpeg corría las etiquetas de tiempo.
+const paso = Math.max(1, Math.round(CADA * FPS));
+const rgb = frames(CW, CH, "rgb24").filter((_, k) => k % paso === 0); // AVI rawvideo rgb24: RGB de arriba hacia abajo
 const idx = rgb.map((_, k) => k);
 const rows = Math.ceil(idx.length / COLS);
 const GAP = 6, PAD = 6;

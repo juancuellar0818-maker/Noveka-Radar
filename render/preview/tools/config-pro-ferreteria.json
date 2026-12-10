@@ -1,0 +1,14 @@
+{
+  "plantilla": "pro",
+  "keywords": ["rotomartillos", "leer", "venta", "segundos", "inventa", "vende"],
+  "brand": { "ctaWord": "PIEZA", "ctaSub": "y te decimos cómo", "ejemplo": "Ejemplo" },
+  "estilo": { "semilla": 7, "luz1": "#3B82F6", "luz2": "#F97316", "icono": "chat" },
+  "escenas": [
+    { "estilo": "hook", "icono": "chat" },
+    { "estilo": "problema", "chat": { "titulo": "Ferretería", "sinLeer": true, "mensajes": [ { "de": "cliente", "t": "¿Tienen rotomartillos?", "at": "tú" } ] } },
+    { "estilo": "problema", "icono": "campana" },
+    { "estilo": "giro", "icono": "chat" },
+    { "estilo": "prueba", "chat": { "titulo": "Ferretería", "mensajes": [ { "de": "cliente", "t": "¿Tienen pulidora de banco?", "at": "piden" }, { "de": "bot", "t": "Esa no la tenemos en el catálogo. Ya te paso con alguien del mostrador.", "at": "inventa" } ] } },
+    { "estilo": "cierre" }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Aquí vive lo que corre en el PC de Juan José (Ryzen 7 5700G, 16 GB RAM, RTX 4060 de 8 GB): el render de los planos 3D únicos de cada video. Modal solo compone el video final.
 
-Estado: **Fase 1A, benchmark.** Solo mide qué tan rápido renderiza tu PC una escena 3D de prueba y con qué opción de GL. Todavía no se conecta a Supabase ni sube nada.
+Estado (2026-12-11): benchmark hecho (Fase 1A), librería 3D (1B), planos únicos y trabajador (1C). Resultado del benchmark en tu RTX 4060: `angle` con 4 pestañas, 2,7 s de render por segundo de video y 3,8 GB de VRAM. Por eso cada video lleva **2 planos 3D únicos de hasta 6 s** (gancho y giro); el resto sale de la librería.
 
 ## 1. Instalar (una sola vez)
 
@@ -26,13 +26,13 @@ Si es la primera vez:
 cd $HOME\Documents
 git clone https://github.com/juancuellar0818-maker/Noveka-Radar.git
 cd Noveka-Radar
-git checkout claude/project-thread-l30y4k
+git checkout main
 ```
 Si ya tienes el repo:
 ```powershell
 cd <carpeta del repo>\Noveka-Radar
 git fetch origin
-git checkout claude/project-thread-l30y4k
+git checkout main
 git pull
 ```
 
@@ -72,13 +72,55 @@ npm run benchmark -- --segundos=6
 
 **Si usa la gráfica integrada (AMD Radeon) en vez de la RTX:** el Ryzen 7 5700G trae gráfica integrada. Revisa que el monitor esté conectado a la tarjeta NVIDIA (no a la placa base) y en Windows: Configuración → Sistema → Pantalla → Gráficos → "Examinar" → agrega `tools\render-local\node_modules\.remotion\chrome-headless-shell\...\chrome-headless-shell.exe` → Opciones → **Alto rendimiento**. Vuelve a correr el benchmark.
 
-## 5. Para las fases siguientes (todavía no)
+## 5. Librería 3D y sonidos (una vez, o cuando cambie la versión)
 
-El worker de la Fase 1C va a leer y escribir en Supabase con la llave `service_role`. Esa llave **solo** vive en un archivo `tools\render-local\.env` en tu PC:
+```powershell
+cd tools\render-local
+npm run libreria      # 41 piezas con fondo transparente → render/remotion/public/lib3d/v1/ (unos 6 min)
+npm run sfx           # whoosh, tick, riser, impacto y grano → render/remotion/public/sfx y fx (segundos)
+```
+- Los `.webm` no se suben a git (pesan); el `indice.json` y los `.seguimiento.json` sí. Si cambias de PC, vuelve a correr `npm run libreria`.
+- Solo una pieza: `npm run libreria -- --solo=ficha-chat-giro-lateral`. Rehacer todo: `--forzar`.
+- Por qué WebM VP9 con alfa y no secuencia PNG: un archivo por pieza (11,7 MB las 41 contra cientos de MB en PNG) y Remotion lo lee con `<OffthreadVideo transparent>`, que saca cada cuadro con ffmpeg (sin parpadeo; probado en Modal).
+
+## 6. Planos únicos a mano (sin Supabase)
+
+```powershell
+npm run plano -- --config=..\..\render\preview\tools\config-pro-ferreteria.json --voz=<voz.json del video> --salida=out\planos\prueba
+```
+Saca `gancho.mp4` y `giro.mp4` (1080×1920, opacos) y un JSON con el tiempo de render de cada uno.
+
+## 7. El trabajador (worker): renderiza solo los planos de los videos pendientes
+
+Necesita la llave `service_role`, que **solo** vive en un archivo `tools\render-local\.env` en tu PC:
 ```
 SUPABASE_URL=https://<tu-proyecto>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<la llave, solo aquí>
 ```
 - El `.gitignore` de esta carpeta ya ignora `.env`: nunca se sube a git.
-- No la pegues en el chat, ni en el frontend, ni en ningún archivo del repo. Se copia de Supabase → Project Settings → API.
-- Para la Fase 1A no hace falta.
+- No la pegues en el chat, ni en el frontend, ni en ningún archivo del repo. Se copia de Supabase → Project Settings → API (o API Keys → "secret").
+
+Comandos:
+```powershell
+npm run worker -- --una-vez --simular   # solo muestra qué haría (no renderiza ni sube)
+npm run worker -- --una-vez             # procesa lo pendiente una vez y termina
+npm run worker                          # se queda revisando cada minuto (Ctrl+C para cerrar limpio)
+```
+Qué hace: busca videos en `code_ready` o `audio_uploaded` cuyo código sea Anuncio Pro, renderiza el gancho y el giro, los sube a `video-renders/planos3d/<video>/` (bucket que ya existe) y anota el estado en `video_briefs.metricas.render3d` (no cambia columnas). Si falla, reintenta a los 1, 5 y 15 minutos. Antes de renderizar revisa que haya al menos 4,5 GB de VRAM y 3 GB de RAM libres. Registro en `logs\worker-<fecha>.log`.
+
+**Que corra solo al prender el PC (opcional):** Programador de tareas de Windows → Crear tarea básica → "Al iniciar sesión" → Iniciar un programa:
+- Programa: `C:\Program Files\nodejs\node.exe`
+- Argumentos: `worker.mjs`
+- Iniciar en: la ruta completa de `tools
+ender-local`
+
+Si el PC está apagado, no pasa nada grave: Modal espera los planos hasta 75 minutos antes de la hora de publicación y, si no llegan, publica la versión de respaldo (con piezas de la librería) y lo anota en `metricas.render.version`.
+
+## 8. Modal (composición en la nube)
+
+La versión nueva de `render/render_app.py` (espera de planos, respaldo, costo por video) **no está desplegada**: cambia producción, así que espera tu OK. Cuando digas, se despliega con:
+```powershell
+cd render
+python -m modal deploy render_app.py
+```
+Costo medido en una prueba real en Modal (2026-12-11): 183 s para un anuncio de 28,6 s con 4 CPU y 8 GB → **USD 0,013 por video** (precios de modal.com/pricing).

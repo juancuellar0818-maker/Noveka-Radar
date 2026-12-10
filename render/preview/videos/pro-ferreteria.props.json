@@ -1,0 +1,44 @@
+{
+  "hasAudio": true,
+  "audioFile": "audio.mp3",
+  "scenes": [],
+  "plantilla": "pro",
+  "estilo": {
+    "semilla": 7,
+    "luz1": "#3B82F6",
+    "luz2": "#F97316",
+    "icono": "chat"
+  },
+  "escenas_seg": [
+    {
+      "estilo": "hook",
+      "ini": 0,
+      "fin": 3.944
+    },
+    {
+      "estilo": "problema",
+      "ini": 3.944,
+      "fin": 7.96
+    },
+    {
+      "estilo": "problema",
+      "ini": 7.96,
+      "fin": 11.453
+    },
+    {
+      "estilo": "giro",
+      "ini": 11.453,
+      "fin": 17.747
+    },
+    {
+      "estilo": "prueba",
+      "ini": 17.747,
+      "fin": 22.413
+    },
+    {
+      "estilo": "cierre",
+      "ini": 22.413,
+      "fin": 28.58
+    }
+  ]
+}

@@ -3,3 +3,6 @@ out/
 resultados/
 .env
 .env.*
+out/planos/
+logs/
+estado/

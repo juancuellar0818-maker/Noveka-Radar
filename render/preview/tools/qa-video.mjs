@@ -6,7 +6,7 @@
 //     (los cambios de escena se leen de voz.json; sin él, se reportan todos).
 //  3. Bordes: contenido claro pegado al borde izquierdo o derecho (algo se sale de cuadro).
 // Sale con código 1 si encuentra problemas.
-import { spawnSync } from "node:child_process";
+import { ffmpeg } from "./ff.mjs";
 import fs from "node:fs";
 
 const [file, vozPath] = process.argv.slice(2);
@@ -15,7 +15,7 @@ if (!file) {
   process.exit(2);
 }
 const Wd = 56, Hd = 96, FPS = 30; // 56: múltiplo de 4, así AVI no rellena filas
-const r = spawnSync("npx", ["remotion", "ffmpeg", "-v", "error", "-i", file, "-vf", `scale=${Wd}:${Hd},format=gray`, "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 1 << 30 });
+const r = ffmpeg(["-v", "error", "-i", file, "-vf", `scale=${Wd}:${Hd},format=gray`, "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 1 << 30 });
 if (r.status !== 0) {
   console.error(r.stderr.toString());
   process.exit(2);
