@@ -334,7 +334,7 @@ Cuando el brief es `formato_video = "anuncio"`, el guion se escribe **para un st
 - **Chequeo de coherencia: "¿la imagen ilustra la frase?"** Para cada beat escribe en una línea qué se ve y por qué eso ilustra lo que se dice (`porque`, al menos 20 caracteres), y su relación con el beat anterior (`relacion`: mismo-objeto, causa, contraste, revela, continua, lista, tiempo, foco o cierre). Ejemplo bueno: "¿tienen este celular en azul?" → el celular cambia a azul. Ejemplo malo: la misma frase con unos audífonos. Si no puedes decir qué se ve, reescribe la frase.
 - **Objeto del nicho.** El gancho y el cierre llevan un objeto 3D de la frase (celular, hamburguesa, comanda, etiqueta…). El resto se resuelve en 2D (chat, lista, reloj, barras, iconos). No más de un 40 % del tiempo en 3D: si todos tus beats piden un objeto, convierte varios en gráficos.
 - **Escrito para la voz.** Frases de 6 a 14 palabras, números en letras, pausas con punto, sin siglas raras. Duración total de 25 a 30 s.
-- **Cierre.** "Es una de las seis piezas de un WhatsApp que sí vende. Comenta PALABRA y te mando la lista." (la palabra, una sola, viene del brief).
+- **Cierre.** "Es una de las seis piezas de un WhatsApp que sí vende. Comenta PALABRA y te decimos cómo." (la palabra, una sola, viene del brief).
 - **No inventes cifras ni resultados:** se dice lo que el asistente hace, no lo que consigue.
 
 Además del revisor de siempre, el chequeo real lo hace `tools/render-local/anuncio.mjs`: rechaza el storyboard si algún plano no ilustra su frase.

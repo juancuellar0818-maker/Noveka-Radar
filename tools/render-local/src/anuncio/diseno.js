@@ -54,6 +54,13 @@ export const PALETAS = {
     { clave: "lila", fondo: ["#09070F", "#171226"], acento: "#B79BFF", acento2: "#6D28D9", superficie: "#1C1630" },
     { clave: "ambar", fondo: ["#0A0806", "#1B150D"], acento: "#FFC15A", acento2: "#B45309", superficie: "#221B12" },
   ],
+  peluqueria: [
+    { clave: "rosa", fondo: ["#170A10", "#33141F"], acento: "#FF8DB1", acento2: "#BE185D", superficie: "#42192A" },
+    { clave: "champana", fondo: ["#15110C", "#30261B"], acento: "#F3C892", acento2: "#A16207", superficie: "#3D3122" },
+    { clave: "ciruela", fondo: ["#120A16", "#2A1533"], acento: "#D59BFF", acento2: "#7E22CE", superficie: "#361C42" },
+    { clave: "salvia", fondo: ["#0A120F", "#1A2B24"], acento: "#9FE3C1", acento2: "#0F766E", superficie: "#22372E" },
+    { clave: "cobre", fondo: ["#160C08", "#341A10"], acento: "#FF9F7A", acento2: "#C2410C", superficie: "#442216" },
+  ],
   "comida-rapida": [
     { clave: "mostaza", fondo: ["#1A1206", "#3B2A0E"], acento: "#FFD24A", acento2: "#B7791F", superficie: "#4A3513" },
     { clave: "tomate", fondo: ["#1B0A0B", "#3D1513"], acento: "#FF6A52", acento2: "#C21F1F", superficie: "#52201B" },
@@ -73,25 +80,28 @@ export const ESCALAS = [{ S: 44, M: 76, L: 128 }, { S: 46, M: 84, L: 136 }, { S:
 // ── Léxico de conceptos: qué palabras de la voz cuentan como "esto se ve en el plano" ──
 export const LEXICO = {
   color: ["azul", "color", "colores", "rojo", "negro", "blanco", "verde"],
-  producto: ["celular", "telefono", "equipo", "este"],
-  pregunta: ["tienen", "escriben", "escribe", "pregunta", "preguntando"],
-  cliente: ["cliente", "alguien", "escriben", "escribe", "piden"],
-  ocupado: ["otro", "cliente", "manos", "llenas", "nadie", "estas"],
+  producto: ["celular", "telefono", "equipo", "este", "vibra"],
+  pregunta: ["tienen", "escriben", "escribe", "pregunta", "preguntando", "cuesta", "foto", "manda", "clienta"],
+  cliente: ["cliente", "clienta", "alguien", "escriben", "escribe", "piden", "pide"],
+  ocupado: ["otro", "cliente", "manos", "llenas", "nadie", "estas", "guantes", "contestar", "puedes"],
   inventario: ["hay", "confirmarlo", "confirmar", "revisar", "inventario", "stock", "disponibilidad"],
   vitrina: ["vitrina", "revisar"],
   caja: ["caja"],
   tiempo: ["vuelves", "despues", "media", "hora", "segundos", "minutos", "sabado", "siete", "noche", "cuando"],
-  competencia: ["frente", "otro", "lado", "fue", "tienda"],
+  competencia: ["frente", "otro", "lado", "fue", "tienda", "salon", "escribio"],
   asistente: ["asistente", "responde", "respuesta", "sale"],
   catalogo: ["catalogo", "revisa", "menu"],
   atributos: ["foto", "color", "disponibilidad", "menu", "horario", "mesa"],
-  verdad: ["inventa", "precios", "promete", "no", "esta", "colores"],
+  verdad: ["inventa", "precios", "promete", "no", "esta", "colores", "haces"],
   traspaso: ["pasa", "avisa", "decidas", "ti", "tu", "sabe"],
   piezas: ["seis", "piezas", "whatsapp", "vende"],
-  cta: ["comenta", "lista", "mando"],
+  cta: ["comenta", "lista", "mando", "decimos"],
   cocina: ["cocina", "cocinero", "manos", "llenas", "celular", "mira"],
   mesa: ["mesa", "cuatro"],
   comida: ["menu", "cocina", "cocinero", "algo", "piden"],
+  tinte: ["tinte", "manos", "martes", "tarde", "salon"],
+  agenda: ["cupos", "libres", "cita", "agenda", "hoy", "manana", "horario", "precios", "lista"],
+  recordatorio: ["recuerda", "confirma", "cita", "antes", "silla", "vacia"],
 };
 
 /** Visuales disponibles (cada uno es una RECETA de código, no un archivo): técnica, qué ilustra,
@@ -100,7 +110,9 @@ export const VISUALES = {
   // 3D protagonista (con gráficos 2D alrededor cuando hace falta)
   "producto-color": { tecnica: "3d", ilustra: ["producto", "color", "pregunta"], sujetos: ["celular"] },
   "caja-abre": { tecnica: "mixto", ilustra: ["caja", "inventario", "vitrina"], sujetos: ["caja-celular"] },
-  "producto-cierre": { tecnica: "3d", ilustra: ["cta", "producto"], sujetos: ["celular", "hamburguesa"] },
+  "producto-cierre": { tecnica: "3d", ilustra: ["cta", "producto"], sujetos: ["celular", "hamburguesa", "tijeras"] },
+  "celular-vibra": { tecnica: "3d", ilustra: ["producto", "pregunta"], sujetos: ["celular"] },
+  "tinte-mezcla": { tecnica: "3d", ilustra: ["tinte", "ocupado", "tiempo"], sujetos: ["tazon-tinte"] },
   "hamburguesa-arma": { tecnica: "3d", ilustra: ["cocina", "ocupado", "comida"], sujetos: ["hamburguesa"] },
   "comanda-imprime": { tecnica: "3d", ilustra: ["cta", "comida", "cliente", "catalogo", "tiempo"], sujetos: ["comanda"] },
   // 2D elegante
@@ -119,6 +131,8 @@ export const VISUALES = {
   "riel-comandas": { tecnica: "2d", ilustra: ["cocina", "ocupado"] },
   "dos-chats": { tecnica: "2d", ilustra: ["competencia", "cliente"] },
   "menu-agotado": { tecnica: "2d", ilustra: ["verdad", "comida"] },
+  "agenda-cupos": { tecnica: "2d", ilustra: ["asistente", "agenda"] },
+  "recordatorio-cita": { tecnica: "2d", ilustra: ["recordatorio", "tiempo"] },
   "chat-vidrio": { tecnica: "mixto", ilustra: ["asistente", "atributos", "pregunta"], unaVez: "chat", sujetos: ["celular"] },
 };
 
@@ -175,6 +189,17 @@ export function paramsModelo(tipo, r) {
     };
     case "comanda": return {
       ancho: rango(r, 0.75, 0.95), largo: rango(r, 2.1, 2.8), curva: rango(r, 0.25, 0.6), lineas: Math.floor(rango(r, 4, 7)), papel: uno(r, ["#FAF8F2", "#F4F1EA", "#FFFDF8"]),
+    };
+    case "tazon-tinte": return {
+      radio: rango(r, 0.62, 0.78), alto: rango(r, 0.36, 0.5), nivel: rango(r, 0.55, 0.8), material: uno(r, ["ceramica", "plastico"]),
+      colorTazon: uno(r, ["#F3F1EE", "#1E1E22", "#E9D9D2", "#C9D3DA"]), colorTinte: uno(r, ["#5B2333", "#7A2E1F", "#3B2A4F", "#8C4A2F", "#2A1E1A"]),
+      colorMango: uno(r, ["#111114", "#D9D4CC", "#B0466A", "#2E3A4F"]), mangoLargo: rango(r, 0.7, 0.95),
+    };
+    case "tijeras": return {
+      largo: rango(r, 1.25, 1.55), anillo: rango(r, 0.11, 0.15), ovalo: rango(r, 0.75, 1.0), aperturaMax: rango(r, 18, 32),
+      acero: uno(r, ["#D7DADF", "#C9CCD2", "#E2D3B8", "#B9BEC9"]), pulido: rango(r, 0.12, 0.3),
+      colorAnillo: uno(r, ["#111114", "#B0466A", "#D7DADF", "#2E3A4F"]), anilloMetal: r() > 0.5,
+      colorPeine: uno(r, ["#111114", "#E6DCD3", "#B0466A", "#33302E"]), peineLargo: rango(r, 0.85, 1.1),
     };
     default: return {};
   }
@@ -236,7 +261,14 @@ export function crearPlan({ config, voz, semilla, evitar = {} }) {
   const words = voz.words;
   const total = +(Math.max(voz.durationSec, words.at(-1).end) + 0.6).toFixed(2);
   const paletas = PALETAS[config.nicho];
-  const paleta = uno(r, paletas.filter((p) => p.clave !== evitar.paleta) );
+  // Paleta: distinta de la anterior y, si se puede, con un tono de acento lejano (más de 40°) de los últimos videos.
+  const tono = (hex) => { const [R, G, B] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); const mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn; if (!d) return 0; const h = mx === R ? ((G - B) / d) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4; return (h * 60 + 360) % 360; };
+  const distTono = (a, b) => { const d = Math.abs(tono(a) - tono(b)) % 360; return Math.min(d, 360 - d); };
+  const todas = Object.values(PALETAS).flat();
+  const acentosPrevios = (evitar.paletas ?? []).map((c) => todas.find((x) => x.clave === c)?.acento).filter(Boolean);
+  const base = paletas.filter((p) => p.clave !== evitar.paleta);
+  const lejanas = base.filter((p) => acentosPrevios.every((a) => distTono(a, p.acento) > 40));
+  const paleta = uno(r, lejanas.length ? lejanas : base);
   const tipografia = { sans: uno(r, SANS.filter((s) => s !== evitar.sans)), serif: uno(r, SERIF.filter((s) => s !== evitar.serif)), escala: uno(r, ESCALAS) };
 
   // 1. Tiempos de cada plano desde la voz.

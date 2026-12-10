@@ -36,7 +36,7 @@ Reglas del formato `historia`:
 ## Estándar del formato anuncio (Anuncio Pro v1, desde 2026-12-10)
 
 Vale solo para briefs con `formato_video = "anuncio"`; historias y series quedan como estaban. Referencia: `docs/anuncio-pro-v1/`.
-- **CTA:** "Comenta PALABRA y te mando la lista." Una palabra única por video (mayúsculas, sin tildes, fácil de escribir) y que **no se repita** en el lote. La lista prometida tiene que existir y entregarse (hoy: la checklist "6 piezas de un WhatsApp que vende"); si el flujo de comentarios no la entrega, el brief usa "link en el perfil" y lo dice en `supuestos`.
+- **CTA:** "Comenta PALABRA y te decimos cómo." Una palabra única por video (mayúsculas, sin tildes, fácil de escribir) y que **no se repita** en el lote. La lista prometida tiene que existir y entregarse (hoy: la checklist "6 piezas de un WhatsApp que vende"); si el flujo de comentarios no la entrega, el brief usa "link en el perfil" y lo dice en `supuestos`.
 - **Ventana horaria del anuncio:** almuerzo (12:15 p. m., zona 12:00–1:30) o cena (7:45 p. m.); el cierre de 9:45 p. m. solo para la variante técnica. Hora de Bogotá, guardada en UTC en `scheduled_at`.
 - **Brief que el Diseñador necesita:** nicho (con una escena de `NICHOS-ESCENAS.md`), el objeto del nicho para el gancho y el cierre, el dolor en una frase, la palabra del CTA y la franja. Un anuncio nuevo de un nicho que no se haya usado en los últimos lotes vale más que uno repetido.
 - **Un video = una idea**, y con la prueba honesta: se dice lo que el asistente hace, nunca cifras de resultados.

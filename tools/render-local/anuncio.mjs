@@ -40,7 +40,7 @@ const sal = {};
 for (let k = 0; k < 60; k++) {
   intentos++;
   const semilla = cfg.semilla + k * 1009;
-  plan = crearPlan({ config: cfg, voz, semilla, evitar: { paleta: anterior?.adn?.paleta, transiciones: anterior?.adn?.transiciones, sans: anterior?.adn?.tipografia?.split("|")[0], serif: anterior?.adn?.tipografia?.split("|")[1], sal } });
+  plan = crearPlan({ config: cfg, voz, semilla, evitar: { paleta: anterior?.adn?.paleta, paletas: previos.map((h) => h.adn?.paleta), transiciones: anterior?.adn?.transiciones, sans: anterior?.adn?.tipografia?.split("|")[0], serif: anterior?.adn?.tipografia?.split("|")[1], sal } });
   distancias = previos.map((h) => ({ contra: h.id, ...compararAdn(plan.adn, h.adn) }));
   const peor = (campo) => Math.max(0, ...distancias.map((d) => d[campo]));
   // Modelos: si un modelo se parece, solo ese modelo cambia de sal (el resto del plan se queda).

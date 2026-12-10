@@ -41,6 +41,9 @@ export const Trazo: React.FC<{ d: string; k: number; color: string; ancho?: numb
 
 // ── Iconos lineales propios (24×24) ──
 export const ICONOS: Record<string, string[]> = {
+  silla: ["M7 3.5h10a1 1 0 0 1 1 1v6.5H6V4.5a1 1 0 0 1 1-1z", "M4.5 11h15v3.5h-15z", "M12 14.5v4", "M7.5 20.5h9", "M12 18.5v2"],
+  tijeras: ["M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", "M6 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", "M8 7.5 20 16", "M8 16.5 20 8"],
+  calendario: ["M4.5 5.5h15a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z", "M3.5 10h17", "M8 3.5v4", "M16 3.5v4"],
   telefono: ["M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z", "M11 18.5h2"],
   chat: ["M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"],
   foto: ["M3.5 7.5h3l1.5-2h8l1.5 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z", "M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"],
