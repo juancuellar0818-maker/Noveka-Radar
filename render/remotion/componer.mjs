@@ -1,8 +1,9 @@
 // Compone un video con @remotion/renderer (lo mismo que hace Modal, pero en cualquier PC).
 // Uso: node componer.mjs <archivo.tsx> <salida.mp4> '<props JSON>' [--gl=swangle] [--concurrencia=4]
+// Con --cuadros=10,200 solo saca esos cuadros en PNG.
 // Con --gl=swangle se renderiza por CPU, igual que en Modal (sirve para ver si algo parpadea allá).
 import { bundle } from "@remotion/bundler";
-import { renderMedia, selectComposition } from "@remotion/renderer";
+import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -15,6 +16,15 @@ const chromiumOptions = op.gl ? { gl: op.gl } : {};
 const browserExecutable = process.env.REMOTION_CHROME || null;
 const comp = await selectComposition({ serveUrl, id: "NovekaVideo", inputProps, chromiumOptions, browserExecutable });
 const t1 = Date.now();
+if (op.cuadros) {
+  // Solo cuadros sueltos (revisión rápida sin gastar un render completo): --cuadros=360,450,520 → <salida>-360.png…
+  for (const n of op.cuadros.split(",").map(Number)) {
+    const out = path.resolve(salida.replace(/\.(mp4|png)$/, "") + `-${n}.png`);
+    await renderStill({ composition: comp, serveUrl, frame: n, output: out, inputProps, chromiumOptions, browserExecutable, overwrite: true });
+    console.log(out);
+  }
+  process.exit(0);
+}
 let ult = -1;
 await renderMedia({
   composition: comp, serveUrl, codec: "h264", crf: 23, outputLocation: path.resolve(salida), inputProps, chromiumOptions, browserExecutable,

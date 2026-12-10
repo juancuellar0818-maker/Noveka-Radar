@@ -393,9 +393,12 @@ const CapaFlujo: React.FC<{ i: number }> = ({ i }) => {
   const nodos = (ESCENAS[i].nodos ?? []).slice(0, 4);
   const n = Math.max(1, nodos.length);
   // Zigzag vertical dentro de la zona segura (de 640 a 1440 px; subtítulos arriba).
-  const pos = nodos.map((_, j) => ({ x: j % 2 ? 700 : 380, y: 640 + (n === 1 ? 0 : (j * 800) / (n - 1)) }));
-  const ts = nodos.map((nd, j) => Math.max(s + 0.1 + j * 0.25, at(nd.at) || s + 0.3 + j * 0.6));
-  const tam = 300;
+  const pos = nodos.map((_, j) => ({ x: j % 2 ? 720 : 360, y: 640 + (n === 1 ? 0 : (j * 800) / (n - 1)) }));
+  // El primer nodo entra con la escena (nada de cuadros vacíos); los demás, en su palabra.
+  const ts = nodos.map((nd, j) => (j === 0 ? s + 0.05 : Math.max(s + 0.1 + j * 0.25, at(nd.at) || s + 0.3 + j * 0.6)));
+  // La ficha ocupa ~40 % del cuadro del webm: tam 520 se ve de ~210 px.
+  const tam = 520;
+  const visible = tam * 0.21;
   const largo = pos.slice(1).reduce((a, p, j) => a + Math.hypot(p.x - pos[j].x, p.y - pos[j].y), 0);
   const kLinea = clamp01((t - ts[0]) / Math.max(0.3, ts[n - 1] - ts[0]));
   // Punto que recorre la línea ya dibujada, en bucle.
@@ -424,7 +427,7 @@ const CapaFlujo: React.FC<{ i: number }> = ({ i }) => {
         return (
           <React.Fragment key={j}>
             <Pieza p={pz.ficha(nd.icono, "flotar", j % 2 ? "contraluz" : "lateral")} desde={ts[j]} hasta={e} style={{ left: pos[j].x - tam / 2, top: pos[j].y - tam / 2, width: tam, height: tam, transform: `scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, p * 1.4) }} filtro={tinte(j === n - 1 ? ESTILO.luz2 : ESTILO.luz1, 0.65, 1.05)} />
-            <div style={{ position: "absolute", top: pos[j].y - 28, left: izq ? pos[j].x + tam / 2 + 10 : undefined, right: izq ? undefined : W - (pos[j].x - tam / 2 - 10), maxWidth: 330, textAlign: izq ? "left" : "right", fontFamily: T.sans, fontWeight: 800, fontSize: 46, color: T.text, opacity: Math.min(1, p), transform: `translateY(${(1 - p) * 30}px)` }}>{nd.t}</div>
+            <div style={{ position: "absolute", top: pos[j].y - 58, left: izq ? pos[j].x + visible + 24 : undefined, right: izq ? undefined : W - (pos[j].x - visible - 24), maxWidth: 360, textAlign: izq ? "left" : "right", fontFamily: T.sans, fontWeight: 850, fontSize: 56, lineHeight: 1.05, color: T.text, opacity: Math.min(1, p), transform: `translateY(${(1 - p) * 30}px)` }}>{nd.t}</div>
           </React.Fragment>
         );
       })}
