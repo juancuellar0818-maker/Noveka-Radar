@@ -138,5 +138,11 @@ Hace todo el video visual en tu GPU (sujeto 3D del nicho, texto dentro de la esc
 3. **Chequeo de encuadre** (`src/pro/encuadre.js` + `src/pro/escena.js`): revisa cada cuadro (recortes, descentrado, texto sobre el sujeto, objetos planos de canto). Si falla, `metricas.json` dice `"listo": false`.
 4. **Salida** en `out/pro3d/<nombre>/`: MP4, `portada.jpg`, `hoja.png` (un cuadro cada 0,5 s), `encuadre.json`, `metricas.json` (lo que va a la columna `metricas` del video).
 
-Opciones: `--cuadros=0,90,300` (solo fotos sueltas para revisar), `--sin-historial` (pruebas que no cuentan para la rotación).
+5. **Audio**: música propia (`node musica.mjs` la genera una vez en `public/musica/`) debajo de la voz; baja sola cuando hay voz y el volumen final queda en -14 LUFS (ffmpeg-static, dependencia local).
+
+Opciones:
+- `--cuadros=0,90,300`: solo fotos sueltas para revisar.
+- `--sin-historial`: pruebas que no cuentan para la rotación.
+- `--job=<uuid>`: guarda semilla y elecciones en `video_briefs.metricas.pro3d` (lee la llave del `.env`).
+- `--ligero`: versión de respaldo sin GPU (mismo plan, encuadre y texto; sin vidrio ni desenfoque de lente). Para probarla en CPU: `$env:NOVEKA_GL="swangle"` antes del comando.
 Objetos por nicho: `src/pro/catalogo.js` (34 nichos). Licencias: `assets/LICENSES.md`.

@@ -13,4 +13,5 @@ Regla: solo assets CC0 o propios, sin costo. Cada asset nuevo se registra aquí 
 | Grano de película | `render/remotion/public/fx/grano-*.png` (genera `sfx.mjs`) | Ruido generado | Propio | |
 | Entorno de reflejos | `three/examples/jsm/environments/RoomEnvironment.js` | three.js | MIT | Generado en tiempo de render |
 | Voces | `render/preview/voces/*/voz.mp3` | ElevenLabs (cuenta de Noveka) | Uso según plan de ElevenLabs | No es asset gráfico; se lista por completitud |
-| Música | (pendiente) | — | — | Aún no hay pista. Cuando se agregue: CC0 o propia, registrar aquí |
+| Música: pulso, ambiente, tension (60 s c/u) | `tools/render-local/public/musica/` (genera `tools/render-local/musica.mjs`) | Síntesis por fórmulas, semilla fija | Propio | Se elige una por video sin repetir la del anterior |
+| ffmpeg (herramienta, no asset) | npm `ffmpeg-static` 5.3.0, dependencia local de `tools/render-local` | FFmpeg | GPL-3.0 (binario) | Solo se usa como programa para mezclar y medir audio; no se distribuye dentro de los videos |
