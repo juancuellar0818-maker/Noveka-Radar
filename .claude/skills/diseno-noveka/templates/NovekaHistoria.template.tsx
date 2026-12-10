@@ -28,7 +28,8 @@ type NovekaVideoProps = { hasAudio: boolean; audioFile: string; scenes: ScenePro
 
 type Expr = "preocupado" | "estresado" | "alivio" | "feliz" | "neutral" | "sorpresa";
 type Pose = "abajo" | "celular" | "caderas" | "saluda" | "cabeza" | "senala" | "brazos";
-type EscenarioId = "panaderia" | "taller" | "consultorio" | "restaurante" | "ferreteria";
+type EscenarioId = "panaderia" | "taller" | "consultorio" | "restaurante" | "ferreteria"
+  | "ropa" | "celulares" | "videojuegos" | "comidarapida" | "elegante" | "barberia" | "tienda" | "casa";
 type RolId = keyof typeof REPARTO;
 type EnEscena = {
   quien: RolId;
@@ -59,6 +60,10 @@ type Scene = {
   rotulo?: string; // tarjeta de lugar/hora: "11:00 p. m."
   camara?: "quieta" | "acercar" | "alejar";
   celular?: { titulo: string; mensajes: Mensaje[] }; // solo "solucion": el asistente de Noveka en acción
+  // SERIE (historias de superación): color de ánimo por escena, lluvia y texto de cuarta pared
+  animo?: "normal" | "triste" | "tension" | "esperanza" | "triunfo";
+  lluvia?: boolean;
+  aCamara?: string; // texto corto que el personaje "le dice" al espectador (cuarta pared), en globo grande
 };
 
 // ───────────────────────── ▼ Datos del video ─────────────────────────
@@ -71,7 +76,10 @@ const KEYWORDS: string[] = [];
 const BRAND = {
   ctaWord: "PALABRA",
   ctaResource: "Recurso gratis de ejemplo",
-  ctaSub: "Te llega por mensaje directo", // qué pasa después de comentar (debe ser verdad en el flujo de comentarios)
+  ctaSub: "y te decimos cómo", // lo que pasa después de comentar: Noveka responde el comentario
+  ctaModo: "comenta" as "comenta" | "bio", // "bio" = cierre de serie: "Link en la bio" en vez de "Comenta PALABRA"
+  serie: "", // nombre de la serie (vacío = no es serie). Se ve como sello al inicio: "SERIE · Capítulo 1"
+  capitulo: "",
   etiqueta: "Historia de ejemplo · personajes ficticios",
 };
 
@@ -190,6 +198,17 @@ const REPARTO = {
   cliente: { nombre: "Cliente", camisa: "#3B82F6", pantalon: "#1F2937", pelo: "corto", colorPelo: "#2B1B14", acc: "gorra", accColor: "#1D4ED8" } as Look,
   clienta: { nombre: "Clienta", camisa: "#A855F7", pantalon: "#374151", pelo: "largo", colorPelo: "#1A1210" } as Look,
   asesor: { nombre: "Asesor Noveka", camisa: "#1D4ED8", pantalon: "#0B0F17", pelo: "corto", colorPelo: "#1A1210", acc: "corbata", accColor: "#60A5FA" } as Look,
+  // nuevos (2026-12-10): más nichos y la serie de superación
+  vendedora: { nombre: "Valentina", camisa: "#EC4899", pantalon: "#1F2937", pelo: "largo", colorPelo: "#2A1A12", mejillas: "#F9A8D4" } as Look,
+  vendedor: { nombre: "Andrés", camisa: "#0EA5E9", pantalon: "#1E293B", pelo: "corto", colorPelo: "#111111", acc: "corbata", accColor: "#0F172A" } as Look,
+  gamer: { nombre: "Santi", camisa: "#7C3AED", pantalon: "#111827", pelo: "rizado", colorPelo: "#140D0A", acc: "gorra", accColor: "#22D3EE" } as Look,
+  cajero: { nombre: "Kevin", camisa: "#DC2626", pantalon: "#1F2937", pelo: "corto", colorPelo: "#1A1210", acc: "gorra", accColor: "#FACC15" } as Look,
+  chef: { nombre: "Chef Mauricio", camisa: "#F8FAFC", pantalon: "#111827", pelo: "corto", colorPelo: "#2B1B14", acc: "gorro", accColor: "#F8FAFC", bigote: true } as Look,
+  barbero: { nombre: "Jhon", camisa: "#111827", pantalon: "#111827", pelo: "corto", colorPelo: "#0A0A0A", acc: "delantal", accColor: "#374151", bigote: true } as Look,
+  tendero: { nombre: "Don Álvaro", camisa: "#65A30D", pantalon: "#3A3F4B", pelo: "calvo", colorPelo: "#4A3A2A", acc: "delantal", accColor: "#F5F1E8", bigote: true } as Look,
+  emprendedora: { nombre: "Marcela", camisa: "#F59E0B", pantalon: "#334155", pelo: "cola", colorPelo: "#1F140E" } as Look,
+  emprendedor: { nombre: "Yeison", camisa: "#64748B", pantalon: "#1E293B", pelo: "rizado", colorPelo: "#0F0A08" } as Look,
+  mama: { nombre: "Doña Gloria", camisa: "#A78BFA", pantalon: "#3F3F46", pelo: "mono", colorPelo: "#9CA3AF", gafas: true } as Look,
 };
 
 // El pelo va en dos capas: "atras" (detrás de la cabeza: melena, moño, cola) y "frente" (flequillo).
@@ -373,6 +392,14 @@ const PALETAS: Record<EscenarioId, Paleta> = {
   consultorio: { pared: ["#E6F4F1", "#C9E6E1"], lado: ["#6FAFA5", "#97CBC1"], techo: "#9CC2BB", piso: ["#B8C6D0", "#93A3AF"], lineaPiso: "#9AA8B3", zocalo: "#5FA8A0", tipoPiso: "baldosa", detallePared: "liso" },
   restaurante: { pared: ["#F4C7A1", "#E39E6F"], lado: ["#C4744A", "#DD9566"], techo: "#C98A60", piso: ["#B5835A", "#8A5C38"], lineaPiso: "#5E3B20", zocalo: "#6B3E23", tipoPiso: "madera", detallePared: "baldosa" },
   ferreteria: { pared: ["#E9E2C9", "#CFC49F"], lado: ["#A99C70", "#C9BC92"], techo: "#BDB18A", piso: ["#9A9E8F", "#71766A"], lineaPiso: "#4E5248", zocalo: "#58603F", tipoPiso: "cemento", detallePared: "ladrillo" },
+  ropa: { pared: ["#F6D6DC", "#E9B7C2"], lado: ["#C98A99", "#E2AAB7"], techo: "#D9A3B0", piso: ["#D8C8B8", "#B8A08A"], lineaPiso: "#8A7360", zocalo: "#B07A88", tipoPiso: "madera", detallePared: "liso" },
+  celulares: { pared: ["#C7D7EE", "#9DB5D8"], lado: ["#5C7BA8", "#86A2CA"], techo: "#7E98BF", piso: ["#B9C3CF", "#8E9AA8"], lineaPiso: "#6B7685", zocalo: "#1E3A8A", tipoPiso: "baldosa", detallePared: "liso" },
+  videojuegos: { pared: ["#3B2A6B", "#251A47"], lado: ["#1B1336", "#2C2058"], techo: "#1A1233", piso: ["#2E2A3E", "#1C1928"], lineaPiso: "#7C3AED", zocalo: "#22D3EE", tipoPiso: "baldosa", detallePared: "liso" },
+  comidarapida: { pared: ["#FDE68A", "#F9C74F"], lado: ["#B45309", "#D9892B"], techo: "#C98A2A", piso: ["#A8ADB6", "#7E848E"], lineaPiso: "#DC2626", zocalo: "#B91C1C", tipoPiso: "baldosa", detallePared: "baldosa" },
+  elegante: { pared: ["#2F4A3A", "#1F3328"], lado: ["#162720", "#24392D"], techo: "#1A2C22", piso: ["#6B4A2E", "#3F2A18"], lineaPiso: "#2A1A0E", zocalo: "#B08D57", tipoPiso: "madera", detallePared: "liso" },
+  barberia: { pared: ["#F1F5F9", "#D9E0E8"], lado: ["#8C97A5", "#B5BFCB"], techo: "#A8B3C0", piso: ["#3F3F46", "#27272A"], lineaPiso: "#71717A", zocalo: "#111827", tipoPiso: "baldosa", detallePared: "baldosa" },
+  tienda: { pared: ["#D9F0D3", "#B7DDB0"], lado: ["#6FA36A", "#95C48E"], techo: "#8DBB86", piso: ["#C9B99A", "#A08E6E"], lineaPiso: "#75664A", zocalo: "#4D7C3F", tipoPiso: "baldosa", detallePared: "ladrillo" },
+  casa: { pared: ["#D9895A", "#B9663A"], lado: ["#8E4B2A", "#A8603A"], techo: "#7A4A30", piso: ["#8C8C88", "#6B6B66"], lineaPiso: "#55554F", zocalo: "#6B4A3A", tipoPiso: "cemento", detallePared: "ladrillo" },
 };
 
 const Defs: React.FC<{ p: Paleta; id: string }> = ({ p, id }) => (
@@ -582,6 +609,174 @@ const FondoProps: React.FC<{ esc: EscenarioId; id: string }> = ({ esc, id }) => 
       </g>
     );
   }
+  if (esc === "ropa") {
+    const prenda = (x: number, y: number, c: string, k: number) => (
+      <g key={k} transform={`translate(${x} ${y})`}>
+        <path d="M0 -18 q 0 -12 10 -12" fill="none" stroke={INK} strokeWidth="4" />
+        <path d="M-34 0 L 34 0 L 44 30 L 30 36 L 28 140 L -28 140 L -30 36 L -44 30 Z" fill={c} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      </g>
+    );
+    const colores = ["#F472B6", "#60A5FA", "#FBBF24", "#34D399", "#A78BFA", "#F87171", "#FDE68A", "#1F2937"];
+    return (
+      <g>
+        <Letrero txt="BOUTIQUE" x={330} y={170} w={420} bg="#831843" fg="#FCE7F3" />
+        {[360, 640].map((y, r) => (
+          <g key={r}>
+            <path d={`M200 ${y} H 880`} stroke="#9CA3AF" strokeWidth="12" strokeLinecap="round" />
+            {Array.from({ length: 7 }).map((_, k) => prenda(250 + k * 95, y + 30, colores[(k + r * 3) % 8], k))}
+          </g>
+        ))}
+        {/* espejo de cuerpo entero */}
+        <g transform="translate(30 640)"><ellipse cx="60" cy="230" rx="62" ry="230" fill={`url(#${id}vidrio)`} stroke="#B08D57" strokeWidth="12" /><path d="M30 120 L 80 60 M40 220 L 90 160" stroke="#fff" strokeWidth="8" opacity="0.6" /></g>
+        {/* maniquí */}
+        <g transform="translate(880 800)"><circle cx="60" cy="0" r="34" fill="#E7D3C1" stroke={INK} strokeWidth="5" /><path d="M10 40 h100 l10 160 h-120 z" fill="#F472B6" stroke={INK} strokeWidth="5" /><path d="M60 200 v130 M20 330 h80" stroke={INK} strokeWidth="10" /></g>
+      </g>
+    );
+  }
+  if (esc === "celulares") {
+    return (
+      <g>
+        <Letrero txt="CELULARES" x={310} y={170} w={460} bg="#0F172A" fg="#60A5FA" />
+        {/* panel de fundas y accesorios */}
+        <rect x="200" y="320" width="680" height="380" rx="12" fill="#E2E8F0" stroke={INK} strokeWidth="6" />
+        {Array.from({ length: 4 }).map((_, r) => Array.from({ length: 8 }).map((__, c) => (
+          <g key={`${r}-${c}`}>
+            <path d={`M${236 + c * 80} ${346 + r * 90} v -10`} stroke="#64748B" strokeWidth="4" />
+            <rect x={218 + c * 80} y={348 + r * 90} width="44" height="70" rx="10" fill={["#F472B6", "#60A5FA", "#111827", "#FBBF24", "#34D399"][(r + c) % 5]} stroke={INK} strokeWidth="4" />
+          </g>
+        )))}
+        {/* celulares grandes en exhibición */}
+        {[0, 1, 2].map((k) => (
+          <g key={k} transform={`translate(${250 + k * 220} 760)`}>
+            <rect width="120" height="220" rx="22" fill="#111827" stroke={INK} strokeWidth="6" />
+            <rect x="10" y="14" width="100" height="190" rx="14" fill={["#1D4ED8", "#7C3AED", "#0EA5E9"][k]} />
+            <circle cx="60" cy="110" r="26" fill="#fff" opacity="0.25" />
+            <rect x="-20" y="220" width="160" height="20" rx="6" fill="#CBD5E1" stroke={INK} strokeWidth="4" />
+          </g>
+        ))}
+      </g>
+    );
+  }
+  if (esc === "videojuegos") {
+    const cajasJ = ["#22D3EE", "#F472B6", "#A3E635", "#FBBF24", "#818CF8", "#F87171"];
+    return (
+      <g>
+        {/* letrero de neón (contorno, sin brillo difuso) */}
+        <g transform="translate(270 170)">
+          <rect width="540" height="110" rx="24" fill="#120B26" stroke="#F472B6" strokeWidth="8" />
+          <text x="270" y="76" textAnchor="middle" fontSize="60" fontWeight="900" fill="#22D3EE" fontFamily="Liberation Sans, Arial" letterSpacing="6">GAMER ZONE</text>
+        </g>
+        {/* televisor con juego */}
+        <g transform="translate(330 340)">
+          <rect width="420" height="250" rx="16" fill="#0B0B12" stroke={INK} strokeWidth="8" />
+          <rect x="16" y="16" width="388" height="218" rx="8" fill="#1E1B4B" />
+          <path d="M40 200 h 340" stroke="#A3E635" strokeWidth="6" />
+          <rect x="90" y="150" width="40" height="50" fill="#F472B6" /><rect x="250" y="110" width="60" height="20" fill="#FBBF24" /><circle cx="330" cy="80" r="18" fill="#22D3EE" />
+        </g>
+        {[700, 880].map((y, r) => (
+          <g key={r}>
+            <rect x="190" y={y} width="700" height="16" fill="#4C1D95" stroke={INK} strokeWidth="5" />
+            {Array.from({ length: 12 }).map((_, k) => <rect key={k} x={204 + k * 56} y={y - 110} width="44" height="110" rx="4" fill={cajasJ[(k + r) % 6]} stroke={INK} strokeWidth="4" />)}
+          </g>
+        ))}
+        {/* sillas gamer a los lados */}
+        <g transform="translate(20 860)"><path d="M20 0 q 50 -30 100 0 v 160 h -100 z" fill="#111827" stroke="#22D3EE" strokeWidth="6" /><rect x="0" y="160" width="140" height="40" rx="10" fill="#111827" stroke={INK} strokeWidth="5" /></g>
+      </g>
+    );
+  }
+  if (esc === "comidarapida") {
+    const panel = (x: number, k: number) => (
+      <g key={k} transform={`translate(${x} 170)`}>
+        <rect width="200" height="260" rx="14" fill="#1F2937" stroke={INK} strokeWidth="7" />
+        <rect x="14" y="14" width="172" height="150" rx="8" fill="#FEF3C7" />
+        {k === 0 && (<g transform="translate(100 92)"><path d="M-60 -10 q 60 -60 120 0 z" fill="#D97706" stroke={INK} strokeWidth="5" /><rect x="-64" y="-8" width="128" height="14" rx="6" fill="#65A30D" /><rect x="-62" y="6" width="124" height="18" rx="8" fill="#7C2D12" /><path d="M-60 26 h120 q 0 20 -60 20 q -60 0 -60 -20 z" fill="#D97706" stroke={INK} strokeWidth="5" /></g>)}
+        {k === 1 && (<g transform="translate(100 92)"><path d="M-40 50 L -50 -20 L 50 -20 L 40 50 Z" fill="#DC2626" stroke={INK} strokeWidth="5" />{[-30, -15, 0, 15, 30].map((x, n) => <rect key={n} x={x - 5} y={-60 + (n % 2) * 10} width="10" height="50" fill="#FACC15" stroke={INK} strokeWidth="3" />)}</g>)}
+        {k === 2 && (<g transform="translate(100 92)"><path d="M-34 -50 h68 l -8 110 h-52 z" fill="#2563EB" stroke={INK} strokeWidth="5" /><path d="M10 -50 l 16 -26" stroke={INK} strokeWidth="6" /></g>)}
+        <rect x="30" y="190" width="140" height="18" rx="8" fill="#F8FAFC" opacity="0.85" />
+        <rect x="60" y="220" width="80" height="18" rx="8" fill="#FACC15" />
+      </g>
+    );
+    return (
+      <g>
+        {[200, 440, 680].map((x, k) => panel(x, k))}
+        {/* freidora de acero */}
+        <g transform="translate(220 620)">
+          <rect width="300" height="260" rx="10" fill={`url(#${id}metal)`} stroke={INK} strokeWidth="6" />
+          <rect x="20" y="20" width="260" height="70" rx="6" fill="#1F2937" />
+          <path d="M60 20 v -60 h 60 v 60 M180 20 v -60 h 60 v 60" fill="none" stroke="#9CA3AF" strokeWidth="10" />
+        </g>
+        <Letrero txt="COMIDAS RÁPIDAS" x={560} y={640} w={330} bg="#B91C1C" fg="#FEF08A" />
+      </g>
+    );
+  }
+  if (esc === "elegante") {
+    return (
+      <g>
+        {/* cuadro con marco dorado */}
+        <g transform="translate(360 200)"><rect width="360" height="240" fill="#B08D57" stroke={INK} strokeWidth="6" /><rect x="22" y="22" width="316" height="196" fill="#1E3A5F" /><path d="M22 180 q 80 -90 160 -30 q 80 -60 156 10 v 58 h -316 z" fill="#3F6E5A" /><circle cx="260" cy="70" r="24" fill="#FDE68A" /></g>
+        {/* estante de vinos */}
+        <g transform="translate(180 520)">
+          <rect width="720" height="320" rx="8" fill="#2A1A0E" stroke={INK} strokeWidth="6" />
+          {Array.from({ length: 3 }).map((_, r) => Array.from({ length: 9 }).map((__, c) => <circle key={`${r}-${c}`} cx={50 + c * 78} cy={60 + r * 100} r="26" fill={["#7F1D1D", "#14532D", "#78350F"][(r + c) % 3]} stroke="#B08D57" strokeWidth="4" />))}
+        </g>
+        {/* candelabros */}
+        {[110, 970].map((x, k) => <g key={k} transform={`translate(${x} 900)`}><path d="M0 0 v 200 M-40 200 h80" stroke="#B08D57" strokeWidth="10" /><path d="M-40 0 h80" stroke="#B08D57" strokeWidth="8" />{[-40, 0, 40].map((dx, n) => <g key={n}><rect x={dx - 8} y="-60" width="16" height="60" fill="#FEF3C7" stroke={INK} strokeWidth="3" /><path d={`M${dx} -60 q -8 -16 0 -30 q 8 14 0 30`} fill="#F59E0B" /></g>)}</g>)}
+      </g>
+    );
+  }
+  if (esc === "barberia") {
+    return (
+      <g>
+        <Letrero txt="BARBERÍA" x={340} y={170} w={400} bg="#111827" fg="#F8FAFC" />
+        {/* espejos redondos con luz */}
+        {[300, 640].map((x, k) => <g key={k}><circle cx={x + 70} cy="470" r="130" fill={`url(#${id}vidrio)`} stroke="#111827" strokeWidth="14" /><path d={`M${x + 10} 420 l 60 -60 M${x + 30} 500 l 80 -80`} stroke="#fff" strokeWidth="8" opacity="0.6" /></g>)}
+        {/* poste de barbería (rayas fijas) */}
+        <g transform="translate(40 330)">
+          <rect width="70" height="360" rx="35" fill="#F8FAFC" stroke={INK} strokeWidth="6" />
+          {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M0 ${40 + k * 70} L 70 ${k * 70}`} stroke={k % 2 ? "#1D4ED8" : "#DC2626"} strokeWidth="22" />)}
+          <rect width="70" height="360" rx="35" fill="none" stroke={INK} strokeWidth="6" />
+        </g>
+        {/* sillón de barbero */}
+        <g transform="translate(700 740)"><rect x="0" y="0" width="160" height="200" rx="30" fill="#7F1D1D" stroke={INK} strokeWidth="6" /><rect x="-20" y="190" width="200" height="60" rx="16" fill="#991B1B" stroke={INK} strokeWidth="6" /><path d="M80 250 v 120 M20 370 h120" stroke="#9CA3AF" strokeWidth="14" /></g>
+      </g>
+    );
+  }
+  if (esc === "tienda") {
+    const prod = ["#DC2626", "#FACC15", "#2563EB", "#16A34A", "#F97316", "#F8FAFC"];
+    return (
+      <g>
+        <Letrero txt="TIENDA" x={380} y={170} w={320} bg="#166534" fg="#FEF9C3" />
+        {[420, 600, 780].map((y, r) => (
+          <g key={r}>
+            <rect x="190" y={y} width="560" height="16" fill={`url(#${id}madera)`} stroke={INK} strokeWidth="5" />
+            {Array.from({ length: 9 }).map((_, k) => (k % 3 === 0
+              ? <rect key={k} x={204 + k * 60} y={y - 90} width="44" height="90" rx="14" fill={prod[(k + r) % 6]} stroke={INK} strokeWidth="4" />
+              : <rect key={k} x={204 + k * 60} y={y - 64} width="48" height="64" rx="4" fill={prod[(k + r + 2) % 6]} stroke={INK} strokeWidth="4" />))}
+          </g>
+        ))}
+        {/* nevera de gaseosas */}
+        <g transform="translate(780 400)">
+          <rect width="200" height="560" rx="14" fill="#DC2626" stroke={INK} strokeWidth="7" />
+          <rect x="18" y="60" width="164" height="470" rx="8" fill={`url(#${id}vidrio)`} stroke={INK} strokeWidth="5" />
+          {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => <rect key={`${r}-${c}`} x={34 + c * 50} y={90 + r * 110} width="30" height="80" rx="8" fill={["#7C2D12", "#F97316", "#16A34A"][c]} stroke={INK} strokeWidth="3" />))}
+          <text x="100" y="44" textAnchor="middle" fontSize="30" fontWeight="900" fill="#fff" fontFamily="Liberation Sans, Arial">FRÍAS</text>
+        </g>
+      </g>
+    );
+  }
+  if (esc === "casa") {
+    return (
+      <g>
+        {/* calendario y cuentas pegadas en la pared */}
+        <g transform="translate(250 300)"><rect width="180" height="220" fill="#F8FAFC" stroke={INK} strokeWidth="6" /><rect width="180" height="50" fill="#DC2626" stroke={INK} strokeWidth="6" />{Array.from({ length: 4 }).map((_, r) => Array.from({ length: 5 }).map((__, c) => <rect key={`${r}-${c}`} x={14 + c * 32} y={66 + r * 36} width="22" height="22" fill={r === 3 && c === 4 ? "#DC2626" : "#E5E7EB"} />))}</g>
+        {[0, 1, 2].map((k) => <rect key={k} x={520 + k * 70} y={340 + (k % 2) * 30} width="110" height="140" fill="#FEF9C3" stroke={INK} strokeWidth="5" transform={`rotate(${(k - 1) * 7} ${575 + k * 70} 410)`} />)}
+        {/* estufa y olla */}
+        <g transform="translate(180 760)"><rect width="300" height="200" rx="8" fill="#E5E7EB" stroke={INK} strokeWidth="6" /><rect x="20" y="-20" width="120" height="20" fill="#374151" /><rect x="160" y="-20" width="120" height="20" fill="#374151" /><path d="M40 -20 q 40 -90 80 0" fill="#9CA3AF" stroke={INK} strokeWidth="5" /></g>
+        {/* cajas apiladas del negocio que empieza */}
+        {[0, 1, 2].map((k) => <rect key={k} x={700 + (k % 2) * 40} y={980 - k * 110} width="190" height="110" fill="#C08A50" stroke={INK} strokeWidth="6" />)}
+      </g>
+    );
+  }
   // ferretería
   const cajas = ["#C98B2B", "#2F5FA8", "#B8452D", "#3C7A5A", "#7C3AED"];
   return (
@@ -624,6 +819,15 @@ const Frente: React.FC<{ esc: EscenarioId; id: string }> = ({ esc, id }) => {
       <path d={`M${x0} ${top + 260} H${x0 + w} M${x0} ${top + 320} H${x0 + w}`} stroke="#000" strokeOpacity="0.2" strokeWidth="4" />
     </>
   );
+  // nuevos escenarios (2026-12-10): mueble del frente con el objeto que define el negocio
+  if (esc === "ropa") return (<g>{base("#F8FAFC")}<rect x={x0} y={top} width={w} height="200" fill="#FCE7F3" stroke={INK} strokeWidth="7" />{[0, 1, 2].map((k) => <g key={k} transform={`translate(${x0 + 80 + k * 140} ${top - 120})`}><path d="M0 40 h100 l -10 90 h-80 z" fill={["#EC4899", "#F8FAFC", "#1F2937"][k]} stroke={INK} strokeWidth="5" /><path d="M30 40 q 20 -40 40 0" fill="none" stroke={INK} strokeWidth="5" /></g>)}</g>);
+  if (esc === "celulares") return (<g>{base("#1E293B")}<rect x={x0} y={top} width={w} height="200" fill={`url(#${id}vidrio)`} stroke={INK} strokeWidth="7" />{[0, 1, 2, 3, 4].map((k) => <rect key={k} x={x0 + 50 + k * 135} y={top + 60} width="80" height="120" rx="14" fill={["#111827", "#1D4ED8", "#F8FAFC", "#7C3AED", "#111827"][k]} stroke={INK} strokeWidth="5" />)}</g>);
+  if (esc === "videojuegos") return (<g>{base("#111827")}<rect x={x0} y={top} width={w} height="200" fill="#0B0B12" stroke={INK} strokeWidth="7" /><rect x={x0} y={top + 90} width={w} height="14" fill="#22D3EE" /><g transform={`translate(${x0 + 470} ${top - 80})`}><path d="M0 40 q 0 -40 60 -40 h80 q 60 0 60 40 q 0 50 -40 50 q -20 0 -40 -20 h-40 q -20 20 -40 20 q -40 0 -40 -50 z" fill="#1F2937" stroke={INK} strokeWidth="6" /><circle cx="150" cy="30" r="10" fill="#F472B6" /><circle cx="170" cy="50" r="10" fill="#22D3EE" /><path d="M40 40 h40 M60 20 v40" stroke="#9CA3AF" strokeWidth="8" /></g></g>);
+  if (esc === "comidarapida") return (<g>{base(`url(#${id}metal)`)}<rect x={x0} y={top} width={w} height="200" fill="#E5E7EB" stroke={INK} strokeWidth="7" /><rect x={x0} y={top + 20} width={w} height="24" fill="#DC2626" /><g transform={`translate(${x0 + 120} ${top - 60})`}><rect width="260" height="40" rx="8" fill="#DC2626" stroke={INK} strokeWidth="5" /><path d="M40 0 q 50 -60 100 0 z" fill="#D97706" stroke={INK} strokeWidth="5" /><path d="M170 0 l 10 -60 h50 l 10 60 z" fill="#FACC15" stroke={INK} strokeWidth="5" /></g></g>);
+  if (esc === "elegante") return (<g>{base("#2A1A0E")}<rect x={x0} y={top} width={w} height="200" fill="#3F2A18" stroke={INK} strokeWidth="7" /><path d={`M${x0} ${top + 30} H${x0 + w}`} stroke="#B08D57" strokeWidth="8" />{[0, 1, 2].map((k) => <g key={k} transform={`translate(${x0 + 140 + k * 200} ${top - 110})`}><path d="M-30 0 q 30 60 60 0 z" fill="#FEF2F2" stroke={INK} strokeWidth="4" /><path d="M0 30 v 60 M-24 90 h48" stroke={INK} strokeWidth="5" /><path d="M-22 10 q 22 30 44 0" fill="#7F1D1D" /></g>)}</g>);
+  if (esc === "barberia") return (<g>{base("#111827")}<rect x={x0} y={top} width={w} height="200" fill="#1F2937" stroke={INK} strokeWidth="7" /><g transform={`translate(${x0 + 140} ${top - 70})`}><rect width="60" height="90" rx="12" fill="#374151" stroke={INK} strokeWidth="5" /><rect x="10" y="-14" width="40" height="18" fill="#9CA3AF" stroke={INK} strokeWidth="4" /></g><path d={`M${x0 + 300} ${top - 30} h 160`} stroke="#F8FAFC" strokeWidth="10" /><path d={`M${x0 + 300} ${top - 30} v -14 M${x0 + 330} ${top - 30} v -14 M${x0 + 360} ${top - 30} v -14 M${x0 + 390} ${top - 30} v -14 M${x0 + 420} ${top - 30} v -14`} stroke="#F8FAFC" strokeWidth="6" /></g>);
+  if (esc === "tienda") return (<g>{base(`url(#${id}madera)`)}<rect x={x0} y={top} width={w} height="200" fill={`url(#${id}vidrio)`} stroke={INK} strokeWidth="7" />{Array.from({ length: 8 }).map((_, k) => <circle key={k} cx={x0 + 60 + k * 85} cy={top + 140} r="26" fill={["#F472B6", "#FACC15", "#60A5FA", "#F97316"][k % 4]} stroke={INK} strokeWidth="4" />)}<g transform={`translate(${x0 + 520} ${top - 90})`}><rect width="150" height="30" fill="#9CA3AF" stroke={INK} strokeWidth="5" /><rect x="50" y="30" width="50" height="60" fill="#6B7280" stroke={INK} strokeWidth="5" /></g></g>);
+  if (esc === "casa") return (<g>{base("#7A5230")}<rect x={x0} y={top} width={w} height="200" fill="#8B5E34" stroke={INK} strokeWidth="7" />{[0, 1, 2].map((k) => <rect key={k} x={x0 + 120 + k * 120} y={top - 30 - k * 6} width="130" height="90" fill="#FEF9C3" stroke={INK} strokeWidth="4" transform={`rotate(${(k - 1) * 9} ${x0 + 185 + k * 120} ${top})`} />)}<g transform={`translate(${x0 + 520} ${top - 80})`}><rect width="90" height="80" rx="14" fill="#F8FAFC" stroke={INK} strokeWidth="5" /><path d="M90 20 q 30 0 30 20 q 0 20 -30 20" fill="none" stroke={INK} strokeWidth="5" /></g></g>);
   if (esc === "panaderia") {
     return (
       <g>
@@ -765,7 +969,7 @@ const encuadreTransform = (sc: Scene): string => {
   return `translate(${W / 2} ${fyScreen}) scale(${z}) translate(${-cx} ${-fy})`;
 };
 
-const Escena: React.FC<{ i: number }> = ({ i }) => {
+const Escena: React.FC<{ i: number; fondo?: boolean }> = ({ i, fondo }) => {
   const t = useSec();
   const sc = ESCENAS[i];
   const esc = sc.escenario ?? "panaderia";
@@ -784,6 +988,7 @@ const Escena: React.FC<{ i: number }> = ({ i }) => {
     <AbsoluteFill>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <Defs p={p} id={id} />
+        <defs><radialGradient id="vigneta" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient></defs>
         <g transform={enc}>
         <g transform={capa(0.4)}>
           <Habitacion p={p} id={id} noche={noche} />
@@ -803,15 +1008,68 @@ const Escena: React.FC<{ i: number }> = ({ i }) => {
         </g>
         {/* tono de noche: capa plana azul (sin filtros) */}
         {noche ? <rect width={W} height={H} fill="#0B1A4A" opacity="0.28" /> : null}
+        {/* ánimo de la escena (serie): capas planas de color, sin filtros */}
+        {sc.animo === "triste" ? <rect width={W} height={H} fill="#334E7A" opacity="0.34" /> : null}
+        {sc.animo === "tension" ? <><rect width={W} height={H} fill="#7F1D1D" opacity="0.16" /><rect width={W} height={H} fill="url(#vigneta)" /></> : null}
+        {sc.animo === "esperanza" ? <rect width={W} height={H} fill="#FDBA74" opacity="0.16" /> : null}
+        {sc.animo === "triunfo" ? <rect width={W} height={H} fill="#60A5FA" opacity="0.12" /> : null}
+        {sc.lluvia ? <Lluvia t={t} /> : null}
       </svg>
       {/* en planos cerrados la pared clara queda pegada a los bordes: una sombra plana a los lados lo evita (qa-video) */}
       {sc.encuadre === "medio" || sc.encuadre === "primer" ? (<>
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 90, background: "linear-gradient(90deg, rgba(5,7,11,0.7), rgba(5,7,11,0))" }} />
         <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 90, background: "linear-gradient(270deg, rgba(5,7,11,0.7), rgba(5,7,11,0))" }} />
       </>) : null}
-      {sc.kind === "solucion" ? <CelularNoveka sc={sc} /> : null}
-      {sc.rotulo ? <Rotulo txt={sc.rotulo} t0={s + 0.1} /> : null}
+      {sc.kind === "solucion" && !fondo ? <CelularNoveka sc={sc} /> : null}
+      {sc.rotulo && !fondo ? <Rotulo txt={sc.rotulo} t0={s + 0.1} /> : null}
+      {sc.aCamara && !fondo ? <ACamara txt={sc.aCamara} t0={s + 0.3} izquierda={sc.kind === "solucion"} /> : null}
     </AbsoluteFill>
+  );
+};
+
+
+// ───────────────────────── Serie: lluvia, cuarta pared y sello de capítulo ─────────────────────────
+// Lluvia: rayas finas que caen (posiciones fijas por índice; nada aleatorio).
+const Lluvia: React.FC<{ t: number }> = ({ t }) => (
+  <g opacity="0.35">
+    {Array.from({ length: 60 }).map((_, k) => {
+      const x = (k * 97) % W;
+      const y = ((k * 211 + t * 1400) % (H + 200)) - 100;
+      return <line key={k} x1={x} y1={y} x2={x - 18} y2={y + 70} stroke="#DBEAFE" strokeWidth="3" strokeLinecap="round" />;
+    })}
+  </g>
+);
+
+// Cuarta pared: el personaje le habla al espectador. Globo grande arriba, entra con un pop corto.
+const ACamara: React.FC<{ txt: string; t0: number; izquierda?: boolean }> = ({ txt, t0, izquierda }) => {
+  const t = useSec();
+  const o = pop(t, t0, 0.35);
+  // con el celular de la solución a la derecha (x 520–940), el globo se queda a la izquierda y más angosto
+  return (
+    <div style={{ position: "absolute", left: SAFE.left, top: izquierda ? SAFE.top + 160 : SAFE.top + 140, maxWidth: izquierda ? 440 : 760, fontSize: izquierda ? 48 : 58, opacity: o, translate: `0 ${interpolate(o, [0, 1], [24, 0])}px`, background: "#FFFFFF", border: `6px solid ${INK}`, borderRadius: 36, padding: "22px 34px", fontFamily: T.font, fontWeight: 900, color: INK, lineHeight: 1.1, boxShadow: "8px 10px 0 rgba(0,0,0,0.3)" }}>
+      {txt}
+      <div style={{ position: "absolute", left: 120, bottom: -40, width: 0, height: 0, borderLeft: "26px solid transparent", borderRight: "26px solid transparent", borderTop: `40px solid ${INK}` }} />
+    </div>
+  );
+};
+
+// Sello de serie: grande al inicio (2,5 s) y luego pequeño arriba a la izquierda.
+const SelloSerie: React.FC = () => {
+  const t = useSec();
+  if (!BRAND.serie) return null;
+  const grande = interpolate(t, [2.2, 2.6], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <>
+      <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top + 10, opacity: 1 - grande, fontFamily: T.font, fontSize: 26, fontWeight: 800, letterSpacing: 3, color: "#F8FAFC", background: "rgba(5,7,11,0.6)", borderRadius: 10, padding: "6px 14px" }}>
+        {BRAND.serie.toUpperCase()}{BRAND.capitulo ? ` · ${BRAND.capitulo}` : ""}
+      </div>
+      <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top + 130, width: W - SAFE.left - SAFE.right, opacity: grande, textAlign: "center", fontFamily: T.font }}>
+        <div style={{ display: "inline-block", background: "#05070B", color: "#F8FAFC", borderRadius: 18, padding: "14px 30px", fontSize: 40, fontWeight: 900, letterSpacing: 4 }}>
+          {BRAND.serie.toUpperCase()}
+          {BRAND.capitulo ? <span style={{ color: "#60A5FA" }}>{` · ${BRAND.capitulo}`}</span> : null}
+        </div>
+      </div>
+    </>
   );
 };
 
@@ -870,25 +1128,37 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
   const typedStart = at(BRAND.ctaWord);
   const typed = Math.max(0, Math.min(BRAND.ctaWord.length, Math.floor((t - typedStart) * 9)));
   const card = pop(t, s0 + 0.8, 0.5);
+  const bubbleBio = pop(t, s0 + 0.1, 0.5);
   return (
     <AbsoluteFill style={{ background: T.bg0, fontFamily: T.font }}>
       {/* fondo: la última escena de la historia, quieta y oscurecida con una capa plana (sin degradados
           grandes que escalen ni blur). Así el final conecta con la historia y no cae a una pantalla vacía. */}
-      {i > 0 && ESCENAS[i - 1]?.kind !== "cta" ? <Escena i={i - 1} /> : null}
+      {i > 0 && ESCENAS[i - 1]?.kind !== "cta" ? <Escena i={i - 1} fondo /> : null}
       <div style={{ position: "absolute", inset: 0, background: "rgba(5,7,11,0.72)" }} />
       <div style={{ position: "absolute", left: SAFE.left, top: 480, width: W - SAFE.left - SAFE.right, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+        {BRAND.ctaModo === "bio" ? (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, opacity: bubbleBio }}>
+            <svg width="120" height="120" viewBox="0 0 120 120" style={{ translate: `0 ${Math.sin(t * 5) * 8}px` }}><path d="M60 100 V 24 M28 54 L 60 20 L 92 54" fill="none" stroke={T.ice} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ background: T.text, color: T.bg0, borderRadius: 34, padding: "26px 44px", fontSize: 84, fontWeight: 900, letterSpacing: -2 }}>Link en la <span style={{ color: T.sapphire }}>bio</span></div>
+          </div>
+        ) : (
         <div style={{ position: "relative", opacity: bubble, scale: `${interpolate(bubble, [0, 1], [0.85, 1])}`, background: T.text, color: T.bg0, borderRadius: 34, padding: "26px 44px", fontSize: 78, fontWeight: 900, letterSpacing: -2 }}>
           Comenta <span style={{ color: T.sapphire }}>{BRAND.ctaWord}</span>
         </div>
-        <div style={{ width: 800, borderRadius: 999, border: "1.5px solid rgba(59,130,246,0.55)", background: "#0E1422", padding: "22px 30px", display: "flex", alignItems: "center", gap: 18 }}>
+        )}
+        {BRAND.ctaModo === "bio" ? null : <div style={{ width: 800, borderRadius: 999, border: "1.5px solid rgba(59,130,246,0.55)", background: "#0E1422", padding: "22px 30px", display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ width: 52, height: 52, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)" }} />
           <div style={{ flex: 1, fontSize: 40, fontWeight: 700, color: typed > 0 ? T.text : T.muted }}>{typed > 0 ? BRAND.ctaWord.slice(0, typed) : "Añade un comentario…"}</div>
-        </div>
-        <div style={{ width: 640, opacity: card, borderRadius: 30, border: "1px solid #1F2937", background: "#0E1422", padding: 30, textAlign: "center" }}>
+        </div>}
+        {BRAND.ctaModo === "bio" ? (
+          <div style={{ opacity: card, fontSize: 56, fontWeight: 800, color: T.text, textAlign: "center", lineHeight: 1.2 }}>{BRAND.ctaSub}</div>
+        ) : !BRAND.ctaResource ? (
+          <div style={{ opacity: card, fontSize: 60, fontWeight: 800, color: T.text, textAlign: "center", lineHeight: 1.2 }}>{BRAND.ctaSub}</div>
+        ) : <div style={{ width: 640, opacity: card, borderRadius: 30, border: "1px solid #1F2937", background: "#0E1422", padding: 30, textAlign: "center" }}>
           <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 999, border: "1px solid rgba(96,165,250,0.5)", color: T.ice, fontSize: 24, letterSpacing: 4, fontWeight: 800 }}>GRATIS</div>
           <div style={{ marginTop: 14, fontSize: 40, fontWeight: 800, color: T.text, lineHeight: 1.2 }}>{BRAND.ctaResource}</div>
           {BRAND.ctaSub ? <div style={{ marginTop: 12, fontSize: 30, fontWeight: 600, color: T.muted }}>{BRAND.ctaSub}</div> : null}
-        </div>
+        </div>}
       </div>
     </AbsoluteFill>
   );
@@ -939,7 +1209,7 @@ const Subtitles: React.FC = () => {
   const pop1 = interpolate(t, [c.start - 0.04, c.start + 0.08], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: APPLE });
   return (
     <div style={{ position: "absolute", top: subY(ESCENAS[k]), left: SAFE.left, width: W - SAFE.left - SAFE.right, textAlign: "center", fontFamily: T.font, scale: `${pop1}` }}>
-      <div style={{ fontSize: 104, lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
+      <div style={{ fontSize: Math.max(76, Math.min(104, Math.round(1500 / Math.max(1, c.words.reduce((a, w) => a + w.w.length, 0) + c.words.length - 1)))), lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
         {c.words.map((w, i) => {
           const key = KEYWORDS.includes(norm(w.w));
           return (
@@ -978,6 +1248,7 @@ export const NovekaVideo: React.FC<NovekaVideoProps> = ({ hasAudio, audioFile })
         </SceneWrap>
       ))}
       <Subtitles />
+      <SelloSerie />
       {ESCENAS[k]?.kind !== "cta" ? (
         <div style={{ position: "absolute", left: SAFE.left, top: H - SAFE.bottom - 40, color: "rgba(248,250,252,0.85)", fontSize: 24, fontWeight: 700, fontFamily: T.font, background: "rgba(5,7,11,0.55)", borderRadius: 10, padding: "4px 12px" }}>{BRAND.etiqueta}</div>
       ) : null}

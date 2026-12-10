@@ -236,7 +236,7 @@ const Subtitles: React.FC = () => {
   const top = sobreIlustracion ? 1300 : SAFE.top + 10;
   return (
     <div style={{ position: "absolute", top, left: SAFE.left, width: SAFE_W, textAlign: "center", fontFamily: T.font, scale: `${pop1}`, transformOrigin: "50% 50%" }}>
-      <div style={{ fontSize: 104, lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
+      <div style={{ fontSize: Math.max(76, Math.min(104, Math.round(1500 / Math.max(1, c.words.reduce((a, w) => a + w.w.length, 0) + c.words.length - 1)))), lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
         {c.words.map((w, i) => {
           const key = KEYWORDS.includes(norm(w.w));
           return (

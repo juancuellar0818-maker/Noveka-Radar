@@ -144,6 +144,8 @@ Nichos elegidos por cantidad de leads en el Radar (dato) y por el dolor de Whats
 
 Regla: **una sola idea por video.** Si el video habla de seguimiento, no habla también de la web.
 
+La librería completa (más de 25 nichos, con escenario y personajes de la plantilla) está en `docs/referencias/NICHOS.md`.
+
 ---
 
 ## 6. Calendario semanal y horarios
@@ -160,6 +162,8 @@ Regla: **una sola idea por video.** Si el video habla de seguimiento, no habla t
 | Sábado | Revisión de métricas y preparación del siguiente lote | — |
 
 ### Horarios iniciales (hora Colombia, UTC−5) — **HIPÓTESIS a medir**
+
+> **Actualizado el 2026-12-10:** las franjas vigentes son almuerzo 12:15, cena 7:45 p. m. y cierre 9:45 p. m., con fuentes y reglas en `.claude/skills/marketing-noveka/references/psicologia-y-horarios.md`. La tabla de abajo queda como historia.
 
 | Franja | Hora | Por qué probarla |
 | :-- | :-- | :-- |

@@ -1,0 +1,146 @@
+{
+  "plantilla": "anuncio",
+  "keywords": [
+    "leer",
+    "venta",
+    "segundos",
+    "inventa",
+    "pieza"
+  ],
+  "brand": {
+    "ctaWord": "PIEZA",
+    "ctaSub": "y te decimos cómo"
+  },
+  "escenas": [
+    {
+      "kind": "golpe",
+      "lineas": [
+        {
+          "t": "6:00 p. m.",
+          "at": 0,
+          "chico": true
+        },
+        {
+          "t": "¿Tienen",
+          "at": 0
+        },
+        {
+          "t": "rotomartillos?",
+          "at": "rotomartillos",
+          "acento": true
+        }
+      ],
+      "gigante": "18:00"
+    },
+    {
+      "kind": "chat",
+      "transicion": "barrido",
+      "titulo": "Ferretería (ejemplo)",
+      "mensajes": [
+        {
+          "de": "cliente",
+          "t": "¿Tienen rotomartillos?",
+          "at": "estás"
+        }
+      ],
+      "foco": {
+        "msg": 0,
+        "at": "leer",
+        "nota": "Sin leer"
+      }
+    },
+    {
+      "kind": "golpe",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "t": "Una hora después",
+          "at": "una",
+          "chico": true
+        },
+        {
+          "t": "venta perdida.",
+          "at": "venta",
+          "acento": true
+        }
+      ],
+      "numero": {
+        "desde": 0,
+        "hasta": 60,
+        "at": "hora",
+        "sufijo": " min",
+        "etiqueta": "sin respuesta (ejemplo)"
+      },
+      "gigante": "1 h"
+    },
+    {
+      "kind": "chat",
+      "transicion": "zoom",
+      "titulo": "Ferretería (ejemplo)",
+      "mensajes": [
+        {
+          "de": "cliente",
+          "t": "¿Tienen rotomartillos?",
+          "at": "asistente"
+        },
+        {
+          "de": "bot",
+          "t": "Sí: rotomartillo 800 W, ref. RT-800. Hay 3 en bodega. ¿Te lo separo?",
+          "at": "segundos"
+        }
+      ],
+      "foco": {
+        "msg": 1,
+        "at": "bodega",
+        "nota": "Respuesta en segundos"
+      }
+    },
+    {
+      "kind": "flujo",
+      "transicion": "barrido",
+      "nodos": [
+        {
+          "t": "Lee el mensaje",
+          "sub": "texto, audio o foto",
+          "icono": "chat",
+          "at": "piden"
+        },
+        {
+          "t": "Busca en tu catálogo",
+          "sub": "precios y existencias reales",
+          "icono": "catalogo",
+          "at": "catálogo"
+        },
+        {
+          "t": "No inventa",
+          "sub": "si no está, lo dice",
+          "icono": "ia",
+          "at": "inventa"
+        },
+        {
+          "t": "Te pasa el chat",
+          "sub": "con un resumen",
+          "icono": "aviso",
+          "at": "pasa"
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "t": "Es una de las 6 piezas",
+          "at": "una",
+          "chico": true,
+          "nth": 1
+        },
+        {
+          "t": "de un WhatsApp que sí vende.",
+          "at": "whatsapp",
+          "nth": 1
+        }
+      ]
+    }
+  ]
+}

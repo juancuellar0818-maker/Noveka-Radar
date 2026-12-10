@@ -1,0 +1,118 @@
+{
+ "plantilla": "historia",
+ "keywords": [
+  "cena",
+  "empresa"
+ ],
+ "brand": {
+  "ctaWord": "CENA",
+  "ctaModo": "bio",
+  "ctaSub": "Capítulo 2 mañana",
+  "serie": "De cero a vender",
+  "capitulo": "Capítulo 1"
+ },
+ "escenas": [
+  {
+   "kind": "historia",
+   "escenario": "casa",
+   "hora": "noche",
+   "animo": "triste",
+   "lluvia": true,
+   "encuadre": "medio",
+   "rotulo": "11:40 p. m.",
+   "personajes": [
+    {
+     "quien": "emprendedora",
+     "x": 380,
+     "expr": "preocupado",
+     "pose": "cabeza"
+    }
+   ]
+  },
+  {
+   "kind": "historia",
+   "escenario": "ropa",
+   "hora": "dia",
+   "encuadre": "general",
+   "personajes": [
+    {
+     "quien": "vendedora",
+     "x": 380,
+     "expr": "estresado",
+     "pose": "celular"
+    },
+    {
+     "quien": "clienta",
+     "x": 860,
+     "plano": "cuerpo",
+     "escala": 0.82,
+     "voltear": true,
+     "expr": "neutral",
+     "pose": "caderas"
+    }
+   ]
+  },
+  {
+   "kind": "historia",
+   "escenario": "celulares",
+   "hora": "dia",
+   "animo": "tension",
+   "encuadre": "primer",
+   "personajes": [
+    {
+     "quien": "vendedor",
+     "x": 420,
+     "expr": "sorpresa",
+     "pose": "celular"
+    }
+   ]
+  },
+  {
+   "kind": "historia",
+   "escenario": "videojuegos",
+   "hora": "noche",
+   "encuadre": "medio",
+   "personajes": [
+    {
+     "quien": "gamer",
+     "x": 400,
+     "expr": "neutral",
+     "pose": "brazos"
+    }
+   ]
+  },
+  {
+   "kind": "solucion",
+   "escenario": "comidarapida",
+   "hora": "dia",
+   "animo": "esperanza",
+   "aCamara": "Yo lo uso para vender más",
+   "personajes": [
+    {
+     "quien": "cajero",
+     "x": 270,
+     "expr": "feliz",
+     "pose": "saluda"
+    }
+   ],
+   "celular": {
+    "titulo": "Comidas (ejemplo)",
+    "mensajes": [
+     {
+      "de": "cliente",
+      "t": "¿Me mandan 2 combos?",
+      "at": "asistente"
+     },
+     {
+      "de": "bot",
+      "t": "¡Listo! 2 combos, llegan en 30 min.",
+      "at": "anotado"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 ---
 name: diseno-noveka
-description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup, F11 diagrama paso a paso, cámara y fondo bokeh) según la estructura del guion para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Tiene un segundo formato (F12): historias de emprendedores en cartoon 2.5D con escenarios y personajes de librería, boca sincronizada, cortes de plano (general, medio, primer) e inserto del celular con notificaciones para el gancho. Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
+description: Agente Diseñador de Noveka. Úsala cuando ya hay brief, guion y la VOZ REAL (audio de ElevenLabs con tiempos por palabra) de un video y se necesita el código de animación. Arma el video sobre los tiempos de la voz con la plantilla v2 (celular persistente, subtítulos con palabra clave, contador de piezas, tarjetas, CTA) y mezcla escenas de un catálogo (F7 bot en vivo, F8 cartoon, F9 texto cinético, F10 mockup, F11 diagrama paso a paso, cámara y fondo bokeh) según la estructura del guion para que los videos del lote NO se vean iguales. Entrega un archivo Remotion COMPLETO (render_app.py lo escribe tal cual como NovekaVideo.tsx). Tiene un segundo formato (F12): historias de emprendedores en cartoon 2.5D con escenarios y personajes de librería, boca sincronizada, cortes de plano (general, medio, primer) e inserto del celular con notificaciones para el gancho; 13 escenarios (ropa, celulares, videojuegos, comida rápida, restaurante elegante, barbería, tienda, casa…) y modo serie (F13: ánimo, lluvia, cuarta pared, link en la bio). Formato 3 (F14): anuncio motion graphics sin fila de piezas (texto cinético, chat con zoom, flujo, dato, CTA). Respeta safe zones 9:16 y 30 fps. No escribe guiones ni estrategia.
 ---
 
 # diseno-noveka — Agente Diseñador
@@ -45,14 +45,14 @@ El archivo debe:
 
 Si el brief trae `por_que.formato_video = "historia"`, NO uses la plantilla v2: usa `templates/NovekaHistoria.template.tsx` poniendo `"plantilla": "historia"` en la config (ejemplo completo: `render/preview/tools/config-historia-panaderia.json`). Mismo contrato con el render, misma voz primero, mismos subtítulos grandes y misma revisión `qa-video`.
 
-- **Escenarios** (librería `ESCENARIOS`/`PALETAS`): `panaderia`, `taller`, `consultorio`, `restaurante`, `ferreteria`. Habitación en perspectiva con punto de fuga, pared con ladrillo o baldosa, piso con líneas que fugan, sombras de contacto, luces colgantes con cono de luz (degradados, nunca blur) y `hora`: `dia` o `noche` (ventana de noche y capa azul plana).
-- **Reparto** (librería `REPARTO`): `panadero`, `panadera`, `mecanico`, `odontologa`, `cocinera`, `mesero`, `ferretero`, `cliente`, `clienta`, `asesor`. Cada rol se ve **siempre igual** en todos los videos. Un rol nuevo se agrega a `REPARTO` (no se dibuja aparte en un video).
+- **Escenarios** (librería `ESCENARIOS`/`PALETAS`): `panaderia`, `taller`, `consultorio`, `restaurante`, `ferreteria` y, desde el 2026-12-10, `ropa` (boutique: percheros, espejo, maniquí), `celulares` (pared de forros, vitrina de equipos), `videojuegos` (neón GAMER ZONE, TV, estantes de juegos), `comidarapida` (menú iluminado, freidora), `elegante` (restaurante de manteles: cuadro, cava, candelabros), `barberia` (espejos redondos, poste, silla), `tienda` (tienda de barrio: estantes y nevera FRÍAS) y `casa` (cocina humilde: calendario, recibos, estufa, cajas; para el "antes" de las series). Para un nicho sin escenario, usa el más parecido y cambia el `rotulo` (ver `docs/referencias/NICHOS.md`); si el nicho se repite en dos lotes, agrega el escenario a la plantilla. Habitación en perspectiva con punto de fuga, pared con ladrillo o baldosa, piso con líneas que fugan, sombras de contacto, luces colgantes con cono de luz (degradados, nunca blur) y `hora`: `dia` o `noche` (ventana de noche y capa azul plana).
+- **Reparto** (librería `REPARTO`): `panadero`, `panadera`, `mecanico`, `odontologa`, `cocinera`, `mesero`, `ferretero`, `cliente`, `clienta`, `asesor` y, desde el 2026-12-10, `vendedora` (Valentina), `vendedor` (Andrés), `gamer` (Santi), `cajero` (Kevin), `chef` (Chef Mauricio), `barbero` (Jhon), `tendero` (Don Álvaro), `emprendedora` (Marcela), `emprendedor` (Yeison) y `mama` (Doña Gloria). Cada rol se ve **siempre igual** en todos los videos. Un rol nuevo se agrega a `REPARTO` (no se dibuja aparte en un video).
 - **Por personaje en escena:** `quien`, `x`, `plano` (`torso` detrás del mostrador, `cuerpo` de pie adelante), `expr` (`preocupado`, `estresado`, `sorpresa`, `alivio`, `feliz`, `neutral`), `exprDesde` (cambia de gesto en una palabra), `pose` (`celular`, `cabeza`, `caderas`, `saluda`, `senala`, `brazos`, `abajo`), `mira`, `voltear`, `escala`, `habla`.
 - **Boca sincronizada:** solo el personaje con `habla: true` mueve la boca, y solo si la voz es suya (primera persona). La boca abre una vez por sílaba (grupos de vocales de cada palabra con sus tiempos reales), la abertura depende de la vocal (a abre, i casi cierra, o/u redondean) y se suaviza con los cuadros vecinos. Con narrador, nadie mueve la boca: actúan con gestos.
 - **Escenas:** `historia` (escenario + personajes + `rotulo` de hora/lugar), `solucion` (igual, más el celular con el asistente de Noveka y mensajes anclados a palabras), `inserto` (nuevo, ver abajo) y `cta`.
 - **Encuadre (nuevo 2026-12-10):** campo `encuadre` por escena: `general` (todo el local, por defecto), `medio` (torso del personaje `foco`) o `primer` (su cara). Es un **corte de plano fijo**, no movimiento de cámara: no cuenta para el límite de 3 % ni titila. `foco` = índice del personaje en `personajes` (0 por defecto). En `medio` y `primer` los subtítulos bajan a y = 1270 y se oscurecen los bordes laterales (si no, la pared clara toca el borde y `qa-video` falla).
 - **Inserto (nuevo):** `kind: "inserto"` con `inserto: { hora, notifs: [{ de, t, at, hora? }], contador?: { desde, hasta, at } }`. Pantalla bloqueada grande con notificaciones de WhatsApp que entran en su palabra, sobre el escenario oscurecido; el contador rojo sube entre `desde` y `hasta` en su palabra. Máximo 4 notificaciones (entran de arriba hacia abajo sin mover las anteriores). En la escena 0 el celular ya está en el frame 0 y la primera notificación lleva `"at": 0`. Es el mejor gancho cuando el guion abre con el mensaje literal del cliente.
-- **CTA (cambió):** de fondo queda la escena anterior, quieta y oscurecida con una capa plana (el final ya no cae a una pantalla vacía). `brand.ctaSub` dice qué pasa al comentar (por defecto "Te respondemos por mensaje directo"); debe ser verdad según `docs/COMENTARIOS-CTA.md`. Paralaje 2.5D: el fondo se mueve menos que los personajes y el mueble del frente, todo dentro del 3 % de cámara. El CTA nunca escala (su degradado grande se rompía en el render).
+- **CTA (cambió):** de fondo queda la escena anterior, quieta y oscurecida con una capa plana (el final ya no cae a una pantalla vacía). `brand.ctaSub` dice qué pasa al comentar: por defecto **"y te decimos cómo"** (Noveka nunca escribe primero; ver `docs/COMENTARIOS-CTA.md`). `brand.ctaResource` es opcional: vacío, el CTA muestra `ctaSub` grande en vez de la tarjeta del recurso. Paralaje 2.5D: el fondo se mueve menos que los personajes y el mueble del frente, todo dentro del 3 % de cámara. El CTA nunca escala (su degradado grande se rompía en el render).
 - **Honestidad:** la etiqueta "Historia de ejemplo · personajes ficticios" se ve en todas las escenas menos el CTA. Mensajes del celular con datos de ejemplo.
 - **Ubicación:** subtítulos en y = 1030 (sobre el pecho de los personajes, como la referencia); personajes de pie entre x 120 y 880; el celular de `solucion` ocupa x 520–940, así que el protagonista va a la izquierda (x ≈ 270).
 - Fondos generados con IA local (ComfyUI en el computador de Juan José) son solo una opción para escenarios que no estén en la librería, y con su aprobación; la versión en código es la principal.
@@ -66,6 +66,32 @@ Diagnóstico del lote del 9 dic: los 5 cuadros de cada video eran el mismo plano
 4. **Cliente y dueño**: cuando aparece el cliente que se va, plano general con los dos (el contraste se ve).
 5. Mezcla por variante de historia (la anota el Guionista en `revision.variante_historia`): A crisis `inserto → medio → primer → general → solucion → cta`; B cuenta regresiva: rótulo de hora en cada escena y `primer` en el pico; C contada por el cliente: el cliente en `primer`; D dos dueños: alterna dos escenarios; E un día en 4 momentos: `hora` día/noche alternada; F contador: `inserto` con `contador` al inicio y otro `inserto` con el contador en cero antes del CTA.
 6. Ejemplo probado (render + `qa-video` OK, 2026-12-10): `render/preview/tools/config-historia-taller-inserto.json` (taller, "¿Ya está mi moto?"; su `voz.json` es el del video 07 del lote de historias, en la carpeta del proyecto).
+
+## Modo serie: historias "mejoradas con Noveka" (F13, misma plantilla de historia)
+
+Para las series tipo "historias con IA" (persona humilde, negocio que no arranca, lo logra; Noveka es la herramienta que usó, no el anuncio). Guion: `guion-noveka`, sección 7. Ejemplo probado (render + `qa-video` OK): `render/preview/tools/config-serie-galeria.json`.
+- `brand.serie` ("De cero a vender") y `brand.capitulo` ("Capítulo 1"): sello grande arriba los primeros ~2,4 s y luego pequeño arriba a la izquierda. Misma serie = mismo nombre y mismo protagonista en todos los capítulos.
+- `brand.ctaModo: "bio"`: el cierre es flecha hacia arriba + "Link en la bio" + `ctaSub` (por ejemplo "Capítulo 2 mañana"). `"comenta"` (por defecto) es el CTA de siempre.
+- Por escena: `animo` (`triste`, `tension` con viñeta, `esperanza`, `triunfo`, `normal`): capa de color plana que cuenta la emoción sin blur; `lluvia: true` (líneas que caen, deterministas) para el punto más bajo; `aCamara: "texto"`: globo del personaje hablándole a la cámara (cuarta pared). Úsalo **una vez** por capítulo, normalmente en la `solucion` ("Yo lo uso para vender más").
+- Ritmo de la serie: el arco de color va `triste → tension → esperanza → triunfo`; el escenario `casa` de noche con lluvia es el "antes"; el pico va en `primer`; el triunfo en `general` con el local lleno o el celular sonando.
+- La etiqueta "Historia de ejemplo · personajes ficticios" sigue visible. Si el capítulo se inspira en un caso real, solo con permiso escrito y sin cifras inventadas.
+
+## Formato 3: anuncio motion graphics (F14, plantilla `NovekaAnuncio.template.tsx`)
+
+Para videos "de publicidad" de Noveka (lo que hace el asistente o la automatización). Reemplaza la mezcla v2 de celular + fila "Piezas 0/6" que Juan José rechazó el 2026-12-09 ("tantas cositas abajo", "una pantalla que solo cambia de texto"). Config con `"plantilla": "anuncio"`. Ejemplo probado (render + `qa-video` OK): `render/preview/tools/config-anuncio-ferreteria.json`.
+- **Sin fila de piezas, sin tarjetas laterales.** Cada escena tiene **un** foco grande. Fondo oscuro con rejilla en perspectiva que avanza y dos brillos fijos.
+- **Escenas** (`kind`):
+  - `golpe`: texto cinético. `lineas` [{`t`, `at`, `acento`, `chico`}] que entran con máscara (de abajo hacia arriba) y barrido de color en las de `acento`; `gigante` = palabra o número enorme en contorno que deriva detrás (profundidad); `numero` = contador {`desde`, `hasta`, `at`, `sufijo`, `etiqueta`}. Es el gancho: en la escena 0 las líneas con `at` ≤ 0,3 s ya se ven en el cuadro 0.
+  - `chat`: celular con inclinación 2.5D (solo `rotate`/`skewY` 2D) y `foco` {`msg`, `at`, `nota`}: acercamiento al mensaje clave con contorno y nota.
+  - `comparar`: `sin` / `con` (bloques con filas que entran en su palabra).
+  - `flujo`: `nodos` [{`t`, `sub`, `icono`, `at`}] unidos por una línea que se dibuja y un punto que viaja (cómo funciona por dentro). Iconos: `chat`, `ia`, `agenda`, `crm`, `aviso`, `catalogo`, `pago`, `reloj`.
+  - `dato`: número grande + barras, con etiqueta "Ejemplo" (`ejemplo: true` por defecto si el dato no tiene fuente).
+  - `cta`: `lineas` opcionales de cierre + "Comenta / PALABRA" con máscara + comentario escribiéndose + `ctaSub` ("y te decimos cómo") + marca.
+- **Transiciones** por escena (`transicion`): `barrido` (panel azul diagonal de 9 cuadros), `zoom` o `corte`. Alterna: nunca 3 barridos seguidos.
+- **Subtítulos**: solo en `chat` (hasta que aparece la nota) y `flujo`; en `golpe`, `dato` y `cta` el texto grande ya es el mensaje.
+- **Prohibido en esta plantilla:** CSS 3D (`perspective`, `rotateX/Y`): titila en el render (58 fallas en la prueba del 2026-12-10). El 3D se finge con `rotate`/`skewY`/`scale` 2D.
+- **Mezcla por tono** (lo anota el Guionista en `revision.tono`): `maravilla` = golpe(gancho) → chat(problema, foco) → golpe+numero → chat(solución, zoom) → flujo → cta. `tecnico` = golpe → flujo (5 nodos) → comparar → dato → chat → cta. Nunca dos videos seguidos del lote con la misma mezcla.
+- Ritmo de motion graphics pro: una sola curva de animación, entradas de 0,3–0,6 s, escalonado de 0,05–0,1 s entre elementos, algo cambia cada 1,5–2,5 s.
 
 ## Catálogo de escenas (lo que da la variedad)
 
@@ -110,6 +136,8 @@ El Guionista anota la estructura en `revision.estructura` (ver `.claude/skills/g
 | error-comun | `texto` (el error, grande) → `explica` (por qué empeora: pasos `causa`/`error`) → `ui` (qué hacer) → `cta` |
 | dato-curioso | `toon` con gag (props exagerados, `camara: acercar` en el remate) → `texto` → `cta` |
 | historia-pov | `toon` → `ui/reloj` → `toon` (cambia la cara) → `ui/ficha` → `cta` |
+| anuncio (tono maravilla o técnico) | **plantilla de anuncio (F14)**, ver mezcla por tono arriba |
+| serie / historia mejorada con Noveka | **plantilla de historia en modo serie (F13)**: `casa` triste con lluvia → local (tensión, `primer`) → cliente que se va → `solucion` con `aCamara` → triunfo → `cta` bio |
 | historia-emprendedor | **plantilla de historia (F12)**: `historia` (crisis, de noche) → `historia` (el giro) → `historia` (cliente que se va) → `solucion` (celular con el asistente) → `cta` |
 | contraste | `texto` (A o B) → `ui` (A) → `ui` (B) → `explica` (cuándo conviene cada una) → `cta` |
 | problema-solucion | la mezcla F7 de siempre |
@@ -148,6 +176,8 @@ Celular persistente con WhatsApp oscuro realista, subtítulos **grandes** de 1�
 | `generar-voz.mjs` | Genera `public/voz.mp3` + `public/voz.json` desde un texto por párrafos. **Gasta cuota.** |
 | `armar.mjs` | Plantilla v2 + `voz.json` + config → `videos/NN.tsx`. Gratis, repetible. |
 | `config-historia-panaderia.json` | Ejemplo de config del formato 2 (historia 2.5D). |
+| `config-anuncio-ferreteria.json` | Anuncio F14 (golpe, chat con foco, contador, flujo, CTA). |
+| `config-serie-galeria.json` | Serie F13 y galería de los escenarios nuevos (casa, ropa, celulares, videojuegos, comida rápida). |
 | `config-historia-taller-inserto.json` | Historia con inserto de notificaciones, contador y cortes de plano (general, medio, primer). |
 | `qa-video.mjs` | Revisa un MP4: parpadeos (brillo que cae y vuelve en ≤4 cuadros), saltos bruscos fuera de los cambios de escena y contenido pegado a los bordes. Sale con código 1 si encuentra problemas. Gratis, usa el ffmpeg de Remotion. |
 | `config-ferreteria.json` | Ejemplo completo de config (video de prueba). |
@@ -211,7 +241,9 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - [ ] Ningún `backdropFilter`/`blur` en el código del video; cámara ≤ 3 % y nada sale del cuadro.
 - [ ] Subtítulos grandes legibles en celular (1–3 palabras a la vez) y sincronizados con la voz; ningún grupo termina en "y", "de", "la", "por"…
 - [ ] (Historias) El cuadro 0 muestra el gancho (inserto o primer plano), no hay dos escenas seguidas con el mismo encuadre y el pico de tensión va en primer plano.
-- [ ] (Historias) El CTA tiene la escena anterior de fondo y `ctaSub` dice algo que el flujo de comentarios cumple hoy.
+- [ ] (Historias) El CTA tiene la escena anterior de fondo y `ctaSub` dice algo que el flujo de comentarios cumple hoy ("y te decimos cómo"; nunca "te escribimos por DM").
+- [ ] (Series) Sello de serie y capítulo, un solo `aCamara`, CTA `bio` con el siguiente capítulo, mismo protagonista que el capítulo anterior.
+- [ ] (Anuncio F14) Sin fila de piezas, sin CSS 3D, un foco grande por escena y transiciones alternadas.
 
 ## Lo que NO debe hacer
 
@@ -221,5 +253,6 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - Inventar cifras, clientes, logos o testimonios; copiar marca, guion o teléfono de las referencias (solo estilo).
 - Cambiar el texto del guion: si algo no cabe, se reporta para que el Guionista lo ajuste.
 - Hacer commit, push o tocar Supabase sin aprobación.
+- Usar CSS 3D (`perspective`, `rotateX/Y`) en el video: titila.
 - Usar `backdropFilter`/`blur` en el video, paneos o zooms de más de 3 %, o vibraciones continuas: titila y saca cosas del cuadro.
 - Entregar un video sin pasar `qa-video.mjs`.

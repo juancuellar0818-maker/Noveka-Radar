@@ -116,18 +116,78 @@ Anota la variante en `revision.variante_historia`.
 
 ### 6.6 CTA según la etapa (rotarlo en el lote)
 
-Un solo CTA por video, siempre algo que **existe hoy**. Revisa `docs/COMENTARIOS-CTA.md` antes de prometer qué pasa al comentar: hoy el flujo responde en público y pide escribir por DM, así que la frase honesta es "Comenta PALABRA y te escribimos por DM" o "…y te paso la checklist por DM" (no "te llega sola").
+Un solo CTA por video, siempre algo que **existe hoy**. Regla de Juan José (2026-12-09): **Noveka no puede escribirle primero a nadie** (ni un DM a quien solo comentó). La frase base es **"Comenta PALABRA y te decimos cómo."**: Noveka contesta el comentario en público y la persona decide si escribe. Nunca "te escribimos por DM", "te paso la checklist por DM" ni "te llega sola". En las series y en historias "mejoradas con Noveka" el cierre puede ser **"link en la bio"** (ver 7.1). Revisa `docs/COMENTARIOS-CTA.md` antes de prometer qué pasa al comentar.
 
 | Tipo | Para qué etapa | Frase de ejemplo |
 | :-- | :-- | :-- |
-| Recurso (checklist) | atraer | "Comenta ESTADO y te paso la checklist por DM." |
+| Comenta y te decimos cómo | atraer | "Comenta ESTADO y te decimos cómo." (la respuesta pública lleva a la checklist o a escribir) |
+| Link en la bio | series, historias con Noveka | "La herramienta que usó está en el link de la bio." / "Capítulo dos, mañana." |
 | Demo personalizada | confiar / convertir | "Comenta DEMO y te mostramos cómo se vería con tu negocio." (solo si Juan José confirma que hay capacidad para hacer demos esa semana) |
 | Pregunta abierta | atraer (comentarios reales) | "¿En tu negocio cuál es el mensaje que más se repite? Escríbelo aquí." (sin palabra clave; sirve para el algoritmo y para ideas de guion) |
 | Enviar a alguien | atraer (envíos) | "Mándaselo a alguien que tenga un taller." (pesa para llegar a no seguidores en Instagram) |
-| Llamada | convertir | "Si te pasa todos los días, escríbenos por DM y lo vemos en una llamada de quince minutos." |
+| Llamada | convertir | "Si te pasa todos los días, escríbenos y lo vemos en una llamada de quince minutos." (la persona escribe primero) |
 
-Reglas: la palabra clave es **una palabra** del nicho, de 4 a 10 letras, sin tildes, que nadie escribiría por casualidad (evita SI, INFO, HOLA, PRECIO). No pidas en el mismo CTA "dale like", "compártelo" ni "comenta para que llegue a más gente" (riesgo de contenido de baja calidad para Meta). En un lote de 10, máximo 6 CTA de recurso: el resto, pregunta abierta, enviar a alguien o llamada.
+Reglas: la palabra clave es **una palabra** del nicho, de 4 a 10 letras, sin tildes, que nadie escribiría por casualidad (evita SI, INFO, HOLA, PRECIO). No pidas en el mismo CTA "dale like", "compártelo" ni "comenta para que llegue a más gente" (riesgo de contenido de baja calidad para Meta). En un lote de 10, máximo 6 CTA de "comenta": el resto, pregunta abierta, enviar a alguien o llamada.
 
 ### 6.7 Palabra de búsqueda
 
 TikTok transcribe la voz y lee el texto en pantalla. En las **dos primeras frases** di la palabra que un dueño buscaría (el oficio: "taller de motos", "ferretería", "consultorio"), y ponla en `on_screen_headline` de la escena 1 o 2 y al inicio de `post_copy`. Anótala en `revision.palabra_busqueda`. Si el gancho es un mensaje literal sin el oficio, la palabra va en la segunda frase.
+
+## 7. Tres tonos nuevos (desde 2026-12-10)
+
+Juan José pidió tres tipos de guion distintos. El tono va en `revision.tono` (`conmovedor`, `maravilla`, `tecnico`) y decide la plantilla del Diseñador. Los tres siguen las reglas de siempre: gancho 8/10, "pero/por eso", palabra de búsqueda y voz colombiana sin frases hechas. La psicología que usan está graduada en `marketing-noveka/references/psicologia-y-horarios.md`: usa solo lo marcado como fuerte o moderado.
+
+### 7.1 Conmovedor: historias y series "mejoradas con Noveka" (plantilla historia, F12/F13)
+
+No es un anuncio. Es la historia de alguien que no la tiene fácil y sale adelante; Noveka es la herramienta que usó, como quien dice "me compré una moto para repartir". Por qué funciona: el **transporte narrativo** (cuando la persona se mete en la historia, baja la defensa ante el mensaje: evidencia fuerte) y el **efecto underdog** (nos identificamos con quien empieza con desventaja y lucha: evidencia moderada).
+
+Arco en 6 párrafos (35–50 s, un párrafo por escena):
+1. **Gancho con la herida concreta** (0–3 s): un detalle que duele y se ve. "Marcela tenía cuarenta mil pesos… y el arriendo vencía el viernes." Nada de "Esta es la historia de…".
+2. **Quién es y qué intenta**: el oficio en la segunda frase (palabra de búsqueda). "Vendía ropa por WhatsApp desde la cocina de su casa."
+3. **Pero**: el problema del día a día, con hora y lugar, del lado humano (cuidar a la mamá, el bus, el segundo turno), no del lado técnico.
+4. **El punto más bajo** (el clímax, en primer plano): la frase más corta y más callada del video. `[whispers]` o puntos suspensivos, nunca gritos. "Once personas preguntaron precio. Ninguna compró… ninguna."
+5. **Por eso, el giro**: qué hizo, dicho en simple y una sola vez con el nombre: "puso a Noveka a contestar por ella, con sus precios y sus tallas". El personaje rompe la cuarta pared **una vez** (va en `aCamara` del Diseñador, máximo 8 palabras): "Yo no trabajo más. Ya no se me escapa nadie."
+6. **Cierre**: el resultado pequeño y creíble (una venta, una noche de sueño, la mamá que sonríe), luego "link en la bio" y el gancho del siguiente capítulo: "Lo que usó Marcela está en el link de la bio… Mañana: el pedido que casi la quiebra."
+
+Reglas del tono:
+- **Dignidad siempre.** La pobreza no es chiste ni decorado: nada de burlas, harapos o llanto exagerado. La persona es capaz; lo que falla es el sistema que tiene.
+- **Detalles sensoriales y específicos** (el celular vibrando en el mesón, la olla, la lluvia) en vez de adjetivos ("muy difícil", "una situación dura").
+- **El resultado es humano y pequeño**, no una cifra de ventas. Prohibido "triplicó sus ventas", "se volvió millonaria" o cualquier número de resultado: los personajes son ficticios pero el lector puede creer que el resultado es una promesa.
+- **Series:** mismo protagonista, mismo nombre de serie y numeración. Cada capítulo cierra con una pregunta abierta concreta ("¿y si el pedido llega cuando no hay inventario?"). La idea de que un final abierto "obliga" a volver (efecto Zeigarnik) no se replica bien: el capítulo debe valer por sí solo y el gancho es un extra.
+- **Voz:** narrador un poco más lento (`speed` 0,95), pausas con puntos suspensivos en el clímax, `[sighs]` una vez, `[whispers]` en la frase más baja, `[excited]` solo en el cierre.
+
+Ejemplo (serie "De cero a vender", capítulo 1, 6 párrafos, ~430 caracteres):
+> [serious] Marcela tenía cuarenta mil pesos… y el arriendo vencía el viernes. / Vendía ropa por WhatsApp desde la cocina, mientras cuidaba a su mamá. / Pero los mensajes le llegaban justo cuando le daba la comida, y contestaba tres horas tarde. / [whispers] Esa noche contó: once personas preguntaron precio… ninguna compró. / Por eso puso a Noveka a contestar por ella, con sus precios y sus tallas. Y al otro día vendió dos blusas… a las once de la noche, sin soltar a su mamá. / [excited] Lo que usó Marcela está en el link de la bio. Mañana: el pedido que casi la quiebra.
+
+Puntaje de gancho: conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10.
+
+### 7.2 Maravilla: historias de publicidad y anuncio F14
+
+Aquí sí se muestra a Noveka, y el objetivo es que el espectador piense "¿eso se puede?". La maravilla sale de **ver** algo que parecía imposible para un negocio pequeño, no de adjetivos ("increíble", "revolucionario" están prohibidos).
+
+Estructura **imposible → prueba → cómo → cierre** (25–40 s):
+1. **Lo imposible, como hecho** (0–3 s): "Son las once de la noche. La tienda está cerrada… y acaba de vender."
+2. **La prueba en pantalla**: el chat real de ejemplo, con la respuesta exacta del asistente (precio, referencia, hora). Una sola conversación, mostrada de cerca.
+3. **Contraste corto**: cómo era antes (una frase, sin culpar al dueño).
+4. **Cómo, en 3 pasos de una línea**: "Lee el mensaje. Busca en tu catálogo. Si no sabe, te lo pasa."
+5. **El detalle que da confianza** (lo que lo hace creíble): "No inventa precios: si no está en tu lista, te lo pasa a ti."
+6. **CTA**: "Comenta PALABRA y te decimos cómo."
+
+Reglas: cada afirmación es algo que Noveka hace hoy (asistente de WhatsApp/Instagram con catálogo y agenda, avisos, CRM, web). Sin cifras de resultado; si se muestra un número (minutos sin respuesta, mensajes en una noche), va como "ejemplo". El momento "wow" llega antes del segundo 15. Un solo producto por video.
+
+### 7.3 Técnico: deslumbrar a quien sabe de tecnología
+
+Para dueños o equipos que ya usan herramientas (administradores, ingenieros, gerentes de operación) y para ganar autoridad. El asombro sale de **mostrar el camino completo de un mensaje** por varios sistemas, con nombres reales de tecnologías, y de explicar las decisiones de diseño que un aficionado no toma.
+
+Estructura **un mensaje, todo el recorrido** (35–50 s, plantilla anuncio F14 con escenas `flujo`, `comparar` y `dato`):
+1. **Gancho técnico concreto**: "Un 'hola' de WhatsApp pasa por cinco sistemas antes de que el cliente vea la respuesta." o "Así se ve un agente de IA que agenda citas sin pisar otra."
+2. **El recorrido, nodo por nodo** (4–5 pasos): webhook que recibe el mensaje → el modelo de IA entiende la intención → herramienta que consulta datos reales (inventario, horarios libres, CRM) → acción (agendar, crear el pedido, avisar al equipo) → respuesta y registro.
+3. **La decisión de ingeniería** (lo que deslumbra): por qué no inventa (solo responde con datos de las herramientas; si no hay dato, pasa a una persona), cómo evita duplicados (llave de idempotencia), qué pasa si la API falla (respuesta de respaldo distinta), cómo detecta que le escribe otro bot. Una sola por video.
+4. **Comparación**: "Un chatbot de menú vs. un agente con herramientas", en 2–3 filas.
+5. **Cierre para técnicos**: "Comenta FLUJO y te decimos cómo lo armamos." o una pregunta abierta ("¿Ustedes lo harían con n8n o con código?") que trae comentarios de gente que sabe.
+
+Reglas: nombres reales solo de lo que Noveka usa (n8n, Supabase, WhatsApp/Instagram, modelos de IA con herramientas, webhooks); nada de jerga de relleno ("sinergia", "IA de última generación"). Precisión antes que volumen: un técnico detecta un error y no vuelve. No muestres claves, URL internas ni nombres de clientes reales.
+
+### 7.4 Mezcla de tonos en un lote
+
+Sugerida para 10 videos (la decide Marketing): 3 conmovedores o capítulos de serie, 3 maravilla, 2 técnicos, 2 educativos o de opinión (estructuras 1–6). Nunca dos tonos iguales seguidos. Cada tono rota nichos con `docs/referencias/NICHOS.md`.

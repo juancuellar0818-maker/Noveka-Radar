@@ -130,3 +130,18 @@ Estas asignaciones son hipótesis iniciales para medir en los primeros lotes.
 
 Historias de emprendedores colombianos con una dificultad del día a día que Noveka soluciona. Escenario ilustrado en perspectiva (panadería, taller, consultorio, restaurante, ferretería) dibujado en SVG por capas con paralaje suave, luces y sombras; personajes de cabeza grande y línea negra, siempre iguales por rol; boca sincronizada con la voz por sílabas; subtítulos grandes de 1–3 palabras; rótulo de hora/lugar; escena final con el asistente de Noveka en el celular. Personajes de ejemplo, marcados en pantalla. Plantilla: `.claude/skills/diseno-noveka/templates/NovekaHistoria.template.tsx`.
 
+Desde el 2026-12-10 suma 8 escenarios (ropa, celulares, videojuegos, comida rápida, restaurante elegante, barbería, tienda de barrio, casa) y 10 personajes.
+
+### F13. Serie "mejorada con Noveka" (modo serie de F12), desde 2026-12-10
+
+Historias por capítulos al estilo de las series hechas con IA: persona humilde, negocio que no arranca, punto más bajo, la herramienta (Noveka) como giro, triunfo y gancho al siguiente capítulo. No es un anuncio: el personaje solo dice que lo usó para vender más, rompe la cuarta pared una vez (globo `aCamara`) y el narrador cierra con "link en la bio". Sello de serie y capítulo, capas de ánimo (triste, tensión, esperanza, triunfo) y lluvia en el punto más bajo. Misma plantilla de historia con `brand.serie`, `brand.capitulo` y `brand.ctaModo: "bio"`.
+
+### F14. Anuncio motion graphics, desde 2026-12-10
+
+Reemplaza el anuncio con celular + fila "Piezas 0/6". Un foco grande por escena: texto cinético con máscara y número gigante en contorno, chat con zoom al mensaje clave, comparación sin/con, flujo de nodos con paquete que viaja, dato con barras y CTA "Comenta PALABRA y te decimos cómo". Transiciones de barrido diagonal y zoom; sin CSS 3D. Plantilla: `.claude/skills/diseno-noveka/templates/NovekaAnuncio.template.tsx`.
+
+| Objetivo del video | Formato sugerido |
+| :-- | :-- |
+| Que Noveka se vea como una maravilla (anuncio) | F14 tono maravilla |
+| Deslumbrar a gente técnica (automatización, integraciones) | F14 tono técnico |
+| Conmover y que sigan la cuenta (series) | F13 |

@@ -1,7 +1,7 @@
 {
   "plantilla": "historia",
   "keywords": ["buñuelos", "noche", "anotado", "novena", "otro"],
-  "brand": { "ctaWord": "NOVENA", "ctaResource": "Checklist gratis: las 6 piezas de un WhatsApp que vende" },
+  "brand": { "ctaWord": "NOVENA" },
   "escenas": [
     { "kind": "historia", "escenario": "panaderia", "hora": "noche", "rotulo": "11:00 p. m.", "camara": "acercar",
       "personajes": [ { "quien": "panadero", "x": 400, "expr": "preocupado", "pose": "celular", "habla": true, "mira": -0.3 } ] },
