@@ -62,6 +62,7 @@ Pendientes conocidos (revisión del commit b529cf7):
 - `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F14 que usa el agente Diseñador (F13 serie, F14 anuncio motion graphics).
 - `docs/referencias/NICHOS.md`: librería de más de 30 nichos (dolor, escenario, reparto, palabra CTA y ángulo por tono).
 - `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red (con fuentes y nivel de evidencia) y diagnóstico del lote de 10 historias (10 dic 2026).
+- `docs/referencias/AUDITORIA-PLANTILLAS-2026-12.md`: auditoría de plantillas (planos quietos, cuadros vacíos) y prueba de 3D (three.js con `--gl=angle --concurrency=1`).
 - `docs/referencias/REVISION-SKILLS-GITHUB.md`: revisión de skills de terceros (riesgo, licencia, decisión).
 - `docs/recursos/checklist-6-piezas.md`: recurso gratis del CTA "Comenta PALABRA".
 
