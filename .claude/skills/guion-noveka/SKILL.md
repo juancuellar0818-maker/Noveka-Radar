@@ -302,3 +302,25 @@ Cuando el brief es `formato_video = "historia"` (estilo F12, cartoon 2.5D):
 - **Planos:** escribe en `revision.planos_sugeridos` qué plano va en cada párrafo (inserto del celular para un mensaje literal, primer plano para la cara en el pico, general para cliente y dueño juntos). El Diseñador los usa (`encuadre` e `inserto` de la plantilla de historia).
 - Anota en `revision.escenas_historia` por párrafo: escenario, día/noche, quién sale y su gesto (preocupado, estresado, sorpresa, alivio, feliz).
 
+
+## Historias 2.5D y revisión automática (desde 2026-12-11)
+
+Reglas nuevas de Juan José para historias (F12/F13) y variantes:
+- **La historia primero.** Arco: gancho → lucha → giro → clímax → cierre. El gancho es la pérdida o el choque, nunca la marca.
+- **Noveka en 1–2 frases como máximo** (contando "con un asistente…"). El resto es la vida del personaje.
+- **Cuarta pared** en las series "mejoradas con Noveka" (F13), justo antes del CTA: "Sí, así lo armaron. Link en la bio."
+- **Nada de tono de folleto ni promesas:** se dice lo que hace el asistente (contesta, separa, avisa, agenda), nunca el resultado ("vende el doble", "40 % más").
+- **Gestos del personaje** para el Diseñador en `revision.escenas_historia`: ahora hay `cansado` y `duda` además de preocupado, estresado, sorpresa, alivio, feliz, neutral. Pide un prop que cuente la historia por escena (ver `docs/referencias/NICHOS-ESCENAS.md`).
+- **Escrito para la voz (TTS):** números en letras ("veinticinco"), frases de 6–14 palabras, sin siglas raras, pausas con punto y no con comas largas.
+
+Variantes:
+- **Historias de publicidad:** mismo arco, el giro es el momento en que el asistente contesta en pantalla (mensaje literal entre comillas en `visual_direction`).
+- **Técnica:** muestra el flujo real mensaje → IA → CRM → cita. Solo datos verificables de lo que el flujo hace (nada de tiempos ni porcentajes inventados). Nombra los pasos con palabras simples; el Diseñador los pone como nodos 3D.
+
+Antes de entregar, corre el revisor y corrige hasta que diga `"aprobado": true`:
+
+```bash
+node .claude/skills/guion-noveka/scripts/revisar-guion.mjs guion.json
+```
+
+Rechaza tono de folleto, promesas sin respaldo, más de 2 frases de marca en historias, la marca en el gancho y la falta de conflicto en la primera frase. Avisa si falta la cuarta pared o el giro.

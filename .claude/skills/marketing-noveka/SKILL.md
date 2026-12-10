@@ -33,6 +33,13 @@ Reglas del formato `historia`:
 - Los personajes son **de ejemplo**: nombres genéricos, nunca un negocio, cliente o testimonio real presentado como verdadero. El video lo dice en pantalla ("Historia de ejemplo · personajes ficticios").
 - Calendario, temporada (regla del 40 %), estrategia, hashtags, fecha límite, hora de Bogotá y CTA siguen igual que en los explicativos.
 
+## Franjas, nichos y formato (desde 2026-12-11)
+
+- **Un video por día**, rotando franjas: almuerzo (12:00–1:30 p. m., piezas de 15–25 s), noche (6:30–9:30 p. m., historias de 40–60 s) y tarde-noche (9:30–11 p. m., el dolor del dueño al cerrar). `scheduled_at` en UTC (Bogotá + 5 h). Tabla y reglas en `references/psicologia-y-horarios.md`.
+- **Nichos:** elige de `docs/referencias/NICHOS.md` (dolor, palabra, ángulos) y toma una de las 3 escenas de `docs/referencias/NICHOS-ESCENAS.md` (escenario, props, ícono 3D y gancho). **Ningún nicho se repite en la misma semana**; rota A → B → C entre lotes.
+- **Formato por franja:** almuerzo → Anuncio Pro (F15) o F14; noche → historia 2.5D o serie; tarde-noche → variante Técnica o historia corta. Anótalo en el brief para que el Diseñador lo use.
+- **Psicología honesta:** un recurso por video, de la tabla con evidencia; nada de escasez, prueba social ni cifras que no sean reales.
+
 ## Entrada
 
 ```json

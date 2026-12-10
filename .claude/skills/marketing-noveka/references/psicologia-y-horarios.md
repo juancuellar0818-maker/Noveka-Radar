@@ -47,18 +47,24 @@ Lectura honesta: **la noche (7:30–9 p. m.) está respaldada** por varios estud
 | 7:30–9 p. m. | Comercio todavía abierto; barberías y comidas rápidas en pico | Cena y sofá: el bloque más fuerte |
 | 9:30–11 p. m. | Cierran, cuentan la caja, contestan mensajes atrasados (justo el dolor que Noveka resuelve) | Cama: series y historias largas |
 
-### Franjas de publicación (desde 2026-12-10)
+### Franjas de publicación (desde 2026-12-11, pedido de Juan José)
 
-| Franja | Hora Bogotá | UTC | Para qué |
-| :-- | :-- | :-- | :-- |
-| **Almuerzo** | 12:15 p. m. (entre 11:45 y 12:30) | 17:15 | Anuncios F14 y educativos para dueños de tiendas, talleres, consultorios. Hipótesis a medir |
-| **Cena** | 7:45 p. m. (entre 7:30 y 8:30) | 00:45 del día siguiente | Historias conmovedoras y capítulo 1 de cada serie. La franja principal |
-| **Cierre** | 9:45 p. m. (entre 9:30 y 10:15) | 02:45 del día siguiente | Dueños de restaurante, comidas rápidas y barbería; videos técnicos |
-| Mañana (opcional) | 6:30 a. m. | 11:30 | Solo para dueños que abren temprano (panadería, ferretería). Máximo 1 de 10 |
+Un video por día. Las franjas rotan: nunca dos días seguidos en la misma.
+
+| Franja | Hora Bogotá | Hora sugerida → UTC | Duración | Qué va |
+| :-- | :-- | :-- | :-- | :-- |
+| **Almuerzo** | 12:00–1:30 p. m. | 12:20 p. m. → 17:20 UTC | 15–25 s | Anuncio Pro (F15) o F14; dueños de tiendas, talleres, consultorios en su rato muerto |
+| **Noche** | 6:30–9:30 p. m. | 7:40 p. m. → 00:40 UTC del día siguiente | 40–60 s | Historias 2.5D (F12/F13) y capítulo 1 de cada serie |
+| **Tarde-noche** | 9:30–11 p. m. | 9:50 p. m. → 02:50 UTC del día siguiente | 25–45 s | El dolor del dueño cuando cierra y ve los mensajes atrasados; variante Técnica |
+
+Conversión a UTC: Bogotá es UTC−5 todo el año (sin horario de verano). `scheduled_at` = hora Bogotá + 5 h; si pasa de 24:00, es el día siguiente. Ejemplo: 7:40 p. m. del 12 de diciembre → `2026-12-13T00:40:00Z`.
 
 Reglas de programación:
-1. Al menos 7 de 10 videos en **almuerzo o cena**; ningún nicho de restaurante al almuerzo.
-2. **Series:** capítulo 1 en la cena; capítulo 2 al día siguiente en el almuerzo (la gente que lo vio de noche vuelve). Nunca más de 2 días entre capítulos.
-3. Sube 15–30 minutos **antes** del pico, no en el pico (consejo de practicantes, sin estudio).
-4. En `por_que.hora` di la franja, el público y la razón; en `scheduled_at`, la hora en UTC.
-5. **Los datos propios mandan.** Cuando la cuenta tenga 2 lotes publicados, revisa TikTok Analytics (Seguidores → horas de actividad) e Instagram Insights (momentos más activos) y ajusta las franjas. Anota el cambio aquí con fecha.
+1. **Rotación:** almuerzo → noche → tarde-noche → almuerzo… Un lote de 10 queda 3-4-3 o 4-3-3.
+2. **Duración según franja** (tabla). Si el guion no cabe, cambia la franja, no recortes la historia.
+3. **Nichos de restaurante y comidas rápidas nunca al almuerzo** (están en su hora pico); van en tarde-noche.
+4. **Series:** capítulo 1 en la noche; capítulo 2 al día siguiente en almuerzo o tarde-noche. Nunca más de 2 días entre capítulos.
+5. **Ningún nicho se repite en la misma semana** (lunes a domingo, hora Bogotá). Revisa los `video_briefs` con `scheduled_at` de esa semana antes de elegir.
+6. Sube 15–30 minutos **antes** del pico, no en el pico (consejo de practicantes, sin estudio).
+7. En `por_que.hora` di la franja, el público y la razón; en `scheduled_at`, la hora en UTC.
+8. **Los datos propios mandan.** Cuando la cuenta tenga 2 lotes publicados, revisa TikTok Analytics (Seguidores → horas de actividad) e Instagram Insights (momentos más activos) y ajusta las franjas. Anota el cambio aquí con fecha.

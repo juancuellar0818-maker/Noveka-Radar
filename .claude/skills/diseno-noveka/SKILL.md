@@ -93,6 +93,36 @@ Para videos "de publicidad" de Noveka (lo que hace el asistente o la automatizac
 - **Mezcla por tono** (lo anota el Guionista en `revision.tono`): `maravilla` = golpe(gancho) → chat(problema, foco) → golpe+numero → chat(solución, zoom) → flujo → cta. `tecnico` = golpe → flujo (5 nodos) → comparar → dato → chat → cta. Nunca dos videos seguidos del lote con la misma mezcla.
 - Ritmo de motion graphics pro: una sola curva de animación, entradas de 0,3–0,6 s, escalonado de 0,05–0,1 s entre elementos, algo cambia cada 1,5–2,5 s.
 
+## Formato 4: Anuncio Pro 3D (F15, plantilla `NovekaAnuncioPro.template.tsx`, desde 2026-12-11)
+
+Anuncio de 15–30 s con objetos 3D de vidrio y metal, cámara siempre en movimiento y tipografía cinética. Config con `"plantilla": "pro"`. Ejemplos probados: `render/preview/tools/config-pro-ferreteria.json` (maravilla) y `config-pro-tecnica-ferreteria.json` (técnica, con `flujo`).
+- **Piezas 3D:** salen de la librería `render/remotion/public/lib3d/v1/` (índice en `indice.json`): fichas con ícono (chat, calendario, campana, carrito, engranaje) en giro/acercamiento/flotar, teléfono (entra/órbita/flotar, con seguimiento de pantalla), cintas, barras, partículas y barridos. Son grises y se tiñen con `tinte(color)`. Si faltan los `.webm`, se regeneran en el PC con `npm run libreria` en `tools/render-local`.
+- **Planos únicos:** el gancho y el giro se renderizan en el PC de Juan José (`tools/render-local`, worker o `npm run plano`) y llegan como `planos3d` en las props. Sin ellos, la plantilla usa el respaldo con piezas de librería (versión `respaldo`).
+- **5 estilos de escena** (`estilo`): `hook` (ficha protagonista llega con resorte + barrido de luz), `problema` (teléfono con el chat del cliente "sin leer"; sin chat, una campana que gira), `giro` (la luz pasa de `luz1` a `luz2`: el micro-giro de mitad de video), `prueba` (teléfono con la respuesta real del asistente, o barras 3D con etiqueta), `cierre` (cinta espiral + "Comenta PALABRA" + bucle al primer cuadro). Sexto, para la variante **Técnica**: `flujo` con `nodos` [{`t`, `icono`, `at`}] (máximo 4): fichas unidas por una línea con un punto que viaja; solo pasos que el sistema hace de verdad.
+- **Ritmo:** cada escena se parte en tomas de ~1,6 s que cortan en el inicio de una palabra, cada una con un movimiento de cámara distinto (dolly, paneo, inclinación). Nada quieto más de 1,2 s.
+- **Texto:** máximo 6 palabras en pantalla; sans pesada + **una** palabra clave en serif itálica (`KEYWORDS`), entrada con resorte y motion blur. Nunca en el 20 % inferior ni en el borde derecho.
+- **Sonido:** `public/sfx/` (whoosh, tick, riser, impacto) generados en local con `npm run sfx` (gratis).
+- **Variedad:** `ESTILO.semilla`, `luz1`, `luz2` e `icono` cambian por video. Antes de entregar, `node render/preview/tools/similitud.mjs a.mp4 b.mp4 [config-a config-b]` contra el video anterior del lote: si dice más de 20 % parecido, cambia semilla, paleta, ícono u orden.
+
+### Elegir estilo y objetos 3D por nicho y franja
+
+Usa `docs/referencias/NICHOS-ESCENAS.md`: cada nicho trae 3 escenas con escenario, luz, props, ícono 3D y gancho.
+| Franja (del brief) | Formato | Qué eliges |
+| :-- | :-- | :-- |
+| Almuerzo 12:00–1:30 p. m. (15–25 s) | F15 Pro (o F14) | Ícono 3D de la escena del nicho; `luz2` cálida (naranja/ámbar) si el giro es alivio, cian si es técnica |
+| Noche 6:30–9:30 p. m. (40–60 s) | Historia 2.5D (F12/F13) | Escenario, `luz` y `props` de la escena del nicho; gestos cansado → duda → alivio |
+| Tarde-noche 9:30–11 p. m. (25–45 s) | Técnica (F15 con `flujo`) o historia corta | Nodos chat → engranaje → carrito/calendario → campana, con nombres simples |
+
+## Historias 2.5D, fase 2 (desde 2026-12-11)
+
+La plantilla de historia ahora tiene profundidad real:
+- **Capas con paralaje** (de atrás hacia adelante): fondo con textura de pared (0,3), medio (0,6), bruma, personajes, mostrador, props (1,7), personajes de frente (1,8), props cercanos (2,2), cono de luz + polvo (1,2), oclusores suaves (3,4). La cámara hace dolly y deriva; cada capa se mueve según su profundidad.
+- **Luz por escena:** `luz: "ventana" | "lampara" | "pantalla"` (cono con volumen y polvo).
+- **Props que cuentan la historia:** `props: [{tipo, x, y, escala?, cerca?}]` con `tipo` en frasco, vaso-sopa, reloj, postits, factura, celular-mesa, taza, cuaderno, caja, calendario. Máximo 3 por escena.
+- **Gestos nuevos:** `cansado` (párpados a media asta, ojeras) y `duda` (una ceja arriba, boca de lado). Respira y parpadea siempre.
+- **Corte limpio** entre escenas (sin doble exposición) y el rótulo "Historia de ejemplo" una sola vez, 2,5 s.
+- **CTA sin caja de comentario falsa:** solo "Comenta PALABRA" y `ctaSub`.
+
 ## Catálogo de escenas (lo que da la variedad)
 
 La plantilla v2 trae `ui` (celular + tarjeta lateral + ranuras), `toon` (ilustración) y `cta`. La variedad sale de **cómo combinas** estas piezas y de cambiar el contenido:
