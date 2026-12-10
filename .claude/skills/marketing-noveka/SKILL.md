@@ -12,7 +12,9 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 - `docs/referencias/FORMATOS-ANIMACION.md`: estilos de animación F1–F11 (F7–F11 = familia "celular persistente", la base común de los videos desde 2026-12-07).
 - `src/types/videoStudio.ts`: `VIDEO_FORMAT_TYPES` (los 5 `format_type` válidos).
 - `references/investigacion-y-embudo.md`: embudo atraer/confiar/convertir, competencia en la Biblioteca de anuncios de Meta, cupo de actualidad, hashtags, títulos por red y cómo aprender del lote anterior.
-- `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`: las 7 estructuras de guion (para sugerir una por brief).
+- `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`: las 7 estructuras de guion y las 6 variantes de historia (sección 6.5), para sugerir una por brief.
+- `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red con fuentes (envíos, tiempo visto, búsqueda, duración) y el diagnóstico del lote de 10 historias. No repitas la investigación de fondo en cada lote: el paso 2 busca **lo nuevo** desde esa fecha.
+- `docs/COMENTARIOS-CTA.md`: qué pasa cuando alguien comenta la palabra. Ningún brief promete más que eso.
 
 ## Dos formatos de video (desde 2026-12-08)
 
@@ -54,12 +56,19 @@ Los pasos 1 (calendario) y 2 (investigación) son **obligatorios y van antes de 
 
 1. **CALENDARIO (obligatorio).** Consulta la fecha de hoy (el sistema, no la memoria) y lista las fechas y temporadas comerciales de Colombia de las **próximas 6 semanas**. Mínimo revisa: Día de Velitas (7 dic), Inmaculada Concepción (8 dic, festivo), Novena de Aguinaldos (16–24 dic), prima de servicios (plazo legal 20 dic), Navidad (25 dic, festivo), Fin de Año y Año Nuevo (1 ene, festivo), Reyes (festivo trasladado por Ley Emiliani; en 2027 es el lunes 11 de enero), vuelta a la rutina y regreso a clases de enero. **Cada fecha se confirma con una búsqueda web** y se anota con fuente y fecha de consulta; no vale la memoria, porque los festivos se mueven por año y el calendario escolar cambia por secretaría. Si una fuente se contradice con otra, di cuál usaste y por qué (prefiere fuentes oficiales o de prensa grande y descarta agregadores). Para cada temporada anota: **qué necesita un negocio local en esa época** (más mensajes de WhatsApp fuera de horario, citas que agendar antes del cierre, clientes que no vuelven en enero…) y **cómo lo resuelve Noveka** (chatbot, agenda, CRM, web) con afirmaciones sostenibles, sin cifras inventadas y sin prometer resultados.
 2. **INVESTIGACIÓN (obligatorio).** Haz **mínimo 8 búsquedas web distintas** sobre qué formatos, ganchos y temas funcionan **ahora** en TikTok e Instagram Reels en español para agencias, automatización con IA y negocios locales, y qué contenido navideño o de temporada circula. Cada hallazgo se anota con **fuente y fecha**; **descarta fuentes de más de 90 días** (las tendencias de redes caducan). Revisa también los videos y briefs ya existentes (`video_briefs`, `video_jobs`, `video_scripts` de lotes anteriores) para **no repetir ángulos**. Si hay navegador disponible, revisa además la **Biblioteca de anuncios de Meta** (Colombia, gratis) para 2–3 términos del lote, como dice `references/investigacion-y-embudo.md` sección 2: qué anuncios llevan más tiempo activos o tienen varias versiones, con qué gancho y CTA. Lo que no encuentres, dilo: no rellenes con "se sabe que…".
-3. **Lee el objetivo** y tradúcelo a una métrica principal del lote (por ejemplo: comentarios con palabra clave, visitas al perfil, citas). Una sola.
+3. **Lee el objetivo** y tradúcelo a una métrica principal del lote. Una sola. Por defecto, mientras Noveka busca clientes: **conversaciones por DM** (comentarios con palabra que terminan en un DM, más DMs directos). Métricas de apoyo que se anotan siempre: tasa de salto de Instagram (skip rate) y retención a 3 s, envíos (compartidos por DM) y comentarios. Instagram dice que los envíos pesan más para llegar a gente que no te sigue (ver la investigación).
+3b. **Revisa la ruta del comentario antes de planear CTA** (2 minutos): ¿el flujo de comentarios está activo?, ¿qué responde?, ¿quién entrega el recurso en el DM? Si la promesa del video ("te paso la checklist") depende de que alguien la mande a mano, dilo en `supuestos` y avisa a Juan José. Un CTA que no se cumple quema la confianza del que comentó.
 4. **Regla de mezcla con temporada.** Si hay una temporada activa **o que empieza en menos de 14 días**, **al menos el 40 % de los briefs** (redondea hacia arriba: 4 de 10, 2 de 5, 1 de 1) llevan ángulo de temporada, **anclado a un problema real del negocio local** (no solo adornos navideños: debe pasar algo que el dueño reconozca, como el cliente que escribe a las 11 p. m. en Novena o la agenda llena antes del cierre de año). El resto sigue los pilares (valor, prueba, oferta). Cada brief de temporada lleva su **fecha límite de publicación** (`por_que.fecha_limite`, `AAAA-MM-DD`) y **no se programa después de ella**: si ya pasó o no alcanza, se descarta o se reencuadra como evergreen y queda anotado en "Qué se descartó y por qué".
 5. **Reparte los videos** (hasta 10: 2 semanas × 5 días) siguiendo el calendario semanal de la estrategia (lunes pilar 1, martes nicho, miércoles pilar 2, jueves nicho, viernes pilar 4 o 5), pero **los briefs de temporada van primero** y respetan su fecha límite.
    **Embudo (parte del reparto).** Asigna a cada brief `por_que.etapa_embudo` (`atraer`, `confiar` o `convertir`) con el reparto de `references/investigacion-y-embudo.md` (por defecto 5/3/2 en 10) y sugiere una estructura de guion en `por_que.estructura_sugerida` (una de las 6 del Guionista). Hasta 1 de 10 puede usar el cupo de actualidad (noticia de ≤ 7 días con fuente y `fecha_limite`).
 6. **Varía para aprender**: al menos 4 nichos distintos, al menos 4 estilos distintos de F1–F11 (máximo 3 videos con el mismo estilo; los F7–F10 comparten base visual, así que varía también nicho, escena de dolor y estructura), y las 3 franjas horarias rotadas (A 6:30–8:00, B 12:00–1:30, C 7:30–9:00 p. m., hora Colombia). Sin repetir nicho + ángulo.
 7. **Un video = una idea.** Si un brief necesita la palabra "y" para explicar su idea, son dos videos.
+7b. **Variedad real, no solo de nicho** (diagnóstico del lote del 9 dic: 10 historias con el mismo esqueleto, el mismo narrador y el mismo CTA). En cada lote:
+   - Historias: ninguna variante (A–F de la sección 6.5 del Guionista) en más de 3 de 10; anótala en `por_que.variante_historia`.
+   - CTA: máximo 6 de 10 de recurso ("Comenta PALABRA"); el resto, pregunta abierta, "mándaselo a alguien que…" (envíos), demo o llamada (`por_que.cta_tipo`). Al menos 2 de 10 diseñados para **envíos**: un dolor tan reconocible que el que lo ve se lo manda a un colega o al dueño ("mándaselo a alguien que tenga un taller").
+   - Duración: los de atraer 18–30 s; los de confiar o convertir pueden ir de 35 a 50 s. Dos estudios de 2026 (Buffer, Socialinsider) muestran reels de 30–60 s con algo más de alcance que los de menos de 30 s; es correlación, así que se prueba: al menos 2 de 10 entre 35 y 50 s, y se compara.
+7c. **Serie con nombre.** Las historias se publican como serie fija ("Historias de emprendedores", episodio n.º en la portada y en el copy). Una serie da razones para seguir la cuenta. Anota `por_que.episodio`.
+7d. **Palabra de búsqueda.** Cada brief trae `por_que.palabra_busqueda`: lo que un dueño escribiría en el buscador de TikTok ("whatsapp para taller de motos", "agenda para consultorio"). Búscala en el autocompletar de TikTok o en Creator Search Insights si hay navegador; si no, dilo. El título y la primera línea de `descripcion` empiezan con ella.
 8. **Programación.** **Un video por día**, a **hora fija** en America/Bogotá (la franja elegida), y se guarda en **UTC** en `scheduled_at` (Bogotá es UTC−5 todo el año, sin horario de verano: 07:00 Bogotá = 12:00 UTC). Orden: primero los de temporada, por fecha límite más cercana; después el resto. Ningún brief de temporada queda programado después de su fecha límite.
 9. **Escribe cada brief** con el esquema de abajo y su porqué.
 10. **Escribe la estrategia** con las tres secciones obligatorias (ver "Estrategia obligatoria").
@@ -117,6 +126,11 @@ Después, un JSON:
         "estructura_sugerida": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste | historia-emprendedor",
         "formato_video": "explicativo | historia",
         "estilo_real": "solo si es F7–F12 (la columna estilo_animacion solo acepta F1–F6)",
+        "variante_historia": "solo historias: A | B | C | D | E | F",
+        "cta_tipo": "recurso | demo | pregunta | enviar | llamada",
+        "palabra_busqueda": "whatsapp para taller de motos",
+        "episodio": "solo historias: número en la serie",
+        "prueba_gancho": "opcional: cuál ab_test_hook se prueba como Trial Reel de Instagram",
         "historia": "solo en formato historia: { protagonista, escenario, dolor, giro, solucion }",
         "temporada": "solo si aplica: nombre de la temporada y el problema real del negocio que ancla el video",
         "fecha_limite": "solo si aplica: AAAA-MM-DD, último día para publicar"
@@ -207,6 +221,10 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 - [ ] `format_type` válido, `duration_seconds` entre 15 y 60, `scheduled_at` en UTC.
 - [ ] Ninguna cifra de resultados, cliente, logo ni testimonio inventado.
 - [ ] Las horas están presentadas como hipótesis, no como "la mejor hora".
+- [ ] Revisé la ruta del comentario y ningún CTA promete algo que hoy no se cumple.
+- [ ] Máximo 6 de 10 CTA de recurso; al menos 2 pensados para envíos; ninguna variante de historia en más de 3 de 10.
+- [ ] Cada brief tiene `palabra_busqueda`; título y descripción empiezan con ella.
+- [ ] Al menos 2 de 10 entre 35 y 50 s para comparar duración.
 
 ## Lo que NO debe hacer
 
@@ -222,3 +240,5 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 - Citar fuentes de más de 90 días como tendencia actual.
 - Copiar textos, imágenes o marcas de anuncios de la competencia: se usan para encontrar ángulos y huecos.
 - Usar herramientas de pago para investigar (espías de anuncios, generadores de imágenes como fal.ai) sin aprobación.
+- Pedir en el mismo CTA "dale like", "compártelo" y "comenta", o decir que comentar ayuda a que el video llegue a más gente (Meta puede bajar la distribución de ese tipo de contenido).
+- Usar cifras de blogs sin estudio citado ("el 87 % de las pymes…", "el 71 % decide en 3 s") como dato en un video o en la estrategia.

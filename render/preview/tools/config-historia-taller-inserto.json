@@ -1,0 +1,154 @@
+{
+ "plantilla": "historia",
+ "keywords": [
+  "moto",
+  "grasa",
+  "atrasa",
+  "tarde",
+  "estado"
+ ],
+ "brand": {
+  "ctaWord": "ESTADO",
+  "ctaResource": "Checklist gratis: las 6 piezas de un WhatsApp que vende"
+ },
+ "escenas": [
+  {
+   "kind": "inserto",
+   "escenario": "taller",
+   "hora": "dia",
+   "camara": "quieta",
+   "personajes": [
+    {
+     "quien": "mecanico",
+     "x": 400,
+     "expr": "preocupado",
+     "pose": "celular"
+    }
+   ],
+   "inserto": {
+    "hora": "9:14",
+    "notifs": [
+     {
+      "de": "Cliente",
+      "t": "¿Ya está mi moto?",
+      "at": 0,
+      "hora": "ahora"
+     },
+     {
+      "de": "Cliente 2",
+      "t": "Buenas, ¿mi moto para qué hora?",
+      "at": "mensaje",
+      "hora": "ahora"
+     },
+     {
+      "de": "Cliente 3",
+      "t": "¿Ya me la puedo llevar?",
+      "at": "catorce",
+      "hora": "ahora"
+     }
+    ],
+    "contador": {
+     "desde": 12,
+     "hasta": 14,
+     "at": "catorce"
+    }
+   }
+  },
+  {
+   "kind": "historia",
+   "escenario": "taller",
+   "hora": "dia",
+   "camara": "quieta",
+   "personajes": [
+    {
+     "quien": "mecanico",
+     "x": 400,
+     "expr": "neutral",
+     "pose": "abajo",
+     "mira": -0.2
+    }
+   ],
+   "encuadre": "medio"
+  },
+  {
+   "kind": "historia",
+   "escenario": "taller",
+   "hora": "dia",
+   "camara": "quieta",
+   "personajes": [
+    {
+     "quien": "mecanico",
+     "x": 400,
+     "expr": "estresado",
+     "pose": "celular",
+     "mira": -0.2
+    }
+   ],
+   "encuadre": "primer"
+  },
+  {
+   "kind": "historia",
+   "escenario": "taller",
+   "hora": "dia",
+   "camara": "alejar",
+   "personajes": [
+    {
+     "quien": "mecanico",
+     "x": 380,
+     "expr": "estresado",
+     "pose": "cabeza",
+     "mira": -0.2
+    },
+    {
+     "quien": "clienta",
+     "x": 860,
+     "expr": "preocupado",
+     "pose": "caderas",
+     "plano": "cuerpo",
+     "escala": 0.82,
+     "voltear": true,
+     "mira": -1
+    }
+   ],
+   "encuadre": "general"
+  },
+  {
+   "kind": "solucion",
+   "escenario": "taller",
+   "hora": "dia",
+   "camara": "quieta",
+   "personajes": [
+    {
+     "quien": "mecanico",
+     "x": 270,
+     "expr": "feliz",
+     "pose": "brazos",
+     "mira": 0.3
+    }
+   ],
+   "celular": {
+    "titulo": "Taller (ejemplo)",
+    "mensajes": [
+     {
+      "de": "cliente",
+      "t": "¿Ya está mi moto?",
+      "at": "asistente"
+     },
+     {
+      "de": "bot",
+      "t": "Tu moto está en revisión. Te aviso cuando esté lista.",
+      "at": "estado"
+     },
+     {
+      "de": "bot",
+      "t": "✓ Lista para recoger",
+      "at": "solo"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

@@ -43,8 +43,16 @@ type EnEscena = {
   escala?: number;
 };
 type Mensaje = { de: "cliente" | "bot"; t: string; at: string | number; nth?: number };
+type Notif = { de: string; t: string; at: string | number; nth?: number; hora?: string };
 type Scene = {
-  kind: "historia" | "solucion" | "cta";
+  kind: "historia" | "solucion" | "inserto" | "cta";
+  // encuadre: corte de plano SIN movimiento (no es cámara): general = todo el local; medio = torso del
+  // protagonista; primer = su cara. Da variedad de planos sin titilar. El foco es `foco` (índice en personajes, 0 por defecto).
+  encuadre?: "general" | "medio" | "primer";
+  foco?: number;
+  // solo "inserto": pantalla bloqueada del celular con notificaciones que entran en su palabra (el mensaje
+  // literal del cliente, o la pila de mensajes sin responder). Ideal para el gancho.
+  inserto?: { hora: string; notifs: Notif[]; contador?: { desde: number; hasta: number; at: string | number; nth?: number } };
   escenario?: EscenarioId;
   hora?: "dia" | "noche";
   personajes?: EnEscena[];
@@ -63,6 +71,7 @@ const KEYWORDS: string[] = [];
 const BRAND = {
   ctaWord: "PALABRA",
   ctaResource: "Recurso gratis de ejemplo",
+  ctaSub: "Te llega por mensaje directo", // qué pasa después de comentar (debe ser verdad en el flujo de comentarios)
   etiqueta: "Historia de ejemplo · personajes ficticios",
 };
 
@@ -735,6 +744,27 @@ const CelularNoveka: React.FC<{ sc: Scene }> = ({ sc }) => {
   );
 };
 
+// Encuadre: zoom FIJO (no animado) sobre la cabeza del personaje foco. Es un corte de plano, como en
+// una serie animada: general → medio → primer plano. El zoom se limita para no mostrar fuera del cuadro.
+const ZOOM = { general: 1, medio: 1.4, primer: 1.9 } as const;
+const encuadreTransform = (sc: Scene): string => {
+  const e = sc.encuadre ?? "general";
+  const z = ZOOM[e];
+  if (z === 1) return "";
+  const lista = sc.personajes ?? [];
+  const f = lista[Math.min(lista.length - 1, Math.max(0, sc.foco ?? 0))];
+  if (!f) return "";
+  const s = f.escala ?? (f.plano === "cuerpo" ? 0.9 : 1.02);
+  const cabezaY = (f.plano === "cuerpo" ? 1730 : 1420) - 612 * s; // centro de la cabeza en el escenario
+  const fyWorld = e === "primer" ? cabezaY + 40 : cabezaY + 150; // primer = cara; medio = cara + pecho
+  const fyScreen = e === "primer" ? 800 : 860; // dónde queda ese punto en pantalla (los subtítulos van debajo)
+  const clampX = (v: number) => Math.max(W / 2 / z, Math.min(W - W / 2 / z, v));
+  const cx = clampX(f.x);
+  // límites verticales: lo visible es [fy - fyScreen/z, fy + (H - fyScreen)/z] y debe caber en [0, H]
+  const fy = Math.max(fyScreen / z, Math.min(H - (H - fyScreen) / z, fyWorld));
+  return `translate(${W / 2} ${fyScreen}) scale(${z}) translate(${-cx} ${-fy})`;
+};
+
 const Escena: React.FC<{ i: number }> = ({ i }) => {
   const t = useSec();
   const sc = ESCENAS[i];
@@ -749,10 +779,12 @@ const Escena: React.FC<{ i: number }> = ({ i }) => {
   const capa = (k: number) => `translate(${-cam * 10 * k} ${-cam * 4 * k})`;
   const atras = (sc.personajes ?? []).filter((x) => x.plano !== "cuerpo");
   const adelante = (sc.personajes ?? []).filter((x) => x.plano === "cuerpo");
+  const enc = encuadreTransform(sc);
   return (
     <AbsoluteFill>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <Defs p={p} id={id} />
+        <g transform={enc}>
         <g transform={capa(0.4)}>
           <Habitacion p={p} id={id} noche={noche} />
           <FondoProps esc={esc} id={id} />
@@ -768,11 +800,63 @@ const Escena: React.FC<{ i: number }> = ({ i }) => {
         <g transform={capa(1.8)}>
           {adelante.map((x, n) => <Personaje key={n} e={x} t={t} seed={n + 7 + i * 3} />)}
         </g>
+        </g>
         {/* tono de noche: capa plana azul (sin filtros) */}
         {noche ? <rect width={W} height={H} fill="#0B1A4A" opacity="0.28" /> : null}
       </svg>
+      {/* en planos cerrados la pared clara queda pegada a los bordes: una sombra plana a los lados lo evita (qa-video) */}
+      {sc.encuadre === "medio" || sc.encuadre === "primer" ? (<>
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 90, background: "linear-gradient(90deg, rgba(5,7,11,0.7), rgba(5,7,11,0))" }} />
+        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 90, background: "linear-gradient(270deg, rgba(5,7,11,0.7), rgba(5,7,11,0))" }} />
+      </>) : null}
       {sc.kind === "solucion" ? <CelularNoveka sc={sc} /> : null}
       {sc.rotulo ? <Rotulo txt={sc.rotulo} t0={s + 0.1} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ───────────────────────── Inserto: el celular en primer plano ─────────────────────────
+// Pantalla bloqueada grande con notificaciones de WhatsApp que entran en su palabra. Sirve para abrir con
+// el mensaje literal del cliente ("¿Ya está mi moto?") o para mostrar la pila de mensajes sin responder.
+const Inserto: React.FC<{ i: number }> = ({ i }) => {
+  const t = useSec();
+  const sc = ESCENAS[i];
+  const d = sc.inserto;
+  if (!d) return null;
+  const s0 = sceneStart(i);
+  const entra = i === 0 ? 1 : pop(t, s0, 0.35); // en el gancho el celular ya está desde el frame 0
+  const visibles = d.notifs.filter((n) => t >= at(n.at, n.nth ?? 0) - 0.1);
+  const ultimas = visibles.slice(0, 4); // máximo 4 (las siguientes no se muestran)
+  const c = d.contador;
+  const cuenta = c ? Math.round(interpolate(t, [at(c.at, c.nth ?? 0) - 0.2, at(c.at, c.nth ?? 0) + 1.0], [c.desde, c.hasta], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })) : 0;
+  return (
+    <AbsoluteFill style={{ fontFamily: T.font }}>
+      <div style={{ position: "absolute", inset: 0, background: "rgba(5,7,11,0.62)" }} />
+      <div style={{ position: "absolute", left: 170, top: 280, width: 740, height: 880, opacity: entra, translate: `0 ${interpolate(entra, [0, 1], [60, 0])}px`, borderRadius: 70, background: "linear-gradient(170deg,#1E3A8A 0%,#0B1220 55%,#05070B 100%)", border: `10px solid ${INK}`, boxShadow: "16px 20px 0 rgba(0,0,0,0.3)", overflow: "hidden" }}>
+        <div style={{ textAlign: "center", marginTop: 70, color: T.text, fontSize: 132, fontWeight: 300, letterSpacing: -4 }}>{d.hora}</div>
+        {c ? (
+          <div style={{ position: "absolute", right: 46, top: 50, minWidth: 92, height: 92, borderRadius: 46, background: "#DC2626", color: "#fff", fontSize: 52, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", border: `6px solid ${INK}` }}>{cuenta}</div>
+        ) : null}
+        {/* pila desde arriba: cada notificación nueva entra debajo sin mover las anteriores (moverlas de golpe
+            es un "salto" para qa-video). Máximo 4 por inserto. */}
+        <div style={{ position: "absolute", left: 34, right: 34, top: 270, display: "flex", flexDirection: "column", gap: 18 }}>
+          {ultimas.map((n, k) => {
+            const p = pop(t, at(n.at, n.nth ?? 0) - 0.1, 0.3);
+            return (
+              <div key={`${n.t}-${k}`} style={{ opacity: p, translate: `0 ${interpolate(p, [0, 1], [40, 0])}px`, background: "#F1F5F9", borderRadius: 30, padding: "20px 24px", display: "flex", gap: 18, alignItems: "flex-start", border: `5px solid ${INK}` }}>
+                <div style={{ width: 64, height: 64, borderRadius: 16, background: "#25D366", flexShrink: 0, border: `4px solid ${INK}` }} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", color: "#475569", fontSize: 26, fontWeight: 700 }}>
+                    <span>WhatsApp · {n.de}</span>
+                    <span>{n.hora ?? "ahora"}</span>
+                  </div>
+                  <div style={{ color: INK, fontSize: 40, fontWeight: 800, lineHeight: 1.15, marginTop: 4 }}>{n.t}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -787,7 +871,11 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
   const typed = Math.max(0, Math.min(BRAND.ctaWord.length, Math.floor((t - typedStart) * 9)));
   const card = pop(t, s0 + 0.8, 0.5);
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 40% 45%, #102A6B 0%, #0B0F17 45%, #05070B 100%)", fontFamily: T.font }}>
+    <AbsoluteFill style={{ background: T.bg0, fontFamily: T.font }}>
+      {/* fondo: la última escena de la historia, quieta y oscurecida con una capa plana (sin degradados
+          grandes que escalen ni blur). Así el final conecta con la historia y no cae a una pantalla vacía. */}
+      {i > 0 && ESCENAS[i - 1]?.kind !== "cta" ? <Escena i={i - 1} /> : null}
+      <div style={{ position: "absolute", inset: 0, background: "rgba(5,7,11,0.72)" }} />
       <div style={{ position: "absolute", left: SAFE.left, top: 480, width: W - SAFE.left - SAFE.right, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
         <div style={{ position: "relative", opacity: bubble, scale: `${interpolate(bubble, [0, 1], [0.85, 1])}`, background: T.text, color: T.bg0, borderRadius: 34, padding: "26px 44px", fontSize: 78, fontWeight: 900, letterSpacing: -2 }}>
           Comenta <span style={{ color: T.sapphire }}>{BRAND.ctaWord}</span>
@@ -798,7 +886,8 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
         </div>
         <div style={{ width: 640, opacity: card, borderRadius: 30, border: "1px solid #1F2937", background: "#0E1422", padding: 30, textAlign: "center" }}>
           <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 999, border: "1px solid rgba(96,165,250,0.5)", color: T.ice, fontSize: 24, letterSpacing: 4, fontWeight: 800 }}>GRATIS</div>
-          <div style={{ marginTop: 14, fontSize: 36, fontWeight: 800, color: T.text, lineHeight: 1.2 }}>{BRAND.ctaResource}</div>
+          <div style={{ marginTop: 14, fontSize: 40, fontWeight: 800, color: T.text, lineHeight: 1.2 }}>{BRAND.ctaResource}</div>
+          {BRAND.ctaSub ? <div style={{ marginTop: 12, fontSize: 30, fontWeight: 600, color: T.muted }}>{BRAND.ctaSub}</div> : null}
         </div>
       </div>
     </AbsoluteFill>
@@ -808,6 +897,7 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
 // ───────────────────────── Subtítulos grandes (1–3 palabras) ─────────────────────────
 
 type Chunk = { words: Word[]; start: number; end: number };
+const ENLACE = new Set(["y", "e", "o", "u", "ni", "que", "de", "del", "al", "a", "en", "con", "por", "para", "sin", "la", "el", "los", "las", "lo", "un", "una", "unos", "unas", "su", "sus", "mi", "mis", "tu", "tus", "se", "le", "les", "me", "te", "nos", "pero", "como", "cada", "muy", "mas", "ya", "no", "si", "es", "son", "esta", "este", "esa", "ese", "más", "está"]);
 const buildChunks = (): Chunk[] => {
   const out: Chunk[] = [];
   let cur: Word[] = [];
@@ -820,6 +910,11 @@ const buildChunks = (): Chunk[] => {
     const shortWord = norm(w.w).length <= 3 && !punct;
     const long = letters(cur) >= 11 || cur.length >= 3;
     const fits = next ? letters([...cur, next]) <= 16 : false;
+    // Un subtítulo nunca termina en palabra de enlace ("y la", "preguntan por", "de"): se lee como frase cortada.
+    // Si la última es de enlace y la siguiente cabe (≤ 4 palabras, ≤ 20 letras), se espera a la siguiente.
+    const enlace = !punct && ENLACE.has(norm(w.w));
+    const cabe = next ? cur.length < 4 && letters([...cur, next]) <= 20 : false;
+    if (!sceneBreak && enlace && cabe) return;
     if (sceneBreak || punct || (long && !shortWord) || (cur.length >= 2 && !shortWord) || (shortWord && !fits)) {
       out.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
       cur = [];
@@ -828,6 +923,8 @@ const buildChunks = (): Chunk[] => {
   return out;
 };
 const CHUNKS = buildChunks();
+// En planos cerrados (medio, primer) y en el inserto, el subtítulo baja para no tapar la cara ni el celular.
+const subY = (sc?: Scene): number => (sc?.kind === "inserto" ? 1200 : sc && (sc.encuadre === "medio" || sc.encuadre === "primer") ? 1270 : 1030);
 
 const Subtitles: React.FC = () => {
   const t = useSec();
@@ -841,7 +938,7 @@ const Subtitles: React.FC = () => {
   if (ESCENAS[k]?.kind === "cta") return null; // el CTA ya tiene su texto grande
   const pop1 = interpolate(t, [c.start - 0.04, c.start + 0.08], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: APPLE });
   return (
-    <div style={{ position: "absolute", top: 1030, left: SAFE.left, width: W - SAFE.left - SAFE.right, textAlign: "center", fontFamily: T.font, scale: `${pop1}` }}>
+    <div style={{ position: "absolute", top: subY(ESCENAS[k]), left: SAFE.left, width: W - SAFE.left - SAFE.right, textAlign: "center", fontFamily: T.font, scale: `${pop1}` }}>
       <div style={{ fontSize: 104, lineHeight: 1.05, fontWeight: 900, letterSpacing: -2, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px" }}>
         {c.words.map((w, i) => {
           const key = KEYWORDS.includes(norm(w.w));
@@ -877,7 +974,7 @@ export const NovekaVideo: React.FC<NovekaVideoProps> = ({ hasAudio, audioFile })
     <AbsoluteFill style={{ backgroundColor: T.bg0, fontFamily: T.font }}>
       {ESCENAS.map((sc, i) => (
         <SceneWrap key={i} i={i}>
-          {sc.kind === "cta" ? <Cta i={i} /> : <Escena i={i} />}
+          {sc.kind === "cta" ? <Cta i={i} /> : sc.kind === "inserto" ? (<><Escena i={i} /><Inserto i={i} /></>) : <Escena i={i} />}
         </SceneWrap>
       ))}
       <Subtitles />

@@ -31,7 +31,7 @@ const DEFAULT_BRAND = {
   toon: { piel: "#F3B27A", pelo: "#4A2E22", camisa: "#2F5FA8", acc: "chaleco", accColor: "#EA7A1F", pared: ["#1A2547", "#0E1630"], mostrador: ["#D9AE78", "#8A5A32"], estante: true, prop: "caja", mirarEn: "mensaje", sudarEn: "cobrando", mensajeCel: "¿Tienen…?" },
 };
 const merge = (a, b) => Object.fromEntries(Object.keys({ ...a, ...b }).map((k) => [k, a[k] && b?.[k] && typeof a[k] === "object" && !Array.isArray(a[k]) ? merge(a[k], b[k]) : b?.[k] ?? a[k]]));
-const DEFAULT_BRAND_HISTORIA = { ctaWord: "PIEZA", ctaResource: "Checklist gratis: las 6 piezas de un WhatsApp que vende", etiqueta: "Historia de ejemplo · personajes ficticios" };
+const DEFAULT_BRAND_HISTORIA = { ctaWord: "PIEZA", ctaResource: "Checklist gratis: las 6 piezas de un WhatsApp que vende", etiqueta: "Historia de ejemplo · personajes ficticios", ctaSub: "Te respondemos por mensaje directo" };
 cfg.brand = historia ? merge(DEFAULT_BRAND_HISTORIA, cfg.brand) : merge(DEFAULT_BRAND, cfg.brand);
 const j = (v) => JSON.stringify(v, null, 2);
 const block = `// ▼▼▼ El Diseñador cambia esto por video ▼▼▼

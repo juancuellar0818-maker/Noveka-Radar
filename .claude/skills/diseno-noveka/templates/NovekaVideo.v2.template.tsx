@@ -192,6 +192,7 @@ const Background: React.FC = () => {
 // ───────────────────────── Subtítulos (arriba, palabra por palabra) ─────────────────────────
 
 type Chunk = { words: Word[]; start: number; end: number };
+const ENLACE = new Set(["y", "e", "o", "u", "ni", "que", "de", "del", "al", "a", "en", "con", "por", "para", "sin", "la", "el", "los", "las", "lo", "un", "una", "unos", "unas", "su", "sus", "mi", "mis", "tu", "tus", "se", "le", "les", "me", "te", "nos", "pero", "como", "cada", "muy", "mas", "ya", "no", "si", "es", "son", "esta", "este", "esa", "ese", "más", "está"]);
 // Subtítulos grandes de 1 a 3 palabras (estilo cartoon): se corta en la puntuación, nunca se cruza
 // de escena y las palabras cortas ("y", "el", "de"…) se pegan a la siguiente.
 const buildChunks = (): Chunk[] => {
@@ -206,6 +207,11 @@ const buildChunks = (): Chunk[] => {
     const shortWord = norm(w.w).length <= 3 && !punct;
     const long = letters(cur) >= 11 || cur.length >= 3;
     const fits = next ? letters([...cur, next]) <= 16 : false;
+    // Un subtítulo nunca termina en palabra de enlace ("y la", "preguntan por", "de"): se lee como frase cortada.
+    // Si la última es de enlace y la siguiente cabe (≤ 4 palabras, ≤ 20 letras), se espera a la siguiente.
+    const enlace = !punct && ENLACE.has(norm(w.w));
+    const cabe = next ? cur.length < 4 && letters([...cur, next]) <= 20 : false;
+    if (!sceneBreak && enlace && cabe) return;
     if (sceneBreak || punct || (long && !shortWord) || (cur.length >= 2 && !shortWord) || (shortWord && !fits)) {
       out.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
       cur = [];

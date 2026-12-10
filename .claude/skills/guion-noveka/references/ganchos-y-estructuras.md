@@ -62,3 +62,72 @@ Cuando Juan José pase un video que funcionó (link o transcripción):
 1. Escribe en `revision.referencia`: tesis, ángulo, estructura por bloques, tipo de gancho y por qué retiene.
 2. Anota qué le falta que Noveka sí puede aportar (su nicho, una escena local, una demo con datos de ejemplo) y qué se descarta.
 3. Escribe el guion **con la estructura**, nunca con las frases: no se traduce ni se parafrasea el texto de otro creador. Si no se pudo ver el video ni leer su transcripción, dilo y pide la transcripción; no se adivina su contenido.
+
+## 6. Historias que no se ven iguales (desde 2026-12-10)
+
+Diagnóstico del lote de 10 historias del 9 dic (`docs/referencias/INVESTIGACION-VIDEO-2026-12.md`, sección 7): los 10 guiones tenían el mismo esqueleto (hora y lugar → nombre → problema → cliente perdido → "Con un asistente…" → "Comenta X y te mando la checklist"), y 9 de 10 ganchos solo ambientaban. Estas reglas lo corrigen.
+
+### 6.1 El conflicto va en la primera frase
+
+El gancho de una historia **dice qué se está perdiendo o qué pide el cliente**, no solo dónde y cuándo. Hora y lugar se ponen en el rótulo de pantalla, no gastan la primera frase.
+
+| Tipo de gancho de historia | Ejemplo | Por qué retiene |
+| :-- | :-- | :-- |
+| Mensaje literal del cliente | "¿Ya está mi moto?" | El dueño lo ha leído mil veces; se ve en el celular grande (inserto). |
+| Consecuencia primero | "La empresa ya reservó en otro lado. Y fue por contestar a las cuatro." | Empieza por el final y obliga a ver cómo pasó. |
+| Contador del oficio (de ejemplo) | "Treinta mensajes, y son las siete de la mañana." | Un número concreto y creíble del día a día, marcado como ejemplo en pantalla. |
+| Frase del dueño | "Yo no tengo tiempo de escuchar un audio de tres minutos." | Primera persona: el dueño se reconoce (solo con protagonista hombre, por la voz de Liam). |
+| Cliente que se va | "Ese señor no volvió. Y yo ni supe por qué." | Abre la pregunta "¿por qué?" que el video responde. |
+| Error del dueño | "Don Hernán hizo lo que casi todos: lo dejó para la noche." | Error común en forma de historia. |
+
+Prohibido en historias: gancho que solo dice hora y lugar ("Una de la tarde, y la cocina está llena"), arrancar con el nombre del personaje, arrancar con "Esta es la historia de…".
+
+### 6.2 Puntaje del gancho (revísalo antes de entregar)
+
+Cada criterio vale 0, 1 o 2. **Mínimo 8 de 10**; si no, reescribe. Anota el puntaje en `revision.puntaje_gancho`.
+1. **Conflicto**: ¿hay algo en juego o una pregunta abierta en la primera frase?
+2. **Concreto**: ¿hay un objeto, un mensaje o un número del oficio (no "un problema", "un cliente")?
+3. **Reconocimiento**: ¿un dueño del nicho piensa "eso me pasa a mí"?
+4. **Se ve**: ¿se puede mostrar en el cuadro 0 (mensaje en el celular, objeto, cara)? Si no se puede dibujar, no es gancho.
+5. **Corto**: ¿≤ 10 palabras y se entiende sin sonido con `on_screen_text`?
+
+### 6.3 "Pero" y "por eso", nunca "y entonces"
+
+Cada párrafo se une al anterior con **pero** (algo se complica) o **por eso** (consecuencia). Si dos párrafos seguidos se pueden unir con "y entonces", el segundo sobra o hay que darle una causa. Regla de los creadores de South Park (fuente en la investigación). No hace falta decir las palabras "pero" o "por eso" en voz: es la lógica entre escenas.
+
+### 6.4 Re-gancho, payoff concreto y cierre en bucle (obligatorios en historias)
+
+- **Re-gancho** entre el 40 % y el 60 % del video, una frase corta: "Y lo peor no es la fila." / "Pero el problema no es el horno." Abre una segunda pregunta justo antes de la solución.
+- **Payoff concreto**: la solución muestra **el mensaje exacto** que manda el asistente (va al celular del Diseñador) y qué hace ahora el dueño. Mal: "Un asistente responde con el catálogo." Bien: "El asistente contesta: 'Sí hay, extensión de cinco metros. ¿Te la separo?'. Don Hernán solo la entrega."
+- **Cierre en bucle**: la última frase antes del CTA vuelve al objeto o al mensaje del gancho ("Y el '¿ya está mi moto?' ya no le llega a él."). Invita a ver de nuevo, y en TikTok las repeticiones cuentan.
+
+### 6.5 Seis variantes de historia (en un lote: ninguna en más de 3 de 10)
+
+Anota la variante en `revision.variante_historia`.
+
+| Variante | Arco | Plano sugerido para el Diseñador |
+| :-- | :-- | :-- |
+| A. Crisis | Mensaje o consecuencia → quién es → pero se complica → re-gancho → asistente en acción → bucle + CTA | inserto → medio → primer → general → solución |
+| B. Cuenta regresiva | Plazo ("El pedido es para las siete") → cada escena descuenta tiempo → casi se pierde → asistente → CTA | rótulos de hora en cada escena, primer plano en el pico |
+| C. Contada por el cliente | El cliente narra lo que vivió del otro lado (narrador, no primera persona si es mujer) → por eso se fue → cómo sería con asistente → CTA | cliente en primer plano, dueño en general |
+| D. Dos dueños | Mismo mensaje, dos negocios: uno contesta tarde, otro tiene asistente → a quién le compran → CTA | plano general dividido o alternado entre los dos locales |
+| E. Un día en 4 momentos | 7 a. m., 12 m., 6 p. m., 10 p. m.: el mismo problema crece → asistente → CTA | rótulo de hora + cambio día/noche |
+| F. El contador | "Mensaje número catorce" → el número sube en cada escena → el dueño explota (sin burla) → asistente → contador en cero → CTA | inserto con contador, primer plano de la cara |
+
+### 6.6 CTA según la etapa (rotarlo en el lote)
+
+Un solo CTA por video, siempre algo que **existe hoy**. Revisa `docs/COMENTARIOS-CTA.md` antes de prometer qué pasa al comentar: hoy el flujo responde en público y pide escribir por DM, así que la frase honesta es "Comenta PALABRA y te escribimos por DM" o "…y te paso la checklist por DM" (no "te llega sola").
+
+| Tipo | Para qué etapa | Frase de ejemplo |
+| :-- | :-- | :-- |
+| Recurso (checklist) | atraer | "Comenta ESTADO y te paso la checklist por DM." |
+| Demo personalizada | confiar / convertir | "Comenta DEMO y te mostramos cómo se vería con tu negocio." (solo si Juan José confirma que hay capacidad para hacer demos esa semana) |
+| Pregunta abierta | atraer (comentarios reales) | "¿En tu negocio cuál es el mensaje que más se repite? Escríbelo aquí." (sin palabra clave; sirve para el algoritmo y para ideas de guion) |
+| Enviar a alguien | atraer (envíos) | "Mándaselo a alguien que tenga un taller." (pesa para llegar a no seguidores en Instagram) |
+| Llamada | convertir | "Si te pasa todos los días, escríbenos por DM y lo vemos en una llamada de quince minutos." |
+
+Reglas: la palabra clave es **una palabra** del nicho, de 4 a 10 letras, sin tildes, que nadie escribiría por casualidad (evita SI, INFO, HOLA, PRECIO). No pidas en el mismo CTA "dale like", "compártelo" ni "comenta para que llegue a más gente" (riesgo de contenido de baja calidad para Meta). En un lote de 10, máximo 6 CTA de recurso: el resto, pregunta abierta, enviar a alguien o llamada.
+
+### 6.7 Palabra de búsqueda
+
+TikTok transcribe la voz y lee el texto en pantalla. En las **dos primeras frases** di la palabra que un dueño buscaría (el oficio: "taller de motos", "ferretería", "consultorio"), y ponla en `on_screen_headline` de la escena 1 o 2 y al inicio de `post_copy`. Anótala en `revision.palabra_busqueda`. Si el gancho es un mensaje literal sin el oficio, la palabra va en la segunda frase.

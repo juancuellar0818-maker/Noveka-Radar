@@ -60,6 +60,7 @@ Pendientes conocidos (revisión del commit b529cf7):
 - `docs/referencias/ANALISIS-VIDEOS.md`: análisis de los 4 TikToks de referencia.
 - `docs/referencias/ANALISIS-VIDEOS-YOUTUBE.md`: 5 videos de YouTube sobre contenido con Claude (2026-12-08) y qué se tomó.
 - `docs/referencias/FORMATOS-ANIMACION.md`: formatos F1–F11 que usa el agente Diseñador.
+- `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red (con fuentes y nivel de evidencia) y diagnóstico del lote de 10 historias (10 dic 2026).
 - `docs/referencias/REVISION-SKILLS-GITHUB.md`: revisión de skills de terceros (riesgo, licencia, decisión).
 - `docs/recursos/checklist-6-piezas.md`: recurso gratis del CTA "Comenta PALABRA".
 

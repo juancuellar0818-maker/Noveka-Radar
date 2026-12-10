@@ -25,3 +25,8 @@ La documentación pública de Zernio confirma el evento `comment.received`, la f
 select keyword, status, count(*) from public.cta_comment_events
 where created_at > now() - interval '7 days' group by 1, 2 order by 3 desc;
 ```
+
+## Pendientes (revisión del 2026-12-10)
+- **La promesa del video no se cumple sola.** Los videos dicen "Comenta PALABRA y te paso la checklist", pero este flujo responde en público "Escríbeme al DM" y el agente de DM no conoce la checklist ni las palabras. Hoy la persona tiene que escribir por DM y alguien del equipo mandarle la checklist a mano.
+- **Propuesta (sin hacer, requiere aprobación):** usar la respuesta privada de Instagram (Meta permite **un** DM a quien comentó, dentro de 7 días; [documentación](https://developers.facebook.com/docs/instagram-platform/private-replies/)) para mandar de una vez el enlace `https://noveka-ai.vercel.app/recursos/whatsapp-que-vende` y una sola pregunta ("¿qué tipo de negocio tienes?"). Si contesta, sigue el agente de DM. Falta confirmar si Zernio expone la respuesta privada.
+- Mientras tanto, las skills de guion y marketing piden un CTA honesto: "…y te la paso por DM" o "…y te escribimos por DM", no "te llega sola".

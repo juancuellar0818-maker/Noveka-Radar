@@ -50,3 +50,21 @@ Si viene `aprendizajes_lote_anterior` (o hay métricas guardadas), aplica esto a
 - Si 5 o más videos seguidos retienen poco, cambia primero los ganchos, no el nicho.
 - Muchas vistas y pocas visitas al perfil o comentarios: revisa el CTA y que el nicho sea el correcto.
 - Todo esto va en "Qué se puede subir y por qué" o "Qué se descartó y por qué" con el dato que lo sostiene.
+
+## 7. Medir y probar (desde 2026-12-10)
+
+Registro por video a las 48 h, en una tabla del lote (columnas fijas para poder comparar lotes):
+
+| Video | Red | Duración | Vistas | Retención 3 s o tasa de salto | Tiempo promedio | % completo | Envíos | Guardados | Comentarios | Comentarios con palabra | DMs que llegaron | Llamadas agendadas |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+
+- Los comentarios con palabra se cuentan con la consulta de `docs/COMENTARIOS-CTA.md` (tabla `cta_comment_events`); las llamadas, en `appointments`. De `leads` solo conteos.
+- **Tasa de salto alta** (Instagram la muestra en estadísticas del reel) = cambia el gancho y el cuadro 0, no el nicho.
+- **Buena retención y pocos DMs** = el CTA no está claro o la promesa no convence: cambia el tipo de CTA.
+- **Muchos envíos** = ese dolor es compartible: hazle una parte 2.
+- **Trial Reels** (Instagram, gratis, cuenta profesional): publica la variante B del gancho (mismo audio, otro texto en pantalla y otro cuadro 0) para que la vean solo no seguidores; compara a las 24 h. Máximo 2 pruebas por lote para no dispersar.
+- **Responder con video**: si un comentario hace una buena pregunta, el siguiente brief de ese nicho puede ser la respuesta en video (TikTok tiene "responder con video"). Cuenta como brief de confiar.
+
+## 8. Lo que ya no hace falta buscar en cada lote
+
+Está verificado en `docs/referencias/INVESTIGACION-VIDEO-2026-12.md` (consulta 2026-12-10): señales de Instagram y TikTok, duración, búsqueda en TikTok, respuestas privadas de Instagram, etiqueta de IA, buenas prácticas de ElevenLabs. El paso 2 del proceso busca **solo lo nuevo** desde esa fecha y temas de temporada; si una fuente nueva contradice ese documento, se actualiza el documento en el mismo cambio.
