@@ -30,7 +30,7 @@ export function mezclar({ video, musica, salida, duracion, volMusica = 0.32 }) {
   const filtro = [
     "[0:a]asplit=2[voz][guia]",
     `[1:a]volume=${volMusica}[m]`,
-    "[m][guia]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350:makeup=1[mb]",
+    "[m][guia]sidechaincompress=threshold=0.02:ratio=12:attack=10:release=450:makeup=1[mb]",
     "[voz][mb]amix=inputs=2:normalize=0:duration=first[mx]",
     `[mx]afade=t=out:st=${fin}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[out]`,
   ].join(";");

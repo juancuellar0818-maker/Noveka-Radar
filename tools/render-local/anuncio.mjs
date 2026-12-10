@@ -136,7 +136,7 @@ const MUSICAS = ["pulso", "ambiente", "tension"];
 const musica = MUSICAS.filter((m) => m !== anterior?.musica)[plan.semilla % 2];
 const musicaWav = path.join(pub, "musica", `${musica}.wav`);
 if (!fs.existsSync(musicaWav)) spawnSync(process.execPath, [path.join(AQUI, "musica.mjs")], { stdio: "inherit" });
-const audio = mezclar({ video: mp4, musica: musicaWav, salida: mp4, duracion: plan.total, volMusica: 0.26 });
+const audio = mezclar({ video: mp4, musica: musicaWav, salida: mp4, duracion: plan.total, volMusica: 0.12 }); // música de fondo baja: acompaña sin distraer (Juan José, 2026-12-10)
 console.log(`Audio: música "${musica}", ${audio.lufs} LUFS, pico ${audio.pico_dbtp} dBTP.`);
 
 // Portada, cuadros del storyboard y hoja del storyboard.

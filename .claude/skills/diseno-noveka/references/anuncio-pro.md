@@ -212,6 +212,8 @@ Los cortes (seco, match o movimiento) caen en el inicio de una palabra. Las tran
 
 **Contraste:** siempre alto. Texto #F8FAFC y acentos claros, nunca verde apagado sobre negro.
 
+**Sonido:** la voz manda. La música de fondo va baja (`volMusica` 0,12 en `anuncio.mjs`) y se hunde aún más cuando habla la voz (sidechain, ratio 12). Debe acompañar, nunca distraer (corrección de Juan José, 2026-12-10). Los efectos (whoosh, tick) se quedan como están. Todo se normaliza a -14 LUFS.
+
 **CTA:** "Comenta", luego la PALABRA en grande con barrido de luz y subrayado que se dibuja, y debajo la promesa en serif cursiva.
 
 ## 8. Originalidad y ADN
