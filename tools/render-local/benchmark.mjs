@@ -6,8 +6,11 @@
 //       npm run benchmark -- --chrome="C:\ruta\chrome.exe"  (opcional; si no, Remotion baja su Chrome)
 // Imprime un JSON y lo guarda en resultados/benchmark-<fecha>.json. Pega ese JSON en el chat.
 import { bundle } from "@remotion/bundler";
-import { ensureBrowser, renderMedia, renderStill, RenderInternals, selectComposition } from "@remotion/renderer";
-import { execFile } from "node:child_process";
+import { renderMedia, renderStill, RenderInternals, selectComposition } from "@remotion/renderer";
+import { execFile, spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -32,7 +35,7 @@ const FPS = 30;
 const FRAMES = Math.round(SEG * FPS);
 const SOLO = typeof args["solo-revisar"] === "string" ? path.resolve(args["solo-revisar"]) : null;
 const textoLog = (l) => (typeof l.text === "function" ? l.text() : String(l.text ?? ""));
-const CHROME = typeof args.chrome === "string" ? args.chrome : process.env.REMOTION_CHROME || null;
+let CHROME = typeof args.chrome === "string" ? args.chrome : process.env.REMOTION_CHROME || null;
 
 const porDefecto = {
   win32: [["angle", 1], ["angle", 2], ["angle", 4], ["vulkan", 1]],
@@ -146,9 +149,56 @@ async function revisar(salida) {
 
 // ── Principal ──
 const t0 = Date.now();
+// El Chrome de Remotion se prepara aquí y no con ensureBrowser(): en Windows con Node reciente,
+// ensureBrowser() descargaba el zip y se quedaba colgado al descomprimirlo (extract-zip 2.0.1).
+// Aquí se descarga con fetch y se descomprime con tar/unzip del sistema. Si quedó un zip o una
+// carpeta a medias de un intento anterior, se reutiliza o se limpia.
+async function prepararChrome() {
+  const require = createRequire(import.meta.url);
+  const { getRevisionInfo } = require("@remotion/renderer/dist/browser/BrowserFetcher.js");
+  const info = getRevisionInfo();
+  const exe = info.executablePath;
+  if (fs.existsSync(exe)) return exe;
+  const carpeta = path.dirname(info.folderPath);
+  const zip = path.join(carpeta, info.url.split("/").pop());
+  fs.mkdirSync(carpeta, { recursive: true });
+  for (let intento = 1; intento <= 2; intento++) {
+    if (fs.existsSync(info.folderPath)) fs.rmSync(info.folderPath, { recursive: true, force: true });
+    if (!fs.existsSync(zip) || intento === 2) {
+      console.error(`Descargando el Chrome de Remotion (unos 85 MB, solo la primera vez)...`);
+      const res = await fetch(info.url);
+      if (!res.ok) throw new Error(`No se pudo descargar Chrome (${res.status}) desde ${info.url}`);
+      const total = Number(res.headers.get("content-length")) || 0;
+      let bajado = 0, aviso = 0;
+      const cuerpo = Readable.fromWeb(res.body);
+      cuerpo.on("data", (c) => {
+        bajado += c.length;
+        if (total && bajado - aviso > total / 10) { aviso = bajado; process.stderr.write(`  ${Math.round((100 * bajado) / total)} %\r`); }
+      });
+      await pipeline(cuerpo, fs.createWriteStream(zip + ".parcial"));
+      fs.renameSync(zip + ".parcial", zip);
+    } else console.error("Usando el Chrome que ya se había descargado...");
+    fs.mkdirSync(info.folderPath, { recursive: true });
+    const intentos = process.platform === "win32"
+      ? [["tar", ["-xf", zip, "-C", info.folderPath]], ["powershell", ["-NoProfile", "-Command", `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${info.folderPath}' -Force`]]]
+      : [["unzip", ["-q", "-o", zip, "-d", info.folderPath]], ["tar", ["-xf", zip, "-C", info.folderPath]], ["python3", ["-m", "zipfile", "-e", zip, info.folderPath]]];
+    for (const [cmd, a] of intentos) {
+      const r = spawnSync(cmd, a, { stdio: "ignore", windowsHide: true, timeout: 10 * 60 * 1000 });
+      if (r.status === 0 && fs.existsSync(exe)) break;
+    }
+    if (fs.existsSync(exe)) {
+      if (process.platform !== "win32") fs.chmodSync(exe, 0o755);
+      try { fs.rmSync(zip); } catch {}
+      return exe;
+    }
+    console.error("El zip de Chrome parece dañado: se descarga otra vez.");
+  }
+  throw new Error("No se pudo preparar el Chrome de Remotion. Pega este error en el chat.");
+}
 if (!CHROME) {
-  console.error("Preparando Chrome de Remotion (la primera vez lo descarga)...");
-  await ensureBrowser();
+  console.error("Preparando el Chrome de Remotion...");
+  CHROME = await prepararChrome();
+  console.error(`Chrome listo: ${CHROME}`);
 }
 console.error("Empaquetando la escena...");
 const serveUrl = await bundle({ entryPoint: path.join(AQUI, "src", "index.tsx") });

@@ -46,6 +46,8 @@ npm run benchmark
 
 - Cierra juegos, editores de video y pestañas pesadas antes: comparten la GPU.
 - Prueba, en orden: `angle` con 1, 2 y 4 pestañas y `vulkan` con 1. Cada prueba son 3 s de video a 1080×1920 y 30 fps. En total deberían ser pocos minutos (en la nube, sin GPU, una sola prueba tardó más de 10 minutos).
+- Al hacer `npm install` pueden salir avisos de "vulnerabilities" y de "install-scripts" (esbuild): no afectan el benchmark, que corre solo en tu PC.
+- La primera vez, el benchmark descarga el Chrome de Remotion (unos 85 MB) y lo descomprime con `tar` de Windows. Si una vez anterior quedó a medias, lo reutiliza o lo vuelve a bajar solo.
 - Si Windows pregunta por el firewall para "chrome-headless-shell", puedes darle "Cancelar": no necesita red.
 
 **Qué me pegas:** el JSON que sale al final (también queda guardado en `tools\render-local\resultados\benchmark-<fecha>.json`). Los videos de prueba quedan en `tools\render-local\out\` por si quieres verlos.
