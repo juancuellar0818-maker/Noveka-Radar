@@ -1,0 +1,17 @@
+{
+  "nicho": "restaurante-almuerzos",
+  "semilla": 303,
+  "voz": "../../render/preview/voces/v2-restaurante",
+  "keywords": ["mesa", "cocina", "después", "segundos", "promete", "tú", "vende"],
+  "brand": { "ctaWord": "MENU", "ctaSub": "y te mando la lista" },
+  "escenas": [
+    { "estilo": "hook" },
+    { "estilo": "problema" },
+    { "estilo": "problema" },
+    { "estilo": "giro", "chat": { "titulo": "Restaurante", "mensajes": [
+      { "de": "cliente", "t": "¿Tienen mesa para 4?" },
+      { "de": "bot", "t": "Sí, a las 7:30 hay mesa. ¿A nombre de quién?" } ] } },
+    { "estilo": "prueba" },
+    { "estilo": "cierre" }
+  ]
+}

@@ -124,3 +124,19 @@ cd render
 python -m modal deploy render_app.py
 ```
 Costo medido en una prueba real en Modal (2026-12-11): 183 s para un anuncio de 28,6 s con 4 CPU y 8 GB → **USD 0,013 por video** (precios de modal.com/pricing).
+
+## 9. Anuncio Pro 3D completo en el PC (fase A)
+
+```powershell
+node pro.mjs pruebas/pro3d-ferreteria.json
+```
+
+Hace todo el video visual en tu GPU (sujeto 3D del nicho, texto dentro de la escena, transiciones, voz y efectos):
+
+1. **Variación con semilla** (`src/pro/variacion.js`): paleta, material, hero, objetos, cámaras, transiciones, layouts y entradas de texto. Nunca repite la combinación paleta + material + hero de los últimos 10 videos, y si se parece más de 20 % a alguno, cambia de semilla antes de renderizar. El historial vive en `estado/historial-pro.json`.
+2. **Guion de planos** (`src/pro/plan.js`): frases de 1,2–2 s con los tiempos de la voz, máximo 18 caracteres por línea, un sujeto por plano.
+3. **Chequeo de encuadre** (`src/pro/encuadre.js` + `src/pro/escena.js`): revisa cada cuadro (recortes, descentrado, texto sobre el sujeto, objetos planos de canto). Si falla, `metricas.json` dice `"listo": false`.
+4. **Salida** en `out/pro3d/<nombre>/`: MP4, `portada.jpg`, `hoja.png` (un cuadro cada 0,5 s), `encuadre.json`, `metricas.json` (lo que va a la columna `metricas` del video).
+
+Opciones: `--cuadros=0,90,300` (solo fotos sueltas para revisar), `--sin-historial` (pruebas que no cuentan para la rotación).
+Objetos por nicho: `src/pro/catalogo.js` (34 nichos). Licencias: `assets/LICENSES.md`.

@@ -1,0 +1,17 @@
+{
+  "nicho": "celulares",
+  "semilla": 202,
+  "voz": "../../render/preview/voces/v4-celulares",
+  "keywords": ["azul", "vitrina", "frente", "foto", "inventa", "vende"],
+  "brand": { "ctaWord": "STOCK", "ctaSub": "y te mando la lista" },
+  "escenas": [
+    { "estilo": "hook" },
+    { "estilo": "problema" },
+    { "estilo": "problema" },
+    { "estilo": "giro", "chat": { "titulo": "Celulares", "mensajes": [
+      { "de": "cliente", "t": "¿Lo tienen en azul?" },
+      { "de": "bot", "t": "Sí, en azul hay 2. Te mando la foto." } ] } },
+    { "estilo": "prueba" },
+    { "estilo": "cierre" }
+  ]
+}

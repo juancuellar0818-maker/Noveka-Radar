@@ -1,0 +1,16 @@
+{
+  "nicho": "ferreteria",
+  "semilla": 101,
+  "voz": "../../render/preview/voces/v6-ferreteria",
+  "keywords": ["rota", "espera", "foto", "pieza", "inventa", "tuya", "vende"],
+  "brand": { "ctaWord": "PIEZA", "ctaSub": "y te mando la lista" },
+  "escenas": [
+    { "estilo": "hook" },
+    { "estilo": "problema" },
+    { "estilo": "giro", "chat": { "titulo": "Ferretería", "mensajes": [
+      { "de": "cliente", "t": "¿Tienen esta? (foto)" },
+      { "de": "bot", "t": "Es un acople de 1/2\". Ref. AC-12. Sí hay en bodega." } ] } },
+    { "estilo": "prueba" },
+    { "estilo": "cierre" }
+  ]
+}

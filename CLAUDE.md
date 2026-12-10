@@ -16,7 +16,7 @@ Agencia en Cali, Colombia: desarrollo web, automatización con IA, chatbots y CR
 - n8n en VPS Hostinger para automatizaciones y webhooks (todas las llamadas son `POST` JSON).
 - Render de video: Remotion en `render/remotion/` y `render/render_app.py` sobre Modal. `render_app.py` escribe `video_code.code` tal cual como `src/NovekaVideo.tsx` y le pasa props `{hasAudio, audioFile, scenes}`.
 
-Render 3D local (PC de Juan José, GPU): `tools/render-local/` (README con instalación; Fase 1A = `npm run benchmark`). Modal solo compone.
+Render 3D local (PC de Juan José, GPU): `tools/render-local/` (README con instalación; Fase 1A = `npm run benchmark`; Anuncio Pro 3D completo = `node pro.mjs <config>`, informe en `docs/INFORME-FASE-A-2026-12.md`). Modal solo compone.
 
 Comandos: `npm run dev`, `npm run typecheck`, `npm run build`, `npm run lint`.
 

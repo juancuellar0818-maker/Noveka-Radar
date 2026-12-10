@@ -82,7 +82,11 @@ export async function chrome() {
 
 let _serve = null;
 export async function empaquetar() {
-  if (!_serve) _serve = await bundle({ entryPoint: path.join(AQUI, "src", "index.tsx") });
+  if (!_serve) {
+    const publicDir = path.join(AQUI, "public");
+    fs.mkdirSync(publicDir, { recursive: true });
+    _serve = await bundle({ entryPoint: path.join(AQUI, "src", "index.tsx"), publicDir });
+  }
   return _serve;
 }
 

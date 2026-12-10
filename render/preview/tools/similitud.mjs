@@ -1,7 +1,9 @@
 // Chequeo de variedad entre dos videos (meta: al menos 80 % distinto, o sea similitud ≤ 20 %).
 // Uso: node tools/similitud.mjs <a.mp4> <b.mp4> [config-a.json config-b.json]
 // 1. Planos: toma un cuadro cada 0,5 s de cada video, calcula su huella (dHash 64 bits sobre
-//    miniatura gris) y cuenta qué parte de los cuadros de A tiene un gemelo casi igual en B.
+//    miniatura gris) y su color (promedio RGB de 4×4 zonas), y cuenta qué parte de los cuadros de A
+//    tiene un gemelo en B: misma forma Y mismo color. Solo la forma no basta: en fondos oscuros con
+//    un objeto al centro, todas las huellas en gris se parecen aunque el video sea otro.
 // 2. Piezas y composición (si das las configs de armar.mjs): compara estilos de escena en orden,
 //    icono, paleta, semilla, palabras clave y textos de UI.
 // Imprime JSON con los porcentajes y "alerta": true si la similitud pasa de 20 %.
@@ -16,9 +18,9 @@ if (!a || !b) {
 const GW = 9, GH = 8; // dHash: 9×8 → 64 comparaciones horizontales
 
 function cuadros(file) {
-  const r = ffmpeg(["-v", "error", "-i", file, "-vf", `scale=${GW * 4}:${GH * 4},format=gray`, "-r", "2", "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 2 ** 30 });
+  const r = ffmpeg(["-v", "error", "-i", file, "-vf", `scale=${GW * 4}:${GH * 4},format=rgb24`, "-r", "2", "-c:v", "rawvideo", "-f", "avi", "-"], { maxBuffer: 2 ** 30 });
   if (r.status !== 0) throw new Error(r.stderr.toString());
-  const size0 = GW * 4 * GH * 4;
+  const size0 = GW * 4 * GH * 4 * 3;
   const avi = r.stdout, out = [];
   for (let i = avi.indexOf("movi"); i >= 0 && i + 8 <= avi.length; ) {
     const tag = avi.toString("latin1", i, i + 4);
@@ -30,8 +32,20 @@ function cuadros(file) {
   }
   return out;
 }
-// Reduce 36×32 → 9×8 promediando bloques de 4×4 y compara vecinos (dHash).
-function huella(px) {
+// Reduce 36×32 → 9×8 promediando bloques de 4×4 y compara vecinos (dHash). Además, color por zonas.
+function huella(rgb) {
+  const n = GW * 4 * GH * 4;
+  const px = new Float32Array(n);
+  for (let i = 0; i < n; i++) px[i] = (rgb[i * 3] + rgb[i * 3 + 1] + rgb[i * 3 + 2]) / 3;
+  const color = [];
+  for (let zy = 0; zy < 4; zy++) for (let zx = 0; zx < 4; zx++) {
+    const s = [0, 0, 0]; let c = 0;
+    for (let y = zy * GH; y < (zy + 1) * GH; y++) for (let x = zx * (GW * 4 / 4); x < (zx + 1) * (GW * 4 / 4); x++) { const i = (y * GW * 4 + x) * 3; s[0] += rgb[i]; s[1] += rgb[i + 1]; s[2] += rgb[i + 2]; c++; }
+    color.push(s[0] / c, s[1] / c, s[2] / c);
+  }
+  return { bits: bitsDe(px), color };
+}
+function bitsDe(px) {
   const m = [];
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     let s = 0;
@@ -43,10 +57,12 @@ function huella(px) {
   return bits;
 }
 const ham = (p, q) => p.reduce((s, v, i) => s + (v !== q[i] ? 1 : 0), 0);
+const difColor = (p, q) => p.reduce((s, v, i) => s + Math.abs(v - q[i]), 0) / p.length;
+const UMBRAL_COLOR = 10; // de 0–255 en promedio por zona: casi el mismo color
 
 const ha = cuadros(a).map(huella), hb = cuadros(b).map(huella);
 const UMBRAL = 8; // de 56 bits: casi el mismo encuadre
-const gemelos = ha.filter((h) => hb.some((g) => ham(h, g) <= UMBRAL)).length;
+const gemelos = ha.filter((h) => hb.some((g) => ham(h.bits, g.bits) <= UMBRAL && difColor(h.color, g.color) <= UMBRAL_COLOR)).length;
 const simCuadros = ha.length ? (100 * gemelos) / ha.length : 0;
 
 let simConfig = null, detalle = null;
