@@ -13,7 +13,7 @@ import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import archivoUrl from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff";
 import serifUrl from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff";
-import { Entorno, mulberry32, texturaPunto } from "../lib3d/comun";
+import { Entorno, mulberry32, texturaPunto } from "../comun3d";
 import { crearObjeto } from "./objetos.js";
 import { H, W, pxPorUnidad, puntoEnPantalla } from "./encuadre.js";
 import { TAM, TRANS_CUADROS, fraseEn } from "./plan.js";

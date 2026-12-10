@@ -15,7 +15,7 @@ function env() {
   return out;
 }
 
-export async function guardarMetricasPro3d(jobId, pro3d) {
+export async function guardarMetricasPro3d(jobId, pro3d, clave = "pro3d") {
   const e = env();
   const url = (e.SUPABASE_URL || "").replace(/\/$/, "");
   const llave = e.SUPABASE_SERVICE_ROLE_KEY || e.SUPABASE_SECRET_KEY || "";
@@ -26,7 +26,7 @@ export async function guardarMetricasPro3d(jobId, pro3d) {
   if (!r.ok) throw new Error(`leer brief -> ${r.status}`);
   const brief = (await r.json())[0];
   if (!brief) return { guardado: false, motivo: "el trabajo no tiene brief" };
-  const metricas = { ...(brief.metricas ?? {}), pro3d };
+  const metricas = { ...(brief.metricas ?? {}), [clave]: pro3d };
   const w = await fetch(`${url}/rest/v1/video_briefs?id=eq.${brief.id}`, { method: "PATCH", headers: { ...auth, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ metricas }) });
   if (!w.ok) throw new Error(`guardar metricas -> ${w.status}`);
   return { guardado: true, brief: brief.id };

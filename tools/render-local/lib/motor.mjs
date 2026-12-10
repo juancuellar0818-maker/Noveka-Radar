@@ -1,5 +1,5 @@
 // Utilidades compartidas del render local: Chrome de Remotion, empaquetado y render con GPU.
-// Las usan libreria.mjs (librería de piezas), worker.mjs (planos únicos) y benchmark.mjs.
+// Las usan worker.mjs (planos únicos) y benchmark.mjs.
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";

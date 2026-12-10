@@ -2,7 +2,7 @@
 
 Aquí vive lo que corre en el PC de Juan José (Ryzen 7 5700G, 16 GB RAM, RTX 4060 de 8 GB): el render de los planos 3D únicos de cada video. Modal solo compone el video final.
 
-Estado (2026-12-11): benchmark hecho (Fase 1A), librería 3D (1B), planos únicos y trabajador (1C). Resultado del benchmark en tu RTX 4060: `angle` con 4 pestañas, 2,7 s de render por segundo de video y 3,8 GB de VRAM. Por eso cada video lleva **2 planos 3D únicos de hasta 6 s** (gancho y giro); el resto sale de la librería.
+Estado (2026-12-10): benchmark hecho (Fase 1A), planos únicos y trabajador (1C). La librería 3D (1B) se eliminó: cada video arma su 3D desde cero. Anuncio Pro con storyboard: `node anuncio.mjs storyboards/<video>.json`. Resultado del benchmark en tu RTX 4060: `angle` con 4 pestañas, 2,7 s de render por segundo de video y 3,8 GB de VRAM.
 
 ## 1. Instalar (una sola vez)
 
@@ -72,16 +72,13 @@ npm run benchmark -- --segundos=6
 
 **Si usa la gráfica integrada (AMD Radeon) en vez de la RTX:** el Ryzen 7 5700G trae gráfica integrada. Revisa que el monitor esté conectado a la tarjeta NVIDIA (no a la placa base) y en Windows: Configuración → Sistema → Pantalla → Gráficos → "Examinar" → agrega `tools\render-local\node_modules\.remotion\chrome-headless-shell\...\chrome-headless-shell.exe` → Opciones → **Alto rendimiento**. Vuelve a correr el benchmark.
 
-## 5. Librería 3D y sonidos (una vez, o cuando cambie la versión)
+## 5. Sonidos (una vez)
 
 ```powershell
-cd tools\render-local
-npm run libreria      # 41 piezas con fondo transparente → render/remotion/public/lib3d/v1/ (unos 6 min)
+cd toolsender-local
 npm run sfx           # whoosh, tick, riser, impacto y grano → render/remotion/public/sfx y fx (segundos)
 ```
-- Los `.webm` no se suben a git (pesan); el `indice.json` y los `.seguimiento.json` sí. Si cambias de PC, vuelve a correr `npm run libreria`.
-- Solo una pieza: `npm run libreria -- --solo=ficha-chat-giro-lateral`. Rehacer todo: `--forzar`.
-- Por qué WebM VP9 con alfa y no secuencia PNG: un archivo por pieza (11,7 MB las 41 contra cientos de MB en PNG) y Remotion lo lee con `<OffthreadVideo transparent>`, que saca cada cuadro con ffmpeg (sin parpadeo; probado en Modal).
+- Ya **no hay librería 3D**: desde el 2026-12-10 no se guardan piezas ni planos prerenderizados. Cada video modela, anima y renderiza sus elementos desde cero (ver la sección del Anuncio Pro).
 
 ## 6. Planos únicos a mano (sin Supabase)
 
@@ -146,3 +143,14 @@ Opciones:
 - `--job=<uuid>`: guarda semilla y elecciones en `video_briefs.metricas.pro3d` (lee la llave del `.env`).
 - `--ligero`: versión de respaldo sin GPU (mismo plan, encuadre y texto; sin vidrio ni desenfoque de lente). Para probarla en CPU: `$env:NOVEKA_GL="swangle"` antes del comando.
 Objetos por nicho: `src/pro/catalogo.js` (34 nichos). Licencias: `assets/LICENSES.md`.
+
+## 10. Anuncio Pro con storyboard (motion graphics, desde 2026-12-10)
+
+```powershell
+node anuncio.mjs storyboards\celulares.json            # storyboard → chequeos → render → informe
+node anuncio.mjs storyboards\celulares.json --cuadros=40,200   # solo fotos sueltas para revisar
+```
+- El storyboard (`storyboards/<video>.json`) se escribe primero: frase exacta, visual, palabras que ilustra, porqué y relación con el plano anterior. Si un plano no ilustra su frase, no se renderiza nada.
+- Salida en `out/anuncio/<video>/`: MP4 (música propia a -14 LUFS), `storyboard.png` y `storyboard.md`, `hoja.png` (un cuadro cada 0,5 s), `portada.jpg`, `plan.json` y `metricas.json` (ADN, coherencia, bucles, similitud, % de 3D).
+- `--job=<uuid>` guarda las métricas en `video_briefs.metricas.anuncio`. `--sin-historial` para pruebas que no cuentan en la rotación (`estado/historial-anuncio.json`).
+- Recetas y reglas: `.claude/skills/diseno-noveka/references/anuncio-pro.md`.

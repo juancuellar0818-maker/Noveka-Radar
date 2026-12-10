@@ -1,0 +1,366 @@
+// Anuncio Pro (motion graphics): del storyboard escrito por el diseñador + la voz a un plan
+// cuadro a cuadro. Todo sale de la semilla del video: paleta, tipografía, layouts, transiciones,
+// curvas de animación y parámetros de cada modelo 3D. JS puro (lo usan Node y la escena).
+//
+// Reglas que se cumplen aquí:
+//  - Coherencia: cada plano declara qué palabras de su frase ilustra ("ancla"); el visual tiene
+//    conceptos ("ilustra"). Si no hay cruce, el storyboard se rechaza.
+//  - 3D puntual: máx. 1 objeto 3D protagonista por plano y 30–40 % del tiempo (avisa si se sale).
+//  - Transiciones motivadas por la relación entre planos, sin repetir dentro del video.
+//  - Animaciones diseñadas para la duración exacta del plano (sin ciclos), y un mismo tipo de
+//    movimiento no se repite en el video.
+
+export const FPS = 30, W = 1080, H = 1920;
+/** Zona segura 9:16: 8 % de margen, fuera del 20 % inferior y de la franja de botones (derecha). */
+export const SEGURA = { x0: 86, x1: 930, y0: 154, y1: 1536 };
+/** Subtítulos: banda fija dentro de la zona segura, debajo de la composición. */
+export const SUBS = { x0: 86, x1: 930, y0: 1330, y1: 1520 };
+
+// ── Azar con semilla ──
+export function rng(seed) {
+  let s = (seed >>> 0) || 1;
+  return () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+export const rango = (r, a, b) => a + (b - a) * r();
+export const uno = (r, lista) => lista[Math.floor(r() * lista.length)];
+export function barajar(r, lista) { const a = [...lista]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+export const norm = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, "").trim();
+
+// ── Curvas (sin ciclos: todas van de 0 a 1 una sola vez) ──
+export const CURVAS = {
+  "expo-out": (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  "quint-inout": (x) => (x < 0.5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2),
+  "bezier-noveka": (x) => bezier(0.16, 1, 0.3, 1, x),
+  "cubic-inout": (x) => (x < 0.5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  "back-suave": (x) => { const c = 1.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+  "resorte": (x) => (x >= 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(7.5 * x * (1 - x * 0.35))),
+};
+export function bezier(x1, y1, x2, y2, x) {
+  let t = x;
+  for (let i = 0; i < 8; i++) { const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x; const d = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(d) < 1e-6) break; t -= cx / d; t = Math.min(1, Math.max(0, t)); }
+  return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3;
+}
+export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+/** Valor de una curva entre dos tiempos del plano (u en 0..1), con anticipación opcional. */
+export function curva(nombre, u, ini = 0, fin = 1) { return CURVAS[nombre](clamp((u - ini) / Math.max(1e-6, fin - ini))); }
+export const mezclar = (a, b, k) => a + (b - a) * k;
+
+// ── Paletas: base oscura premium + UN acento (siempre claro, contraste AA sobre la base) ──
+export const PALETAS = {
+  celulares: [
+    { clave: "zafiro", fondo: ["#06080E", "#0F1524"], acento: "#5B9BFF", acento2: "#1D4ED8", superficie: "#141B2B" },
+    { clave: "coral", fondo: ["#0A0909", "#1A1514"], acento: "#FF7A59", acento2: "#C2410C", superficie: "#211A18" },
+    { clave: "menta", fondo: ["#050C0B", "#0D1C19"], acento: "#45E3B5", acento2: "#0F8F6D", superficie: "#12221F" },
+    { clave: "lila", fondo: ["#09070F", "#171226"], acento: "#B79BFF", acento2: "#6D28D9", superficie: "#1C1630" },
+    { clave: "ambar", fondo: ["#0A0806", "#1B150D"], acento: "#FFC15A", acento2: "#B45309", superficie: "#221B12" },
+  ],
+  "comida-rapida": [
+    { clave: "mostaza", fondo: ["#1A1206", "#3B2A0E"], acento: "#FFD24A", acento2: "#B7791F", superficie: "#4A3513" },
+    { clave: "tomate", fondo: ["#1B0A0B", "#3D1513"], acento: "#FF6A52", acento2: "#C21F1F", superficie: "#52201B" },
+    { clave: "lima", fondo: ["#0C1407", "#22341A"], acento: "#C8F060", acento2: "#4D7C0F", superficie: "#2E4420" },
+    { clave: "naranja", fondo: ["#1A0B04", "#43220F"], acento: "#FFA057", acento2: "#C2410C", superficie: "#552B14" },
+    { clave: "cian", fondo: ["#06131A", "#12303B"], acento: "#58DCF4", acento2: "#0E7490", superficie: "#18404D" },
+  ],
+};
+export const TEXTO = { alto: "#F8FAFC", medio: "#A9B4C6" };
+
+// ── Tipografía: sans display pesada + serif cursiva (todas OFL, ver assets/LICENSES.md) ──
+export const SANS = ["Archivo Black", "Sora", "Space Grotesk", "Inter Tight Black"];
+export const SERIF = ["Instrument Serif", "Playfair Display", "DM Serif Display"];
+/** Escala fija de 3 tamaños por video (px): S apoyo, M titular, L palabra o CTA. */
+export const ESCALAS = [{ S: 44, M: 76, L: 128 }, { S: 46, M: 84, L: 136 }, { S: 42, M: 72, L: 120 }];
+
+// ── Léxico de conceptos: qué palabras de la voz cuentan como "esto se ve en el plano" ──
+export const LEXICO = {
+  color: ["azul", "color", "colores", "rojo", "negro", "blanco", "verde"],
+  producto: ["celular", "telefono", "equipo", "este"],
+  pregunta: ["tienen", "escriben", "escribe", "pregunta", "preguntando"],
+  cliente: ["cliente", "alguien", "escriben", "escribe", "piden"],
+  ocupado: ["otro", "cliente", "manos", "llenas", "nadie", "estas"],
+  inventario: ["hay", "confirmarlo", "confirmar", "revisar", "inventario", "stock", "disponibilidad"],
+  vitrina: ["vitrina", "revisar"],
+  caja: ["caja"],
+  tiempo: ["vuelves", "despues", "media", "hora", "segundos", "minutos", "sabado", "siete", "noche", "cuando"],
+  competencia: ["frente", "otro", "lado", "fue", "tienda"],
+  asistente: ["asistente", "responde", "respuesta", "sale"],
+  catalogo: ["catalogo", "revisa", "menu"],
+  atributos: ["foto", "color", "disponibilidad", "menu", "horario", "mesa"],
+  verdad: ["inventa", "precios", "promete", "no", "esta", "colores"],
+  traspaso: ["pasa", "avisa", "decidas", "ti", "tu", "sabe"],
+  piezas: ["seis", "piezas", "whatsapp", "vende"],
+  cta: ["comenta", "lista", "mando"],
+  cocina: ["cocina", "cocinero", "manos", "llenas", "celular", "mira"],
+  mesa: ["mesa", "cuatro"],
+  comida: ["menu", "cocina", "cocinero", "algo", "piden"],
+};
+
+/** Visuales disponibles (cada uno es una RECETA de código, no un archivo): técnica, qué ilustra,
+ *  dónde puede ir el sujeto y si es un recurso "de una vez por video". */
+export const VISUALES = {
+  // 3D protagonista (con gráficos 2D alrededor cuando hace falta)
+  "producto-color": { tecnica: "3d", ilustra: ["producto", "color", "pregunta"], sujetos: ["celular"] },
+  "caja-abre": { tecnica: "mixto", ilustra: ["caja", "inventario", "vitrina"], sujetos: ["caja-celular"] },
+  "producto-cierre": { tecnica: "3d", ilustra: ["cta", "producto"], sujetos: ["celular", "hamburguesa"] },
+  "hamburguesa-arma": { tecnica: "3d", ilustra: ["cocina", "ocupado", "comida"], sujetos: ["hamburguesa"] },
+  "comanda-imprime": { tecnica: "3d", ilustra: ["cta", "comida", "cliente", "catalogo", "tiempo"], sujetos: ["comanda"] },
+  // 2D elegante
+  "notificacion": { tecnica: "2d", ilustra: ["pregunta", "cliente", "mesa"] },
+  "fila-clientes": { tecnica: "2d", ilustra: ["ocupado", "cliente"] },
+  "inventario-lupa": { tecnica: "2d", ilustra: ["inventario", "vitrina"] },
+  "calle-frente": { tecnica: "2d", ilustra: ["competencia", "tiempo"] },
+  "catalogo-escaneo": { tecnica: "2d", ilustra: ["catalogo", "asistente"] },
+  "cinta-iconos": { tecnica: "2d", ilustra: ["atributos", "asistente"], unaVez: "cinta" },
+  "etiqueta-verifica": { tecnica: "mixto", ilustra: ["verdad"], sujetos: ["etiqueta"] },
+  "traspaso": { tecnica: "2d", ilustra: ["traspaso"] },
+  "barras-perspectiva": { tecnica: "2d", ilustra: ["piezas", "tiempo"] },
+  "reticula-piezas": { tecnica: "2d", ilustra: ["piezas"] },
+  "reloj-espera": { tecnica: "2d", ilustra: ["tiempo"] },
+  "contador-segundos": { tecnica: "2d", ilustra: ["asistente", "tiempo"] },
+  "riel-comandas": { tecnica: "2d", ilustra: ["cocina", "ocupado"] },
+  "dos-chats": { tecnica: "2d", ilustra: ["competencia", "cliente"] },
+  "menu-agotado": { tecnica: "2d", ilustra: ["verdad", "comida"] },
+  "chat-vidrio": { tecnica: "mixto", ilustra: ["asistente", "atributos", "pregunta"], unaVez: "chat", sujetos: ["celular"] },
+};
+
+// ── Transiciones de editor, por la relación entre planos ──
+export const TRANSICIONES = ["corte-seco", "match-forma", "match-color", "corte-movimiento", "mascara-circulo", "mascara-forma", "zoom-a-traves", "barrido-luz", "whip-pan", "whip-tilt", "cinta", "enfoque", "empuje-paralaje"];
+const POR_RELACION = {
+  "mismo-objeto": ["match-forma", "corte-movimiento", "match-color"],
+  causa: ["zoom-a-traves", "mascara-circulo", "empuje-paralaje"],
+  contraste: ["whip-pan", "corte-seco", "whip-tilt"],
+  revela: ["mascara-forma", "barrido-luz", "mascara-circulo"],
+  continua: ["cinta", "corte-movimiento", "empuje-paralaje"],
+  lista: ["barrido-luz", "cinta", "corte-seco"],
+  tiempo: ["whip-tilt", "zoom-a-traves", "whip-pan"],
+  foco: ["enfoque", "match-color", "mascara-forma"],
+  cierre: ["mascara-forma", "match-forma", "zoom-a-traves"],
+};
+export const DUR_TRANS = { "corte-seco": 0, "match-forma": 0, "match-color": 0, "corte-movimiento": 0, "mascara-circulo": 12, "mascara-forma": 12, "zoom-a-traves": 12, "barrido-luz": 12, "whip-pan": 9, "whip-tilt": 9, cinta: 14, enfoque: 12, "empuje-paralaje": 12 };
+
+// ── Layouts: dónde va el sujeto y dónde el titular (rectángulos en px, dentro de la zona segura) ──
+export const LAYOUTS = {
+  "sujeto-centro": { sujeto: { x0: 140, y0: 420, x1: 880, y1: 1210 }, titular: { x0: 96, y0: 190, x1: 920, y1: 400 }, alinear: "center" },
+  "sujeto-derecha": { sujeto: { x0: 470, y0: 330, x1: 920, y1: 1220 }, titular: { x0: 96, y0: 420, x1: 470, y1: 1000 }, alinear: "left" },
+  "sujeto-izquierda": { sujeto: { x0: 96, y0: 330, x1: 560, y1: 1220 }, titular: { x0: 580, y0: 420, x1: 920, y1: 1000 }, alinear: "left" },
+  "sujeto-abajo": { sujeto: { x0: 120, y0: 620, x1: 900, y1: 1290 }, titular: { x0: 96, y0: 200, x1: 900, y1: 560 }, alinear: "left" },
+  "sujeto-arriba": { sujeto: { x0: 120, y0: 190, x1: 900, y1: 900 }, titular: { x0: 96, y0: 960, x1: 900, y1: 1270 }, alinear: "left" },
+};
+
+// ── Movimientos de cámara/animación: cada uno UNA vez por video ──
+export const MOV_3D = ["giro-revela", "dolly-arco", "grua-baja", "push-macro", "orbita-corta", "elevacion", "inclinacion-luz", "travelling-lateral"];
+export const MOV_2D = ["deriva-diagonal", "empuje-lento", "paralaje-capas", "inclinacion-perspectiva", "acercamiento-foco", "paneo-guiado", "asentamiento", "barrido-lateral", "zoom-revela", "rotacion-suave", "descenso", "elevacion-2d"];
+
+/** Parámetros de modelo por semilla (recetas variables: nunca dos iguales entre videos). */
+export function paramsModelo(tipo, r) {
+  switch (tipo) {
+    case "celular": return {
+      ancho: rango(r, 0.68, 0.8), alto: 1.5, grosor: rango(r, 0.07, 0.11), radio: rango(r, 0.06, 0.13),
+      modulo: uno(r, ["isla-cuadrada", "pildora-vertical", "barra-horizontal", "circulo", "lentes-sueltas"]), lentes: uno(r, [2, 3, 3, 4]),
+      marco: uno(r, ["metal-cepillado", "metal-pulido", "plastico-satinado"]), dorso: uno(r, ["vidrio-esmerilado", "vidrio-brillante", "mate-suave"]),
+      botones: Math.floor(rango(r, 2, 4.99)), botonLado: uno(r, ["derecha", "izquierda", "ambos"]),
+      colorIni: uno(r, ["#2B2B30", "#E8E4DC", "#3E4A3D", "#5A3A44", "#C9B9A6", "#1F2937"]), colorFin: uno(r, ["#2F6BFF", "#3B82F6", "#1E5BD8", "#4C7DFF"]),
+      desgaste: rango(r, 0, 0.35), pantalla: uno(r, ["degradado", "ondas", "bloques"]),
+    };
+    case "caja-celular": return {
+      ancho: rango(r, 0.9, 1.1), alto: rango(r, 1.6, 1.85), fondo: rango(r, 0.22, 0.34), radio: rango(r, 0.015, 0.05),
+      carton: uno(r, ["#F1EEE8", "#1C1C1F", "#E6E9EE", "#2B2F3A"]), tapa: rango(r, 0.3, 0.45), grabado: uno(r, ["silueta", "linea", "punto"]),
+    };
+    case "hamburguesa": return {
+      radio: rango(r, 0.9, 1.1), panAlto: rango(r, 0.42, 0.6), carnes: uno(r, [1, 1, 2]), queso: r() > 0.25, lechuga: r() > 0.2, tomate: r() > 0.35,
+      ajonjoli: Math.floor(rango(r, 26, 70)), tostado: rango(r, 0.3, 0.8), inclinacion: rango(r, -0.18, 0.18), salsa: uno(r, ["ninguna", "amarilla", "roja"]),
+    };
+    case "etiqueta": return {
+      ancho: rango(r, 0.8, 1.05), alto: rango(r, 1.2, 1.5), radio: rango(r, 0.05, 0.14), corte: uno(r, ["punta", "recta", "muesca"]),
+      papel: uno(r, ["#F3EFE6", "#EDE7DA", "#F7F4EE"]), cordel: uno(r, ["#B9824E", "#D8D2C4", "#8E9AAF"]), giro0: rango(r, -0.5, 0.5),
+    };
+    case "comanda": return {
+      ancho: rango(r, 0.75, 0.95), largo: rango(r, 2.1, 2.8), curva: rango(r, 0.25, 0.6), lineas: Math.floor(rango(r, 4, 7)), papel: uno(r, ["#FAF8F2", "#F4F1EA", "#FFFDF8"]),
+    };
+    default: return {};
+  }
+}
+
+/** Diseño de la animación del plano según su visual, su duración exacta y lo que revela. */
+function disenarAnim({ visual, tecnica, dur, r, usados, rol }) {
+  const lista = tecnica === "2d" ? MOV_2D : MOV_3D;
+  const libres = lista.filter((m) => !usados.has(m));
+  const tipo = uno(r, libres.length ? libres : lista);
+  usados.add(tipo);
+  const easing = uno(r, Object.keys(CURVAS));
+  // Ángulos y recorridos en grados/unidades; la velocidad baja si el plano es largo (no se repite el ciclo).
+  const recorrido = tecnica === "2d" ? rango(r, 0.04, 0.1) : rango(r, 22, 48);
+  return {
+    tipo, easing, dur: +dur.toFixed(2),
+    ang0: +rango(r, -35, -8).toFixed(1), ang1: +rango(r, 8, 35).toFixed(1),
+    elev0: +rango(r, -6, 14).toFixed(1), elev1: +rango(r, 2, 18).toFixed(1),
+    recorrido: +recorrido.toFixed(3),
+    velocidad: +(recorrido / dur).toFixed(4),
+    anticipacion: +rango(r, 0.04, 0.12).toFixed(3),
+    // Acciones secundarias para planos largos: deriva de cámara, luz que recorre, detalle 2D.
+    secundarias: dur > 2.6 ? barajar(r, ["deriva", "luz-recorre", "detalle-2d"]).slice(0, dur > 3.6 ? 2 : 1) : [],
+    rol: rol ?? null,
+  };
+}
+
+/** Busca la frase del storyboard en las palabras de la voz (desde `desde`). */
+function ubicarFrase(words, frase, desde) {
+  const objetivo = norm(frase).split(/\s+/).filter(Boolean);
+  for (let i = desde; i < words.length; i++) {
+    let ok = true;
+    for (let k = 0; k < objetivo.length; k++) if (norm(words[i + k]?.w ?? "") !== objetivo[k]) { ok = false; break; }
+    if (ok) return [i, i + objetivo.length - 1];
+  }
+  return null;
+}
+
+/** Chequeo de coherencia (lo que hace el guionista): ¿la imagen ilustra la frase? */
+export function revisarCoherencia(plano) {
+  const v = VISUALES[plano.visual];
+  if (!v) return { ok: false, motivo: `visual desconocido: ${plano.visual}` };
+  const palabras = new Set(norm(plano.frase).split(/\s+/));
+  const anclas = (plano.ancla ?? []).map(norm);
+  const faltan = anclas.filter((a) => !palabras.has(a));
+  if (!anclas.length) return { ok: false, motivo: "el plano no dice qué palabras ilustra" };
+  if (faltan.length) return { ok: false, motivo: `el ancla no está en la frase: ${faltan.join(", ")}` };
+  const cruces = [];
+  for (const c of v.ilustra) for (const a of anclas) if ((LEXICO[c] ?? []).includes(a)) cruces.push(`${a}→${c}`);
+  if (!cruces.length) return { ok: false, motivo: `"${plano.visual}" ilustra ${v.ilustra.join("/")}, pero el ancla es ${anclas.join(", ")}` };
+  if (v.sujetos && plano.sujeto && !v.sujetos.includes(plano.sujeto)) return { ok: false, motivo: `el sujeto ${plano.sujeto} no es de este visual` };
+  if (!plano.porque || plano.porque.length < 20) return { ok: false, motivo: "falta el porqué del plano" };
+  return { ok: true, cruces };
+}
+
+/** Del storyboard (config) + voz + semilla → plan completo y su ADN. */
+export function crearPlan({ config, voz, semilla, evitar = {} }) {
+  const r = rng(semilla);
+  const words = voz.words;
+  const total = +(Math.max(voz.durationSec, words.at(-1).end) + 0.6).toFixed(2);
+  const paletas = PALETAS[config.nicho];
+  const paleta = uno(r, paletas.filter((p) => p.clave !== evitar.paleta) );
+  const tipografia = { sans: uno(r, SANS.filter((s) => s !== evitar.sans)), serif: uno(r, SERIF.filter((s) => s !== evitar.serif)), escala: uno(r, ESCALAS) };
+
+  // 1. Tiempos de cada plano desde la voz.
+  let cursor = 0;
+  const planos = config.planos.map((p, i) => {
+    const pos = ubicarFrase(words, p.frase, cursor);
+    if (!pos) throw new Error(`Plano ${i + 1}: no encuentro la frase en la voz: "${p.frase}"`);
+    cursor = pos[1] + 1;
+    return { ...p, i, nicho: config.nicho, w0: pos[0], w1: pos[1], ini: i === 0 ? 0 : +(words[pos[0]].start - 0.12).toFixed(3) };
+  });
+  planos.forEach((p, i) => {
+    p.fin = i < planos.length - 1 ? planos[i + 1].ini : total; p.dur = +(p.fin - p.ini).toFixed(3);
+    p.palabras = words.slice(p.w0, p.w1 + 1).map((w) => ({ w: w.w, t0: +(w.start - p.ini).toFixed(3), t1: +(w.end - p.ini).toFixed(3) }));
+  });
+
+  // 2. Coherencia, técnica, layouts, animación, modelo.
+  const usadosMov = new Set();
+  const layouts = Object.keys(LAYOUTS);
+  let ultimoLayout = evitar.layoutInicial ?? null;
+  const unaVez = new Set();
+  const vistos3d = {};
+  planos.forEach((p) => {
+    p.coherencia = revisarCoherencia(p);
+    const v = VISUALES[p.visual] ?? {};
+    p.tecnica = v.tecnica ?? "2d";
+    void 0;
+    if (v.unaVez) { if (unaVez.has(v.unaVez)) p.coherencia = { ok: false, motivo: `recurso "${v.unaVez}" usado dos veces` }; unaVez.add(v.unaVez); }
+    // Los layouts laterales (rectángulo angosto y alto) son para sujetos 3D altos; el 2D necesita ancho.
+    const aptos = p.layouts ?? (p.tecnica === "2d" ? ["sujeto-centro", "sujeto-abajo", "sujeto-arriba"] : layouts);
+    const opciones = aptos.filter((l) => l !== ultimoLayout).length ? aptos.filter((l) => l !== ultimoLayout) : aptos;
+    p.layout = p.rol === "cta" ? "sujeto-arriba" : uno(r, opciones);
+    ultimoLayout = p.layout;
+    p.anim = disenarAnim({ visual: p.visual, tecnica: p.tecnica, dur: p.dur, r, usados: usadosMov, rol: p.rol });
+    p.semilla = Math.floor(r() * 1e9);
+    if (p.sujeto && p.tecnica !== "2d") {
+      // Un objeto que vuelve lo hace con otro ángulo, otra luz y otra acción: mismo modelo, plano nuevo.
+      vistos3d[p.sujeto] ??= paramsModelo(p.sujeto, rng(semilla * 7 + p.sujeto.length * 131 + (evitar.sal?.[p.sujeto] ?? 0) * 7919));
+      p.modelo = vistos3d[p.sujeto];
+      p.luz = { lado: uno(r, [-1, 1]), altura: +rango(r, 0.4, 1).toFixed(2), rimFuerza: +rango(r, 2.2, 4.5).toFixed(2), temperatura: uno(r, ["fria", "neutra", "calida"]) };
+      p.fondo3d = uno(r, ["estudio-infinito", "superficie", "ambiente-local", "degradado"]);
+    } else {
+      p.fondo2d = uno(r, ["degradado-radial", "reticula", "ambiente-local", "cinta-fondo"]);
+    }
+    p.entradaTexto = null;
+  });
+
+  // 3. Titulares: entradas variadas, nunca la misma dos veces seguidas.
+  const ENTRADAS = ["mascara", "desenfoque", "tracking", "barrido-luz", "subida", "escala"];
+  let ultimaEntrada = null;
+  planos.forEach((p) => { if (p.titular) { p.entradaTexto = uno(r, ENTRADAS.filter((e) => e !== ultimaEntrada)); ultimaEntrada = p.entradaTexto; } });
+
+  // 4. Transiciones: por relación, sin repetir en el video y con secuencia distinta al video anterior.
+  const usadas = new Set();
+  const previa = evitar.transiciones ?? [];
+  planos.forEach((p, i) => {
+    if (i === 0) { p.transicion = null; return; }
+    let cand = (POR_RELACION[p.relacion] ?? TRANSICIONES).filter((t) => !usadas.has(t));
+    if (previa[i - 1]) cand = cand.filter((t) => t !== previa[i - 1]).concat(cand.filter((t) => t === previa[i - 1]));
+    if (!cand.length) cand = TRANSICIONES.filter((t) => !usadas.has(t));
+    const t = cand.length > 1 && cand[0] === previa[i - 1] ? cand[1] : cand[Math.floor(r() * Math.min(2, cand.length))] ?? "corte-seco";
+    usadas.add(t);
+    p.transicion = t;
+    p.transDur = DUR_TRANS[t] ?? 0;
+  });
+
+  // 5. Proporción 3D (objetivo 30–40 %).
+  const t3d = planos.filter((p) => p.tecnica !== "2d").reduce((s, p) => s + p.dur, 0) // mixto cuenta entero: el objeto 3D está en pantalla todo el plano;
+  const adn = adnDe({ planos, paleta, tipografia });
+  return {
+    fps: FPS, total, cuadros: Math.ceil(total * FPS), semilla, nicho: config.nicho, paleta, tipografia,
+    cta: config.cta, planos, words,
+    proporcion3d: +(t3d / total).toFixed(3),
+    coherencia: { ok: planos.every((p) => p.coherencia.ok), fallas: planos.filter((p) => !p.coherencia.ok).map((p) => ({ plano: p.i + 1, motivo: p.coherencia.motivo })) },
+    adn,
+  };
+}
+
+// ── ADN del video y distancia contra otros (0 = idénticos, 1 = nada en común) ──
+export function adnDe({ planos, paleta, tipografia }) {
+  return {
+    paleta: paleta.clave, tipografia: `${tipografia.sans}|${tipografia.serif}`,
+    modelos: Object.fromEntries(planos.filter((p) => p.modelo).map((p) => [p.sujeto, p.modelo])),
+    animaciones: planos.map((p) => ({ tipo: p.anim.tipo, easing: p.anim.easing, ang0: p.anim.ang0, ang1: p.anim.ang1, velocidad: p.anim.velocidad })),
+    camaras: planos.map((p) => p.anim.tipo),
+    transiciones: planos.slice(1).map((p) => p.transicion),
+    layouts: planos.map((p) => p.layout),
+    visuales: planos.map((p) => p.visual),
+  };
+}
+
+function simParams(a, b) {
+  const claves = Object.keys(a).filter((k) => k in b);
+  if (!claves.length) return 0;
+  let s = 0;
+  for (const k of claves) {
+    // Un parámetro "se parece" si es igual (texto/booleano) o si difiere menos de 6 % (número).
+    if (typeof a[k] === "number") s += Math.abs(a[k] - b[k]) <= 0.06 * Math.max(Math.abs(a[k]), Math.abs(b[k]), 1e-6) ? 1 : 0;
+    else s += a[k] === b[k] ? 1 : 0;
+  }
+  return s / claves.length;
+}
+function simSecuencia(a, b) {
+  const n = Math.max(a.length, b.length);
+  if (!n) return 0;
+  let s = 0;
+  for (let i = 0; i < n; i++) if (a[i] && a[i] === b[i]) s++;
+  return s / n;
+}
+function simAnim(a, b) {
+  const n = Math.max(a.length, b.length);
+  let s = 0;
+  for (let i = 0; i < Math.min(a.length, b.length); i++) s += simParams(a[i], b[i]);
+  return n ? s / n : 0;
+}
+/** Similitud (0–1) por parte: modelo, animación, cámara, transición. */
+export function compararAdn(x, y) {
+  const modelos = {};
+  for (const [k, v] of Object.entries(x.modelos)) if (y.modelos[k]) modelos[k] = +simParams(v, y.modelos[k]).toFixed(2);
+  return {
+    modelos,
+    modelo_max: Math.max(0, ...Object.values(modelos)),
+    animacion: +simAnim(x.animaciones, y.animaciones).toFixed(2),
+    camara: +simSecuencia(x.camaras, y.camaras).toFixed(2),
+    transicion: +simSecuencia(x.transiciones, y.transiciones).toFixed(2),
+    paleta: x.paleta === y.paleta ? 1 : 0,
+  };
+}
