@@ -1,0 +1,194 @@
+{
+  "plantilla": "historia",
+  "keywords": [
+    "cocina",
+    "celular",
+    "navideños",
+    "otro",
+    "anotado",
+    "cena"
+  ],
+  "brand": {
+    "ctaWord": "CENA",
+    "etiqueta": "Historia de ejemplo"
+  },
+  "escenas": [
+    {
+      "kind": "historia",
+      "escenario": "restaurante",
+      "hora": "dia",
+      "camara": "acercar",
+      "rotulo": "1:00 p. m.",
+      "personajes": [
+        {
+          "quien": "cocinera",
+          "x": 400,
+          "expr": "estresado",
+          "pose": "abajo",
+          "mira": -0.2
+        }
+      ],
+      "props": [
+        {
+          "tipo": "celular-mesa",
+          "x": 760,
+          "texto": "12"
+        },
+        {
+          "tipo": "reloj",
+          "x": 900,
+          "y": 520,
+          "hora": 13
+        }
+      ],
+      "luz": "ventana"
+    },
+    {
+      "kind": "historia",
+      "escenario": "restaurante",
+      "hora": "dia",
+      "camara": "quieta",
+      "personajes": [
+        {
+          "quien": "cocinera",
+          "x": 400,
+          "expr": "preocupado",
+          "pose": "celular",
+          "mira": -0.2
+        },
+        {
+          "quien": "mesero",
+          "x": 860,
+          "expr": "neutral",
+          "pose": "abajo",
+          "plano": "cuerpo",
+          "escala": 0.82,
+          "voltear": true,
+          "mira": -1
+        }
+      ],
+      "props": [
+        {
+          "tipo": "celular-mesa",
+          "x": 640,
+          "texto": "14"
+        },
+        {
+          "tipo": "cuaderno",
+          "x": 180,
+          "texto": "PEDIDOS",
+          "capa": "cerca",
+          "y": 1700
+        }
+      ],
+      "luz": "lampara"
+    },
+    {
+      "kind": "historia",
+      "escenario": "restaurante",
+      "hora": "dia",
+      "camara": "acercar",
+      "personajes": [
+        {
+          "quien": "cocinera",
+          "x": 400,
+          "expr": "sorpresa",
+          "pose": "celular",
+          "mira": -0.2
+        }
+      ],
+      "props": [
+        {
+          "tipo": "postits",
+          "x": 820,
+          "y": 700
+        },
+        {
+          "tipo": "celular-mesa",
+          "x": 720,
+          "texto": "15"
+        }
+      ],
+      "luz": "pantalla",
+      "encuadre": "medio"
+    },
+    {
+      "kind": "historia",
+      "escenario": "restaurante",
+      "hora": "dia",
+      "camara": "alejar",
+      "rotulo": "4:00 p. m.",
+      "personajes": [
+        {
+          "quien": "cocinera",
+          "x": 400,
+          "expr": "cansado",
+          "pose": "cabeza",
+          "mira": -0.2
+        }
+      ],
+      "props": [
+        {
+          "tipo": "reloj",
+          "x": 880,
+          "y": 520,
+          "hora": 16
+        },
+        {
+          "tipo": "taza",
+          "x": 720
+        },
+        {
+          "tipo": "vaso-sopa",
+          "x": 160,
+          "capa": "cerca",
+          "y": 1720,
+          "texto": "ALMUERZO"
+        }
+      ],
+      "luz": "ventana"
+    },
+    {
+      "kind": "solucion",
+      "escenario": "restaurante",
+      "hora": "dia",
+      "camara": "quieta",
+      "personajes": [
+        {
+          "quien": "cocinera",
+          "x": 270,
+          "expr": "feliz",
+          "pose": "brazos",
+          "mira": 0.3
+        }
+      ],
+      "celular": {
+        "titulo": "Restaurante (ejemplo)",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "t": "Hola, 25 almuerzos navideños para el viernes 18",
+            "at": "asistente"
+          },
+          {
+            "de": "bot",
+            "t": "¡Listo! Viernes 18, 25 personas, menú navideño. Quedó anotado.",
+            "at": "anotado"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "cuaderno",
+          "x": 200,
+          "texto": "VIERNES 18",
+          "capa": "cerca",
+          "y": 1720
+        }
+      ]
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

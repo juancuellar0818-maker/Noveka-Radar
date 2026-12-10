@@ -1,0 +1,44 @@
+{
+  "hasAudio": true,
+  "audioFile": "audio.mp3",
+  "scenes": [],
+  "plantilla": "pro",
+  "estilo": {
+    "semilla": 23,
+    "luz1": "#60A5FA",
+    "luz2": "#22D3EE",
+    "icono": "engranaje"
+  },
+  "escenas_seg": [
+    {
+      "estilo": "hook",
+      "ini": 0,
+      "fin": 3.944
+    },
+    {
+      "estilo": "problema",
+      "ini": 3.944,
+      "fin": 7.96
+    },
+    {
+      "estilo": "problema",
+      "ini": 7.96,
+      "fin": 11.453
+    },
+    {
+      "estilo": "flujo",
+      "ini": 11.453,
+      "fin": 17.747
+    },
+    {
+      "estilo": "prueba",
+      "ini": 17.747,
+      "fin": 22.413
+    },
+    {
+      "estilo": "cierre",
+      "ini": 22.413,
+      "fin": 28.58
+    }
+  ]
+}

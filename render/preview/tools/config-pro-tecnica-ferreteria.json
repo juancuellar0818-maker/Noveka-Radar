@@ -1,0 +1,92 @@
+{
+  "plantilla": "pro",
+  "keywords": [
+    "rotomartillos",
+    "leer",
+    "venta",
+    "segundos",
+    "inventa",
+    "vende"
+  ],
+  "brand": {
+    "ctaWord": "PIEZA",
+    "ctaSub": "y te decimos cómo",
+    "ejemplo": "Ejemplo"
+  },
+  "estilo": {
+    "semilla": 23,
+    "luz1": "#60A5FA",
+    "luz2": "#22D3EE",
+    "icono": "engranaje"
+  },
+  "escenas": [
+    {
+      "estilo": "hook",
+      "icono": "engranaje"
+    },
+    {
+      "estilo": "problema",
+      "chat": {
+        "titulo": "Ferretería",
+        "sinLeer": true,
+        "mensajes": [
+          {
+            "de": "cliente",
+            "t": "¿Tienen rotomartillos?",
+            "at": "tú"
+          }
+        ]
+      }
+    },
+    {
+      "estilo": "problema",
+      "icono": "campana"
+    },
+    {
+      "estilo": "flujo",
+      "nodos": [
+        {
+          "t": "Llega el mensaje",
+          "icono": "chat",
+          "at": "Con"
+        },
+        {
+          "t": "La IA lo entiende",
+          "icono": "engranaje",
+          "at": "respuesta"
+        },
+        {
+          "t": "Busca en el catálogo",
+          "icono": "carrito",
+          "at": "referencia"
+        },
+        {
+          "t": "Responde o te avisa",
+          "icono": "campana",
+          "at": "bodega."
+        }
+      ]
+    },
+    {
+      "estilo": "prueba",
+      "chat": {
+        "titulo": "Ferretería",
+        "mensajes": [
+          {
+            "de": "cliente",
+            "t": "¿Tienen pulidora de banco?",
+            "at": "piden"
+          },
+          {
+            "de": "bot",
+            "t": "Esa no la tenemos en el catálogo. Ya te paso con alguien del mostrador.",
+            "at": "inventa"
+          }
+        ]
+      }
+    },
+    {
+      "estilo": "cierre"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ type VozData = { durationSec: number; words: Word[] };
 type SceneProp = { id?: string; durationSec?: number };
 type NovekaVideoProps = { hasAudio: boolean; audioFile: string; scenes: SceneProp[] };
 
-type Expr = "preocupado" | "estresado" | "alivio" | "feliz" | "neutral" | "sorpresa";
+type Expr = "preocupado" | "estresado" | "alivio" | "feliz" | "neutral" | "sorpresa" | "cansado" | "duda";
 type Pose = "abajo" | "celular" | "caderas" | "saluda" | "cabeza" | "senala" | "brazos";
 type EscenarioId = "panaderia" | "taller" | "consultorio" | "restaurante" | "ferreteria"
   | "ropa" | "celulares" | "videojuegos" | "comidarapida" | "elegante" | "barberia" | "tienda" | "casa";
@@ -44,6 +44,8 @@ type EnEscena = {
   escala?: number;
 };
 type Mensaje = { de: "cliente" | "bot"; t: string; at: string | number; nth?: number };
+type PropTipo = "frasco" | "vaso-sopa" | "reloj" | "postits" | "factura" | "celular-mesa" | "taza" | "cuaderno" | "caja" | "calendario";
+type PropHist = { tipo: PropTipo; x: number; y?: number; texto?: string; capa?: "medio" | "cerca"; escala?: number; hora?: number };
 type Notif = { de: string; t: string; at: string | number; nth?: number; hora?: string };
 type Scene = {
   kind: "historia" | "solucion" | "inserto" | "cta";
@@ -64,6 +66,9 @@ type Scene = {
   animo?: "normal" | "triste" | "tension" | "esperanza" | "triunfo";
   lluvia?: boolean;
   aCamara?: string; // texto corto que el personaje "le dice" al espectador (cuarta pared), en globo grande
+  // Fase 2 (2026-12-10): props que CUENTAN la historia (un frasco "DOMINGOS", la sopa instantánea a las 11 p. m.…)
+  props?: PropHist[];
+  luz?: "ventana" | "lampara" | "pantalla"; // de dónde sale el cono de luz con polvo (por defecto: ventana)
 };
 
 // ───────────────────────── ▼ Datos del video ─────────────────────────
@@ -237,15 +242,16 @@ const Personaje: React.FC<{ e: EnEscena; t: number; seed: number }> = ({ e, t, s
   const pose = e.pose ?? "abajo";
   const s = e.escala ?? (e.plano === "cuerpo" ? 0.9 : 1.02);
   const y = e.plano === "cuerpo" ? 1730 : 1420;
-  const resp = Math.sin(t * 2.2 + seed) * 3;
+  const resp = Math.sin(t * 2.2 + seed) * 2;
+  const respira = 1 + 0.013 * Math.sin(t * 2.2 + seed); // respiración visible: el torso crece y baja desde la base
   const fb = Math.floor(t * FPS + seed * 17) % 110;
   const blink = fb < 2 ? 0.1 : fb < 4 ? 0.5 : 1;
   const b = e.habla ? boca(t) : { open: 0, ancho: 1 };
-  const ceja = expr === "preocupado" || expr === "estresado" ? 1 : 0; // 1 = extremo interior arriba (angustia)
+  const ceja = expr === "preocupado" || expr === "estresado" || expr === "cansado" ? 1 : 0; // 1 = extremo interior arriba (angustia)
   const sube = expr === "sorpresa" ? 22 : expr === "feliz" || expr === "alivio" ? 8 : 0; // cejas arriba enteras
   const sudor = expr === "estresado" ? 0.6 + 0.4 * Math.sin(t * 2) : expr === "preocupado" ? 0.85 : 0;
   const mira = e.mira ?? 0;
-  const ojoR = expr === "sorpresa" ? 30 : 23;
+  const ojoR = expr === "sorpresa" ? 30 : expr === "cansado" ? 12 : 23; // cansado: párpados a media asta
   const sk = INK;
   const brazo = (d: string, k: number) => <path key={k} d={d} fill="none" stroke={sk} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />;
   const mano = (x: number, yy: number, k: number) => <circle key={`m${k}`} cx={x} cy={yy} r="17" fill="#FBFAF7" stroke={sk} strokeWidth="6" />;
@@ -266,6 +272,8 @@ const Personaje: React.FC<{ e: EnEscena; t: number; seed: number }> = ({ e, t, s
     : expr === "preocupado" ? <path d="M-40 66 Q 0 46 40 66" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />
     : expr === "estresado" ? (<g><rect x="-48" y="44" width="96" height="34" rx="10" fill="#fff" stroke={sk} strokeWidth="6" /><path d="M-48 61 h96 M-16 44 v34 M16 44 v34" stroke={sk} strokeWidth="4" /></g>)
     : expr === "sorpresa" ? <ellipse cx="0" cy="60" rx="20" ry="24" fill="#6B2525" stroke={sk} strokeWidth="6" />
+    : expr === "cansado" ? <path d="M-34 62 Q 0 56 34 62" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />
+    : expr === "duda" ? <path d="M-30 64 Q 6 60 40 50" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />
     : <path d="M-36 58 Q 0 66 36 58" fill="none" stroke={sk} strokeWidth="8" strokeLinecap="round" />;
   const hablando = b.open > 0.04;
   return (
@@ -277,7 +285,7 @@ const Personaje: React.FC<{ e: EnEscena; t: number; seed: number }> = ({ e, t, s
         <path d="M-30 -232 L -42 -12 M30 -232 L 42 -12" stroke="#000" strokeWidth="30" strokeLinecap="round" opacity="0.08" transform="translate(6 0)" />
         <path d="M-44 -6 Q -82 -8 -86 6 L -30 8 Z M44 -6 Q 82 -8 86 6 L 30 8 Z" fill="#141418" stroke={sk} strokeWidth="6" strokeLinejoin="round" />
       </>)}
-      <g transform={`translate(0 ${resp})`}>
+      <g transform={`translate(0 ${resp}) scale(1 ${respira})`}>
         {/* torso con volumen */}
         <path d="M-98 -228 C -104 -420 -72 -472 0 -472 C 72 -472 104 -420 98 -228 Z" fill={look.camisa} stroke={sk} strokeWidth="9" strokeLinejoin="round" />
         <path d="M34 -462 C 84 -440 96 -380 94 -236 L 60 -236 C 64 -356 58 -420 34 -462 Z" fill="#fff" opacity="0.16" />
@@ -355,6 +363,11 @@ const Personaje: React.FC<{ e: EnEscena; t: number; seed: number }> = ({ e, t, s
               <circle cx={54 + 11 * mira} cy={-6 + 6 * Math.abs(mira)} r="3.5" fill="#fff" />
             </>)}
           </>)}
+          {expr === "cansado" ? (<>
+            <path d="M-76 20 Q -50 34 -24 20 M24 20 Q 50 34 76 20" fill="none" stroke="#8B6F9C" strokeWidth="6" strokeLinecap="round" opacity="0.55" />
+            <path d="M-78 -14 H -22 M22 -14 H 78" stroke={sk} strokeWidth="7" strokeLinecap="round" />
+          </>) : null}
+          {expr === "duda" ? <path d="M24 -78 Q 54 -96 86 -76" fill="none" stroke={sk} strokeWidth="10" strokeLinecap="round" /> : null}
           {look.gafas && (<>
             <circle cx="-50" cy="-6" r="38" fill="rgba(191,227,245,0.18)" stroke={sk} strokeWidth="6" />
             <circle cx="50" cy="-6" r="38" fill="rgba(191,227,245,0.18)" stroke={sk} strokeWidth="6" />
@@ -400,6 +413,135 @@ const PALETAS: Record<EscenarioId, Paleta> = {
   barberia: { pared: ["#F1F5F9", "#D9E0E8"], lado: ["#8C97A5", "#B5BFCB"], techo: "#A8B3C0", piso: ["#3F3F46", "#27272A"], lineaPiso: "#71717A", zocalo: "#111827", tipoPiso: "baldosa", detallePared: "baldosa" },
   tienda: { pared: ["#D9F0D3", "#B7DDB0"], lado: ["#6FA36A", "#95C48E"], techo: "#8DBB86", piso: ["#C9B99A", "#A08E6E"], lineaPiso: "#75664A", zocalo: "#4D7C3F", tipoPiso: "baldosa", detallePared: "ladrillo" },
   casa: { pared: ["#D9895A", "#B9663A"], lado: ["#8E4B2A", "#A8603A"], techo: "#7A4A30", piso: ["#8C8C88", "#6B6B66"], lineaPiso: "#55554F", zocalo: "#6B4A3A", tipoPiso: "cemento", detallePared: "ladrillo" },
+};
+
+// Fase 2: degradados de bruma, oclusores, luz con volumen y textura (todo SVG, sin filtros).
+const Defs2: React.FC<{ id: string }> = ({ id }) => (
+  <defs>
+    <linearGradient id={`${id}bruma`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#C7D6EE" stopOpacity="0" />
+      <stop offset="0.55" stopColor="#C7D6EE" stopOpacity="0.16" />
+      <stop offset="1" stopColor="#C7D6EE" stopOpacity="0" />
+    </linearGradient>
+    <radialGradient id={`${id}ocl`} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stopColor="#05070B" stopOpacity="0.5" />
+      <stop offset="0.55" stopColor="#05070B" stopOpacity="0.25" />
+      <stop offset="1" stopColor="#05070B" stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id={`${id}rayo`} x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#FFF4D0" stopOpacity="0.42" />
+      <stop offset="1" stopColor="#FFF4D0" stopOpacity="0" />
+    </linearGradient>
+    <linearGradient id={`${id}rayoN`} x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#A5C8FF" stopOpacity="0.34" />
+      <stop offset="1" stopColor="#A5C8FF" stopOpacity="0" />
+    </linearGradient>
+    <pattern id={`${id}tex`} width="64" height="64" patternUnits="userSpaceOnUse">
+      {Array.from({ length: 40 }).map((_, k) => <circle key={k} cx={(k * 37) % 64} cy={(k * 23 + (k % 7) * 9) % 64} r={1 + (k % 3) * 0.6} fill={k % 2 ? "#000" : "#fff"} opacity="0.06" />)}
+    </pattern>
+  </defs>
+);
+const TexturaPared: React.FC<{ id: string }> = ({ id }) => <rect x="-60" y="-60" width={W + 120} height={FLOOR_Y + 60} fill={`url(#${id}tex)`} />;
+
+// Cono de luz: desde la ventana (derecha), la lámpara (arriba al centro) o la pantalla del celular.
+const ConoLuz: React.FC<{ id: string; desde: "ventana" | "lampara" | "pantalla"; noche: boolean; t: number }> = ({ id, desde, noche, t }) => {
+  const o = 0.85 + 0.15 * Math.sin(t * 0.9);
+  const fill = `url(#${id}${noche ? "rayoN" : "rayo"})`;
+  if (desde === "lampara") return <path d={`M470 300 L 610 300 L 900 ${FLOOR_Y + 160} L 180 ${FLOOR_Y + 160} Z`} fill={fill} opacity={o} />;
+  if (desde === "pantalla") return <ellipse cx={540} cy={1000} rx="300" ry="380" fill={fill} opacity={o * 0.8} />;
+  return <path d={`M${W - 128} 330 L ${W - 30} 290 L ${W - 30} 760 L 120 ${H} L -200 ${H - 300} Z`} fill={fill} opacity={o} />;
+};
+// Polvo: puntos fijos por índice que suben despacio dentro del cono (determinista).
+const Polvo: React.FC<{ t: number; desde: string }> = ({ t, desde }) => (
+  <g>
+    {Array.from({ length: 46 }).map((_, k) => {
+      const cx = desde === "ventana" ? 180 + ((k * 151) % 760) : 260 + ((k * 131) % 560);
+      const cy0 = 420 + ((k * 263) % 1100);
+      const cy = cy0 - ((t * (10 + (k % 5) * 4)) % 220);
+      const x = cx + Math.sin(t * 0.8 + k) * 14;
+      return <circle key={k} cx={x} cy={cy} r={1.6 + (k % 4) * 0.9} fill="#FFF6DA" opacity={0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + k * 2))} />;
+    })}
+  </g>
+);
+
+// Props que cuentan la historia. Coordenadas del escenario (mueble del frente arriba en COUNTER_Y).
+const PropH: React.FC<{ pr: PropHist; t: number }> = ({ pr, t }) => {
+  const y = pr.y ?? COUNTER_Y + 6;
+  const s = pr.escala ?? 1;
+  const k = INK;
+  const g = (hijos: React.ReactNode) => <g transform={`translate(${pr.x} ${y}) scale(${s})`}><ellipse cx="0" cy="2" rx="70" ry="12" fill="#000" opacity="0.22" />{hijos}</g>;
+  switch (pr.tipo) {
+    case "frasco":
+      return g(<>
+        <path d="M-52 0 L -52 -130 Q -52 -150 -36 -152 L 36 -152 Q 52 -150 52 -130 L 52 0 Z" fill="#CFE8F5" fillOpacity="0.55" stroke={k} strokeWidth="6" />
+        <rect x="-44" y="-74" width="88" height="70" rx="6" fill="#E9C46A" opacity="0.85" />
+        {[-30, -8, 14].map((cx, n) => <circle key={n} cx={cx} cy={-40 + (n % 2) * 10} r="12" fill="#B08D57" stroke={k} strokeWidth="3" />)}
+        <rect x="-40" y="-176" width="80" height="28" rx="6" fill="#7C4A2D" stroke={k} strokeWidth="6" />
+        <rect x="-48" y="-128" width="96" height="40" rx="6" fill="#FBFAF7" stroke={k} strokeWidth="4" />
+        <text x="0" y="-100" textAnchor="middle" fontSize={pr.texto && pr.texto.length > 8 ? 15 : 19} fontWeight="900" fill={k} fontFamily="Liberation Sans, Arial">{pr.texto ?? "AHORRO"}</text>
+      </>);
+    case "vaso-sopa":
+      return g(<>
+        <path d="M-40 0 L -50 -110 L 50 -110 L 40 0 Z" fill="#F8FAFC" stroke={k} strokeWidth="6" strokeLinejoin="round" />
+        <rect x="-46" y="-86" width="92" height="34" fill="#DC2626" />
+        <text x="0" y="-62" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff" fontFamily="Liberation Sans, Arial">{pr.texto ?? "SOPA"}</text>
+        <path d="M-50 -110 L 50 -110" stroke={k} strokeWidth="8" />
+        {[-14, 10].map((x, n) => <path key={n} d={`M${x} -124 q 12 -20 0 -40 q -12 -20 0 -40`} fill="none" stroke="#fff" strokeWidth="5" opacity={0.35 + 0.25 * Math.sin(t * 2 + n)} transform={`translate(0 ${-((t * 12 + n * 10) % 20)})`} />)}
+      </>);
+    case "reloj": {
+      const h = pr.hora ?? 23;
+      const ah = ((h % 12) / 12) * Math.PI * 2, am = (t * 0.3) % (Math.PI * 2);
+      return g(<>
+        <circle cx="0" cy="-90" r="80" fill="#FBFAF7" stroke={k} strokeWidth="8" />
+        {Array.from({ length: 12 }).map((_, n) => <line key={n} x1={Math.sin((n / 12) * 6.283) * 62} y1={-90 - Math.cos((n / 12) * 6.283) * 62} x2={Math.sin((n / 12) * 6.283) * 70} y2={-90 - Math.cos((n / 12) * 6.283) * 70} stroke={k} strokeWidth="5" />)}
+        <line x1="0" y1="-90" x2={Math.sin(ah) * 38} y2={-90 - Math.cos(ah) * 38} stroke={k} strokeWidth="9" strokeLinecap="round" />
+        <line x1="0" y1="-90" x2={Math.sin(am) * 56} y2={-90 - Math.cos(am) * 56} stroke="#DC2626" strokeWidth="5" strokeLinecap="round" />
+      </>);
+    }
+    case "postits":
+      return g(<>{["#FDE68A", "#FBCFE8", "#BFDBFE", "#FDE68A"].map((c, n) => <g key={n} transform={`translate(${-90 + n * 56} ${-150 + (n % 2) * 30}) rotate(${n % 2 ? 6 : -5})`}><rect width="62" height="62" fill={c} stroke={k} strokeWidth="4" /><path d="M10 20 h40 M10 34 h30" stroke={k} strokeWidth="3" opacity="0.6" /></g>)}</>);
+    case "factura":
+      return g(<>
+        <path d="M-60 0 L -60 -150 L 60 -150 L 60 0 L 45 -10 L 30 0 L 15 -10 L 0 0 L -15 -10 L -30 0 L -45 -10 Z" fill="#FBFAF7" stroke={k} strokeWidth="5" strokeLinejoin="round" />
+        {[0, 1, 2, 3].map((n) => <line key={n} x1="-44" y1={-124 + n * 24} x2={n === 3 ? 10 : 44} y2={-124 + n * 24} stroke={k} strokeWidth="4" opacity="0.5" />)}
+        <text x="0" y="-22" textAnchor="middle" fontSize="20" fontWeight="900" fill="#DC2626" fontFamily="Liberation Sans, Arial">{pr.texto ?? "VENCE HOY"}</text>
+      </>);
+    case "celular-mesa": {
+      const brillo = 0.4 + 0.4 * (0.5 + 0.5 * Math.sin(t * 3));
+      return g(<>
+        <path d="M-70 -6 L -40 -36 L 80 -36 L 50 -6 Z" fill="#11151C" stroke={k} strokeWidth="5" strokeLinejoin="round" />
+        <path d="M-58 -10 L -38 -30 L 66 -30 L 46 -10 Z" fill="#22C55E" opacity={brillo} />
+        <circle cx="62" cy="-44" r="14" fill="#DC2626" stroke={k} strokeWidth="4" />
+        <text x="62" y="-38" textAnchor="middle" fontSize="16" fontWeight="900" fill="#fff" fontFamily="Liberation Sans, Arial">{pr.texto ?? "9"}</text>
+      </>);
+    }
+    case "taza":
+      return g(<>
+        <path d="M-42 0 L -46 -90 L 46 -90 L 42 0 Z" fill="#E5E7EB" stroke={k} strokeWidth="6" strokeLinejoin="round" />
+        <path d="M46 -70 q 34 6 28 32 q -6 20 -32 18" fill="none" stroke={k} strokeWidth="7" />
+        <ellipse cx="0" cy="-90" rx="46" ry="10" fill="#6B3E26" stroke={k} strokeWidth="5" />
+      </>);
+    case "cuaderno":
+      return g(<>
+        <path d="M-90 0 L -70 -40 L 90 -40 L 70 0 Z" fill="#FBFAF7" stroke={k} strokeWidth="5" strokeLinejoin="round" />
+        {[0, 1, 2].map((n) => <line key={n} x1={-62 + n * 6} y1={-30 + n * 9} x2={60 + n * 4} y2={-30 + n * 9} stroke="#3B82F6" strokeWidth="3" opacity="0.6" />)}
+        <text x="0" y="-48" textAnchor="middle" fontSize="18" fontWeight="900" fill={k} fontFamily="Liberation Sans, Arial">{pr.texto ?? "PEDIDOS"}</text>
+      </>);
+    case "caja":
+      return g(<>
+        <path d="M-80 0 L -80 -110 L 80 -110 L 80 0 Z" fill="#C8955B" stroke={k} strokeWidth="6" />
+        <path d="M-80 -110 L -60 -140 L 100 -140 L 80 -110 Z" fill="#DDB07A" stroke={k} strokeWidth="6" strokeLinejoin="round" />
+        <rect x="-50" y="-80" width="100" height="40" fill="#FBFAF7" stroke={k} strokeWidth="4" />
+        <text x="0" y="-52" textAnchor="middle" fontSize="18" fontWeight="900" fill={k} fontFamily="Liberation Sans, Arial">{pr.texto ?? "PEDIDO"}</text>
+      </>);
+    case "calendario":
+      return g(<>
+        <rect x="-70" y="-170" width="140" height="150" rx="10" fill="#FBFAF7" stroke={k} strokeWidth="6" />
+        <rect x="-70" y="-170" width="140" height="40" rx="10" fill="#DC2626" stroke={k} strokeWidth="6" />
+        <text x="0" y="-140" textAnchor="middle" fontSize="20" fontWeight="900" fill="#fff" fontFamily="Liberation Sans, Arial">{pr.texto ?? "QUINCENA"}</text>
+        {Array.from({ length: 12 }).map((_, n) => <rect key={n} x={-58 + (n % 4) * 30} y={-118 + Math.floor(n / 4) * 30} width="22" height="22" fill={n === 9 ? "#FCA5A5" : "#E5E7EB"} />)}
+      </>);
+  }
 };
 
 const Defs: React.FC<{ p: Paleta; id: string }> = ({ p, id }) => (
@@ -980,7 +1122,12 @@ const Escena: React.FC<{ i: number; fondo?: boolean }> = ({ i, fondo }) => {
   const e = sceneEnd(i);
   // cam: 0→1 durante la escena; el fondo se mueve menos que el frente (paralaje 2.5D)
   const cam = sc.camara === "quieta" ? 0 : interpolate(t, [s, Math.max(s + 0.5, e)], sc.camara === "alejar" ? [1, 0] : [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
-  const capa = (k: number) => `translate(${-cam * 10 * k} ${-cam * 4 * k})`;
+  // Paralaje 2.5D: cada capa se traslada según su profundidad k (fondo lento, primer plano rápido).
+  // Solo traslación: escalar degradados grandes titilaba en el render. La deriva hace que nunca quede quieta.
+  const deriva = Math.sin(t * 0.45 + i) * 7;
+  const capa = (k: number) => `translate(${(-cam * 30 + deriva) * k} ${(-cam * 9 + Math.cos(t * 0.35 + i) * 2) * k})`;
+  const propsMedio = (sc.props ?? []).filter((x) => (x.capa ?? "medio") === "medio");
+  const propsCerca = (sc.props ?? []).filter((x) => x.capa === "cerca");
   const atras = (sc.personajes ?? []).filter((x) => x.plano !== "cuerpo");
   const adelante = (sc.personajes ?? []).filter((x) => x.plano === "cuerpo");
   const enc = encuadreTransform(sc);
@@ -988,22 +1135,48 @@ const Escena: React.FC<{ i: number; fondo?: boolean }> = ({ i, fondo }) => {
     <AbsoluteFill>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <Defs p={p} id={id} />
+        <Defs2 id={id} />
         <defs><radialGradient id="vigneta" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient></defs>
         <g transform={enc}>
-        <g transform={capa(0.4)}>
+        {/* 1. fondo lejano: la habitación y la ventana */}
+        <g transform={capa(0.3)}>
           <Habitacion p={p} id={id} noche={noche} />
+          <TexturaPared id={id} />
+        </g>
+        {/* 2. plano medio: estantes y lámparas del escenario */}
+        <g transform={capa(0.6)}>
           <FondoProps esc={esc} id={id} />
           <Lampara x={300} id={id} t={t} n={0} />
           <Lampara x={780} id={id} t={t} n={1} />
         </g>
+        {/* bruma de profundidad entre el fondo y los personajes */}
+        <rect x="-100" y={FLOOR_Y - 520} width={W + 200} height="760" fill={`url(#${id}bruma)`} />
         <g transform={capa(1)}>
           {atras.map((x, n) => <Personaje key={n} e={x} t={t} seed={n + i * 3} />)}
         </g>
         <g transform={capa(1.6)}>
           <Frente esc={esc} id={id} />
         </g>
+        {/* 4. props cercanos que cuentan la historia (sobre el mueble del frente) */}
+        <g transform={capa(1.7)}>
+          {propsMedio.map((x, n) => <PropH key={n} pr={x} t={t} />)}
+        </g>
         <g transform={capa(1.8)}>
           {adelante.map((x, n) => <Personaje key={n} e={x} t={t} seed={n + 7 + i * 3} />)}
+        </g>
+        <g transform={capa(2.2)}>
+          {propsCerca.map((x, n) => <PropH key={n} pr={{ ...x, escala: (x.escala ?? 1) * 1.5 }} t={t} />)}
+        </g>
+        {/* luz con volumen (cono) y polvo que flota dentro */}
+        <g transform={capa(1.2)} style={{ mixBlendMode: "screen" }}>
+          <ConoLuz id={id} desde={sc.luz ?? "ventana"} noche={noche} t={t} />
+          <Polvo t={t} desde={sc.luz ?? "ventana"} />
+        </g>
+        {/* 5. oclusores en primer plano: formas oscuras de borde suave que pasan rápido (sin blur) */}
+        <g transform={capa(3.4)}>
+          <ellipse cx="-40" cy={H - 120} rx="330" ry="260" fill={`url(#${id}ocl)`} />
+          <ellipse cx={W + 60} cy="160" rx="280" ry="230" fill={`url(#${id}ocl)`} />
+          <ellipse cx={W - 40} cy={H + 40} rx="240" ry="200" fill={`url(#${id}ocl)`} />
         </g>
         </g>
         {/* tono de noche: capa plana azul (sin filtros) */}
@@ -1125,8 +1298,6 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
   const t = useSec();
   const s0 = sceneStart(i);
   const bubble = pop(t, Math.max(s0, at("comenta") - 0.1), 0.5);
-  const typedStart = at(BRAND.ctaWord);
-  const typed = Math.max(0, Math.min(BRAND.ctaWord.length, Math.floor((t - typedStart) * 9)));
   const card = pop(t, s0 + 0.8, 0.5);
   const bubbleBio = pop(t, s0 + 0.1, 0.5);
   return (
@@ -1146,10 +1317,7 @@ const Cta: React.FC<{ i: number }> = ({ i }) => {
           Comenta <span style={{ color: T.sapphire }}>{BRAND.ctaWord}</span>
         </div>
         )}
-        {BRAND.ctaModo === "bio" ? null : <div style={{ width: 800, borderRadius: 999, border: "1.5px solid rgba(59,130,246,0.55)", background: "#0E1422", padding: "22px 30px", display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 52, height: 52, borderRadius: "50%", background: "linear-gradient(135deg,#1D4ED8,#60A5FA)" }} />
-          <div style={{ flex: 1, fontSize: 40, fontWeight: 700, color: typed > 0 ? T.text : T.muted }}>{typed > 0 ? BRAND.ctaWord.slice(0, typed) : "Añade un comentario…"}</div>
-        </div>}
+        {/* Sin caja de comentario falsa (pedido de Juan José, 2026-12-11). */}
         {BRAND.ctaModo === "bio" ? (
           <div style={{ opacity: card, fontSize: 56, fontWeight: 800, color: T.text, textAlign: "center", lineHeight: 1.2 }}>{BRAND.ctaSub}</div>
         ) : !BRAND.ctaResource ? (
@@ -1229,8 +1397,9 @@ const SceneWrap: React.FC<{ i: number; children: React.ReactNode }> = ({ i, chil
   const t = useSec();
   const s = sceneStart(i);
   const e = sceneEnd(i);
-  if (t < s - 0.01 || t > e + 0.25) return null;
-  const o = i === 0 ? 1 : interpolate(t, [s, s + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // Corte limpio entre escenas (antes un fundido dejaba ver dos escenas encima por un instante).
+  if (t < s - 0.01 || t >= e) return null;
+  const o = 1;
   const p = interpolate(t, [s, Math.max(s + 0.5, e)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const cam = ESCENAS[i]?.kind === "cta" ? "quieta" : ESCENAS[i]?.camara ?? "acercar"; // el CTA nunca escala: su degradado grande se rompía en el render
   const scale = cam === "acercar" ? 1 + 0.03 * p : cam === "alejar" ? 1.03 - 0.03 * p : 1;
@@ -1247,9 +1416,11 @@ export const NovekaVideo: React.FC<NovekaVideoProps> = ({ hasAudio, audioFile })
           {sc.kind === "cta" ? <Cta i={i} /> : sc.kind === "inserto" ? (<><Escena i={i} /><Inserto i={i} /></>) : <Escena i={i} />}
         </SceneWrap>
       ))}
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile(`fx/grano-${Math.floor(t * FPS) % 4}.png`)})`, backgroundSize: "256px 256px", opacity: 0.22, mixBlendMode: "overlay", pointerEvents: "none" }} />
       <Subtitles />
       <SelloSerie />
-      {ESCENAS[k]?.kind !== "cta" ? (
+      {/* "Historia de ejemplo" UNA sola vez, discreta (2,5 s al empezar la segunda escena); la ficción se declara en la descripción. */}
+      {k === Math.min(1, ESCENAS.length - 1) && t >= sceneStart(k) + 0.3 && t < sceneStart(k) + 2.8 && ESCENAS[k]?.kind !== "cta" ? (
         <div style={{ position: "absolute", left: SAFE.left, top: H - SAFE.bottom - 40, color: "rgba(248,250,252,0.85)", fontSize: 24, fontWeight: 700, fontFamily: T.font, background: "rgba(5,7,11,0.55)", borderRadius: 10, padding: "4px 12px" }}>{BRAND.etiqueta}</div>
       ) : null}
       {hasAudio ? <Audio src={staticFile(audioFile)} /> : null}
