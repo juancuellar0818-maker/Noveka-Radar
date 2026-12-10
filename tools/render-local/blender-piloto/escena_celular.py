@@ -12,6 +12,11 @@ os.makedirs(SALIDA, exist_ok=True)
 M = dict(ancho=0.772, alto=1.5, grosor=0.088, radio=0.096, lentes=4, colorIni="#5A3A44", colorFin="#2F6BFF")
 A = dict(ang0=-19.1, ang1=16.8, elev0=9.3, elev1=16.4)
 ACENTO = "#FFC15A"
+CHAT = len(argv) > 3 and argv[3] == "chat"
+if CHAT:  # plano 7 de comida rápida: celular con la respuesta del asistente en pantalla
+    M.update(ancho=0.70, grosor=0.108, radio=0.105, lentes=3, colorIni="#2B2B30", colorFin="#2B2B30")
+    A = dict(ang0=-26.3, ang1=17.6, elev0=1.8, elev1=8.5)
+    ACENTO = "#FF6A52"
 
 def hex2lin(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -95,7 +100,30 @@ for j, (y, l) in enumerate([(0.32, 0.22), (0.05, 0.12), (-0.1, 0.12)]):
     b = caja(f"boton{j}", (0.012, l, 0.03), (lado * (M["ancho"] / 2 + 0.008), y, 0), 0.005, 3)
     b.data.materials.append(m_marco); b.parent = celular
 
-celular.rotation_euler = (math.radians(90), 0, math.radians(180))  # dorso hacia la cámara, cámaras arriba  # de pie, mostrando el dorso
+celular.rotation_euler = (math.radians(90), 0, math.radians(180))  # dorso hacia la cámara, cámaras arriba
+burbujas = []
+if CHAT:
+    celular.rotation_euler = (math.radians(90), 0, 0)  # pantalla hacia la cámara
+    m_pant.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.25
+    zc = M["grosor"] / 2 + 0.006
+    def burbuja(texto, y, derecha, color, ctexto):
+        g = bpy.data.objects.new("burbuja", None); esc.collection.objects.link(g); g.parent = celular
+        g.location = ((0.08 if derecha else -0.08), y, zc)
+        b = caja("fondo", (0.58, 0.17, 0.006), (0, 0, 0), 0.06, 6); b.parent = g; b.location = (0, 0, 0)
+        mb, _ = mat("b" + texto[:4], color, 0.3, 0.0, emis=color, fuerza=0.35); b.data.materials.append(mb)
+        cu = bpy.data.curves.new("t", "FONT"); cu.body = texto; cu.size = 0.052; cu.align_x = "LEFT"; cu.align_y = "CENTER"
+        cu.space_line = 0.95
+        t = bpy.data.objects.new("t", cu); esc.collection.objects.link(t); t.parent = g; t.location = (-0.26, 0, 0.005)
+        mt, _ = mat("t" + texto[:4], ctexto, 0.4, 0.0, emis=ctexto, fuerza=1.2); cu.materials.append(mt)
+        burbujas.append(g); return g
+    hd = caja("cabecera", (M["ancho"] - 0.05, 0.16, 0.004), (0, M["alto"] / 2 - 0.13, zc), 0.03, 4); hd.parent = celular
+    mh, _ = mat("cab", "#14161C", 0.4, 0.0, emis="#14161C", fuerza=0.3); hd.data.materials.append(mh)
+    cu = bpy.data.curves.new("t", "FONT"); cu.body = "Asistente"; cu.size = 0.06
+    tt = bpy.data.objects.new("titulo", cu); esc.collection.objects.link(tt); tt.parent = celular
+    tt.location = (-0.27, M["alto"] / 2 - 0.15, zc + 0.004)
+    mtt, _ = mat("tt", "#F8FAFC", 0.4, 0.0, emis="#F8FAFC", fuerza=1.0); cu.materials.append(mtt)
+    burbuja("¿Tienen mesa para 4?", 0.28, False, "#2A2D36", "#F8FAFC")
+    burbuja("Sí, a las 7:30 hay mesa" + chr(10) + "para 4. ¿Te la aparto?", 0.02, True, ACENTO, "#1B0A0B")  # de pie, mostrando el dorso
 celular.location = (0, 0, 0.75)
 
 # Suelo de sombra (solo atrapa sombras, el fondo es transparente)
@@ -135,6 +163,10 @@ for f in range(CUADROS):
     ci, cf = hex2lin(M["colorIni"]), hex2lin(M["colorFin"])
     b_dorso.inputs["Base Color"].default_value = [ci[i] + (cf[i] - ci[i]) * k for i in range(3)] + [1]
     b_dorso.inputs["Base Color"].keyframe_insert("default_value", frame=f)
+    for i, g in enumerate(burbujas):  # cada burbuja aparece con un pequeño rebote
+        u = min(1, max(0, (f / (CUADROS - 1) - (0.15 + 0.3 * i)) / 0.18))
+        e = 0 if u <= 0 else 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2
+        g.scale = (max(e, 0.001),) * 3; g.keyframe_insert("scale", frame=f)
 
 esc.render.filepath = os.path.join(SALIDA, "f_")
 t0 = time.time()
