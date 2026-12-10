@@ -1,5 +1,8 @@
 // Anuncio Pro (motion graphics) de punta a punta en el PC.
-// Uso: node anuncio.mjs <storyboard.json> [--salida=out/anuncio/<nombre>] [--cuadros=0,90] [--sin-historial] [--job=<uuid>]
+// Uso: node anuncio.mjs <storyboard.json> [--salida=out/anuncio/<nombre>] [--cuadros=0,90] [--sin-historial] [--job=<uuid>] [--mixto]
+// --mixto: producción mixta. Los planos "protagonista" (solo el objeto 3D en pantalla) los rueda
+//   Blender/Eevee como PNG con alfa (lib/blender.mjs); si Blender falla o se pasa de tiempo o de
+//   VRAM, ese plano lo hace three.js como siempre. Los planos "con-interfaz" no cambian.
 // Pasos:
 //  1. Storyboard → plan con la voz. Chequeo de coherencia (¿la imagen ilustra la frase?): si un
 //     plano falla, no se renderiza nada.
@@ -16,6 +19,7 @@ import { AQUI, chrome, empaquetar, renderizar, GL } from "./lib/motor.mjs";
 import { compararAdn, crearPlan, MOV_2D, MOV_3D } from "./src/anuncio/diseno.js";
 import { FFMPEG, mezclar } from "./lib/mezcla.mjs";
 import { guardarMetricasPro3d } from "./lib/metricas.mjs";
+import { planosBlender } from "./lib/blender.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
@@ -73,7 +77,7 @@ fs.writeFileSync(path.join(salida, "plan.json"), JSON.stringify(plan, null, 2));
 // Storyboard en texto (también va como imagen en la hoja).
 const md = [`# Storyboard: ${nombre}`, "", `Semilla ${plan.semilla} · paleta ${plan.paleta.clave} · ${plan.tipografia.sans} + ${plan.tipografia.serif} · 3D ${reglas.proporcion_3d_pct} % del tiempo`, "",
   "| # | Tiempos | Frase | Qué se ve y por qué | Técnica | Composición | Movimiento | Transición entra → sale | Coherencia |", "|---|---|---|---|---|---|---|---|---|",
-  ...plan.planos.map((p, i) => `| ${i + 1} | ${p.ini.toFixed(2)}–${p.fin.toFixed(2)} s | “${p.frase}” | **${p.visual}**${p.sujeto ? ` (${p.sujeto})` : ""}: ${p.porque} | ${p.tecnica} | ${p.layout} | ${p.anim.tipo} (${p.anim.easing}) | ${p.transicion ?? "inicio"} → ${plan.planos[i + 1]?.transicion ?? "fin"} | ${p.coherencia.ok ? "✓ " + p.coherencia.cruces.slice(0, 3).join(", ") : "✗ " + p.coherencia.motivo} |`)].join("\n");
+  ...plan.planos.map((p, i) => `| ${i + 1} | ${p.ini.toFixed(2)}–${p.fin.toFixed(2)} s | “${p.frase}” | **${p.visual}**${p.sujeto ? ` (${p.sujeto})` : ""}: ${p.porque} | ${p.tecnica}${p.tecnica !== "2d" ? (p.capa === "protagonista" ? " · protagonista" : " · con interfaz") : ""} | ${p.layout} | ${p.anim.tipo} (${p.anim.easing}) | ${p.transicion ?? "inicio"} → ${plan.planos[i + 1]?.transicion ?? "fin"} | ${p.coherencia.ok ? "✓ " + p.coherencia.cruces.slice(0, 3).join(", ") : "✗ " + p.coherencia.motivo} |`)].join("\n");
 fs.writeFileSync(path.join(salida, "storyboard.md"), md);
 
 // 3. Render
@@ -83,6 +87,15 @@ const sfxOrigen = path.resolve(AQUI, "../../render/remotion/public/sfx");
 for (const s of ["whoosh.wav", "whoosh2.wav", "tick.wav", "impacto.wav", "riser.wav"]) if (fs.existsSync(path.join(sfxOrigen, s))) fs.copyFileSync(path.join(sfxOrigen, s), path.join(pub, "sfx", s));
 const vozArchivo = `voz-${nombre}.mp3`;
 fs.copyFileSync(path.join(vozDir, "voz.mp3"), path.join(pub, vozArchivo));
+// Producción mixta: Blender antes que Remotion (uno a la vez en la GPU, nunca juntos).
+let blender = null;
+if (args.includes("--mixto")) {
+  const t0 = Date.now();
+  const informe = await planosBlender(plan, { nombre, pub, trabajo: path.join(salida, "blender") });
+  blender = { planos: informe, total_s: +((Date.now() - t0) / 1000).toFixed(1) };
+  fs.writeFileSync(path.join(salida, "blender.json"), JSON.stringify(blender, null, 2));
+  fs.writeFileSync(path.join(salida, "plan.json"), JSON.stringify(plan, null, 2));
+}
 const props = { plan, audio: vozArchivo };
 fs.writeFileSync(path.join(salida, "props.json"), JSON.stringify(props));
 
@@ -175,6 +188,7 @@ const metricas = {
     audio: { musica, lufs: audio.lufs, pico_dbtp: audio.pico_dbtp, ok: Math.abs(audio.lufs + 14) <= 1 },
     tiempo: { total_s: plan.total, pct_3d: reglas.proporcion_3d_pct, pct_2d: 100 - reglas.proporcion_3d_pct },
     render_s: +segundos.toFixed(1),
+    produccion: blender ? { modo: "mixta", capas: plan.planos.map((p) => ({ plano: p.i + 1, capa: p.capa, motor: p.blender ? "blender-eevee" : p.tecnica === "2d" ? "2d" : "three.js" })), blender_s: blender.total_s, blender: blender.planos } : { modo: "three.js" },
     listo: plan.coherencia.ok && buclesOk && maxSim < 10 && !reglas.transiciones_repetidas && !reglas.movimientos_repetidos && Math.abs(audio.lufs + 14) <= 1,
   },
 };

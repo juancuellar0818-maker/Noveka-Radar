@@ -154,3 +154,12 @@ node anuncio.mjs storyboards\celulares.json --cuadros=40,200   # solo fotos suel
 - Salida en `out/anuncio/<video>/`: MP4 (música propia a -14 LUFS), `storyboard.png` y `storyboard.md`, `hoja.png` (un cuadro cada 0,5 s), `portada.jpg`, `plan.json` y `metricas.json` (ADN, coherencia, bucles, similitud, % de 3D).
 - `--job=<uuid>` guarda las métricas en `video_briefs.metricas.anuncio`. `--sin-historial` para pruebas que no cuentan en la rotación (`estado/historial-anuncio.json`).
 - Recetas y reglas: `.claude/skills/diseno-noveka/references/anuncio-pro.md`.
+
+## Producción mixta Blender + three.js (experimento, 2026-12-10)
+
+`node anuncio.mjs storyboards/<video>.json --mixto`
+
+- El plan marca cada plano como `protagonista` (solo el objeto 3D en pantalla) o `con-interfaz` (3D con chat, mensajes, notificaciones, precio o texto en pantalla, y todo el 2D).
+- Los protagonistas los rueda Blender 5.3.1 portable (`blender/`, fuera de git) con Eevee, como PNG con alfa, usando la misma cámara, luz y animación de three.js (`src/anuncio/camara3d.js`, `lib/blender.mjs`, `blender-pro/protagonista.py`). Remotion los compone encima del fondo y la sombra de three.js, con el titular y los subtítulos de siempre.
+- Si Blender falla, se pasa de tiempo o de 7 GB de VRAM, ese plano lo hace three.js. El informe queda en `out/anuncio/<video>/blender.json` y en `metricas.json` (`produccion`).
+- Sujetos con modelo Blender: tazón de tinte y tijeras. Prueba rápida de cuadros sueltos: `node blender-pro/prueba.mjs <plan.json> <carpeta> 0,60`.

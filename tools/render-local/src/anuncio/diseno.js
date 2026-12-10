@@ -205,6 +205,13 @@ export function paramsModelo(tipo, r) {
   }
 }
 
+/** Producción mixta: un plano 3D con SOLO el objeto en pantalla es "protagonista" (lo renderiza
+ *  Blender/Eevee como PNG con alfa); si el objeto lleva interfaz (chat, mensajes, notificaciones,
+ *  etiqueta con precio, pantalla con texto) o el plano es 2D, es "con-interfaz" (three.js y 2D).
+ *  No usa el azar: el plan con la misma semilla sale idéntico. */
+export const VISUALES_CON_INTERFAZ = new Set(["celular-vibra", "chat-vidrio", "etiqueta-verifica", "caja-abre", "comanda-imprime", "hamburguesa-arma"]);
+export const capaDe = (p) => (p.tecnica === "3d" && p.sujeto && !VISUALES_CON_INTERFAZ.has(p.visual) ? "protagonista" : "con-interfaz");
+
 /** Diseño de la animación del plano según su visual, su duración exacta y lo que revela. */
 function disenarAnim({ visual, tecnica, dur, r, usados, rol }) {
   const lista = tecnica === "2d" ? MOV_2D : MOV_3D;
@@ -313,6 +320,7 @@ export function crearPlan({ config, voz, semilla, evitar = {} }) {
       p.fondo2d = uno(r, ["degradado-radial", "reticula", "ambiente-local", "cinta-fondo"]);
     }
     p.entradaTexto = null;
+    p.capa = capaDe(p);
   });
 
   // 3. Titulares: entradas variadas, nunca la misma dos veces seguidas.
