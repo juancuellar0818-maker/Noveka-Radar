@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0D121B" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Vía Legal · Prototipo</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div id="map" aria-label="Mapa"></div>
+
+<div class="top" id="top">
+  <div class="search">
+    <div class="logo" id="logo"></div>
+    <div class="st"><b id="stTitle"><i class="sdot" id="stDot"></i><span id="stText">Desconectado</span></b><small id="stSub">Cali · GPS en pausa</small></div>
+    <button class="avatar" id="avatarBtn" aria-label="Cuenta y vista"><span id="avatarIni">LG</span></button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="navbar" id="navbar">
+  <div class="nav-main"><div class="turn" id="navIcon"></div><div><div class="dist tnum" id="navDist">120 m</div><div class="street" id="navStreet">hacia Carrera 27</div></div></div>
+  <div class="nav-next" id="navNext"></div>
+</div>
+
+<button class="osm" id="osm" aria-label="Créditos del mapa">© OpenStreetMap</button>
+<button class="fab cmp" id="fabCmp" aria-label="Orientar al norte"></button>
+<button class="fab loc" id="fabLoc" aria-label="Mi ubicación"></button>
+
+<section class="sheet" id="sheet" aria-label="Panel">
+  <div class="grabzone" id="grab"><div class="grab"></div></div>
+  <div class="sbody" id="sbody"></div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<div class="menu" id="menu" role="dialog" aria-label="Cuenta"></div>
+
+<div class="page" id="page">
+  <header><button id="pageBack" aria-label="Volver"></button><h2 id="pageTitle">Historial</h2></header>
+  <div class="pbody" id="pageBody"></div>
+</div>
+
+<div class="snack" id="snack"></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="map-style.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
