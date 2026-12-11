@@ -11,7 +11,7 @@ on:
       - ".github/workflows/apk-abogados.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -56,3 +56,12 @@ jobs:
           name: via-legal-prototipo-apk
           path: via-legal-prototipo.apk
           retention-days: 30
+      - name: Publicar APK como descarga directa (prerelease)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=prototipo-abogados-apk
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
+            --title "Vía Legal · prototipo APK (datos de ejemplo)" \
+            --notes "Prototipo solo visual de la app de abogados. Datos ficticios, sin ubicación real ni backend."
+          gh release upload "$TAG" via-legal-prototipo.apk --clobber
