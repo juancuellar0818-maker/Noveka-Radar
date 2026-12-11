@@ -1,0 +1,178 @@
+{
+  "nicho": "papeleria",
+  "semilla": 17346,
+  "voz": "../../render/preview/voces/lote-b-05-papeleria",
+  "cta": {
+    "palabra": "REGALO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Me envuelven tres regalos y me los mandan antes del veinticuatro?",
+      "visual": "objeto-nicho",
+      "sujeto": "regalo",
+      "ancla": [
+        "envuelven",
+        "regalos"
+      ],
+      "rol": "gancho",
+      "porque": "La caja de regalo se cierra con su moño: piden envolver y mandar tres regalos.",
+      "titular": {
+        "texto": "Antes del 24",
+        "cursiva": "24"
+      }
+    },
+    {
+      "frase": "Y la papelería está llena de gente comprando a última hora.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "llena",
+        "gente"
+      ],
+      "relacion": "contraste",
+      "porque": "La papelería llena de gente y los pedidos por WhatsApp acumulándose.",
+      "textos": {
+        "estado": "Papelería llena",
+        "sub": "Última hora",
+        "mensajes": [
+          "¿Me envuelven tres regalos?",
+          "¿Tienen papel dorado?",
+          "¿Hacen domicilio?"
+        ]
+      }
+    },
+    {
+      "frase": "El mensaje se queda sin leer hasta la noche.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "leer",
+        "noche"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre hasta la noche y el mensaje sigue sin leer.",
+      "textos": {
+        "reloj": [
+          "11:00 a. m.",
+          "8:30 p. m."
+        ],
+        "visto": "Sin leer"
+      }
+    },
+    {
+      "frase": "Un asistente toma el pedido: qué regalos, qué papel y para quién.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "toma"
+      ],
+      "relacion": "revela",
+      "porque": "El asistente contesta en el momento y toma el pedido completo.",
+      "textos": {
+        "nombre": "Tu papelería",
+        "cliente": "¿Me envuelven tres regalos?",
+        "respuesta": "¡Claro! ¿Qué regalos son, qué papel quieres y para quién es cada uno?",
+        "hora": "11:00 a. m.",
+        "horaRespuesta": "11:00 a. m.",
+        "palabraRespuesta": "toma",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Le dice a qué hora quedan listos y cuánto vale el domicilio.",
+      "visual": "ficha",
+      "ancla": [
+        "listos",
+        "domicilio"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del pedido con la hora de entrega y el valor del domicilio.",
+      "textos": {
+        "etiqueta": "Pedido de regalos",
+        "titulo": "Listos a las",
+        "tituloCursiva": "5 p. m.",
+        "filas": [
+          [
+            "Regalos",
+            "3 (ejemplo)",
+            true,
+            "listos"
+          ],
+          [
+            "Papel",
+            "Rojo con moño",
+            true,
+            "hora"
+          ],
+          [
+            "Domicilio",
+            "$8.000",
+            true,
+            "domicilio"
+          ]
+        ],
+        "sello": "LISTO",
+        "selloAt": "domicilio"
+      }
+    },
+    {
+      "frase": "Y si el papel que pidió se acabó, muestra el que sí hay.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "acabo",
+        "hay"
+      ],
+      "relacion": "foco",
+      "porque": "El papel agotado se tacha y aparece el que sí hay.",
+      "textos": {
+        "titulo": [
+          "Papel",
+          "de regalo"
+        ],
+        "items": [
+          [
+            "Dorado",
+            false
+          ],
+          [
+            "Rojo",
+            true
+          ],
+          [
+            "Verde",
+            true
+          ]
+        ],
+        "sello": "SE ACABÓ"
+      },
+      "titular": {
+        "texto": "Lo que sí hay",
+        "cursiva": "hay"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que toma pedidos completos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta REGALO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "regalo",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra REGALO se compone a su lado."
+    }
+  ]
+}

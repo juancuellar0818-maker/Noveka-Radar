@@ -1,0 +1,29 @@
+{
+  "nicho": "drogueria",
+  "semilla": 39086,
+  "voz": "../../render/preview/voces/lote-nichos-09-drogueria",
+  "cta": { "palabra": "RECETA", "sub": "y te decimos cómo" },
+  "planos": [
+    { "frase": "Medianoche, y llega la foto de una fórmula: ¿tiene esto? Y la droguería ya cerró.", "visual": "objeto-nicho", "sujeto": "frasco", "ancla": ["formula", "drogueria"], "rol": "gancho",
+      "porque": "El frasco de la droguería en el mostrador cerrado: a medianoche llega la fórmula y nadie la mira.",
+      "titular": { "texto": "¿Tiene esto?", "cursiva": "esto" } },
+    { "frase": "Así funciona por dentro. Primero, el asistente lee la foto.", "visual": "diagrama-pasos", "ancla": ["dentro", "primero", "lee"], "relacion": "revela",
+      "porque": "Se abre el diagrama por dentro y se enciende el primer paso: el asistente lee la foto de la fórmula.",
+      "textos": { "titulo": "Así funciona por dentro", "pasos": [ { "t": "Lee", "cursiva": "la foto", "icono": "foto", "at": "foto" }, { "t": "Busca en", "cursiva": "tu inventario", "icono": "lupa", "at": "busca" }, { "t": "Contesta", "cursiva": "precio", "icono": "etiqueta" } ], "activos": [0] } },
+    { "frase": "Después busca cada medicamento en tu inventario.", "visual": "diagrama-pasos", "ancla": ["busca", "despues"], "relacion": "continua",
+      "porque": "El primer paso queda hecho y se enciende el segundo: busca cada medicamento en tu inventario.",
+      "textos": { "titulo": "Así funciona por dentro", "pasos": [ { "t": "Lee", "cursiva": "la foto", "icono": "foto" }, { "t": "Busca en", "cursiva": "tu inventario", "icono": "lupa", "at": "busca" }, { "t": "Contesta", "cursiva": "precio", "icono": "etiqueta" } ], "activos": [1] } },
+    { "frase": "Contesta si hay y cuánto vale, con tu lista de precios.", "visual": "chat-respuesta", "ancla": ["contesta"], "relacion": "revela",
+      "porque": "El asistente contesta en el chat si hay lo de la fórmula y cuánto vale, con tu lista de precios.",
+      "textos": { "nombre": "Tu droguería", "cliente": "Foto de la fórmula: ¿tiene esto?", "respuesta": "Sí hay los 2 de la fórmula. Total: $38.000, según la lista de precios.", "hora": "12:04 a. m.", "palabraRespuesta": "contesta", "icono": "foto", "ejemplo": true } },
+    { "frase": "Pero hay una regla que no se salta: no dice dosis. Eso siempre lo responde el farmacéutico.", "visual": "traspaso", "ancla": ["farmaceutico", "responde"], "relacion": "contraste",
+      "porque": "La pregunta de la dosis viaja del asistente al farmacéutico: esa regla no se salta.",
+      "textos": { "cita": "“La dosis te la dice el farmacéutico”", "dueno": "El farmacéutico", "toca": ["Responde ", "él"] },
+      "titular": { "texto": "No dice dosis", "cursiva": "dosis" } },
+    { "frase": "Es una de las seis piezas de un WhatsApp que sí vende.", "visual": "reticula-piezas", "ancla": ["seis", "piezas"], "relacion": "lista",
+      "porque": "Seis piezas en retícula; se enciende la del asistente que contesta de noche con tu inventario.",
+      "titular": { "texto": "1 de 6 piezas", "cursiva": "piezas" } },
+    { "frase": "Comenta RECETA y te decimos cómo.", "visual": "producto-cierre", "sujeto": "frasco", "ancla": ["comenta"], "rol": "cta", "relacion": "cierre",
+      "porque": "El frasco vuelve desde otro ángulo y la palabra RECETA se compone a su lado." }
+  ]
+}

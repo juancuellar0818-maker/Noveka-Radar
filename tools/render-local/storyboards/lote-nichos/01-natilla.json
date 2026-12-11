@@ -1,0 +1,243 @@
+{
+  "nicho": "natilla",
+  "semilla": 41207,
+  "voz": "../../render/preview/voces/lote-nichos-01-natilla",
+  "cta": {
+    "palabra": "ANTOJO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Revuelves la natilla, y el celular no para de vibrar.",
+      "visual": "objeto-nicho",
+      "sujeto": "olla",
+      "ancla": [
+        "natilla"
+      ],
+      "rol": "gancho",
+      "porque": "La olla de natilla con la cuchara de palo dando vueltas: la señora está revolviendo justo cuando llegan los encargos.",
+      "titular": {
+        "texto": "Encargos para la Novena",
+        "cursiva": "Novena"
+      }
+    },
+    {
+      "frase": "Son encargos por WhatsApp para la Novena.",
+      "visual": "celular-vibra",
+      "sujeto": "celular",
+      "ancla": [
+        "whatsapp",
+        "novena"
+      ],
+      "relacion": "causa",
+      "porque": "El celular en el mesón vibra y en la pantalla entra el encargo que llegó por el estado de WhatsApp.",
+      "textos": {
+        "hora": "12:20",
+        "titulo": "Encargo · Novena",
+        "linea1": "Vi tu estado de natilla",
+        "linea2": "¿Me separas dos?"
+      },
+      "layouts": [
+        "sujeto-centro",
+        "sujeto-abajo"
+      ]
+    },
+    {
+      "frase": "Dos natillas para el viernes. Buñuelos para el sábado.",
+      "visual": "tarjetas",
+      "ancla": [
+        "dos"
+      ],
+      "relacion": "revela",
+      "porque": "Entran tres pedidos como tarjetas: dos natillas el viernes, buñuelos el sábado y uno más sin día.",
+      "textos": {
+        "items": [
+          {
+            "t": "2 natillas",
+            "sub": "para el viernes",
+            "icono": "chat",
+            "at": "natillas"
+          },
+          {
+            "t": "Buñuelos",
+            "sub": "para el sábado",
+            "icono": "chat",
+            "at": "bunuelos"
+          },
+          {
+            "t": "¿Me separas?",
+            "sub": "sin día",
+            "icono": "chat",
+            "duda": true,
+            "at": "sabado"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Pero con la cuchara en la mano, no contestas.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "cuchara",
+        "contestas"
+      ],
+      "relacion": "contraste",
+      "porque": "Tú sigues revolviendo y los mensajes se acumulan sin leer: con la cuchara en la mano no se contesta.",
+      "textos": {
+        "estado": "Con la cuchara",
+        "sub": "revolviendo la natilla",
+        "mensajes": [
+          "Dos natillas para el viernes",
+          "¿Buñuelos para el sábado?",
+          "¿Sí me alcanzas?"
+        ]
+      }
+    },
+    {
+      "frase": "Al otro día, ¿a quién le dijiste que sí?",
+      "visual": "frase-grande",
+      "ancla": [
+        "quien",
+        "dijiste"
+      ],
+      "relacion": "tiempo",
+      "porque": "La pregunta se escribe en pantalla, grande: al otro día ya no sabes a quién le dijiste que sí.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "Al otro día…",
+            "at": "otro",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "¿A quién le dijiste",
+            "at": "quien"
+          },
+          {
+            "t": "que sí?",
+            "at": "si",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Un asistente contesta cada encargo y anota nombre, cantidad y día.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "contesta",
+        "anota"
+      ],
+      "relacion": "revela",
+      "porque": "En el chat, la clienta pide dos natillas y el asistente le contesta anotando cantidad, día y nombre.",
+      "textos": {
+        "nombre": "Natillas de la casa",
+        "cliente": "Hola, ¿me separas dos natillas para el viernes?",
+        "respuesta": "¡Claro! Quedan anotadas: 2 natillas para el viernes 18. ¿A nombre de quién?",
+        "hora": "12:21 p. m.",
+        "palabraRespuesta": "anota"
+      }
+    },
+    {
+      "frase": "Te queda la lista ordenada: viernes, sábado y domingo.",
+      "visual": "ficha",
+      "ancla": [
+        "lista",
+        "ordenada"
+      ],
+      "relacion": "continua",
+      "porque": "La lista de encargos aparece ordenada por día, y cada día se enciende cuando la voz lo nombra.",
+      "textos": {
+        "etiqueta": "Encargos de la Novena",
+        "titulo": "Lista",
+        "tituloCursiva": "por día",
+        "filas": [
+          [
+            "Viernes 18",
+            "2 natillas · Marta",
+            true,
+            "viernes"
+          ],
+          [
+            "Sábado 19",
+            "20 buñuelos · Jhon",
+            true,
+            "sabado"
+          ],
+          [
+            "Domingo 20",
+            "1 natilla · Luz",
+            true,
+            "domingo"
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Y si ya no te alcanza la olla, no promete más.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "alcanza",
+        "promete"
+      ],
+      "relacion": "foco",
+      "porque": "En los cupos de la semana, el día lleno se tacha con el sello 'Cupo lleno': el asistente no promete lo que la olla no da.",
+      "textos": {
+        "titulo": [
+          "Cupos de",
+          "la semana"
+        ],
+        "items": [
+          [
+            "Viernes 18",
+            true
+          ],
+          [
+            "Sábado 19",
+            true
+          ],
+          [
+            "Domingo 20",
+            false
+          ],
+          [
+            "Lunes 21",
+            true
+          ]
+        ],
+        "sello": "CUPO LLENO"
+      },
+      "titular": {
+        "texto": "No promete más",
+        "cursiva": "promete"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis barras en perspectiva, una por pieza; se ilumina la del asistente, que es de la que habla este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta ANTOJO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "olla",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "La olla vuelve desde otro ángulo, la cuchara termina su vuelta y la palabra ANTOJO se compone a su lado."
+    }
+  ]
+}

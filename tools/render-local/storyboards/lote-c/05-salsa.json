@@ -1,0 +1,182 @@
+{
+  "nicho": "salsa",
+  "semilla": 66317,
+  "voz": "../../render/preview/voces/lote-c-05-salsa",
+  "cta": {
+    "palabra": "SALSA",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Tienen clases de salsa? Quiero bailar en la Feria.",
+      "visual": "objeto-nicho",
+      "sujeto": "maracas",
+      "ancla": [
+        "clases",
+        "salsa"
+      ],
+      "rol": "gancho",
+      "porque": "Las maracas suenan: preguntan por clases de salsa para bailar en la Feria.",
+      "titular": {
+        "texto": "Para la Feria",
+        "cursiva": "Feria"
+      }
+    },
+    {
+      "frase": "Lo preguntan el veinticinco, y la academia está de vacaciones.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "veinticinco",
+        "vacaciones"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj del veinticinco corre con la academia de vacaciones.",
+      "textos": {
+        "reloj": [
+          "25 dic 4:00 p. m.",
+          "26 dic 4:00 p. m."
+        ],
+        "visto": "Academia de vacaciones"
+      }
+    },
+    {
+      "frase": "Cuando contestas, la Feria ya empezó.",
+      "visual": "frase-grande",
+      "ancla": [
+        "empezo"
+      ],
+      "relacion": "contraste",
+      "porque": "La consecuencia queda escrita: cuando contestas, la Feria ya empezó.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "Cuando contestas…",
+            "at": "contestas",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "la Feria",
+            "at": "feria"
+          },
+          {
+            "t": "ya empezó",
+            "at": "empezo",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Un asistente explica los horarios, los niveles y el valor de cada clase.",
+      "visual": "tarjetas",
+      "ancla": [
+        "niveles"
+      ],
+      "relacion": "revela",
+      "porque": "Aparecen los niveles con su horario y valor, tal como los tiene la academia.",
+      "textos": {
+        "items": [
+          {
+            "t": "Desde cero",
+            "sub": "7 p. m. (ejemplo)",
+            "icono": "persona",
+            "at": "horarios"
+          },
+          {
+            "t": "Intermedio",
+            "sub": "8 p. m. (ejemplo)",
+            "icono": "persona",
+            "at": "niveles"
+          },
+          {
+            "t": "Clase suelta",
+            "sub": "valor de ejemplo",
+            "icono": "chat",
+            "at": "valor"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Pregunta si ya baila o si empieza desde cero.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "baila"
+      ],
+      "relacion": "continua",
+      "porque": "El asistente pregunta si ya baila o si empieza desde cero.",
+      "textos": {
+        "nombre": "Tu academia de salsa",
+        "cliente": "¿Tienen clases de salsa?",
+        "respuesta": "¡Sí! ¿Ya bailas o empiezas desde cero?",
+        "hora": "4:00 p. m.",
+        "horaRespuesta": "4:00 p. m.",
+        "palabraRespuesta": "pregunta",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Y la deja inscrita en el grupo que le sirve, con su primer día.",
+      "visual": "ficha",
+      "ancla": [
+        "inscrita"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha de inscripción con el grupo y el primer día de clase.",
+      "textos": {
+        "etiqueta": "Inscripción",
+        "titulo": "Primer",
+        "tituloCursiva": "día",
+        "filas": [
+          [
+            "Grupo",
+            "Desde cero (ejemplo)",
+            true,
+            "inscrita"
+          ],
+          [
+            "Horario",
+            "7:00 p. m.",
+            true,
+            "grupo"
+          ],
+          [
+            "Empieza",
+            "26 de diciembre",
+            true,
+            "dia"
+          ]
+        ],
+        "sello": "INSCRITA",
+        "selloAt": "dia"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que explica e inscribe, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta SALSA y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "maracas",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra SALSA se compone a su lado."
+    }
+  ]
+}

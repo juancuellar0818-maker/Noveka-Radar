@@ -1,0 +1,28 @@
+{
+  "nicho": "gimnasio",
+  "semilla": 41197,
+  "voz": "../../render/preview/voces/lote-nichos-10-gimnasio",
+  "cta": { "antes": "Si lo quieres para tu gimnasio,", "palabra": "AGENDA", "sub": "en el link de la bio" },
+  "planos": [
+    { "frase": "Te preguntan cuánto vale el plan, y el chat no contesta más que un número.", "visual": "chat-respuesta", "ancla": ["contesta"], "rol": "gancho",
+      "porque": "En el chat preguntan cuánto vale el plan y la única respuesta es un número suelto.",
+      "textos": { "nombre": "Tu gimnasio", "cliente": "Hola, ¿cuánto vale el plan?", "respuesta": "$90.000", "hora": "6:02 p. m.", "palabraRespuesta": "numero", "quien": "Tu gimnasio", "ejemplo": true },
+      "titular": { "texto": "Solo un número", "cursiva": "número" } },
+    { "frase": "La persona lee el precio, y ahí se acaba la conversación.", "visual": "reloj-espera", "ancla": ["lee", "conversacion"], "relacion": "tiempo",
+      "porque": "El reloj avanza y el chat queda en visto: la persona leyó el precio y no volvió a escribir.",
+      "textos": { "reloj": ["6:02 p. m.", "9:40 p. m."], "visto": "Visto 6:02 p. m." } },
+    { "frase": "Un precio suelto cierra el chat. Una clase de prueba lo abre.", "visual": "frase-grande", "ancla": ["precio", "clase"], "relacion": "contraste",
+      "porque": "El contraste se escribe en pantalla: el precio suelto se tacha y la clase de prueba se enciende.",
+      "textos": { "lineas": [ { "t": "Un precio suelto", "at": "precio", "tacha": true, "tam": "S" }, { "t": "cierra el chat.", "at": "cierra", "tenue": true, "tam": "S" }, { "t": "Una clase de prueba", "at": "clase", "acento": true, "tam": "L" }, { "t": "lo abre.", "at": "abre" } ] } },
+    { "frase": "Un asistente contesta el precio y ofrece una clase de prueba. Le muestra los horarios libres de esta semana.", "visual": "agenda-cupos", "ancla": ["horarios", "semana"], "relacion": "revela",
+      "porque": "El asistente da el precio con la clase de prueba y debajo se encienden los horarios libres de la semana.",
+      "textos": { "precios": [["Plan mensual", "$90.000"], ["Clase de prueba", "Agéndala"]], "palabraCupos": "horarios", "dias": ["Martes", "Jueves"] } },
+    { "frase": "Y le recuerda la clase el día antes.", "visual": "recordatorio-cita", "ancla": ["recuerda", "clase"], "relacion": "tiempo",
+      "porque": "El día antes le llega el recordatorio de la clase de prueba y la confirma.",
+      "textos": { "etiqueta": "Clase de prueba", "hora": "6:00", "periodo": "p. m.", "recordatorio": "Hola, mañana es tu clase de prueba a las 6:00 p. m. ¿Nos confirmas?", "confirma": "Sí, voy", "icono": "calendario", "objetoAntes": "La clase de las 6:00", "objeto": "La clase", "vacia": "¿llegará?", "reservada": "está confirmada" } },
+    { "frase": "Llega a entrenar, no solo a preguntar.", "visual": "objeto-nicho", "sujeto": "mancuerna", "ancla": ["entrenar"], "relacion": "foco",
+      "porque": "La mancuerna lista en el piso del gimnasio: la persona ya no solo pregunta, llega a entrenar." },
+    { "frase": "Si lo quieres para tu gimnasio, agenda en el link de la bio.", "visual": "producto-cierre", "sujeto": "mancuerna", "ancla": ["agenda", "link"], "rol": "cta", "relacion": "cierre",
+      "porque": "La mancuerna vuelve desde otro ángulo y aparece el llamado a agendar en el link de la bio." }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "script_json": {
+    "title": "Vender natilla por WhatsApp sin perder encargos",
+    "niche": "Comida casera desde la casa",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Los encargos de natilla y buñuelos para la Novena llegan por los estados y se pierden entre chats",
+    "estimated_duration_sec": 37,
+    "hook_3s": {
+      "spoken": "Revuelves la natilla, y el celular no para de vibrar.",
+      "on_screen_text": "Encargos para la Novena",
+      "visual_concept": "Olla de natilla en 3D con la cuchara de palo que da una vuelta; titular 'Encargos para la Novena'."
+    },
+    "ab_test_hooks": [
+      "Dos natillas para el viernes, ¿y a quién le dijiste que sí?",
+      "Los encargos de la Novena llegan por el estado, no por el pedido.",
+      "Con la cuchara en la mano no se contesta WhatsApp."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 4,
+        "role": "hook",
+        "voiceover": "Revuelves la natilla, y el celular no para de vibrar.",
+        "on_screen_headline": "Encargos para la Novena",
+        "highlight_keyword": "Novena",
+        "visual_direction": "Olla de natilla (3D) con la cuchara de palo dando una vuelta; el titular entra con la palabra natilla.",
+        "sound_fx_cue": "burbujeo suave",
+        "ui_or_media_elements": [
+          "olla 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 4,
+        "end_sec": 10.5,
+        "role": "tension",
+        "voiceover": "Son encargos por WhatsApp para la Novena. Dos natillas para el viernes. Buñuelos para el sábado.",
+        "on_screen_headline": "Dos natillas para el viernes",
+        "highlight_keyword": "viernes",
+        "visual_direction": "Celular en el mesón vibra con 'Encargos para la Novena'; luego se acumulan mensajes de natilla y buñuelos.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "celular 3D",
+          "mensajes"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 10.5,
+        "end_sec": 17.5,
+        "role": "tension",
+        "voiceover": "Pero con la cuchara en la mano, no contestas. Al otro día, ¿a quién le dijiste que sí?",
+        "on_screen_headline": "¿A quién le dijiste que sí?",
+        "highlight_keyword": "sí",
+        "visual_direction": "Texto cinético: 'Con la cuchara en la mano' y luego la pregunta '¿A quién le dijiste que sí?'.",
+        "sound_fx_cue": "golpe seco",
+        "ui_or_media_elements": [
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 17.5,
+        "end_sec": 25.5,
+        "role": "payoff",
+        "voiceover": "Un asistente contesta cada encargo y anota nombre, cantidad y día. Te queda la lista ordenada: viernes, sábado y domingo.",
+        "on_screen_headline": "Lista por día",
+        "highlight_keyword": "Lista",
+        "visual_direction": "Chat: la clienta pide dos natillas y el asistente contesta \"Quedan anotadas: 2 natillas para el viernes. ¿A nombre de quién?\"; luego la lista ordenada por día.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "chat",
+          "lista por día"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 25.5,
+        "end_sec": 30,
+        "role": "beat",
+        "voiceover": "Y si ya no te alcanza la olla, no promete más.",
+        "on_screen_headline": "No promete más",
+        "highlight_keyword": "promete",
+        "visual_direction": "Lista de cupos de la semana: domingo se tacha con el sello 'Cupo lleno'.",
+        "sound_fx_cue": "sello",
+        "ui_or_media_elements": [
+          "lista con sello"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 30,
+        "end_sec": 37,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta ANTOJO y te decimos cómo.",
+        "on_screen_headline": "Comenta ANTOJO",
+        "highlight_keyword": "ANTOJO",
+        "visual_direction": "Seis barras, se ilumina la del asistente; cierre con la olla en 3D desde otro ángulo y la palabra ANTOJO.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "barras",
+          "olla 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Vender natilla por WhatsApp en Novena es fácil hasta que los encargos llegan todos al tiempo y tú con la cuchara en la olla. Comenta ANTOJO y te decimos cómo se organizan solos.",
+      "cta_keyword": "ANTOJO",
+      "hashtags": [
+        "#comidacasera",
+        "#cali",
+        "#ventasporwhatsapp",
+        "#novenadeaguinaldos"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 37 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 37 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:04.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"Novena\".\n\"Revuelves la natilla, y el celular no para de vibrar.\"\n\n[00:04.0 – 00:10.5] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"viernes\".\n\"Son encargos por WhatsApp para la Novena. ... Dos natillas para el viernes. ... Buñuelos para el sábado.\"\n\n[00:10.5 – 00:17.5] ESCENA 3 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"sí\".\n\"Pero con la cuchara en la mano, no contestas. ... Al otro día, ¿a quién le dijiste que sí?\"\n\n[00:17.5 – 00:25.5] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"Lista\".\n\"Un asistente contesta cada encargo y anota nombre, cantidad y día. ... Te queda la lista ordenada: ... viernes, sábado y domingo.\"\n\n[00:25.5 – 00:30.0] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"promete\".\n\"Y si ya no te alcanza la olla, no promete más.\"\n\n[00:30.0 – 00:37.0] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"ANTOJO\". Termina antes de 00:37.0.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta ANTOJO y te decimos cómo.\"",
+  "revision": {
+    "estructura": "problema-solucion",
+    "tono": "maravilla",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+    "palabra_busqueda": "natilla por WhatsApp (frases 1 y 2)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "Sin cifras. Duración del brief 22 s; el estándar Anuncio Pro pide 25–30 s y el guion queda cerca de 30 s.",
+    "caracteres_voz": 517,
+    "palabras": 93,
+    "tiempos": "estimados"
+  }
+}

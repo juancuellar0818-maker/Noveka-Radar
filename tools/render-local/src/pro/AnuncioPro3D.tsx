@@ -13,14 +13,14 @@ import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import archivoUrl from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff";
 import serifUrl from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff";
-import { Entorno, mulberry32, texturaPunto } from "../lib3d/comun";
+import { Entorno, mulberry32, texturaPunto } from "../comun3d";
 import { crearObjeto } from "./objetos.js";
 import { H, W, pxPorUnidad, puntoEnPantalla } from "./encuadre.js";
 import { TAM, TRANS_CUADROS, fraseEn } from "./plan.js";
 import { calidez, estadoCuadro, mezclar } from "./escena.js";
 
 type Paleta = { fondo: [string, string]; luz: string; acento: string; texto: string; clave: string };
-export type AnuncioPro3DProps = { plan: any; paleta: Paleta; material: string; hero: string; ejemplo?: string; audio?: { voz: string; sfx: { f: number; archivo: string; vol: number }[] } };
+export type AnuncioPro3DProps = { plan: any; paleta: Paleta; material: string; hero: string; ejemplo?: string; ligero?: boolean; audio?: { voz: string; sfx: { f: number; archivo: string; vol: number }[] } };
 
 const SANS = "NovekaDisplay", SERIF = "NovekaSerif";
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
@@ -354,7 +354,9 @@ const Camara: React.FC<{ cam: THREE.PerspectiveCamera }> = ({ cam }) => {
   return null;
 };
 
-export const AnuncioPro3D: React.FC<AnuncioPro3DProps> = ({ plan, paleta, material, hero, ejemplo = "Ejemplo", audio }) => {
+export const AnuncioPro3D: React.FC<AnuncioPro3DProps> = ({ plan, paleta, material: materialPedido, hero, ejemplo = "Ejemplo", audio, ligero = false }) => {
+  // Versión ligera (respaldo sin GPU): mismo plan, encuadre y texto; sin vidrio transmisivo ni desenfoque de lente.
+  const material = ligero && materialPedido === "vidrio" ? "ceramica" : materialPedido;
   const fuentesListas = useFuentes();
   void fuentesListas;
   const f = useCurrentFrame();
@@ -490,17 +492,24 @@ export const AnuncioPro3D: React.FC<AnuncioPro3DProps> = ({ plan, paleta, materi
             return <primitive key={i} object={s.o} />;
           })}
           {cruce ? (() => { const o = cruceObj.get(cruce.id)!; o.position.copy(cruce.pos); o.rotation.set(cruce.rot, cruce.rot * 0.7, 0); o.scale.setScalar(0.36); o.visible = v0(e.u); return <primitive object={o} />; })() : null}
-          <Hero tipo={hero} color={luz} acento={acento} t={t} semilla={plan.eleccion.semilla} detras={e.cam.position.clone().normalize().multiplyScalar(-7).toArray() as any} mira={e.cam.quaternion.clone()} />
+          <Hero tipo={ligero && (hero === "prismas" || hero === "liquido") ? "anillos" : hero} color={luz} acento={acento} t={t} semilla={plan.eleccion.semilla} detras={e.cam.position.clone().normalize().multiplyScalar(-7).toArray() as any} mira={e.cam.quaternion.clone()} />
           <mesh position={centro.toArray()} quaternion={e.cam.quaternion.clone()} renderOrder={5}>
             <planeGeometry args={[cw / ppu, ch / ppu]} />
             <meshBasicMaterial map={lienzo.tex} transparent toneMapped={false} depthWrite={false} color={mezclar("#FFFFFF", luz, 0.12)} />
           </mesh>
-          <EffectComposer multisampling={0}>
-            <DepthOfField target={[0, 0, 0]} focalLength={0.05} bokehScale={2 + e.pose.desenfoque * 4} />
-            <Bloom luminanceThreshold={0.9} luminanceSmoothing={0.15} intensity={0.6} mipmapBlur radius={0.6} />
-            <Noise opacity={0.05} blendFunction={BlendFunction.OVERLAY} />
-            <Vignette offset={0.25} darkness={0.75} />
-          </EffectComposer>
+          {ligero ? (
+            <EffectComposer multisampling={0}>
+              <Bloom luminanceThreshold={0.9} luminanceSmoothing={0.15} intensity={0.6} mipmapBlur radius={0.6} />
+              <Vignette offset={0.25} darkness={0.75} />
+            </EffectComposer>
+          ) : (
+            <EffectComposer multisampling={0}>
+              <DepthOfField target={[0, 0, 0]} focalLength={0.05} bokehScale={2 + e.pose.desenfoque * 4} />
+              <Bloom luminanceThreshold={0.9} luminanceSmoothing={0.15} intensity={0.6} mipmapBlur radius={0.6} />
+              <Noise opacity={0.05} blendFunction={BlendFunction.OVERLAY} />
+              <Vignette offset={0.25} darkness={0.75} />
+            </EffectComposer>
+          )}
         </ThreeCanvas>
       </AbsoluteFill>
       <Transicion tipo={tr} k={k} fondo={paleta.fondo[1]} luz={luz} />

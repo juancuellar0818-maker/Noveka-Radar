@@ -1,0 +1,153 @@
+{
+  "nicho": "barberia",
+  "semilla": 74531,
+  "voz": "../../render/preview/voces/lote-nichos-04-barberia",
+  "cta": {
+    "antes": "Mándaselo a tu",
+    "palabra": "BARBERO",
+    "sub": "antes de que se le crucen las citas"
+  },
+  "planos": [
+    {
+      "frase": "Seis de la tarde: dos clientes con la misma cita.",
+      "visual": "tarjetas",
+      "ancla": [
+        "misma",
+        "cita"
+      ],
+      "rol": "gancho",
+      "porque": "Dos citas a la misma hora entran como tarjetas y chocan: son dos clientes para el mismo turno de las seis.",
+      "textos": {
+        "items": [
+          {
+            "t": "6:00 p. m.",
+            "sub": "Cliente 1",
+            "icono": "calendario",
+            "at": "seis"
+          },
+          {
+            "t": "6:00 p. m.",
+            "sub": "Cliente 2",
+            "icono": "calendario",
+            "at": "tarde",
+            "acento": true
+          }
+        ],
+        "choque": "misma",
+        "pie": "La misma cita"
+      },
+      "titular": {
+        "texto": "Dos clientes, una cita",
+        "cursiva": "una cita"
+      }
+    },
+    {
+      "frase": "Uno lo anotaste en el cuaderno, y el otro en el chat. Uno espera de pie, y se va bravo.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "espera",
+        "bravo"
+      ],
+      "relacion": "causa",
+      "porque": "Uno quedó en el cuaderno y otro en el chat; mientras motilas, el que espera de pie escribe y se va.",
+      "textos": {
+        "estado": "Motilando",
+        "sub": "uno espera de pie",
+        "mensajes": [
+          "Cuaderno: 6:00 p. m.",
+          "Chat: 6:00 p. m.",
+          "Mejor me voy"
+        ]
+      }
+    },
+    {
+      "frase": "El error es llevar la agenda en dos lados.",
+      "visual": "frase-grande",
+      "ancla": [
+        "error",
+        "agenda"
+      ],
+      "relacion": "foco",
+      "porque": "El error se escribe en pantalla: la agenda partida en dos lados, cuaderno y chat.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "El error:",
+            "at": "error",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "la agenda",
+            "at": "agenda"
+          },
+          {
+            "t": "en dos lados.",
+            "at": "lados",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Con una agenda, el cliente escoge entre los cupos libres. La hora que ya está tomada no aparece.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "agenda",
+        "cupos"
+      ],
+      "relacion": "revela",
+      "porque": "Una sola agenda con los cupos del día: los libres se encienden y los tomados quedan tachados.",
+      "textos": {
+        "respuesta": "Escoge tu hora entre los cupos libres:",
+        "palabraCupos": "cupos",
+        "dias": [
+          "Hoy",
+          "Mañana"
+        ]
+      }
+    },
+    {
+      "frase": "Y el día antes, le recuerda la cita.",
+      "visual": "recordatorio-cita",
+      "ancla": [
+        "antes",
+        "cita"
+      ],
+      "relacion": "tiempo",
+      "porque": "Un día antes le llega al cliente el recordatorio de su cita y la confirma.",
+      "textos": {
+        "etiqueta": "Cita de mañana",
+        "hora": "6:00",
+        "periodo": "p. m.",
+        "recordatorio": "Hola, te recordamos tu corte de mañana a las 6:00 p. m. ¿Nos confirmas?",
+        "confirma": "Sí, confirmo",
+        "reservada": "está reservada",
+        "objetoAntes": "La silla de las 6:00"
+      }
+    },
+    {
+      "frase": "Cada uno llega a su hora, y sale motilado.",
+      "visual": "objeto-nicho",
+      "sujeto": "maquina",
+      "ancla": [
+        "llega",
+        "motilado"
+      ],
+      "relacion": "continua",
+      "porque": "La máquina de motilar, lista en el mesón: cada cliente llega a su hora y sale motilado."
+    },
+    {
+      "frase": "Mándaselo a tu barbero, antes de que se le crucen las citas.",
+      "visual": "producto-cierre",
+      "sujeto": "maquina",
+      "ancla": [
+        "mandaselo"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "La máquina vuelve desde otro ángulo y aparece el llamado a mandárselo al barbero."
+    }
+  ]
+}

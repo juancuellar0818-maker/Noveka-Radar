@@ -1,0 +1,220 @@
+{
+  "nicho": "floristeria",
+  "semilla": 38461,
+  "voz": "../../render/preview/voces/lote-a-03-flores",
+  "cta": {
+    "palabra": "ROSAS",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Un ramo para mi mamá, el veinticuatro.",
+      "visual": "objeto-nicho",
+      "sujeto": "ramo",
+      "ancla": [
+        "ramo",
+        "mama"
+      ],
+      "rol": "gancho",
+      "porque": "Las rosas en su florero: es el ramo que piden para la mamá el veinticuatro.",
+      "titular": {
+        "texto": "Para el 24",
+        "cursiva": "24"
+      }
+    },
+    {
+      "frase": "Y nada más. No dice a dónde, ni a qué hora, ni qué va en la tarjeta.",
+      "visual": "frase-grande",
+      "ancla": [
+        "donde",
+        "tarjeta"
+      ],
+      "relacion": "foco",
+      "porque": "Las tres preguntas que el pedido dejó sin responder aparecen escritas, una por una.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "¿A dónde?",
+            "at": "donde"
+          },
+          {
+            "t": "¿A qué hora?",
+            "at": "hora",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "¿Y la tarjeta?",
+            "at": "tarjeta",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "El veinticuatro, con la floristería llena, toca llamar a preguntar.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "llena"
+      ],
+      "relacion": "tiempo",
+      "porque": "La floristería llena el veinticuatro y los mensajes se acumulan sin que nadie alcance a contestar.",
+      "textos": {
+        "estado": "Floristería llena",
+        "sub": "24 de diciembre",
+        "mensajes": [
+          "Un ramo para mi mamá",
+          "¿Llegan antes de las 12?",
+          "¿Hacen domicilio?"
+        ]
+      }
+    },
+    {
+      "frase": "Y nadie contesta.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "nadie",
+        "contesta"
+      ],
+      "relacion": "tiempo",
+      "porque": "Pasa media hora y la llamada para preguntar la dirección sigue sin contestar.",
+      "textos": {
+        "reloj": [
+          "11:00 a. m.",
+          "11:30 a. m."
+        ],
+        "visto": "Llamada sin contestar"
+      }
+    },
+    {
+      "frase": "Un asistente no deja pasar el pedido incompleto. Pregunta la dirección, la hora y el mensaje.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "pregunta",
+        "direccion"
+      ],
+      "relacion": "revela",
+      "porque": "Los tres datos que el asistente pide antes de aceptar el pedido se encienden en orden.",
+      "textos": {
+        "titulo": "Antes de aceptar el pedido",
+        "pasos": [
+          {
+            "t": "Dirección",
+            "cursiva": "completa",
+            "icono": "chat"
+          },
+          {
+            "t": "Hora",
+            "cursiva": "de entrega",
+            "icono": "persona",
+            "at": "hora"
+          },
+          {
+            "t": "Mensaje",
+            "cursiva": "de la tarjeta",
+            "icono": "chat",
+            "at": "mensaje"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Te queda la ficha completa, lista para el domiciliario.",
+      "visual": "ficha",
+      "ancla": [
+        "ficha",
+        "lista"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del pedido con dirección, hora y tarjeta, completa para entregársela al domiciliario.",
+      "textos": {
+        "etiqueta": "Pedido del 24",
+        "titulo": "Ficha",
+        "tituloCursiva": "completa",
+        "filas": [
+          [
+            "Para",
+            "Mamá · dirección completa",
+            true,
+            "ficha"
+          ],
+          [
+            "Entrega",
+            "24 dic · 10:00 a. m.",
+            true,
+            "completa"
+          ],
+          [
+            "Tarjeta",
+            "Feliz Navidad, mamá",
+            true,
+            "domiciliario"
+          ]
+        ],
+        "sello": "LISTO",
+        "selloAt": "domiciliario"
+      }
+    },
+    {
+      "frase": "Y si ese día ya no hay cupo de entrega, lo dice antes de cobrar.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "hay",
+        "cobrar"
+      ],
+      "relacion": "foco",
+      "porque": "Las franjas de entrega del veinticuatro: las llenas se tachan y el asistente lo dice antes de cobrar.",
+      "textos": {
+        "titulo": [
+          "Entregas",
+          "del 24"
+        ],
+        "items": [
+          [
+            "9 a. m. a 12 m.",
+            false
+          ],
+          [
+            "12 m. a 3 p. m.",
+            false
+          ],
+          [
+            "3 p. m. a 6 p. m.",
+            true
+          ]
+        ],
+        "sello": "LLENO"
+      },
+      "titular": {
+        "texto": "Lo dice antes",
+        "cursiva": "antes"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que toma pedidos completos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta ROSAS y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "ramo",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra ROSAS se compone a su lado."
+    }
+  ]
+}

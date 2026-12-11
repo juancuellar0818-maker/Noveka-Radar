@@ -1,0 +1,134 @@
+{
+  "script_json": {
+    "title": "Cuánto me dan por mi consola usada: así cotiza un bot",
+    "niche": "Videojuegos y consolas",
+    "format_type": "Desmontaje Técnico de Flujo",
+    "angle_type": "Cotizar la consola usada que el cliente quiere dar en parte de pago para el regalo de Navidad",
+    "estimated_duration_sec": 40.5,
+    "hook_3s": {
+      "spoken": "Te mandan la foto de una consola rayada.",
+      "on_screen_text": "¿Cuánto me das?",
+      "visual_concept": "Consola en 3D con su control, gira y se revela; titular '¿Cuánto me das?'."
+    },
+    "ab_test_hooks": [
+      "¿Cuánto me das por mi consola usada?",
+      "Si cotizas a ojo, pierdes plata o pierdes el cambio.",
+      "El precio no lo pone la IA: lo apruebas tú."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 5,
+        "role": "hook",
+        "voiceover": "Te mandan la foto de una consola rayada, y no sabes cuánto vale.",
+        "on_screen_headline": "¿Cuánto me das?",
+        "highlight_keyword": "das",
+        "visual_direction": "Consola 3D con control; gira una vez y se revela con luz de contorno.",
+        "sound_fx_cue": "whoosh",
+        "ui_or_media_elements": [
+          "consola 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 5,
+        "end_sec": 12,
+        "role": "tension",
+        "voiceover": "En diciembre todos quieren cambiarla por una nueva. Si cotizas a ojo, pierdes plata o pierdes el cambio.",
+        "on_screen_headline": "Pierdes plata o el cambio",
+        "highlight_keyword": "plata",
+        "visual_direction": "Mensajes de diciembre que se acumulan; luego texto cinético con las dos pérdidas.",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "mensajes",
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 12,
+        "end_sec": 21.5,
+        "role": "beat",
+        "voiceover": "Así se arma por dentro. Primero, el asistente pide fotos de cada lado. Luego revisa la tabla de tu local: modelo, estado y controles.",
+        "on_screen_headline": "Así se arma por dentro",
+        "highlight_keyword": "dentro",
+        "visual_direction": "Diagrama paso a paso: 1 fotos de cada lado, 2 tabla del local (etiqueta 3D contra la tabla con datos de ejemplo).",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "diagrama",
+          "etiqueta 3D",
+          "tabla"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 21.5,
+        "end_sec": 28.5,
+        "role": "payoff",
+        "voiceover": "Pero el precio no sale solo. Te llega la cotización a ti, y la apruebas con un toque.",
+        "on_screen_headline": "Lo apruebas tú",
+        "highlight_keyword": "apruebas",
+        "visual_direction": "Diagrama paso 3: 'Aprobación del dueño'; la cotización viaja a tu tarjeta.",
+        "sound_fx_cue": "click",
+        "ui_or_media_elements": [
+          "diagrama",
+          "traspaso"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 28.5,
+        "end_sec": 33.5,
+        "role": "beat",
+        "voiceover": "Solo ahí el cliente recibe la oferta y el día para traerla.",
+        "on_screen_headline": "La oferta sale después",
+        "highlight_keyword": "oferta",
+        "visual_direction": "Chat: el asistente manda \"Te podemos recibir la consola por $X (ejemplo). ¿Puedes traerla el sábado?\"",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "chat"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 33.5,
+        "end_sec": 40.5,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta CONSOLA y te decimos cómo.",
+        "on_screen_headline": "Comenta CONSOLA",
+        "highlight_keyword": "CONSOLA",
+        "visual_direction": "Seis barras; cierre con la consola 3D desde otro ángulo.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "barras",
+          "consola 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Cuánto me dan por mi consola usada: la pregunta de diciembre en cualquier tienda de videojuegos. Así se arma un asistente que pide fotos, revisa la tabla del local y le deja la cotización al dueño para que la apruebe. Comenta CONSOLA y te decimos cómo.",
+      "cta_keyword": "CONSOLA",
+      "hashtags": [
+        "#videojuegos",
+        "#colombia",
+        "#chatbot",
+        "#navidad"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 40.5 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 40.5 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:05.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"das\".\n\"Te mandan la foto de una consola rayada, y no sabes cuánto vale.\"\n\n[00:05.0 – 00:12.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"plata\".\n\"En diciembre todos quieren cambiarla por una nueva. ... Si cotizas a ojo, pierdes plata o pierdes el cambio.\"\n\n[00:12.0 – 00:21.5] ESCENA 3 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"dentro\".\n\"Así se arma por dentro. ... Primero, el asistente pide fotos de cada lado. ... Luego revisa la tabla de tu local: ... modelo, estado y controles.\"\n\n[00:21.5 – 00:28.5] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"apruebas\".\n\"Pero el precio no sale solo. ... Te llega la cotización a ti, y la apruebas con un toque.\"\n\n[00:28.5 – 00:33.5] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"oferta\".\n\"Solo ahí el cliente recibe la oferta y el día para traerla.\"\n\n[00:33.5 – 00:40.5] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"CONSOLA\". Termina antes de 00:40.5.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta CONSOLA y te decimos cómo.\"",
+  "revision": {
+    "estructura": "explicativo",
+    "tono": "tecnico",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+    "palabra_busqueda": "cuánto me das por mi consola (frase 1)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "Técnico: flujo foto → tabla del local → aprobación del dueño → oferta. Sin tiempos ni porcentajes. Brief de 40 s; queda en el estándar de ~32 s.",
+    "caracteres_voz": 564,
+    "palabras": 103,
+    "tiempos": "estimados"
+  }
+}

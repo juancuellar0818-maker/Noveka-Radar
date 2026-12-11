@@ -1,0 +1,200 @@
+{
+  "nicho": "spa",
+  "semilla": 80642,
+  "voz": "../../render/preview/voces/lote-a-09-spa",
+  "cta": {
+    "palabra": "MASAJE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Quiero regalarle un masaje a mi mamá.",
+      "visual": "objeto-nicho",
+      "sujeto": "vela",
+      "ancla": [
+        "masaje",
+        "mama"
+      ],
+      "rol": "gancho",
+      "porque": "La vela del spa se enciende: es el masaje que quieren regalarle a la mamá.",
+      "titular": {
+        "texto": "Un masaje para mamá",
+        "cursiva": "mamá"
+      }
+    },
+    {
+      "frase": "¿Cómo funciona el bono?",
+      "visual": "notificacion",
+      "ancla": [
+        "bono"
+      ],
+      "relacion": "causa",
+      "porque": "Entra la pregunta por el bono de regalo en una notificación del domingo en la noche.",
+      "textos": {
+        "titulo": "Domingo · 8:30 p. m.",
+        "pregunta": "¿Cómo funciona el bono de masaje para regalar?",
+        "palabraEscribe": "bono"
+      }
+    },
+    {
+      "frase": "Lo preguntan un domingo en la noche, y el spa abre el lunes.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "noche",
+        "lunes"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre del domingo en la noche al lunes con el spa cerrado.",
+      "textos": {
+        "reloj": [
+          "Dom 8:30 p. m.",
+          "Lun 9:00 a. m."
+        ],
+        "visto": "Spa cerrado hasta el lunes"
+      }
+    },
+    {
+      "frase": "Para el lunes, el regalo ya fue un perfume.",
+      "visual": "frase-grande",
+      "ancla": [
+        "perfume"
+      ],
+      "relacion": "contraste",
+      "porque": "La consecuencia aparece escrita: el regalo terminó siendo un perfume.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "Para el lunes…",
+            "at": "lunes",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "el regalo ya fue",
+            "at": "regalo"
+          },
+          {
+            "t": "un perfume",
+            "at": "perfume",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Un asistente explica el paquete con tus precios y tus horarios reales.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "precios"
+      ],
+      "relacion": "revela",
+      "porque": "La etiqueta del paquete se compara con tus precios reales: el asistente no inventa el valor.",
+      "textos": {
+        "producto": "Masaje relajante 60 min",
+        "precio": "$150.000",
+        "filas": [
+          [
+            "Masaje relajante 60 min",
+            "$150.000",
+            true
+          ],
+          [
+            "Masaje relajante 60 min",
+            "$120.000",
+            false
+          ],
+          [
+            "Masaje y facial",
+            "$220.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Arma el bono con el nombre de la mamá y la fecha para usarlo.",
+      "visual": "ficha",
+      "ancla": [
+        "bono",
+        "nombre"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del bono de regalo con el nombre de la mamá y la fecha para usarlo.",
+      "textos": {
+        "etiqueta": "Bono de regalo",
+        "titulo": "Bono",
+        "tituloCursiva": "listo",
+        "filas": [
+          [
+            "Para",
+            "Mamá (ejemplo)",
+            true,
+            "nombre"
+          ],
+          [
+            "Servicio",
+            "Masaje 60 min",
+            true,
+            "bono"
+          ],
+          [
+            "Usar antes de",
+            "31 de enero",
+            true,
+            "usarlo"
+          ]
+        ],
+        "sello": "REGALO",
+        "selloAt": "usarlo"
+      }
+    },
+    {
+      "frase": "Y cuando ella escriba para agendar, ya sabe quién es.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "agendar"
+      ],
+      "relacion": "continua",
+      "porque": "La mamá escribe para agendar y el asistente ya la reconoce por su bono.",
+      "textos": {
+        "nombre": "Tu spa",
+        "cliente": "Hola, tengo un bono de regalo. Quiero agendar",
+        "respuesta": "¡Hola! Tu bono de masaje está activo. ¿Qué día te queda bien?",
+        "hora": "10:05 a. m.",
+        "horaRespuesta": "10:05 a. m.",
+        "palabraRespuesta": "sabe",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que explica y agenda, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta MASAJE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "vela",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra MASAJE se compone a su lado."
+    }
+  ]
+}

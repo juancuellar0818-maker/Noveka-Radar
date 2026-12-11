@@ -1,0 +1,180 @@
+{
+  "nicho": "viajes",
+  "semilla": 50981,
+  "voz": "../../render/preview/voces/lote-b-04-viajes",
+  "cta": {
+    "palabra": "VIAJE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Somos cuatro y queremos ir a la costa en fin de año.",
+      "visual": "objeto-nicho",
+      "sujeto": "maleta",
+      "ancla": [
+        "costa",
+        "cuatro"
+      ],
+      "rol": "gancho",
+      "porque": "La maleta lista: son cuatro y quieren ir a la costa en fin de año.",
+      "titular": {
+        "texto": "Fin de año",
+        "cursiva": "año"
+      }
+    },
+    {
+      "frase": "¿Qué tienen?",
+      "visual": "notificacion",
+      "ancla": [
+        "tienen"
+      ],
+      "relacion": "causa",
+      "porque": "Entra la pregunta a la agencia en una notificación del domingo.",
+      "textos": {
+        "titulo": "Domingo · 4:15 p. m.",
+        "pregunta": "Somos 4, queremos ir a la costa en fin de año. ¿Qué tienen?",
+        "palabraEscribe": "tienen"
+      }
+    },
+    {
+      "frase": "Lo escriben un domingo, y la agencia contesta el lunes.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "domingo",
+        "lunes"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre del domingo al lunes sin respuesta de la agencia.",
+      "textos": {
+        "reloj": [
+          "Dom 4:15 p. m.",
+          "Lun 9:00 a. m."
+        ],
+        "visto": "Agencia cerrada el domingo"
+      }
+    },
+    {
+      "frase": "Para el lunes, ya compraron un plan en otra página.",
+      "visual": "dos-chats",
+      "ancla": [
+        "pagina"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: la agencia contesta el lunes y la otra página ya les vendió el plan.",
+      "textos": {
+        "nombres": [
+          "Tu agencia",
+          "Otra página"
+        ],
+        "pregunta": "Plan a la costa para 4",
+        "respuesta": "Reserva confirmada"
+      }
+    },
+    {
+      "frase": "Un asistente pregunta las fechas, el presupuesto y desde qué ciudad salen.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "pregunta",
+        "fechas"
+      ],
+      "relacion": "revela",
+      "porque": "Los tres datos que pide el asistente se encienden en orden: fechas, presupuesto y ciudad.",
+      "textos": {
+        "titulo": "Antes de cotizar",
+        "pasos": [
+          {
+            "t": "Fechas",
+            "cursiva": "del viaje",
+            "icono": "chat"
+          },
+          {
+            "t": "Presupuesto",
+            "cursiva": "por persona",
+            "icono": "persona",
+            "at": "presupuesto"
+          },
+          {
+            "t": "Ciudad",
+            "cursiva": "de salida",
+            "icono": "chat",
+            "at": "ciudad"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Con eso arma las opciones que tú tienes, no unas inventadas.",
+      "visual": "tarjetas",
+      "ancla": [
+        "opciones"
+      ],
+      "relacion": "continua",
+      "porque": "Aparecen las opciones reales que tiene la agencia, no planes inventados.",
+      "textos": {
+        "items": [
+          {
+            "t": "Santa Marta",
+            "sub": "plan de ejemplo",
+            "icono": "chat",
+            "at": "opciones"
+          },
+          {
+            "t": "Cartagena",
+            "sub": "plan de ejemplo",
+            "icono": "chat",
+            "at": "tienes"
+          },
+          {
+            "t": "San Andrés",
+            "sub": "sin cupo",
+            "icono": "chat",
+            "duda": true,
+            "at": "inventadas"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Y si quieren reservar, le pasa la conversación a tu asesor con todo listo.",
+      "visual": "traspaso",
+      "ancla": [
+        "pasa"
+      ],
+      "relacion": "continua",
+      "porque": "La conversación pasa del asistente al asesor con los datos completos para reservar.",
+      "textos": {
+        "cita": "“4 personas, costa, fin de año, salen de Cali”",
+        "dueno": "Tu asesor",
+        "toca": [
+          "Reserva ",
+          "una persona"
+        ]
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que pide los datos y pasa al asesor, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta VIAJE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "maleta",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra VIAJE se compone a su lado."
+    }
+  ]
+}

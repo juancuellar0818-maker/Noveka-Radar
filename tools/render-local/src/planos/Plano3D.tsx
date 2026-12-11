@@ -9,8 +9,8 @@ import { useThree } from "@react-three/fiber";
 import { Bloom, DepthOfField, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
-import { Entorno, geoFicha, geoIcono, Icono, ICONOS, mulberry32, texturaPunto } from "../lib3d/comun";
-import { ease, resorte } from "../lib3d/poses.js";
+import { Entorno, geoFicha, geoIcono, Icono, ICONOS, mulberry32, texturaPunto } from "../comun3d";
+import { ease, resorte } from "../poses.js";
 
 export type Plano3DProps = {
   tipo: "gancho" | "giro";

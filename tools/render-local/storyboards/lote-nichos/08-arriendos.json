@@ -1,0 +1,25 @@
+{
+  "nicho": "arriendos",
+  "semilla": 28975,
+  "voz": "../../render/preview/voces/lote-nichos-08-arriendos",
+  "cta": { "antes": "¿Cuál es la pregunta que más te repiten?", "palabra": "CUÉNTANOS", "sub": "en los comentarios" },
+  "planos": [
+    { "frase": "Cinco chats sin contestar: ¿todavía está disponible?", "visual": "fila-clientes", "ancla": ["chats", "contestar"], "rol": "gancho",
+      "porque": "Se apilan cinco chats sin contestar, todos con la misma pregunta: si el apartamento sigue disponible.",
+      "textos": { "estado": "5 chats", "sub": "sin contestar", "mensajes": ["¿Todavía está disponible?", "¿Sigue disponible?", "¿Está disponible el apartamento?"] },
+      "titular": { "texto": "¿Todavía está disponible?", "cursiva": "disponible" } },
+    { "frase": "Después: cuánto vale, qué piden y si reciben mascotas. Lo mismo, por el mismo apartamento, todo el día.", "visual": "tarjetas", "ancla": ["vale", "mascotas"], "relacion": "continua",
+      "porque": "Las preguntas de siempre entran como tarjetas: cuánto vale, qué piden y si reciben mascotas.",
+      "textos": { "items": [ { "t": "¿Cuánto vale?", "sub": "otra vez", "icono": "chat", "at": "vale" }, { "t": "¿Qué piden?", "sub": "otra vez", "icono": "chat", "at": "piden" }, { "t": "¿Mascotas?", "sub": "otra vez", "icono": "chat", "at": "mascotas", "acento": true } ], "pie": "Lo mismo, todo el día" } },
+    { "frase": "Pero un asistente responde con la ficha del apartamento. Siempre igual, sin olvidar un requisito.", "visual": "ficha", "ancla": ["ficha", "requisito"], "relacion": "contraste",
+      "porque": "La ficha del apartamento aparece completa y siempre igual: precio, requisitos y mascotas.",
+      "textos": { "etiqueta": "Apartamento de ejemplo", "titulo": "Ficha", "tituloCursiva": "del apartamento", "filas": [ ["Canon", "$1.200.000", true, "ficha"], ["Requisitos", "Codeudor y estudio", true, "requisito"], ["Mascotas", "Sí, pequeñas", true, "igual"] ] } },
+    { "frase": "Y ofrece las visitas libres de esta semana.", "visual": "agenda-cupos", "ancla": ["visitas", "semana"], "relacion": "revela",
+      "porque": "Las visitas libres de la semana se encienden en la agenda para que el interesado escoja.",
+      "textos": { "respuesta": "Visitas libres de esta semana:", "palabraCupos": "visitas", "dias": ["Jueves", "Sábado"] } },
+    { "frase": "Tú solo vas a mostrar el apartamento.", "visual": "objeto-nicho", "sujeto": "llaves", "ancla": ["mostrar", "apartamento"], "relacion": "foco",
+      "porque": "Las llaves del apartamento, listas: a ti solo te queda ir a mostrarlo." },
+    { "frase": "¿Cuál es la pregunta que más te repiten? Cuéntanos en los comentarios.", "visual": "producto-cierre", "sujeto": "llaves", "ancla": ["cuentanos", "comentarios"], "rol": "cta", "relacion": "cierre",
+      "porque": "Las llaves vuelven desde otro ángulo y aparece la pregunta para contestar en los comentarios." }
+  ]
+}

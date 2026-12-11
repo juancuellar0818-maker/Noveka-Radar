@@ -1,0 +1,117 @@
+{
+  "script_json": {
+    "title": "Pedidos por WhatsApp en comidas rápidas: el error del sábado",
+    "niche": "Comidas rápidas",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Pedidos del sábado en la noche anotados mal: sin salsa, sin barrio, sin cambio",
+    "estimated_duration_sec": 29.5,
+    "hook_3s": {
+      "spoken": "Sábado en la noche: el perro salió con cebolla.",
+      "on_screen_text": "Lo pidieron sin cebolla",
+      "visual_concept": "Perro caliente en 3D; titular 'Sin cebolla'."
+    },
+    "ab_test_hooks": [
+      "El perro salió con cebolla, y lo pidieron sin.",
+      "Anotar de memoria un sábado en la noche.",
+      "El domicilio salió sin barrio."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 5,
+        "role": "hook",
+        "voiceover": "Sábado en la noche: el perro salió con cebolla, y lo pidieron sin.",
+        "on_screen_headline": "Lo pidieron sin cebolla",
+        "highlight_keyword": "cebolla",
+        "visual_direction": "Perro caliente 3D girando una vez con luz de contorno.",
+        "sound_fx_cue": "chisporroteo",
+        "ui_or_media_elements": [
+          "perro 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 5,
+        "end_sec": 14,
+        "role": "tension",
+        "voiceover": "Anotaste el pedido de memoria, entre la plancha y el celular. El domicilio salió sin barrio, y nadie preguntó con cuánto pagan.",
+        "on_screen_headline": "Sin barrio",
+        "highlight_keyword": "barrio",
+        "visual_direction": "Comandas que se acumulan en el riel; luego la comanda 3D sale de la impresora con el barrio y el pago en blanco.",
+        "sound_fx_cue": "impresora",
+        "ui_or_media_elements": [
+          "riel",
+          "comanda 3D"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 14,
+        "end_sec": 21.5,
+        "role": "payoff",
+        "voiceover": "Un asistente toma el pedido y pregunta lo que falta. Te llega armado: salsas, dirección y con cuánto pagan.",
+        "on_screen_headline": "Llega armado",
+        "highlight_keyword": "armado",
+        "visual_direction": "Chat: el asistente pregunta \"¿Con o sin cebolla? ¿En qué barrio? ¿Con cuánto pagas?\"; ficha del pedido completa.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "chat",
+          "ficha"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 21.5,
+        "end_sec": 25.5,
+        "role": "beat",
+        "voiceover": "Si piden algo que se acabó, lo dice de una.",
+        "on_screen_headline": "Lo dice de una",
+        "highlight_keyword": "una",
+        "visual_direction": "Carta del puesto: lo agotado se tacha 'Se acabó'.",
+        "sound_fx_cue": "sello",
+        "ui_or_media_elements": [
+          "lista con sello"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 25.5,
+        "end_sec": 29.5,
+        "role": "cta",
+        "voiceover": "Mándaselo a alguien que tenga un puesto de comidas rápidas.",
+        "on_screen_headline": "Mándaselo",
+        "highlight_keyword": "Mándaselo",
+        "visual_direction": "Perro caliente 3D desde otro ángulo y 'Mándaselo a quien tenga un PUESTO'.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "perro 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Pedidos por WhatsApp en comidas rápidas: el perro sale sin cebolla, el domicilio sin barrio y nadie preguntó con cuánto pagan. Mándaselo al del puesto que siempre está a mil.",
+      "cta_keyword": "",
+      "hashtags": [
+        "#comidasrapidas",
+        "#cali",
+        "#domicilios",
+        "#atencionalcliente"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 29.5 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 29.5 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:05.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"cebolla\".\n\"Sábado en la noche: ... el perro salió con cebolla, y lo pidieron sin.\"\n\n[00:05.0 – 00:14.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"barrio\".\n\"Anotaste el pedido de memoria, entre la plancha y el celular. ... El domicilio salió sin barrio, y nadie preguntó con cuánto pagan.\"\n\n[00:14.0 – 00:21.5] ESCENA 3 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"armado\".\n\"Un asistente toma el pedido y pregunta lo que falta. ... Te llega armado: ... salsas, dirección y con cuánto pagan.\"\n\n[00:21.5 – 00:25.5] ESCENA 4 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"una\".\n\"Si piden algo que se acabó, lo dice de una.\"\n\n[00:25.5 – 00:29.5] ESCENA 5 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"Mándaselo\". Termina antes de 00:29.5.\n\"Mándaselo a alguien que tenga un puesto de comidas rápidas.\"",
+  "revision": {
+    "estructura": "error-comun",
+    "tono": "educativo",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+    "palabra_busqueda": "pedidos por WhatsApp en comidas rápidas (post_copy)",
+    "cta_tipo": "enviar",
+    "fuentes": [],
+    "notas": "CTA del brief (envío), sin palabra para comentar.",
+    "caracteres_voz": 428,
+    "palabras": 74,
+    "tiempos": "estimados"
+  }
+}

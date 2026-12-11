@@ -1,0 +1,191 @@
+{
+  "nicho": "jugueteria",
+  "semilla": 64093,
+  "voz": "../../render/preview/voces/lote-a-04-jugueteria",
+  "cta": {
+    "palabra": "JUGUETE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Tienen este carro?",
+      "visual": "objeto-nicho",
+      "sujeto": "carrito",
+      "ancla": [
+        "carro"
+      ],
+      "rol": "gancho",
+      "porque": "El carro de juguete entra rodando: es el que preguntan si tienen.",
+      "titular": {
+        "texto": "¿Tienen este?",
+        "cursiva": "este"
+      }
+    },
+    {
+      "frase": "Es el que pidió el niño en la carta.",
+      "visual": "notificacion",
+      "ancla": [
+        "pidio"
+      ],
+      "relacion": "causa",
+      "porque": "Entra el mensaje del papá: es el carro que el niño pidió en la carta.",
+      "textos": {
+        "titulo": "Papá · 10:02 p. m.",
+        "pregunta": "¿Tienen este carro? Es el que pidió el niño en la carta",
+        "palabraEscribe": "pidio"
+      }
+    },
+    {
+      "frase": "Lo escriben a las diez, con el niño dormido. Y tu juguetería ya cerró.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "diez",
+        "cerro"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre de las diez de la noche a la mañana con la juguetería cerrada.",
+      "textos": {
+        "reloj": [
+          "10:02 p. m.",
+          "8:00 a. m."
+        ],
+        "visto": "Juguetería cerrada"
+      }
+    },
+    {
+      "frase": "A las ocho de la mañana contestas. Ya lo consiguieron en otra parte.",
+      "visual": "dos-chats",
+      "ancla": [
+        "otra"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: tú contestas a las ocho y la otra tienda ya se lo vendió.",
+      "textos": {
+        "nombres": [
+          "Tu juguetería",
+          "Otra tienda"
+        ],
+        "pregunta": "¿Tienen este carro? Es para el 24",
+        "respuesta": "Sí, te lo separo ya"
+      }
+    },
+    {
+      "frase": "Con un asistente, la foto se compara con tu inventario. Contesta: sí hay, en rojo y en azul.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "contesta"
+      ],
+      "relacion": "revela",
+      "porque": "El mismo mensaje de las diez, contestado por el asistente con lo que hay en el inventario.",
+      "textos": {
+        "nombre": "Tu juguetería",
+        "cliente": "¿Tienen este carro? Es el de la carta",
+        "respuesta": "¡Sí hay! En rojo y en azul. Te mando la foto.",
+        "hora": "10:02 p. m.",
+        "horaRespuesta": "10:02 p. m.",
+        "palabraRespuesta": "contesta",
+        "icono": "foto",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Te lo aparta hasta mañana, con el nombre de quien lo pidió.",
+      "visual": "ficha",
+      "ancla": [
+        "aparta",
+        "nombre"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del juguete apartado: cuál, a nombre de quién y hasta cuándo.",
+      "textos": {
+        "etiqueta": "Juguete apartado",
+        "titulo": "Hasta",
+        "tituloCursiva": "mañana",
+        "filas": [
+          [
+            "Juguete",
+            "Carro rojo (ejemplo)",
+            true,
+            "aparta"
+          ],
+          [
+            "A nombre de",
+            "Papá del chat",
+            true,
+            "nombre"
+          ],
+          [
+            "Vence",
+            "Mañana",
+            true,
+            "manana"
+          ]
+        ],
+        "sello": "APARTADO",
+        "selloAt": "manana"
+      }
+    },
+    {
+      "frase": "Y si no hay, no inventa: muestra el parecido que sí tienes.",
+      "visual": "tarjetas",
+      "ancla": [
+        "parecido"
+      ],
+      "relacion": "foco",
+      "porque": "Si el carro no está, aparecen las opciones parecidas que sí hay en la tienda.",
+      "textos": {
+        "items": [
+          {
+            "t": "Carro rojo",
+            "sub": "no hay",
+            "icono": "chat",
+            "duda": true,
+            "at": "hay"
+          },
+          {
+            "t": "Carro azul",
+            "sub": "sí hay",
+            "icono": "chat",
+            "at": "parecido"
+          },
+          {
+            "t": "Camión rojo",
+            "sub": "sí hay",
+            "icono": "chat",
+            "at": "tienes"
+          }
+        ]
+      },
+      "titular": {
+        "texto": "No inventa",
+        "cursiva": "inventa"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que revisa el inventario, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta JUGUETE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "carrito",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra JUGUETE se compone a su lado."
+    }
+  ]
+}

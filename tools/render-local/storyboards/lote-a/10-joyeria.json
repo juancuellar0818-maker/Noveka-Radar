@@ -1,0 +1,184 @@
+{
+  "nicho": "joyeria",
+  "semilla": 59184,
+  "voz": "../../render/preview/voces/lote-a-10-joyeria",
+  "cta": {
+    "palabra": "ANILLO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Mándame el anillo en fotos y dime qué tallas hay.",
+      "visual": "objeto-nicho",
+      "sujeto": "anillo",
+      "ancla": [
+        "anillo",
+        "fotos"
+      ],
+      "rol": "gancho",
+      "porque": "El estuche se abre y aparece el anillo que piden en fotos.",
+      "titular": {
+        "texto": "¿Qué tallas hay?",
+        "cursiva": "tallas"
+      }
+    },
+    {
+      "frase": "Lo pienso. Y ese lo pienso nunca vuelve a escribir.",
+      "visual": "frase-grande",
+      "ancla": [
+        "pienso"
+      ],
+      "relacion": "foco",
+      "porque": "El lo pienso queda escrito en pantalla y se apaga: nunca vuelve a escribir.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "“Lo pienso”",
+            "at": "pienso"
+          },
+          {
+            "t": "nunca vuelve",
+            "at": "nunca",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "a escribir",
+            "at": "escribir",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Pero la propuesta es el treinta y uno, y todavía no hay anillo.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "todavia",
+        "treinta"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj avanza hacia la noche del treinta y uno y todavía no hay anillo.",
+      "textos": {
+        "reloj": [
+          "9:00 p. m.",
+          "11:59 p. m."
+        ],
+        "visto": "31 de diciembre, sin anillo"
+      }
+    },
+    {
+      "frase": "Un asistente manda el anillo en tres ángulos y pregunta la talla.",
+      "visual": "tarjetas",
+      "ancla": [
+        "tres"
+      ],
+      "relacion": "revela",
+      "porque": "Tres tarjetas con el anillo de frente, de lado y desde arriba, y la pregunta por la talla.",
+      "textos": {
+        "items": [
+          {
+            "t": "De frente",
+            "sub": "foto 1",
+            "icono": "foto",
+            "at": "tres"
+          },
+          {
+            "t": "De lado",
+            "sub": "foto 2",
+            "icono": "foto",
+            "at": "angulos"
+          },
+          {
+            "t": "¿Qué talla?",
+            "sub": "pregunta",
+            "icono": "chat",
+            "at": "talla"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Si dice lo pienso, pregunta si le puede escribir una vez más. Solo si acepta.",
+      "visual": "recordatorio-cita",
+      "ancla": [
+        "acepta"
+      ],
+      "relacion": "continua",
+      "porque": "El asistente pide permiso para escribir una vez más, y solo lo hace si la persona acepta.",
+      "textos": {
+        "etiqueta": "Seguimiento con permiso",
+        "hora": "1",
+        "periodo": "vez",
+        "recordatorio": "¿Te puedo escribir una vez más antes del 31 para saber si te decidiste?",
+        "confirma": "Sí, escríbeme",
+        "reservada": "aceptó el mensaje",
+        "objetoAntes": "Solo si acepta",
+        "vacia": "¿le escribo otra vez?"
+      }
+    },
+    {
+      "frase": "Y le deja la talla separada hasta el día que tú digas.",
+      "visual": "ficha",
+      "ancla": [
+        "talla",
+        "separada"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del anillo con la talla separada hasta la fecha que decida el dueño.",
+      "textos": {
+        "etiqueta": "Talla separada",
+        "titulo": "Separado",
+        "tituloCursiva": "para el 31",
+        "filas": [
+          [
+            "Anillo",
+            "Solitario (ejemplo)",
+            true,
+            "talla"
+          ],
+          [
+            "Talla",
+            "7",
+            true,
+            "separada"
+          ],
+          [
+            "Hasta",
+            "El día que digas",
+            true,
+            "digas"
+          ]
+        ],
+        "sello": "SEPARADO",
+        "selloAt": "digas"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que hace seguimiento con permiso, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta ANILLO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "anillo",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra ANILLO se compone a su lado."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "nicho": "optica",
+  "semilla": 27740,
+  "voz": "../../render/preview/voces/lote-a-05-optica",
+  "cta": {
+    "palabra": "GAFAS",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Te mandan la foto de la fórmula y preguntan: ¿cuánto valen los lentes?",
+      "visual": "objeto-nicho",
+      "sujeto": "gafas",
+      "ancla": [
+        "lentes",
+        "valen"
+      ],
+      "rol": "gancho",
+      "porque": "Las gafas giran en primer plano: son los lentes por los que preguntan cuánto valen.",
+      "titular": {
+        "texto": "¿Cuánto valen?",
+        "cursiva": "valen"
+      }
+    },
+    {
+      "frase": "En una óptica, contestar eso bien lleva tiempo, y el cliente compara.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "tiempo"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj avanza mientras la pregunta sigue sin respuesta y el cliente sigue comparando.",
+      "textos": {
+        "reloj": [
+          "7:40 p. m.",
+          "8:25 p. m."
+        ],
+        "visto": "El cliente sigue comparando"
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pregunta qué tipo de lente quiere.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "Se abre el diagrama por dentro y se enciende el primer paso: preguntar el tipo de lente.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Tipo",
+            "cursiva": "de lente",
+            "icono": "chat"
+          },
+          {
+            "t": "Tu lista",
+            "cursiva": "de precios",
+            "icono": "lupa"
+          },
+          {
+            "t": "Fórmula",
+            "cursiva": "a tu optómetra",
+            "icono": "persona"
+          },
+          {
+            "t": "Hora",
+            "cursiva": "del examen",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego busca ese tipo en tu lista de precios, y da el valor real.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "precios"
+      ],
+      "relacion": "continua",
+      "porque": "La etiqueta del lente se compara con tu lista de precios: sale el valor real, no uno inventado.",
+      "textos": {
+        "producto": "Lente antirreflejo",
+        "precio": "$180.000",
+        "filas": [
+          [
+            "Antirreflejo",
+            "$180.000",
+            true
+          ],
+          [
+            "Antirreflejo",
+            "$150.000",
+            false
+          ],
+          [
+            "Monofocal",
+            "$120.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Pero la fórmula no la interpreta. Eso se lo pasa a tu optómetra, con la foto.",
+      "visual": "traspaso",
+      "ancla": [
+        "pasa"
+      ],
+      "relacion": "contraste",
+      "porque": "La foto de la fórmula viaja del asistente a la optómetra: una persona la revisa.",
+      "textos": {
+        "cita": "“Fórmula adjunta para revisar”",
+        "dueno": "Tu optómetra",
+        "toca": [
+          "La revisa ",
+          "una persona"
+        ]
+      }
+    },
+    {
+      "frase": "Y al final ofrece una hora para el examen o para escoger la montura.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "hora",
+        "examen"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda con las horas libres para el examen o para escoger la montura.",
+      "textos": {
+        "respuesta": "Escoge una hora para tu examen:",
+        "palabraCupos": "hora",
+        "dias": [
+          "Jueves",
+          "Viernes"
+        ]
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que cotiza sin diagnosticar, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta GAFAS y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "gafas",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra GAFAS se compone a su lado."
+    }
+  ]
+}

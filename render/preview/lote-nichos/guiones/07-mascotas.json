@@ -1,0 +1,118 @@
+{
+  "script_json": {
+    "title": "WhatsApp para tienda de mascotas: 'el de siempre'",
+    "niche": "Tienda de mascotas",
+    "format_type": "UI Código Comparativa Antes/Después",
+    "angle_type": "Saber cuál es 'el concentrado de siempre' y avisar antes de que se acabe el bulto, con permiso del cliente",
+    "estimated_duration_sec": 32.5,
+    "hook_3s": {
+      "spoken": "El cliente pide el de siempre, y nadie sabe cuál.",
+      "on_screen_text": "¿El de siempre?",
+      "visual_concept": "Plato con croquetas en 3D; titular '¿El de siempre?'."
+    },
+    "ab_test_hooks": [
+      "¿Cuál era el concentrado de siempre?",
+      "Tres bultos parecidos y nadie se acuerda del peso.",
+      "El asistente se acuerda por ti."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 4.5,
+        "role": "hook",
+        "voiceover": "El cliente pide el de siempre, y nadie sabe cuál era.",
+        "on_screen_headline": "¿El de siempre?",
+        "highlight_keyword": "siempre",
+        "visual_direction": "Plato de mascota en 3D; las croquetas caen una sola vez.",
+        "sound_fx_cue": "croquetas",
+        "ui_or_media_elements": [
+          "plato 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 4.5,
+        "end_sec": 11,
+        "role": "tension",
+        "voiceover": "Hay tres bultos parecidos, y nadie se acuerda del peso. Si mandas el equivocado, toca devolverlo.",
+        "on_screen_headline": "Tres bultos parecidos",
+        "highlight_keyword": "bultos",
+        "visual_direction": "Tres tarjetas de bultos con signo de pregunta; luego texto cinético 'toca devolverlo'.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "tarjetas",
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 11,
+        "end_sec": 20.5,
+        "role": "payoff",
+        "voiceover": "Un asistente guarda lo que compra cada cliente: marca, peso y mascota. Y contesta: el de siempre es el de pollo, de ocho kilos.",
+        "on_screen_headline": "Marca, peso y mascota",
+        "highlight_keyword": "peso",
+        "visual_direction": "Ficha del cliente con datos de ejemplo; celular 3D con el chat \"El de siempre es el de pollo, de 8 kilos. ¿Te lo mando?\"",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "ficha",
+          "celular 3D con chat"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 20.5,
+        "end_sec": 25.5,
+        "role": "beat",
+        "voiceover": "Si el cliente acepta, le avisa antes de que se acabe el bulto.",
+        "on_screen_headline": "Si el cliente acepta",
+        "highlight_keyword": "acepta",
+        "visual_direction": "Aviso con permiso: \"¿Te aviso cuando se esté acabando?\" → \"Sí, avísame\".",
+        "sound_fx_cue": "click",
+        "ui_or_media_elements": [
+          "recordatorio"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 25.5,
+        "end_sec": 32.5,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta CROQUETA y te decimos cómo.",
+        "on_screen_headline": "Comenta CROQUETA",
+        "highlight_keyword": "CROQUETA",
+        "visual_direction": "Seis barras; el plato 3D desde otro ángulo.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "barras",
+          "plato 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "WhatsApp para tienda de mascotas: el cliente pide 'el concentrado de siempre' y nadie sabe cuál era. El asistente sí lo recuerda y, si el cliente quiere, le avisa antes de que se acabe. Comenta CROQUETA y te decimos cómo.",
+      "cta_keyword": "CROQUETA",
+      "hashtags": [
+        "#tiendademascotas",
+        "#cali",
+        "#whatsappbusiness",
+        "#fidelizaciondeclientes"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 32.5 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 32.5 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:04.5] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"siempre\".\n\"El cliente pide el de siempre, y nadie sabe cuál era.\"\n\n[00:04.5 – 00:11.0] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"bultos\".\n\"Hay tres bultos parecidos, y nadie se acuerda del peso. ... Si mandas el equivocado, toca devolverlo.\"\n\n[00:11.0 – 00:20.5] ESCENA 3 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"peso\".\n\"Un asistente guarda lo que compra cada cliente: ... marca, peso y mascota. ... Y contesta: ... el de siempre es el de pollo, de ocho kilos.\"\n\n[00:20.5 – 00:25.5] ESCENA 4 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"acepta\".\n\"Si el cliente acepta, le avisa antes de que se acabe el bulto.\"\n\n[00:25.5 – 00:32.5] ESCENA 5 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"CROQUETA\". Termina antes de 00:32.5.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta CROQUETA y te decimos cómo.\"",
+  "revision": {
+    "estructura": "contraste",
+    "tono": "maravilla",
+    "puntaje_gancho": "conflicto 1, concreto 2, reconocimiento 2, se ve 2, corto 2 = 9/10",
+    "palabra_busqueda": "WhatsApp para tienda de mascotas (post_copy)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "El recordatorio solo si el cliente acepta (se dice en la voz). Sin marcas reales.",
+    "caracteres_voz": 444,
+    "palabras": 82,
+    "tiempos": "estimados"
+  }
+}

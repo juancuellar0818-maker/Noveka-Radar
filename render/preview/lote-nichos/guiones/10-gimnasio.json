@@ -1,0 +1,130 @@
+{
+  "script_json": {
+    "title": "Chatbot para gimnasio: no respondas solo el precio",
+    "niche": "Gimnasio",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "No contestes solo el precio: ofrece la clase de prueba en el mismo chat",
+    "estimated_duration_sec": 34.5,
+    "hook_3s": {
+      "spoken": "¿Cuánto vale el plan? Y el chat contesta un número.",
+      "on_screen_text": "¿Cuánto vale el plan?",
+      "visual_concept": "Texto grande '¿Cuánto vale el plan?' y debajo '$X'."
+    },
+    "ab_test_hooks": [
+      "No respondas solo el precio.",
+      "Un precio suelto cierra el chat.",
+      "La clase de prueba abre la conversación."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 6,
+        "role": "hook",
+        "voiceover": "Te preguntan cuánto vale el plan, y el chat no contesta más que un número.",
+        "on_screen_headline": "¿Cuánto vale el plan?",
+        "highlight_keyword": "plan",
+        "visual_direction": "Texto cinético: la pregunta grande y debajo la respuesta seca '$X'.",
+        "sound_fx_cue": "golpe seco",
+        "ui_or_media_elements": [
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 6,
+        "end_sec": 10.5,
+        "role": "tension",
+        "voiceover": "La persona lee el precio, y ahí se acaba la conversación.",
+        "on_screen_headline": "Ahí se acaba",
+        "highlight_keyword": "acaba",
+        "visual_direction": "Reloj de espera: el chat queda en visto.",
+        "sound_fx_cue": "tic",
+        "ui_or_media_elements": [
+          "reloj"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 10.5,
+        "end_sec": 15.5,
+        "role": "beat",
+        "voiceover": "Un precio suelto cierra el chat. Una clase de prueba lo abre.",
+        "on_screen_headline": "Clase de prueba",
+        "highlight_keyword": "prueba",
+        "visual_direction": "Mancuerna 3D que se levanta una vez y se asienta.",
+        "sound_fx_cue": "golpe metálico",
+        "ui_or_media_elements": [
+          "mancuerna 3D"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 15.5,
+        "end_sec": 26.5,
+        "role": "payoff",
+        "voiceover": "Un asistente contesta el precio y ofrece una clase de prueba. Le muestra los horarios libres de esta semana. Y le recuerda la clase el día antes.",
+        "on_screen_headline": "Horarios libres",
+        "highlight_keyword": "libres",
+        "visual_direction": "Chat: \"El plan mensual es de $X (ejemplo). ¿Quieres venir a una clase de prueba?\"; horarios libres; recordatorio el día antes.",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "chat",
+          "agenda",
+          "recordatorio"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 26.5,
+        "end_sec": 29.5,
+        "role": "beat",
+        "voiceover": "Llega a entrenar, no solo a preguntar.",
+        "on_screen_headline": "A entrenar",
+        "highlight_keyword": "entrenar",
+        "visual_direction": "Barras en perspectiva: de preguntar a entrenar.",
+        "sound_fx_cue": "whoosh",
+        "ui_or_media_elements": [
+          "barras"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 29.5,
+        "end_sec": 34.5,
+        "role": "cta",
+        "voiceover": "Si lo quieres para tu gimnasio, agenda en el link de la bio.",
+        "on_screen_headline": "Agenda en la bio",
+        "highlight_keyword": "Agenda",
+        "visual_direction": "Mancuerna 3D desde otro ángulo y 'AGENDA en el link de la bio'.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "mancuerna 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Chatbot para gimnasio: el que pregunta el precio en diciembre está pensando en enero. Si el chat solo manda un número, ahí se queda. Si lo quieres para tu gimnasio, el link para agendar está en la bio.",
+      "cta_keyword": "",
+      "hashtags": [
+        "#gimnasio",
+        "#cali",
+        "#whatsappbusiness"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 34.5 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 34.5 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:06.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"plan\".\n\"Te preguntan cuánto vale el plan, y el chat no contesta más que un número.\"\n\n[00:06.0 – 00:10.5] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"acaba\".\n\"La persona lee el precio, y ahí se acaba la conversación.\"\n\n[00:10.5 – 00:15.5] ESCENA 3 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"prueba\".\n\"Un precio suelto cierra el chat. ... Una clase de prueba lo abre.\"\n\n[00:15.5 – 00:26.5] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"libres\".\n\"Un asistente contesta el precio y ofrece una clase de prueba. ... Le muestra los horarios libres de esta semana. ... Y le recuerda la clase el día antes.\"\n\n[00:26.5 – 00:29.5] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"entrenar\".\n\"Llega a entrenar, no solo a preguntar.\"\n\n[00:29.5 – 00:34.5] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"Agenda\". Termina antes de 00:34.5.\n\"Si lo quieres para tu gimnasio, agenda en el link de la bio.\"",
+  "revision": {
+    "estructura": "problema-solucion",
+    "tono": "maravilla",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 1 = 9/10",
+    "palabra_busqueda": "chatbot para gimnasio (post_copy)",
+    "cta_tipo": "llamada",
+    "fuentes": [],
+    "notas": "Sin precios reales ('$X'). CTA del brief: link de la bio.",
+    "caracteres_voz": 455,
+    "palabras": 85,
+    "tiempos": "estimados"
+  }
+}

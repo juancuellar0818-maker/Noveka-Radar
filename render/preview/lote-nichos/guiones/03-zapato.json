@@ -1,0 +1,133 @@
+{
+  "script_json": {
+    "title": "Vender zapatos por WhatsApp: el '¿hay en 38?' de la noche",
+    "niche": "Calzado",
+    "format_type": "UI Código Comparativa Antes/Después",
+    "angle_type": "'¿Lo tienes en 38?' a las 10 p. m. de quien quiere estrenar el 24",
+    "estimated_duration_sec": 38,
+    "hook_3s": {
+      "spoken": "Diez de la noche, ya es tarde: ¿hay en 38?",
+      "on_screen_text": "¿Hay en 38?",
+      "visual_concept": "Zapato 3D que cae y se asienta; titular '¿Hay en 38?'."
+    },
+    "ab_test_hooks": [
+      "Vender zapatos por WhatsApp de noche, cuando ya cerraste.",
+      "La que quiere estrenar el 24 no espera hasta mañana.",
+      "¿Hay en 38? Y tú ya estás contando la caja."
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 5,
+        "role": "hook",
+        "voiceover": "Diez de la noche, ya es tarde: ¿lo tienes en treinta y ocho?",
+        "on_screen_headline": "¿Hay en 38?",
+        "highlight_keyword": "38",
+        "visual_direction": "Zapato 3D que se asienta en el piso con una sola caída amortiguada.",
+        "sound_fx_cue": "golpe suave",
+        "ui_or_media_elements": [
+          "zapato 3D"
+        ]
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 5,
+        "end_sec": 11.5,
+        "role": "tension",
+        "voiceover": "Ya cerraste, y el mensaje se queda sin respuesta hasta mañana. Ella quería estrenar el veinticuatro.",
+        "on_screen_headline": "Quería estrenar el 24",
+        "highlight_keyword": "24",
+        "visual_direction": "Reloj de espera de la noche a la mañana; luego texto cinético 'Estrenar el 24'.",
+        "sound_fx_cue": "tic de reloj",
+        "ui_or_media_elements": [
+          "reloj",
+          "texto cinético"
+        ]
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 11.5,
+        "end_sec": 15.5,
+        "role": "tension",
+        "voiceover": "En la mañana contestas, pero ya compró en otra tienda.",
+        "on_screen_headline": "Compró en otra tienda",
+        "highlight_keyword": "otra",
+        "visual_direction": "La misma pregunta salta de tu chat sin responder al de otra tienda que sí contesta.",
+        "sound_fx_cue": "whoosh",
+        "ui_or_media_elements": [
+          "dos chats"
+        ]
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 15.5,
+        "end_sec": 22.5,
+        "role": "payoff",
+        "voiceover": "Ahora, el mismo mensaje con un asistente. Revisa tu inventario y contesta con la foto y las tallas.",
+        "on_screen_headline": "Foto y tallas",
+        "highlight_keyword": "tallas",
+        "visual_direction": "Celular 3D vibra con el mismo mensaje; ficha del zapato con tallas 36, 37, 38 y 39 (ejemplo).",
+        "sound_fx_cue": "notificación",
+        "ui_or_media_elements": [
+          "celular 3D",
+          "ficha de tallas"
+        ]
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 22.5,
+        "end_sec": 31,
+        "role": "beat",
+        "voiceover": "Si no hay treinta y ocho, no inventa: ofrece el que sí hay. Y te deja el par apartado hasta mañana.",
+        "on_screen_headline": "No inventa",
+        "highlight_keyword": "inventa",
+        "visual_direction": "Lista de tallas: la 38 en otro color se tacha 'No hay'; el asistente ofrece la que sí hay y aparta el par: \"Te lo aparto hasta mañana a las 10. ¿A nombre de quién?\"",
+        "sound_fx_cue": "tick",
+        "ui_or_media_elements": [
+          "lista",
+          "chat"
+        ]
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 31,
+        "end_sec": 38,
+        "role": "cta",
+        "voiceover": "Es una de las seis piezas de un WhatsApp que sí vende. Comenta ZAPATO y te decimos cómo.",
+        "on_screen_headline": "Comenta ZAPATO",
+        "highlight_keyword": "ZAPATO",
+        "visual_direction": "Seis barras; cierre con el zapato 3D desde otro ángulo.",
+        "sound_fx_cue": "barrido",
+        "ui_or_media_elements": [
+          "barras",
+          "zapato 3D",
+          "CTA"
+        ]
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Vender zapatos por WhatsApp en diciembre es contestar tallas cuando ya cerraste. La que quiere estrenar el 24 no espera hasta mañana. Comenta ZAPATO y te decimos cómo.",
+      "cta_keyword": "ZAPATO",
+      "hashtags": [
+        "#calzado",
+        "#cali",
+        "#ventasporwhatsapp",
+        "#navidad"
+      ]
+    }
+  },
+  "voice_text": "NOVEKA · LOCUCIÓN · 38 s\nVoz: español colombiano neutro, cercana y segura, ritmo medio (aprox. 2,5 palabras por segundo).\nInstrucción para el generador de audio: respeta las pausas indicadas y entrega un solo archivo de 38 s. Cada bloque debe empezar en su marca de tiempo.\n\n[00:00.0 – 00:05.0] ESCENA 1 · Emoción: intriga seria, tono bajo y cercano. Pausa de 0.4 s entre oraciones. Enfatiza \"38\".\n\"Diez de la noche, ya es tarde: ... ¿lo tienes en treinta y ocho?\"\n\n[00:05.0 – 00:11.5] ESCENA 2 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"24\".\n\"Ya cerraste, y el mensaje se queda sin respuesta hasta mañana. ... Ella quería estrenar el veinticuatro.\"\n\n[00:11.5 – 00:15.5] ESCENA 3 · Emoción: tensión creciente, ritmo un poco más rápido. Pausa de 0.3 s entre oraciones. Enfatiza \"otra\".\n\"En la mañana contestas, pero ya compró en otra tienda.\"\n\n[00:15.5 – 00:22.5] ESCENA 4 · Emoción: alivio y energía, sonrisa en la voz. Pausa de 0.3 s entre oraciones. Enfatiza \"tallas\".\n\"Ahora, el mismo mensaje con un asistente. ... Revisa tu inventario y contesta con la foto y las tallas.\"\n\n[00:22.5 – 00:31.0] ESCENA 5 · Emoción: claridad y confianza, ritmo ágil. Pausa de 0.3 s entre oraciones. Enfatiza \"inventa\".\n\"Si no hay treinta y ocho, no inventa: ... ofrece el que sí hay. ... Y te deja el par apartado hasta mañana.\"\n\n[00:31.0 – 00:38.0] ESCENA 6 · Emoción: invitación directa, cálida y decidida. Pausa de 0.4 s entre oraciones. Enfatiza \"ZAPATO\". Termina antes de 00:38.0.\n\"Es una de las seis piezas de un WhatsApp que sí vende. ... Comenta ZAPATO y te decimos cómo.\"",
+  "revision": {
+    "estructura": "contraste",
+    "tono": "educativo",
+    "puntaje_gancho": "conflicto 2, concreto 2, reconocimiento 2, se ve 2, corto 2 = 10/10",
+    "palabra_busqueda": "zapatos por WhatsApp (post_copy; en la voz: tienes en treinta y ocho)",
+    "cta_tipo": "recurso",
+    "fuentes": [],
+    "notas": "La pérdida se nombra sin drama ('ya compró en otra tienda').",
+    "caracteres_voz": 518,
+    "palabras": 96,
+    "tiempos": "estimados"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "nicho": "tecnico",
+  "semilla": 45528,
+  "voz": "../../render/preview/voces/lote-a-07-tecnico",
+  "cta": {
+    "palabra": "TECNICO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Once de la noche: se me fue la luz, ¿pueden venir?",
+      "visual": "objeto-nicho",
+      "sujeto": "caja-herramientas",
+      "ancla": [
+        "luz",
+        "venir"
+      ],
+      "rol": "gancho",
+      "porque": "La caja de herramientas se abre: alguien necesita que el técnico venga porque se fue la luz.",
+      "titular": {
+        "texto": "11:00 p. m.",
+        "cursiva": "p. m."
+      }
+    },
+    {
+      "frase": "Y nada más. Sin dirección, sin foto, sin saber si es el breaker o el contador.",
+      "visual": "frase-grande",
+      "ancla": [
+        "direccion",
+        "foto"
+      ],
+      "relacion": "foco",
+      "porque": "Lo que le falta al mensaje aparece escrito: sin dirección, sin foto, sin saber qué se dañó.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "Sin dirección",
+            "at": "direccion"
+          },
+          {
+            "t": "Sin foto",
+            "at": "foto",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "¿Breaker o contador?",
+            "at": "breaker",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pide una foto del daño.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "El diagrama por dentro enciende el primer paso: el asistente pide la foto del daño.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Foto",
+            "cursiva": "del daño",
+            "icono": "foto"
+          },
+          {
+            "t": "Dirección",
+            "cursiva": "completa",
+            "icono": "chat"
+          },
+          {
+            "t": "Franja",
+            "cursiva": "libre",
+            "icono": "persona"
+          },
+          {
+            "t": "Ficha",
+            "cursiva": "de la visita",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego pide la dirección completa, con barrio y una referencia.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "pide",
+        "direccion"
+      ],
+      "relacion": "continua",
+      "porque": "En el chat, el asistente pide la dirección completa con barrio y referencia.",
+      "textos": {
+        "nombre": "Técnico a domicilio",
+        "cliente": "Se me fue la luz, ¿pueden venir?",
+        "respuesta": "Ya te ayudo. ¿Me mandas la dirección completa, con barrio y una referencia?",
+        "hora": "11:02 p. m.",
+        "horaRespuesta": "11:02 p. m.",
+        "palabraRespuesta": "pide",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Después ofrece las franjas que tú dejaste libres.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "franjas",
+        "libres"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda del técnico muestra solo las franjas que él dejó libres.",
+      "textos": {
+        "respuesta": "Estas son las franjas libres para la visita:",
+        "palabraCupos": "franjas",
+        "dias": [
+          "Mañana",
+          "Pasado mañana"
+        ]
+      }
+    },
+    {
+      "frase": "No promete una hora que no tienes.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "promete"
+      ],
+      "relacion": "foco",
+      "porque": "Las franjas ocupadas se tachan: el asistente no promete una hora que el técnico no tiene.",
+      "textos": {
+        "titulo": [
+          "Franjas",
+          "de mañana"
+        ],
+        "items": [
+          [
+            "7 a 9 a. m.",
+            false
+          ],
+          [
+            "9 a. m. a 12 m.",
+            true
+          ],
+          [
+            "2 a 5 p. m.",
+            true
+          ]
+        ],
+        "sello": "OCUPADA"
+      },
+      "titular": {
+        "texto": "Solo lo libre",
+        "cursiva": "libre"
+      }
+    },
+    {
+      "frase": "Y te llega la ficha de la visita, lista para salir.",
+      "visual": "ficha",
+      "ancla": [
+        "ficha",
+        "lista"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha de la visita con la foto, la dirección y la franja, lista para salir.",
+      "textos": {
+        "etiqueta": "Visita a domicilio",
+        "titulo": "Lista para",
+        "tituloCursiva": "salir",
+        "filas": [
+          [
+            "Daño",
+            "Foto del breaker",
+            true,
+            "ficha"
+          ],
+          [
+            "Dirección",
+            "Barrio y referencia",
+            true,
+            "visita"
+          ],
+          [
+            "Franja",
+            "Mañana, 9 a. m.",
+            true,
+            "salir"
+          ]
+        ],
+        "sello": "LISTA",
+        "selloAt": "salir"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que pide los datos completos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta TECNICO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "caja-herramientas",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra TECNICO se compone a su lado."
+    }
+  ]
+}

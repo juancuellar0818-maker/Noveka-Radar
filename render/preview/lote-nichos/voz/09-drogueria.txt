@@ -1,0 +1,7 @@
+Medianoche, y llega la foto de una fórmula: ¿tiene esto? Y la droguería ya cerró.
+
+[serious] Así funciona por dentro. Primero, el asistente lee la foto. Después busca cada medicamento en tu inventario. Contesta si hay y cuánto vale, con tu lista de precios.
+
+Pero hay una regla que no se salta: no dice dosis. Eso siempre lo responde el farmacéutico.
+
+Es una de las seis piezas de un WhatsApp que sí vende. Comenta RECETA y te decimos cómo.

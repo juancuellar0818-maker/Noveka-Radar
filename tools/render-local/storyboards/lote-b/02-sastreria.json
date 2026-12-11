@@ -1,0 +1,184 @@
+{
+  "nicho": "sastreria",
+  "semilla": 27519,
+  "voz": "../../render/preview/voces/lote-b-02-sastreria",
+  "cta": {
+    "palabra": "ARREGLO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "El vestido del veinticuatro me queda grande.",
+      "visual": "objeto-nicho",
+      "sujeto": "carrete",
+      "ancla": [
+        "vestido",
+        "grande"
+      ],
+      "rol": "gancho",
+      "porque": "El carrete de hilo y la aguja: el vestido del veinticuatro necesita arreglo.",
+      "titular": {
+        "texto": "Para el 24",
+        "cursiva": "24"
+      }
+    },
+    {
+      "frase": "¿Me lo arreglan?",
+      "visual": "notificacion",
+      "ancla": [
+        "arreglan"
+      ],
+      "relacion": "causa",
+      "porque": "Entra la pregunta por el arreglo en una notificación.",
+      "textos": {
+        "titulo": "Clienta · 6:10 p. m.",
+        "pregunta": "El vestido del 24 me queda grande. ¿Me lo arreglan?",
+        "palabraEscribe": "arreglan"
+      }
+    },
+    {
+      "frase": "Y en la sastrería ya tienes la pared llena de prendas para la misma fecha.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "llena"
+      ],
+      "relacion": "contraste",
+      "porque": "La sastrería llena de prendas para la misma fecha y más pedidos llegando.",
+      "textos": {
+        "estado": "Pared llena de prendas",
+        "sub": "Todas para el 24",
+        "mensajes": [
+          "¿Me suben el ruedo?",
+          "¿Me lo entallan?",
+          "¿Para el 23?"
+        ]
+      }
+    },
+    {
+      "frase": "Dices que sí a todo, y el veintitrés en la noche no alcanzas.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "alcanzas"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj del veintitrés corre hacia la noche y las prendas no alcanzan.",
+      "textos": {
+        "reloj": [
+          "6:00 p. m.",
+          "11:30 p. m."
+        ],
+        "visto": "No alcanzas"
+      }
+    },
+    {
+      "frase": "Un asistente mira tu agenda de arreglos antes de prometer la entrega.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "agenda",
+        "entrega"
+      ],
+      "relacion": "revela",
+      "porque": "La agenda de arreglos se revisa antes de prometer la fecha de entrega.",
+      "textos": {
+        "respuesta": "Fechas de entrega disponibles:",
+        "palabraCupos": "entrega",
+        "dias": [
+          "22 dic",
+          "23 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Si el veintitrés ya está lleno, lo dice y ofrece el veintidós.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "lleno",
+        "ofrece"
+      ],
+      "relacion": "foco",
+      "porque": "El veintitrés se tacha porque está lleno y aparece el veintidós como opción.",
+      "textos": {
+        "titulo": [
+          "Entregas",
+          "de arreglos"
+        ],
+        "items": [
+          [
+            "23 de diciembre",
+            false
+          ],
+          [
+            "22 de diciembre",
+            true
+          ]
+        ],
+        "sello": "LLENO"
+      },
+      "titular": {
+        "texto": "Lo dice antes",
+        "cursiva": "antes"
+      }
+    },
+    {
+      "frase": "Y le pide pasar a medirse, con hora, para no hacerla esperar.",
+      "visual": "ficha",
+      "ancla": [
+        "medirse"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha de la prueba: prenda, arreglo y hora para medirse.",
+      "textos": {
+        "etiqueta": "Prueba de arreglo",
+        "titulo": "Hora para",
+        "tituloCursiva": "medirse",
+        "filas": [
+          [
+            "Prenda",
+            "Vestido (ejemplo)",
+            true,
+            "medirse"
+          ],
+          [
+            "Arreglo",
+            "Entallar",
+            true,
+            "hora"
+          ],
+          [
+            "Entrega",
+            "22 de diciembre",
+            true,
+            "esperar"
+          ]
+        ],
+        "sello": "AGENDADA",
+        "selloAt": "esperar"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que revisa la agenda antes de prometer, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta ARREGLO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "carrete",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra ARREGLO se compone a su lado."
+    }
+  ]
+}

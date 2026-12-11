@@ -1,0 +1,209 @@
+{
+  "nicho": "tienda",
+  "semilla": 90316,
+  "voz": "../../render/preview/voces/lote-a-06-tienda",
+  "cta": {
+    "palabra": "MANDADO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Harina, panela y velitas.",
+      "visual": "objeto-nicho",
+      "sujeto": "canasta",
+      "ancla": [
+        "harina",
+        "panela"
+      ],
+      "rol": "gancho",
+      "porque": "La harina, la panela y las velitas caen en la canasta: es el mandado que piden.",
+      "titular": {
+        "texto": "El mandado",
+        "cursiva": "mandado"
+      }
+    },
+    {
+      "frase": "El mandado de la Novena llega por WhatsApp.",
+      "visual": "celular-vibra",
+      "sujeto": "celular",
+      "ancla": [
+        "whatsapp",
+        "novena"
+      ],
+      "relacion": "causa",
+      "porque": "El celular vibra con el pedido de la Novena que entra por WhatsApp.",
+      "textos": {
+        "hora": "7:10",
+        "titulo": "Mandado · Novena",
+        "linea1": "Harina, panela y velitas",
+        "linea2": "¿Me lo mandan?"
+      },
+      "layouts": [
+        "sujeto-centro",
+        "sujeto-abajo"
+      ]
+    },
+    {
+      "frase": "Pero tienes la fila en el mostrador de la tienda, y no alcanzas a leer.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "fila",
+        "mostrador"
+      ],
+      "relacion": "contraste",
+      "porque": "La fila en el mostrador y los mensajes del mandado acumulándose sin leer.",
+      "textos": {
+        "estado": "Fila en el mostrador",
+        "sub": "7:10 p. m.",
+        "mensajes": [
+          "Harina y panela",
+          "¿Tienen velitas?",
+          "¿Me lo mandan?"
+        ]
+      }
+    },
+    {
+      "frase": "Cuando contestas, ya fueron a la tienda de la otra cuadra.",
+      "visual": "dos-chats",
+      "ancla": [
+        "otra"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: el tuyo contesta tarde y la tienda de la otra cuadra ya despachó el mandado.",
+      "textos": {
+        "nombres": [
+          "Tu tienda",
+          "La de la otra cuadra"
+        ],
+        "pregunta": "¿Me mandan harina y panela?",
+        "respuesta": "Ya va en camino, vecina"
+      }
+    },
+    {
+      "frase": "Un asistente toma el pedido mientras atiendes.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "toma"
+      ],
+      "relacion": "revela",
+      "porque": "Mientras atiendes la fila, el asistente contesta y toma el pedido completo.",
+      "textos": {
+        "nombre": "Tu tienda de barrio",
+        "cliente": "Harina, panela y velitas, ¿me lo mandan?",
+        "respuesta": "¡Listo! Harina, panela y velitas. ¿Para ya o para las siete?",
+        "hora": "7:10 p. m.",
+        "horaRespuesta": "7:10 p. m.",
+        "palabraRespuesta": "toma",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Te llega armado y sumado. Con la dirección, con cuánto pagan y si es para ya o para las siete.",
+      "visual": "ficha",
+      "ancla": [
+        "armado",
+        "pagan"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del mandado llega armada: qué lleva, la dirección, con cuánto pagan y la hora.",
+      "textos": {
+        "etiqueta": "Mandado de la Novena",
+        "titulo": "Pedido",
+        "tituloCursiva": "sumado",
+        "filas": [
+          [
+            "Lleva",
+            "Harina, panela, velitas",
+            true,
+            "armado"
+          ],
+          [
+            "Dirección",
+            "Con barrio (ejemplo)",
+            true,
+            "direccion"
+          ],
+          [
+            "Paga con",
+            "$50.000",
+            true,
+            "pagan"
+          ],
+          [
+            "Hora",
+            "7:00 p. m.",
+            true,
+            "siete"
+          ]
+        ],
+        "sello": "SUMADO",
+        "selloAt": "siete"
+      }
+    },
+    {
+      "frase": "Y si algo se acabó, lo dice de una vez y ofrece otra marca.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "acabo",
+        "ofrece"
+      ],
+      "relacion": "foco",
+      "porque": "En la lista del mandado, lo que se acabó se tacha y aparece la otra marca que sí hay.",
+      "textos": {
+        "titulo": [
+          "Mandado",
+          "de hoy"
+        ],
+        "items": [
+          [
+            "Harina",
+            true
+          ],
+          [
+            "Panela",
+            false
+          ],
+          [
+            "Panela, otra marca",
+            true
+          ],
+          [
+            "Velitas",
+            true
+          ]
+        ],
+        "sello": "SE ACABÓ"
+      },
+      "titular": {
+        "texto": "Otra marca",
+        "cursiva": "marca"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que toma pedidos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta MANDADO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "canasta",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra MANDADO se compone a su lado."
+    }
+  ]
+}

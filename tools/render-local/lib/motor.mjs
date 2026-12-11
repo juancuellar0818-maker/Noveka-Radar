@@ -1,5 +1,5 @@
 // Utilidades compartidas del render local: Chrome de Remotion, empaquetado y render con GPU.
-// Las usan libreria.mjs (librería de piezas), worker.mjs (planos únicos) y benchmark.mjs.
+// Las usan worker.mjs (planos únicos) y benchmark.mjs.
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { spawnSync } from "node:child_process";
@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,12 +82,44 @@ export async function chrome() {
 }
 
 let _serve = null;
-export async function empaquetar() {
-  if (!_serve) {
-    const publicDir = path.join(AQUI, "public");
-    fs.mkdirSync(publicDir, { recursive: true });
-    _serve = await bundle({ entryPoint: path.join(AQUI, "src", "index.tsx"), publicDir });
+// Limpieza de temporales: cada bundle de Remotion copia TODO public/ (con los fotogramas de Blender, ~5 GB)
+// a una carpeta remotion-webpack-bundle-* en %TEMP% y Remotion no la borra. Sin esto, cada render (o render caído)
+// dejaba 5 GB y el disco C: se llenó (352 GB, 205 carpetas, 2026-12-10). Regla: nunca dejar bundles vivos.
+const _bundles = new Set();
+function borrarBundles() {
+  for (const d of _bundles) { try { fs.rmSync(d, { recursive: true, force: true }); } catch {} }
+  _bundles.clear();
+  try { fs.rmSync(path.join(AQUI, "public", "blender"), { recursive: true, force: true }); } catch {} // los fotogramas se regeneran en cada render
+}
+function borrarBundlesViejos() {
+  const tmp = os.tmpdir();
+  for (const n of fs.readdirSync(tmp)) {
+    if (!n.startsWith("remotion-webpack-bundle-")) continue;
+    const p = path.join(tmp, n);
+    try { if (Date.now() - fs.statSync(p).mtimeMs > 20 * 60 * 1000) fs.rmSync(p, { recursive: true, force: true }); } catch {}
   }
+}
+let _limpiezaLista = false;
+function armarLimpieza() {
+  if (_limpiezaLista) return; _limpiezaLista = true;
+  borrarBundlesViejos(); // restos de renders caídos o detenidos a la fuerza
+  process.on("exit", borrarBundles);
+  for (const sig of ["SIGINT", "SIGTERM", "SIGBREAK"]) process.on(sig, () => { borrarBundles(); process.exit(130); });
+  process.on("uncaughtException", (e) => { console.error(e); borrarBundles(); process.exit(1); });
+  process.on("unhandledRejection", (e) => { console.error(e); borrarBundles(); process.exit(1); });
+}
+/** Empaqueta con Remotion y registra la carpeta temporal para borrarla al terminar (bien, mal o detenido). */
+export async function empaquetarPublico(opciones = {}) {
+  armarLimpieza();
+  const publicDir = path.join(AQUI, "public");
+  fs.mkdirSync(publicDir, { recursive: true });
+  const url = await bundle({ entryPoint: path.join(AQUI, "src", "index.tsx"), publicDir, ...opciones });
+  _bundles.add(url);
+  return url;
+}
+
+export async function empaquetar() {
+  if (!_serve) _serve = await empaquetarPublico();
   return _serve;
 }
 
