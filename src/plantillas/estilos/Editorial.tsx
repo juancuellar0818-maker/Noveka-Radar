@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { newsreader, workSans } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 2 · Editorial / revista: papel crema, serif grande, filetes, columnas y numeración como en una revista. */
 export function Editorial({ data }: TemplateProps) {
@@ -19,7 +20,10 @@ export function Editorial({ data }: TemplateProps) {
           <span>{data.category}</span><span>{data.city}</span>
           <span>{data.isDemo ? "DEMO · textos de ejemplo" : "Edición actual"}</span>
         </p>
-        <a className="ed-title" href={`#${ID.top}`}>{data.name}</a>
+        <a className="ed-title" href={`#${ID.top}`} aria-label={data.name} style={data.logo.customSrc ? { display: "flex", justifyContent: "center", alignItems: "center", gap: 16, flexWrap: "wrap" } : undefined}>
+          {data.logo.customSrc && <LogoImg data={data} height={64} />}
+          {(!data.logo.customSrc || data.logo.showName) && data.name}
+        </a>
         <nav aria-label="Secciones" className="ed-nav">
           <a href={`#${ID.value}`}>La casa</a>
           <a href={`#${ID.services}`}>{data.services.title}</a>
@@ -121,6 +125,7 @@ export function Editorial({ data }: TemplateProps) {
       </main>
 
       <footer className="ed-foot">
+        {data.logo.customSrc && <LogoImg data={data} height={32} plate />}
         <p>{data.name} — {data.city}</p>
         <p>{data.footer.note}</p>
         <p className="ed-soc">{data.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>

@@ -26,6 +26,13 @@ Mezcla del `oscuro-premium` (serif de alto contraste, acento champaña, sobrieda
 - Color de marca: botones con `--brand`; los textos de acento usan `--accent` (la marca mezclada con blanco) para que una marca oscura también se lea sobre el fondo azul noche.
 - Miniaturas de la landing: `public/ejemplos/liquid-glass-desktop.webp` (960×600) y `-movil.webp` (260×563).
 
+## Personalizar: paletas y logo (vista de cliente)
+En `/ejemplos/[slug]` y `/demo/[slug]` la barra inferior tiene el botón **Personalizar**, que abre un panel ("Hazla tuya") con:
+- **Colores:** 6 paletas curadas por estilo (más "Marca del ejemplo", que deja la marca original del negocio). Están en `src/plantillas/paletas.ts`. Cada una fija `--brand`/`--on-brand` y las variables propias del estilo (fondos, tintas, líneas; en Liquid glass, la aurora `--s1..s3`). Se aplican con un `<style>` de mayor especificidad (`[data-pal] > [class^="tpl-"]`), sin tocar los datos del negocio. Contraste AA (4.5:1) verificado con `node --experimental-strip-types scripts/check-paletas.mjs`; correrlo al agregar o cambiar una paleta.
+- **Logo:** botón "Subir mi logo" (PNG, JPG, WEBP o SVG, hasta 3 MB; SVG hasta 200 KB y sin scripts). Todo ocurre en el navegador: la imagen se reduce con canvas y queda como data URL en `sessionStorage` (`noveka:tpl:logo`). No va a Supabase, ni a Storage, ni a ningún servidor; se borra al cerrar la pestaña. Se muestra siempre como `<img>` (un SVG no ejecuta scripts). Reemplaza las iniciales en el encabezado y el pie; casilla opcional "Mostrar también el nombre". En estilos oscuros (y en el pie del editorial) lleva una placa clara para que un logo oscuro o con fondo se lea.
+- **Otro estilo:** enlaces a los demás estilos; la paleta (por estilo) y el logo se conservan en la sesión.
+Código: `src/components/plantillas/` (`usePersonalizacion.ts`, `Personalizar.tsx`), `src/plantillas/personalizar/logo.ts`, `src/plantillas/comun/LogoImg.tsx`. Para que un estilo nuevo acepte paletas: usar variables CSS (con valor por defecto) para sus fondos y agregarlo a `PALETTES`; para el logo, usar `LogoImg` cuando exista `data.logo.customSrc`.
+
 ## Estructura
 ```
 src/plantillas/

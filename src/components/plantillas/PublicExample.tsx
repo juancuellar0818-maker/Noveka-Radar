@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { getStyle } from "@/plantillas/registry";
 import { BUSINESSES, getBusiness } from "@/plantillas/negocios";
 import { whatsappLink } from "@/lib/site";
+import { usePersonalizacion } from "./usePersonalizacion";
+import { PersonalizarButton, PersonalizarSheet, PlantillaTematizada } from "./Personalizar";
 
 /** Vista pública de un ejemplo de web: la plantilla con datos ficticios y una barra para volver o pedir la tuya. */
 export function PublicExample({ slug, negocio }: { slug: string; negocio?: string }) {
   const style = getStyle(slug);
+  const p = usePersonalizacion(slug);
+  const [open, setOpen] = useState(false);
   if (!style) return null;
   const business = getBusiness(negocio) ?? getBusiness(style.defaultBusiness) ?? BUSINESSES[0];
   const { Component } = style;
@@ -16,7 +21,7 @@ export function PublicExample({ slug, negocio }: { slug: string; negocio?: strin
 
   return (
     <div className="bg-white">
-      <Component data={business} />
+      <PlantillaTematizada Component={Component} data={business} p={p} />
       <div
         role="region"
         aria-label="Ejemplo de Noveka"
@@ -28,18 +33,17 @@ export function PublicExample({ slug, negocio }: { slug: string; negocio?: strin
         >
           <ArrowLeft className="h-4 w-4" /> Noveka
         </Link>
-        <span className="hidden sm:block text-[11px] text-[#94A3B8] text-center leading-tight">
-          Ejemplo con datos ficticios
-        </span>
+        <PersonalizarButton p={p} onClick={() => setOpen(true)} />
         <a
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-sapphire inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap"
         >
-          <MessageCircle className="h-4 w-4" /> Quiero una web así
+          <MessageCircle className="h-4 w-4" /> <span className="sm:hidden">Quiero la mía</span><span className="hidden sm:inline">Quiero una web así</span>
         </a>
       </div>
+      <PersonalizarSheet open={open} onClose={() => setOpen(false)} p={p} data={business} styleSlug={slug} businessSlug={negocio ? business.slug : undefined} />
     </div>
   );
 }

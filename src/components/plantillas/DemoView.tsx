@@ -1,21 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { getStyle } from "@/plantillas/registry";
 import { getDemo } from "@/plantillas/demos";
 import { whatsappLink } from "@/lib/site";
+import { usePersonalizacion } from "./usePersonalizacion";
+import { PersonalizarButton, PersonalizarSheet, PlantillaTematizada } from "./Personalizar";
 
 /** Demo personalizada: la plantilla con los datos reales del negocio y una barra discreta de Noveka. */
 export function DemoView({ style, slug }: { style: string; slug: string }) {
   const tpl = getStyle(style);
   const demo = getDemo(slug);
+  const p = usePersonalizacion(style);
+  const [open, setOpen] = useState(false);
   if (!tpl || !demo) return null;
   const { Component } = tpl;
   const wa = whatsappLink(`Hola Noveka, vi la propuesta de web para ${demo.data.name} y quiero hablar.`);
 
   return (
     <div className="bg-white">
-      <Component data={demo.data} />
+      <PlantillaTematizada Component={Component} data={demo.data} p={p} />
       <div
         role="region"
         aria-label="Propuesta de Noveka"
@@ -25,6 +30,7 @@ export function DemoView({ style, slug }: { style: string; slug: string }) {
           <span className="block font-semibold text-[#F8FAFC]">Propuesta de Noveka</span>
           Así podría verse tu web
         </p>
+        <PersonalizarButton p={p} onClick={() => setOpen(true)} />
         <a
           href={wa}
           target="_blank"
@@ -34,6 +40,7 @@ export function DemoView({ style, slug }: { style: string; slug: string }) {
           <MessageCircle className="h-4 w-4" /> Hablar con Noveka
         </a>
       </div>
+      <PersonalizarSheet open={open} onClose={() => setOpen(false)} p={p} data={demo.data} styleSlug={style} />
     </div>
   );
 }

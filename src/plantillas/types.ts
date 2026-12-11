@@ -21,6 +21,13 @@ export interface BusinessLogo {
   /** Texto corto para el logo tipográfico, ej. "SC". */
   initials: string;
   alt: string;
+  /**
+   * Logo que sube el visitante para probar la plantilla. Es un data URL que vive solo en la
+   * sesión del navegador (nunca se sube a ningún servidor). Si existe, reemplaza a las iniciales.
+   */
+  customSrc?: string;
+  /** Con logo propio: mostrar también el nombre del negocio junto al logo. */
+  showName?: boolean;
 }
 
 export interface ServiceItem {

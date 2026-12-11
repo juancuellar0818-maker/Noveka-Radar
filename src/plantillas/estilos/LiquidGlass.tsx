@@ -7,6 +7,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { cormorant, manrope } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Pone en cursiva serif las dos últimas palabras de un título (el sello del estilo). */
 function accent(title: string): ReactNode {
@@ -42,8 +43,8 @@ export function LiquidGlass({ data }: TemplateProps) {
       <header className="lg-head">
         <div className="lg-bar">
           <a href={`#${ID.top}`} className="lg-logo">
-            <span aria-hidden="true">{data.logo.initials}</span>
-            <strong>{data.name}</strong>
+            {data.logo.customSrc ? <LogoImg data={data} height={32} plate className="lg-logo-img" /> : <span aria-hidden="true">{data.logo.initials}</span>}
+            {(!data.logo.customSrc || data.logo.showName) && <strong>{data.name}</strong>}
           </a>
           <nav aria-label="Secciones" className="lg-nav">
             <a href={`#${ID.value}`}>Nosotros</a>
@@ -224,7 +225,7 @@ export function LiquidGlass({ data }: TemplateProps) {
       </main>
 
       <footer className="lg-foot">
-        <p className="lg-foot-brand"><span aria-hidden="true">{data.logo.initials}</span>© {data.name} · {data.city}</p>
+        <p className="lg-foot-brand">{data.logo.customSrc ? <LogoImg data={data} height={28} plate /> : <span aria-hidden="true">{data.logo.initials}</span>}© {data.name} · {data.city}</p>
         <p>{data.footer.note}</p>
         <p className="lg-soc">
           {data.socials.map((s) => (
@@ -248,8 +249,8 @@ const CSS = `
 /* Cielo: aurora zafiro + acento de marca */
 .lg-sky{position:absolute;inset:0 0 auto 0;height:min(1200px,140vh);z-index:-1;pointer-events:none;overflow:hidden}
 .lg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
-.lg-orb-a{width:60vw;max-width:820px;aspect-ratio:1;left:-18vw;top:-22vw;background:radial-gradient(closest-side,rgba(29,78,216,.75),transparent)}
-.lg-orb-b{width:46vw;max-width:640px;aspect-ratio:1;right:-12vw;top:4vw;background:radial-gradient(closest-side,rgba(59,130,246,.45),transparent)}
+.lg-orb-a{width:60vw;max-width:820px;aspect-ratio:1;left:-18vw;top:-22vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--s1) 75%,transparent),transparent)}
+.lg-orb-b{width:46vw;max-width:640px;aspect-ratio:1;right:-12vw;top:4vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--s2) 45%,transparent),transparent)}
 .lg-orb-c{width:34vw;max-width:460px;aspect-ratio:1;right:18vw;top:30vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 40%,transparent),transparent);opacity:.4}
 .lg-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--bg))}
 
@@ -290,15 +291,15 @@ const CSS = `
 .lg-facts b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2px}
 
 .lg-visual{position:relative;padding:0 0 28px}
-.lg-frame{position:relative;margin:0;border-radius:32px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 40px 90px -40px rgba(29,78,216,.6);aspect-ratio:4/5;overflow:hidden}
+.lg-frame{position:relative;margin:0;border-radius:32px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 40px 90px -40px color-mix(in srgb,var(--s1) 60%,transparent);aspect-ratio:4/5;overflow:hidden}
 .lg-frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px;filter:saturate(1.02) contrast(1.03)}
 .lg-frame::after{content:"";position:absolute;inset:10px;border-radius:24px;background:linear-gradient(180deg,transparent 55%,rgba(5,7,11,.55));pointer-events:none}
-.lg-art{display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 15%,rgba(59,130,246,.35),transparent 60%),radial-gradient(90% 70% at 85% 90%,color-mix(in srgb,var(--brand) 30%,transparent),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.lg-art{display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,var(--s2) 35%,transparent),transparent 60%),radial-gradient(90% 70% at 85% 90%,color-mix(in srgb,var(--brand) 30%,transparent),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
 .lg-art::after{display:none}
 .lg-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .lg-ring-1{width:78%;aspect-ratio:1;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.10),rgba(255,255,255,.01) 60%);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .lg-ring-2{width:54%;aspect-ratio:1;border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
-.lg-ring-3{width:30%;aspect-ratio:1;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 70%);border:0;filter:blur(6px)}
+.lg-ring-3{width:30%;aspect-ratio:1;background:radial-gradient(circle,color-mix(in srgb,var(--s3) 35%,transparent),transparent 70%);border:0;filter:blur(6px)}
 .lg-mono{position:relative;font-family:var(--f-corm),serif;font-style:italic;font-weight:500;font-size:clamp(96px,16vw,190px);line-height:1;letter-spacing:-.03em;background:linear-gradient(140deg,#F8FAFC 20%,var(--brand) 60%,var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lg-chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(11,15,23,.6);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -18px rgba(0,0,0,.9);font-size:12.5px;color:var(--muted);line-height:1.35;text-decoration:none;max-width:calc(100% - 24px)}
 .lg-chip b{display:block;color:var(--ink);font-size:14px;font-weight:700}
@@ -333,7 +334,7 @@ const CSS = `
 @media(min-width:640px){.lg-bento{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){
   .lg-bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(230px,auto)}
-  .lg-card:first-child{grid-column:span 2;grid-row:span 2;background:radial-gradient(120% 100% at 0% 0%,rgba(29,78,216,.35),transparent 60%),linear-gradient(160deg,var(--glass-hi),var(--glass))}
+  .lg-card:first-child{grid-column:span 2;grid-row:span 2;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--s1) 35%,transparent),transparent 60%),linear-gradient(160deg,var(--glass-hi),var(--glass))}
   .lg-card:first-child h3{font-size:clamp(30px,3vw,44px)}
   .lg-card:first-child .lg-n{font-size:56px}
   .lg-card:first-child p{font-size:18px;max-width:36ch}
@@ -389,7 +390,7 @@ const CSS = `
 
 /* Contacto */
 .lg-contact{position:relative;overflow:hidden;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;gap:36px}
-.lg-contact-glow{position:absolute;inset:auto -20% -60% auto;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(29,78,216,.55),transparent);filter:blur(40px);pointer-events:none}
+.lg-contact-glow{position:absolute;inset:auto -20% -60% auto;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--s1) 55%,transparent),transparent);filter:blur(40px);pointer-events:none}
 .lg-contact-main{position:relative;display:grid;gap:18px;justify-items:start}
 .lg-contact h2{font-size:clamp(36px,5.6vw,72px)}
 .lg-info{position:relative;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}

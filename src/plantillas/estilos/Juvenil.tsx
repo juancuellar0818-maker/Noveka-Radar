@@ -6,17 +6,21 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { bricolage, nunito } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 4 · Colorido / juvenil: colores planos y vivos, bordes gruesos, sombras duras, formas redondeadas, rebote. */
 export function Juvenil({ data }: TemplateProps) {
   const ref = useReveal<HTMLDivElement>();
   const wa = whatsappHref(data);
-  const tints = ["#FFD23F", "#7BDFF2", "#B8F2A6", "#FFB5D0"];
+  const tints = ["var(--y,#FFD23F)", "var(--c2,#7BDFF2)", "var(--c3,#B8F2A6)", "var(--c4,#FFB5D0)"];
   return (
     <div ref={ref} className={`tpl-jv ${bricolage.variable} ${nunito.variable}`} style={brandVars(data)}>
       <style>{CSS}</style>
       <header className="jv-head">
-        <a href={`#${ID.top}`} className="jv-logo"><span aria-hidden="true">{data.logo.initials}</span>{data.name}</a>
+        <a href={`#${ID.top}`} className="jv-logo" aria-label={data.name}>
+          {data.logo.customSrc ? <LogoImg data={data} height={40} /> : <span aria-hidden="true">{data.logo.initials}</span>}
+          {(!data.logo.customSrc || data.logo.showName) && data.name}
+        </a>
         <nav aria-label="Secciones" className="jv-nav">
           <a href={`#${ID.services}`} className="jv-hide">Servicios</a>
           <a href={`#${ID.faq}`} className="jv-hide">Preguntas</a>
@@ -119,7 +123,7 @@ export function Juvenil({ data }: TemplateProps) {
       </main>
 
       <footer className="jv-foot">
-        <p><b>{data.name}</b> · {data.city}</p><p>{data.footer.note}</p>
+        {data.logo.customSrc && <LogoImg data={data} height={32} />}<p><b>{data.name}</b> · {data.city}</p><p>{data.footer.note}</p>
         <p className="jv-soc">{data.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
       </footer>
     </div>
@@ -145,7 +149,7 @@ const CSS = `
 .jv-ico{width:22px;height:22px}
 .jv-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;padding:clamp(32px,6vw,80px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto}
 @media(max-width:820px){.jv-hero{grid-template-columns:1fr}}
-.jv-sticker{display:inline-block;background:#FFD23F;border:3px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:900;font-size:13px;transform:rotate(-3deg);margin-bottom:16px}
+.jv-sticker{display:inline-block;background:var(--y,#FFD23F);border:3px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:900;font-size:13px;transform:rotate(-3deg);margin-bottom:16px}
 .jv-eyebrow{font-weight:900;color:var(--ink);margin:0 0 12px;font-size:16px}
 .jv-hero h1{font-size:clamp(40px,7.5vw,92px)}
 .jv-lead{font-size:clamp(18px,2.2vw,22px);max-width:46ch;margin:22px 0 30px}
@@ -153,10 +157,10 @@ const CSS = `
 .jv-art{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
 .jv-art i{position:absolute;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .jv-b1{inset:6% 22% 30% 4%;background:var(--brand);border-radius:50%}
-.jv-b2{inset:36% 4% 4% 30%;background:#7BDFF2;border-radius:32px;transform:rotate(8deg)}
-.jv-b3{inset:2% 4% 62% 62%;background:#FFD23F;border-radius:20px;transform:rotate(-10deg)}
+.jv-b2{inset:36% 4% 4% 30%;background:var(--c2,#7BDFF2);border-radius:32px;transform:rotate(8deg)}
+.jv-b3{inset:2% 4% 62% 62%;background:var(--y,#FFD23F);border-radius:20px;transform:rotate(-10deg)}
 .jv-big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-brico),sans-serif;font-weight:800;font-size:clamp(80px,14vw,150px);-webkit-text-stroke:3px var(--ink);color:#fff;text-shadow:5px 5px 0 var(--ink)}
-.jv-marquee{border-block:3px solid var(--ink);background:var(--ink);color:#FFD23F;overflow:hidden;white-space:nowrap;font-family:var(--f-brico),sans-serif;font-weight:800;font-size:22px;padding:12px 0}
+.jv-marquee{border-block:3px solid var(--ink);background:var(--ink);color:var(--y,#FFD23F);overflow:hidden;white-space:nowrap;font-family:var(--f-brico),sans-serif;font-weight:800;font-size:22px;padding:12px 0}
 .jv-marquee span{display:inline-block;animation:jv-run 28s linear infinite}
 @keyframes jv-run{to{transform:translateX(-50%)}}
 .jv-sec{padding:clamp(48px,8vw,100px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto}
@@ -176,7 +180,7 @@ const CSS = `
 .jv-tilt-l{transform:rotate(-1.5deg)}.jv-tilt-r{transform:rotate(1.5deg)}
 .jv-quotes blockquote{margin:0;font-family:var(--f-brico),sans-serif;font-weight:700;font-size:24px;line-height:1.2}
 .jv-quotes figcaption{margin-top:14px;font-size:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.jv-tag{background:#FFD23F;border:2px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900}
+.jv-tag{background:var(--y,#FFD23F);border:2px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900}
 .jv-faq{margin-top:32px;display:grid;gap:14px}
 .jv-faq details{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:0 22px;box-shadow:4px 4px 0 var(--ink)}
 .jv-faq summary{cursor:pointer;min-height:62px;display:flex;align-items:center;justify-content:space-between;font-family:var(--f-brico),sans-serif;font-weight:800;font-size:21px;list-style:none;gap:12px}
@@ -197,10 +201,10 @@ const CSS = `
 .jv-hero{max-width:none;margin:0;padding:clamp(32px,6vw,80px) var(--gut)}
 .jv-sec{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
 .jv-dark>*{max-width:none;margin-left:0;margin-right:0}
-.jv-band{background:#FFEBC2;border-block:3px solid var(--ink)}
+.jv-band{background:var(--band,#FFEBC2);border-block:3px solid var(--ink)}
 .jv-photo{margin:0;position:relative;width:100%;aspect-ratio:4/3;justify-self:center}
 .jv-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 var(--ink);background:#fff}
-.jv-photo i{position:absolute;z-index:2;right:-14px;top:-18px;width:64px;height:64px;border-radius:50%;background:#FFD23F;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.jv-photo i{position:absolute;z-index:2;right:-14px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--y,#FFD23F);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .jv-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
 .jv-gal figure{margin:0;aspect-ratio:1;overflow:hidden;border:3px solid var(--ink);border-radius:26px;box-shadow:5px 5px 0 var(--ink);background:#fff}
 .jv-gal figure:nth-child(odd){transform:rotate(-1.5deg)}.jv-gal figure:nth-child(even){transform:rotate(1.5deg)}

@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { fraunces, karla } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 5 · Orgánico / artesanal: tierra y salvia, formas de piedra, ondas, grano de papel y trazo manual. */
 export function Organico({ data }: TemplateProps) {
@@ -15,7 +16,10 @@ export function Organico({ data }: TemplateProps) {
     <div ref={ref} className={`tpl-og ${fraunces.variable} ${karla.variable}`} style={brandVars(data)}>
       <style>{CSS}</style>
       <header className="og-head">
-        <a href={`#${ID.top}`} className="og-logo"><span aria-hidden="true">{data.logo.initials}</span>{data.name}</a>
+        <a href={`#${ID.top}`} className="og-logo" aria-label={data.name}>
+          {data.logo.customSrc ? <LogoImg data={data} height={40} /> : <span aria-hidden="true">{data.logo.initials}</span>}
+          {(!data.logo.customSrc || data.logo.showName) && data.name}
+        </a>
         <nav aria-label="Secciones" className="og-nav">
           <a href={`#${ID.services}`} className="og-hide">Del horno</a>
           <a href={`#${ID.faq}`} className="og-hide">Preguntas</a>
@@ -118,7 +122,7 @@ export function Organico({ data }: TemplateProps) {
       </main>
 
       <footer className="og-foot">
-        <p>{data.name} · {data.city}</p><p>{data.footer.note}</p>
+        {data.logo.customSrc && <LogoImg data={data} height={32} />}<p>{data.name} · {data.city}</p><p>{data.footer.note}</p>
         <p className="og-soc">{data.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
       </footer>
     </div>
@@ -158,11 +162,11 @@ const CSS = `
 .og-sand{background:var(--sand) ${GRAIN}}.og-sage{background:var(--sage) ${GRAIN}}
 .og-sec h2{font-size:clamp(32px,5vw,58px)}.og-intro{color:var(--muted);max-width:50ch;margin:12px 0 0}
 .og-pebbles{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px!important}
-.og-pebble{background:var(--cream);padding:34px 30px;box-shadow:0 2px 0 rgba(43,34,24,.12)}
+.og-pebble{background:var(--cream);padding:34px 30px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 .og-p0{border-radius:60% 40% 55% 45%/50% 50% 50% 50%;border-radius:42px 90px 42px 70px}.og-p1{border-radius:90px 42px 70px 42px}.og-p2{border-radius:42px 70px 90px 42px}
 .og-pebble h3{font-size:26px;margin-bottom:8px}.og-pebble p{margin:0;color:var(--muted)}
 .og-list{list-style:none;padding:0;margin-top:40px!important;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.og-list li{border:2px solid var(--ink);border-radius:30px 12px 30px 12px;padding:26px;background:#FFF9EE;transition:transform .5s cubic-bezier(.3,1.2,.4,1)}
+.og-list li{border:2px solid var(--ink);border-radius:30px 12px 30px 12px;padding:26px;background:var(--card,#FFF9EE);transition:transform .5s cubic-bezier(.3,1.2,.4,1)}
 .og-list li:hover{transform:rotate(-1deg) translateY(-4px)}
 .og-list h3{font-size:25px;margin-bottom:6px}.og-list p{margin:0 0 12px;color:var(--muted)}
 .og-price{font-weight:700;color:var(--brand);font-size:15px}
@@ -171,7 +175,7 @@ const CSS = `
 .og-quotes blockquote{margin:0;font-family:var(--f-fraunces),serif;font-style:italic;font-size:23px;line-height:1.3}
 .og-quotes figcaption{margin-top:14px;font-size:15px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .og-tag{border:1.5px dashed var(--brand);color:var(--brand);border-radius:999px;font-size:11px;letter-spacing:.1em;padding:1px 10px}
-.og-faq{margin-top:32px!important}.og-faq details{border-bottom:2px dashed rgba(43,34,24,.3)}
+.og-faq{margin-top:32px!important}.og-faq details{border-bottom:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
 .og-faq summary{cursor:pointer;min-height:62px;display:flex;align-items:center;justify-content:space-between;font-family:var(--f-fraunces),serif;font-weight:600;font-size:22px;list-style:none;gap:14px}
 .og-faq summary::-webkit-details-marker{display:none}.og-faq summary::after{content:"✿";color:var(--brand);transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
 .og-faq details[open] summary::after{transform:rotate(135deg)}.og-faq p{margin:0 0 20px;color:var(--muted);max-width:58ch}
@@ -190,7 +194,7 @@ const CSS = `
 .og-hero{max-width:none;margin:0;padding:clamp(28px,6vw,80px) var(--gut) clamp(32px,5vw,64px)}
 .og-sec,.og-sand,.og-sage{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
 .og-sand>*,.og-sage>*{max-width:none;margin-left:0;margin-right:0}
-.og-warm{background:#FBF4E6 ${GRAIN}}
+.og-warm{background:var(--warm,#FBF4E6) ${GRAIN}}
 .og-photo{margin:0;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;overflow:hidden;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;border:6px solid var(--brand);background:var(--sand)}
 .og-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .og-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}

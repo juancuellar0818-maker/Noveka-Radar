@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { dmSans } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 1 · Minimalista claro: blanco, mucho aire, una sola línea de acento, tipografía sans ligera. */
 export function Minimalista({ data }: TemplateProps) {
@@ -16,8 +17,8 @@ export function Minimalista({ data }: TemplateProps) {
       <style>{CSS}</style>
       <header className="min-head">
         <a href={`#${ID.top}`} className="min-logo" aria-label={data.name}>
-          <span className="min-mark" aria-hidden="true">{data.logo.initials}</span>
-          <span>{data.name}</span>
+          {data.logo.customSrc ? <LogoImg data={data} height={40} /> : <span className="min-mark" aria-hidden="true">{data.logo.initials}</span>}
+          {(!data.logo.customSrc || data.logo.showName) && <span>{data.name}</span>}
         </a>
         <nav aria-label="Secciones" className="min-nav">
           <a href={`#${ID.services}`}>Servicios</a>
@@ -129,6 +130,7 @@ export function Minimalista({ data }: TemplateProps) {
       </main>
 
       <footer className="min-foot">
+        {data.logo.customSrc && <LogoImg data={data} height={32} />}
         <p>© {data.name} · {data.city}</p>
         <p>{data.footer.note}</p>
         <p className="min-soc">{data.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
@@ -198,7 +200,7 @@ const CSS = `
 .tpl-min{--gut:max(clamp(20px,6vw,72px),calc((100% - 1280px)/2))}
 .min-head,.min-demo,.min-foot{padding-left:var(--gut);padding-right:var(--gut)}
 .min-sec{max-width:none;margin:0;padding-left:var(--gut);padding-right:var(--gut)}
-.min-alt{background:#F4F8F7}
+.min-alt{background:var(--alt,#F4F8F7)}
 .min-hero{max-width:none;margin:0;padding:clamp(40px,8vw,96px) var(--gut) 0;display:grid;gap:40px;align-items:center}
 .min-hero h1{max-width:14ch}
 .min-hero-photo{margin:0 calc(var(--gut) * -1);aspect-ratio:4/3;overflow:hidden;background:#E6EBEA}

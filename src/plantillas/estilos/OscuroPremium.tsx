@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { cormorant, manrope } from "../fonts";
+import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 3 · Oscuro premium: negro cálido, dorado, serif de alto contraste, filetes finos, luz suave. Sin vidrio ni blur. */
 export function OscuroPremium({ data }: TemplateProps) {
@@ -15,7 +16,10 @@ export function OscuroPremium({ data }: TemplateProps) {
     <div ref={ref} className={`tpl-dk ${cormorant.variable} ${manrope.variable}`} style={brandVars(data)}>
       <style>{CSS}</style>
       <header className="dk-head">
-        <a href={`#${ID.top}`} className="dk-logo"><span aria-hidden="true">{data.logo.initials}</span>{data.name}</a>
+        <a href={`#${ID.top}`} className="dk-logo" aria-label={data.name}>
+          {data.logo.customSrc ? <LogoImg data={data} height={38} plate /> : <span aria-hidden="true">{data.logo.initials}</span>}
+          {(!data.logo.customSrc || data.logo.showName) && data.name}
+        </a>
         <nav aria-label="Secciones" className="dk-nav">
           <a href={`#${ID.services}`}>Servicios</a>
           <a href={`#${ID.faq}`}>Preguntas</a>
@@ -114,7 +118,7 @@ export function OscuroPremium({ data }: TemplateProps) {
       </main>
 
       <footer className="dk-foot">
-        <p>© {data.name} · {data.city}</p><p>{data.footer.note}</p>
+        {data.logo.customSrc && <LogoImg data={data} height={30} plate />}<p>© {data.name} · {data.city}</p><p>{data.footer.note}</p>
         <p className="dk-soc">{data.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
       </footer>
     </div>
@@ -140,7 +144,7 @@ const CSS = `
 .dk-ghost{min-height:52px;display:inline-flex;align-items:center;padding:0 28px;border:1px solid var(--line);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:border-color .4s,color .4s}
 .dk-ghost:hover{border-color:var(--brand);color:var(--brand)}
 .dk-hero{position:relative;padding:clamp(72px,14vw,176px) clamp(20px,6vw,72px) clamp(56px,9vw,110px);max-width:1180px;margin:0 auto;overflow:hidden}
-.dk-glow{position:absolute;right:-10%;top:-10%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(201,164,106,.20),transparent);pointer-events:none}
+.dk-glow{position:absolute;right:-10%;top:-10%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 20%,transparent),transparent);pointer-events:none}
 .dk-eyebrow{color:var(--brand);font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 26px;position:relative}
 .dk-hero h1{font-size:clamp(46px,9vw,118px);letter-spacing:-.02em;max-width:14ch;position:relative}
 .dk-lead{color:var(--muted);font-size:clamp(17px,2vw,21px);max-width:50ch;margin:30px 0 42px;position:relative}
@@ -150,7 +154,7 @@ const CSS = `
 .dk-sec h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.01em}
 .dk-intro{color:var(--muted);max-width:56ch;margin:14px 0 0}
 .dk-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.dk-card{background:var(--bg2);padding:32px 28px;transition:background .5s}.dk-card:hover{background:#1E1912}
+.dk-card{background:var(--bg2);padding:32px 28px;transition:background .5s}.dk-card:hover{background:var(--bg3,#1E1912)}
 .dk-n{color:var(--brand);font-family:var(--f-corm),serif;font-size:20px}
 .dk-card h3{font-size:30px;margin:10px 0 10px}.dk-card p{margin:0;color:var(--muted)}
 .dk-menu{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:56px}
