@@ -21,7 +21,12 @@ for (const p of list) {
     const platform = normPlatform(pick(c.platform, p.platform));
     const external = pick(c.platformPostId, p.platformPostId, c.externalPostId, p.externalPostId, c.postId, p.postId, p._id, p.id);
     if (!platform || !external) { ignorados++; Object.keys(p).forEach((k) => keys.add(k)); continue; }
-    const completion = num(pick(a.completionRate, a.videoCompletionRate));
+    let completion = num(pick(a.completionRate, a.videoCompletionRate));
+    if (platform === 'instagram' && completion === 0) completion = null; // Instagram no entrega este dato: 0 = sin dato
+    const watchMs = num(pick(a.igReelsAvgWatchTime, a.avgWatchTime, a.averageWatchTime)); // Zernio lo entrega en milisegundos
+    let skip = num(a.reelsSkipRate);
+    if (skip !== null && skip > 1) skip = skip / 100; // viene en porcentaje (38.6 = 38,6 %)
+    if (platform === 'tiktok') skip = null; // TikTok no lo entrega (0 = sin dato)
     posts.push({
       platform,
       account_id: pick(c.accountId, p.accountId, c.account && c.account._id, p.account && p.account._id) || null,
@@ -42,9 +47,9 @@ for (const p of list) {
         saves: num(pick(a.saves, a.saved)),
         clicks: num(a.clicks),
         follows: num(a.follows),
-        avg_watch_seconds: num(pick(a.igReelsAvgWatchTime, a.avgWatchTime, a.averageWatchTime)),
+        avg_watch_seconds: watchMs === null ? null : watchMs / 1000,
         completion_rate: completion === null ? null : (completion > 1 ? completion / 100 : completion),
-        skip_rate: num(a.reelsSkipRate),
+        skip_rate: skip,
         retention: a.retentionCurve || null,
       },
     });
