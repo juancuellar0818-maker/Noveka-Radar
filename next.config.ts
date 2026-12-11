@@ -9,7 +9,15 @@ const nextConfig: NextConfig = {
         source: "/demo/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
+      {
+        source: "/demos/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
     ];
+  },
+  // Demos estáticas para clientes (public/demos/*): URL corta sin index.html.
+  async rewrites() {
+    return [{ source: "/demos/llamada-ia", destination: "/demos/llamada-ia/index.html" }];
   },
 };
 

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Demo · IA que contesta llamadas · Noveka</title>
+<link rel="stylesheet" href="/demos/llamada-ia/leaflet.css" />
+<style>
+  :root{
+    --bg:#05070B; --bg2:#0B0F17; --a1:#1D4ED8; --a2:#3B82F6; --a3:#60A5FA;
+    --tx:#F8FAFC; --mu:#94A3B8; --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+    --line:rgba(148,163,184,.18); --glass:rgba(15,23,42,.55);
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(1200px 600px at 10% -10%,rgba(29,78,216,.25),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(59,130,246,.15),transparent 60%),var(--bg);min-height:100vh}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 14px 48px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{display:flex;gap:10px;align-items:center}
+  .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a3));display:grid;place-items:center;font-weight:800}
+  h1{font-size:18px;margin:0;line-height:1.2}
+  .sub{color:var(--mu);font-size:13px;margin:2px 0 0}
+  .badge{font-size:12px;color:var(--a3);border:1px solid rgba(96,165,250,.35);border-radius:999px;padding:6px 10px;background:rgba(29,78,216,.12)}
+  .glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .card{padding:14px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:1000px){.grid{grid-template-columns:1.05fr 1fr}.grid>section{align-self:start}}
+  h2{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin:0 0 10px;font-weight:600}
+  button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:10px 14px;transition:transform .2s var(--ease),background .2s var(--ease)}
+  button:hover{background:rgba(255,255,255,.08)}
+  button:active{transform:scale(.97)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-main{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;font-weight:700}
+  .btn-main:hover{background:linear-gradient(135deg,#2563eb,var(--a3))}
+  .btn-bad{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .callhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .status{display:flex;align-items:center;gap:8px;font-weight:600}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--mu)}
+  .dot.live{background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.6s infinite}
+  .dot.ring{background:var(--warn);animation:pulse 0.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(96,165,250,.6)}70%{box-shadow:0 0 0 10px rgba(96,165,250,0)}100%{box-shadow:0 0 0 0 rgba(96,165,250,0)}}
+  .timer{font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px}
+  .window{margin:12px 0 6px}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a2),var(--a3));transition:width .3s linear}
+  .bar.ok>i{background:var(--ok)} .bar.bad>i{background:var(--bad)}
+  .winlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px}
+  .transcript{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;scroll-behavior:smooth}
+  @media(min-width:1000px){.transcript{height:420px}}
+  .msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;animation:in .4s var(--ease)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg small{display:block;font-size:11px;color:var(--mu);margin-bottom:2px}
+  .msg.ia{align-self:flex-start;background:rgba(29,78,216,.22);border:1px solid rgba(96,165,250,.3)}
+  .msg.op{align-self:flex-end;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .msg.sys{align-self:center;max-width:100%;font-size:12.5px;color:var(--mu);background:transparent;border:1px dashed var(--line);text-align:center}
+  .msg.sys.good{color:var(--ok);border-color:rgba(52,211,153,.4)}
+  .msg.sys.bad{color:var(--bad);border-color:rgba(248,113,113,.4)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-size:13px;min-height:44px;padding:8px 12px;border-radius:999px;text-align:left}
+  .inputrow{display:flex;gap:8px;margin-top:8px}
+  .liquid-input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);padding:10px 12px;font:inherit}
+  .liquid-input:focus{outline:2px solid var(--a2);outline-offset:1px}
+  .mic{width:52px;display:grid;place-items:center;padding:0}
+  .mic.on{background:rgba(248,113,113,.2);border-color:var(--bad);animation:pulse 1.2s infinite}
+  .hint{font-size:12.5px;color:var(--mu);margin:6px 0 0}
+  #map{height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  @media(min-width:1000px){#map{height:340px}}
+  .leaflet-container{background:var(--bg2);font:inherit}
+  .pin{border-radius:50%;border:2px solid #0B0F17}
+  .pin.av{background:var(--a3);box-shadow:0 0 12px var(--a3)}
+  .pin.bz{background:var(--warn)} .pin.off{background:#475569}
+  .pin.acc{background:var(--bad);animation:pulse 1s infinite;box-shadow:0 0 14px var(--bad)}
+  .pin.sel{outline:3px solid #fff}
+  .lawyers{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .law{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px}
+  .law .st{font-size:12px;padding:3px 8px;border-radius:99px}
+  .st.av{color:var(--a3);background:rgba(96,165,250,.12)} .st.bz{color:var(--warn);background:rgba(251,191,36,.12)} .st.off{color:var(--mu);background:rgba(148,163,184,.1)}
+  .law .km{color:var(--mu);font-size:12px}
+  .law.offer{border-color:var(--a2)} .law.win{border-color:var(--ok);background:rgba(52,211,153,.08)}
+  .two{display:grid;gap:14px}
+  @media(min-width:640px){.two{grid-template-columns:300px 1fr}}
+  .phone{width:100%;max-width:300px;margin:0 auto;border-radius:34px;border:1px solid rgba(148,163,184,.3);background:#070a10;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .screen{border-radius:24px;background:linear-gradient(180deg,#0B0F17,#05070B);min-height:460px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+  .notch{width:90px;height:20px;border-radius:0 0 12px 12px;background:#070a10;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+  .apphead{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+  .apphead b{font-size:15px}
+  .sw{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .toggle{width:58px;height:32px;border-radius:99px;border:1px solid var(--line);background:#334155;position:relative;padding:0;min-height:32px}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .25s var(--ease)}
+  .toggle.on{background:var(--ok)} .toggle.on::after{left:29px}
+  .gps{font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}
+  .offer{border-radius:16px;border:1px solid var(--a2);background:rgba(29,78,216,.18);padding:12px;display:flex;flex-direction:column;gap:6px;animation:in .4s var(--ease)}
+  .offer h3{margin:0;font-size:15px}
+  .offer p{margin:0;font-size:13px;color:#cbd5e1}
+  .accept{min-height:52px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#059669,var(--ok));border:0;color:#04140d;border-radius:14px}
+  .empty{color:var(--mu);font-size:13px;text-align:center;margin:auto 0}
+  .wa{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto}
+  .wa div{font-size:13px;padding:7px 10px;border-radius:10px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.25)}
+  .wa div.me{background:rgba(255,255,255,.05);border-color:var(--line)}
+  .ficha{display:grid;grid-template-columns:minmax(96px,38%) 1fr;gap:6px 12px;font-size:14px}
+  .ficha dt{color:var(--mu)} .ficha dd{margin:0;font-weight:600;word-break:break-word}
+  details.ctl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mu);font-size:14px}
+  .ctlgrid{display:grid;gap:10px;margin-top:6px}
+  @media(min-width:640px){.ctlgrid{grid-template-columns:1fr 1fr}}
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+  select,input[type=range]{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0B0F17;color:var(--tx);padding:8px;font:inherit}
+  .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{flex:1;border:0;border-radius:0}
+  .seg button.on{background:rgba(59,130,246,.3);color:#fff;font-weight:700}
+  .note{font-size:12px;color:var(--mu);line-height:1.45}
+  .k{display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:var(--tx)}
+  footer{margin-top:18px;text-align:center;color:var(--mu);font-size:12px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h1>Contestador IA para asignación de abogados</h1>
+        <p class="sub">Demo de Noveka en entorno controlado: no usa números reales. Abogados y datos de ejemplo.</p>
+      </div>
+    </div>
+    <span class="badge" id="modeBadge">Modo: App con ubicación</span>
+  </header>
+
+  <div class="grid">
+    <!-- LLAMADA -->
+    <section class="glass card" aria-labelledby="hCall">
+      <div class="callhead">
+        <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Sin llamada</span></div>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+      <div class="window">
+        <div class="bar" id="winBar"><i id="winFill"></i></div>
+        <div class="winlbl"><span id="winTxt">Ventana del operador: 60 s para confirmar abogado</span><span id="winSec"></span></div>
+      </div>
+      <div class="row" style="margin:10px 0">
+        <button class="btn-main" id="btnCall">📞 Simular llamada entrante</button>
+        <button id="btnAuto">▶ Llamada de ejemplo automática</button>
+        <button class="btn-bad" id="btnHang" disabled>Colgar</button>
+      </div>
+      <h2 id="hCall">Transcripción en vivo</h2>
+      <div class="transcript" id="tx" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="inputrow">
+        <button class="mic" id="btnMic" aria-label="Hablar como operador" title="Hablar como operador">🎙️</button>
+        <input class="liquid-input" id="inp" placeholder="Hable o escriba como el operador…" autocomplete="off" />
+        <button id="btnSend">Enviar</button>
+      </div>
+      <p class="hint" id="hint">Usted hace de operador. Hable con el micrófono, escriba, o toque una frase de ejemplo.</p>
+
+      <details class="ctl">
+        <summary>⚙️ Ajustes de la demo</summary>
+        <div class="ctlgrid">
+          <label class="f">Cómo se consiguen los abogados
+            <div class="seg" role="group">
+              <button id="mApp" class="on">App con ubicación</button>
+              <button id="mWa">Grupo de WhatsApp</button>
+            </div>
+          </label>
+          <label class="f">Radio de búsqueda: <span class="k" id="radLbl">6 km</span>
+            <input type="range" id="rad" min="2" max="15" value="6" />
+          </label>
+          <label class="f">Voz de la IA <select id="vIA"></select></label>
+          <label class="f">Voz del operador (llamada automática) <select id="vOp"></select></label>
+          <label class="f">Respuesta del grupo de WhatsApp (simulada): <span class="k" id="waLbl">35–80 s</span>
+            <input type="range" id="waDelay" min="10" max="80" value="35" />
+          </label>
+          <label class="f">Manos libres
+            <div class="seg" role="group">
+              <button id="hfOn" class="on">Escuchar solo</button>
+              <button id="hfOff">Con botón</button>
+            </div>
+          </label>
+        </div>
+        <p class="note">Mejor en Chrome o Edge de computador. En Edge la voz suena más natural (voces de Colombia «Salomé» y «Gonzalo»). Esta demo usa la voz y el reconocimiento gratuitos del navegador; en producción se usa un motor de voz profesional con mejor oído y voz más humana.</p>
+      </details>
+    </section>
+
+    <!-- PANEL -->
+    <section class="grid" style="grid-template-columns:1fr;gap:14px">
+      <div class="glass card">
+        <h2>Abogados en tiempo real (ejemplo)</h2>
+        <div id="map" role="img" aria-label="Mapa de Cali con abogados de ejemplo"></div>
+        <div class="lawyers" id="lawList"></div>
+        <p class="note" style="margin-top:8px">Llegada estimada con 25 km/h promedio en ciudad (SUPUESTO). Mapa © OpenStreetMap, © CARTO.</p>
+      </div>
+
+      <div class="two">
+        <div>
+          <h2 style="text-align:center">App del abogado (prototipo)</h2>
+          <div class="phone"><div class="screen" id="screen">
+            <div class="notch"></div>
+            <div class="apphead"><b id="appName">—</b><select id="appWho" aria-label="Ver la app de" style="min-height:36px;padding:4px;font-size:12px;max-width:120px"></select></div>
+            <div class="sw"><div><b id="swTxt">Disponible</b><div class="gps">📍 Ubicación en segundo plano activa</div></div><button class="toggle on" id="swBtn" aria-label="Cambiar disponibilidad"></button></div>
+            <div id="appBody" style="display:flex;flex-direction:column;gap:10px;flex:1"><p class="empty">Esperando servicios…</p></div>
+          </div></div>
+        </div>
+        <div class="glass card" id="sideCard">
+          <h2 id="sideTitle">Ficha del servicio</h2>
+          <div id="waBox" style="display:none"><div class="wa" id="wa"></div></div>
+          <dl class="ficha" id="ficha"></dl>
+          <div class="row" style="margin-top:12px"><button id="btnCopy" disabled>Copiar ficha</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>Noveka · Cali · Prototipo de demostración, no conectado a líneas telefónicas.</footer>
+</div>
+
+<script src="/demos/llamada-ia/leaflet.js"></script>
+<script>
+"use strict";
+// ---------- Utilidades ----------
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ\s]/g, " ").replace(/\s+/g, " ").trim();
+const params = new URLSearchParams(location.search);
+const FIRMA = params.get("firma") || "";
+const IA_NAME = "Valentina";
+function km(a, b){const R=6371,t=(x)=>x*Math.PI/180;const dLa=t(b[0]-a[0]),dLo=t(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const etaMin = (d) => Math.max(3, Math.round(d * 1.4 / 25 * 60)); // factor vía 1.4, 25 km/h (SUPUESTO)
+const fmtKm = (d) => d.toFixed(1).replace(".", ",") + " km";
+function saludo(){const h=new Date().getHours();return h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";}
+
+// ---------- Datos de ejemplo ----------
+const PLACES = [
+  ["San Fernando",["san fernando"],[3.4366,-76.5418]],["Granada",["granada"],[3.4608,-76.5333]],
+  ["Centro",["centro","plaza de caicedo","la ermita"],[3.4516,-76.5320]],["Chipichape",["chipichape"],[3.4763,-76.5282]],
+  ["La Flora",["la flora"],[3.4868,-76.5196]],["Menga",["menga"],[3.4985,-76.5105]],["Versalles",["versalles"],[3.4625,-76.5255]],
+  ["Santa Mónica",["santa monica"],[3.4688,-76.5275]],["Terminal de transportes",["terminal"],[3.4683,-76.5207]],
+  ["Avenida Sexta",["avenida sexta","la sexta"],[3.4610,-76.5300]],["Alameda",["alameda"],[3.4410,-76.5310]],
+  ["Tequendama",["tequendama"],[3.4210,-76.5420]],["Cosmocentro",["cosmocentro"],[3.4140,-76.5480]],
+  ["Estadio Pascual Guerrero",["estadio","pascual guerrero"],[3.4302,-76.5411]],["Siloé",["siloe"],[3.4255,-76.5555]],
+  ["El Ingenio",["ingenio"],[3.3880,-76.5305]],["Limonar",["limonar"],[3.3965,-76.5440]],["Unicentro",["unicentro"],[3.3745,-76.5395]],
+  ["Ciudad Jardín",["ciudad jardin"],[3.3605,-76.5335]],["Pance",["pance"],[3.3330,-76.5390]],["Valle del Lili",["valle del lili","lili"],[3.3770,-76.5225]],
+  ["Jardín Plaza",["jardin plaza"],[3.3693,-76.5275]],["Mariano Ramos",["mariano ramos"],[3.4010,-76.5060]],
+  ["Aguablanca",["aguablanca","agua blanca"],[3.4170,-76.4900]],["Autopista Simón Bolívar",["simon bolivar","autopista"],[3.4120,-76.5150]],
+  ["Calle Quinta",["calle quinta","calle 5"],[3.4260,-76.5440]],["Pasoancho",["pasoancho"],[3.4060,-76.5420]],
+  ["Sameco",["sameco"],[3.4900,-76.4990]],["Univalle",["univalle","universidad del valle","melendez"],[3.3757,-76.5336]],
+  ["Imbanaco",["imbanaco"],[3.4240,-76.5440]],["Chiminangos",["chiminangos"],[3.4920,-76.5000]],["El Peñón",["el penon","penon"],[3.4530,-76.5420]],
+];
+const ALIASES = PLACES.flatMap(([n, al, c]) => al.map(a => ({a, n, c}))).sort((x, y) => y.a.length - x.a.length);
+function geocode(text){const t=" "+norm(text)+" ";for(const x of ALIASES){if(t.includes(" "+x.a+" "))return {name:x.n,c:x.c.slice()};}return null;}
+
+const LAWYERS = [
+  {id:1,name:"Abg. Laura Gómez",c:[3.4590,-76.5310],st:"av"},
+  {id:2,name:"Abg. Andrés Rivas",c:[3.4385,-76.5370],st:"av"},
+  {id:3,name:"Abg. Camila Ortiz",c:[3.3810,-76.5300],st:"av"},
+  {id:4,name:"Abg. Julián Torres",c:[3.4890,-76.5150],st:"bz"},
+  {id:5,name:"Abg. Natalia Rojas",c:[3.4150,-76.5050],st:"av"},
+  {id:6,name:"Abg. Felipe Cano",c:[3.3990,-76.5420],st:"off"},
+  {id:7,name:"Abg. Diana Mejía",c:[3.4450,-76.5250],st:"av"},
+];
+const ST_TXT = {av:"Disponible", bz:"En servicio", off:"No disponible"};
+
+// ---------- Placas (alfabeto fonético colombiano) ----------
+const WORD_LETTER = {A:"avión",B:"burro",C:"casa",D:"dado",E:"enano",F:"foco",G:"gato",H:"hotel",I:"iglesia",J:"jamón",K:"kilo",L:"lápiz",M:"mamá",N:"Nariño",O:"oso",P:"papá",Q:"queso",R:"ratón",S:"sapo",T:"tetera",U:"uva",V:"vaca",W:"whisky",X:"xilófono",Y:"yuca",Z:"zapato"};
+const LETTER_NAMES = {be:"B",ce:"C",efe:"F",ge:"G",hache:"H",jota:"J",ka:"K",ele:"L",eme:"M",ene:"N",pe:"P",cu:"Q",erre:"R",ere:"R",ese:"S",te:"T",uve:"V",ve:"V",equis:"X",ye:"Y",zeta:"Z",seta:"Z"};
+const UNITS = {cero:0,uno:1,un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9};
+const TENS = {diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintiun:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90};
+const HUND = {cien:100,ciento:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,seiscientos:600,setecientos:700,ochocientos:800,novecientos:900};
+const FILLER = new Set("la el es los las placa placas letra letras numero numeros y con guion espacio del vehiculo carro moto son ok bueno listo entonces a ver eso seria le confirmo dicto ahi va tiene que su de".split(" "));
+function isNumWord(w){return w in UNITS||w in TENS||w in HUND;}
+function readNumber(tk, i){
+  let v=0, j=i, any=false;
+  if(tk[j] in HUND){v+=HUND[tk[j]];j++;any=true;}
+  if(tk[j] in TENS){const t=TENS[tk[j]];v+=t;j++;any=true;
+    if(t>=30&&t%10===0&&tk[j]==="y"&&tk[j+1] in UNITS){v+=UNITS[tk[j+1]];j+=2;}
+  } else if(any && tk[j] in UNITS){v+=UNITS[tk[j]];j++;}
+  if(!any && tk[j] in UNITS){return {s:String(UNITS[tk[j]]),next:j+1};}
+  return any?{s:String(v),next:j}:null;
+}
+function tokens(text){return norm(text).replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2").split(" ").filter(Boolean);}
+function parsePlate(text){
+  const tk = tokens(text); const out=[]; let lastLetterTok=-9;
+  for(let i=0;i<tk.length;){
+    const w=tk[i];
+    // "X de palabra" -> la letra es la inicial de la palabra ancla (más confiable que la letra suelta)
+    if(w==="de" && tk[i+1] && /^[a-zñ]{3,}$/.test(tk[i+1]) && !FILLER.has(tk[i+1]) && !isNumWord(tk[i+1]) && !(tk[i+1] in LETTER_NAMES)){
+      if(lastLetterTok===i-1 && out.length) out.pop();
+      out.push(tk[i+1][0].toUpperCase()); lastLetterTok=i+1; i+=2; continue;
+    }
+    if(/^\d+$/.test(w)){out.push(...w.split(""));i++;continue;}
+    const n=readNumber(tk,i); if(n){out.push(...n.s.split(""));i=n.next;continue;}
+    if(w in LETTER_NAMES){out.push(LETTER_NAMES[w]);lastLetterTok=i;i++;continue;}
+    if(/^[b-df-np-xz]$/.test(w)){out.push(w.toUpperCase());lastLetterTok=i;i++;continue;}
+    if(/^[a-z]{2,3}$/.test(w) && !FILLER.has(w) && !isNumWord(w) && out.length===0 && /^[a-z]{3}$/.test(w)){out.push(...w.toUpperCase().split(""));i++;continue;}
+    if((w==="a"||w==="e"||w==="o"||w==="i"||w==="u") && tk[i+1]==="de"){out.push(w.toUpperCase());lastLetterTok=i;i++;continue;}
+    i++;
+  }
+  return out.join("");
+}
+function plateKind(p){
+  if(/^[A-Z]{3}\d{3}$/.test(p)) return "carro";
+  if(/^[A-Z]{3}\d{2}[A-Z]$/.test(p)) return "moto";
+  if(/^[A-Z]{3}\d{2}$/.test(p)) return "moto (formato antiguo)";
+  return null;
+}
+const DIG = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"];
+function spellPlate(p){return p.split("").map(ch=>/\d/.test(ch)?DIG[+ch]:`${ch} de ${WORD_LETTER[ch]}`).join(", ");}
+function digitsOf(text){const tk=tokens(text);let s="";for(let i=0;i<tk.length;){if(/^\d+$/.test(tk[i])){s+=tk[i];i++;continue;}const n=readNumber(tk,i);if(n){s+=n.s;i=n.next;continue;}i++;}return s;}
+function spellPhone(d){const g=d.length===10?[d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8)]:[d];return g.map(x=>x.split("").map(c=>DIG[+c]).join(" ")).join(", ");}
+function isYes(t){return /\b(si|correcto|exacto|afirmativo|asi es|eso es|ok|okay|perfecto|claro|confirmado|esa es)\b/.test(norm(t)) && !/\b(no es|incorrecto|negativo)\b/.test(norm(t));}
+function isNo(t){return /^(no|negativo|incorrecto)\b|\bno es\b|\bincorrect/.test(norm(t));}
+function titleCase(s){return s.split(" ").filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");}
+
+// ---------- Estado ----------
+const S = {phase:"idle", mode:"app", radius:6, data:{}, idx:0, pending:null, t0:0, tAvail:null, fails:0, acc:null, offered:[], winner:null, auto:false, handsFree:true, timers:[], speaking:false, waDelay:35, ended:false};
+const FIELDS = [
+  {k:"direccion", label:"Dirección exacta", ask:"Regáleme la dirección exacta, por favor.", confirm:true},
+  {k:"placa", label:"Placa", ask:"¿Cuál es la placa del vehículo? Si puede, me la dicta letra por letra.", confirm:true},
+  {k:"asegurado", label:"Asegurado", ask:"¿Nombre del asegurado?"},
+  {k:"tipo", label:"Tipo de servicio", ask:"¿Qué tipo de servicio es? Por ejemplo, solo daños o con lesionados."},
+  {k:"telefono", label:"Teléfono de contacto", ask:"¿Me da un teléfono de contacto en el sitio?", confirm:true},
+  {k:"obs", label:"Observaciones", ask:"¿Algún otro dato que deba saber el abogado?"},
+];
+const OP_LINES = {
+  greeting:["Buenas, le habla Carolina de la central de asistencias. Tengo un servicio en el barrio San Fernando, ¿tienen abogado disponible?","Buenas, ¿con la firma? Le tengo un servicio, ¿tienen abogado?"],
+  askLocation:["Es en el barrio San Fernando.","En Chipichape, por la entrada del centro comercial.","En la Autopista Simón Bolívar con 50."],
+  direccion:["Calle 5 número 34 22, frente a la panadería."],
+  placa:["La placa es D de dado, E de enano, T de tetera, 1, 2, 3.","La placa es ese de sapo, te de tetera, ka de kilo, cuatro, cinco, ocho."],
+  confirm:["Sí, correcto.","No, está mal."],
+  asegurado:["El asegurado es Jorge Andrés Muñoz."],
+  tipo:["Es un choque con un lesionado leve, una moto.","Solo daños, choque simple."],
+  telefono:["El teléfono de contacto es 315 482 7710."],
+  obs:["No, eso es todo, gracias.","El asegurado está esperando en la esquina, tiene chaqueta roja."],
+};
+
+// ---------- Voz (navegador, gratis) ----------
+let voices=[];
+function loadVoices(){
+  voices = speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  const rank=(v)=>(/es-CO/i.test(v.lang)?40:0)+(/natural|online|neural/i.test(v.name)?30:0)+(/es-(US|MX|419)/i.test(v.lang)?10:0)+(/google/i.test(v.name)?5:0);
+  voices.sort((a,b)=>rank(b)-rank(a));
+  for(const sel of [$("vIA"),$("vOp")]){const cur=sel.value;sel.innerHTML="";voices.forEach((v,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o);});if(cur)sel.value=cur;}
+  if(!$("vIA").dataset.set && voices.length){
+    const fem=voices.findIndex(v=>/salome|paloma|dalia|sabina|elena|helena|female|mujer|laura|camila|valentina/i.test(v.name));
+    $("vIA").value = fem>=0?fem:0;
+    const male=voices.findIndex((v,i)=>i!=$("vIA").value && /gonzalo|jorge|alvaro|raul|pablo|male|hombre|jorge/i.test(v.name));
+    $("vOp").value = male>=0?male:(voices.length>1?(+$("vIA").value===0?1:0):0);
+    $("vIA").dataset.set="1";
+  }
+}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function speak(text, who="ia"){
+  return new Promise(res=>{
+    if(!("speechSynthesis" in window)){res();return;}
+    const u=new SpeechSynthesisUtterance(text);
+    const v=voices[+$(who==="ia"?"vIA":"vOp").value]; if(v){u.voice=v;u.lang=v.lang;} else u.lang="es-CO";
+    u.rate = who==="ia"?1.03:1.08; u.pitch = who==="ia"?1.05:0.9;
+    let done=false; const fin=()=>{if(!done){done=true;S.speaking=false;res();}};
+    u.onend=fin; u.onerror=fin; setTimeout(fin, 1500+text.length*95);
+    S.speaking=true; speechSynthesis.speak(u);
+  });
+}
+async function say(text){ addMsg("ia", text); await speak(text,"ia"); afterAISpeech(); }
+
+// ---------- Reconocimiento (navegador, gratis) ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null, listening=false;
+if(SR){
+  rec=new SR(); rec.lang="es-CO"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  rec.onresult=(e)=>{let fin="",tmp="";for(const r of e.results){(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript));}$("inp").value=fin||tmp;if(fin){stopListen();handleOperator(fin);$("inp").value="";}};
+  rec.onerror=(e)=>{stopListen(); if(e.error==="not-allowed"){hint("El navegador bloqueó el micrófono. Puede escribir o usar las frases de ejemplo.");} };
+  rec.onend=()=>{ if(listening){stopListen(); hint("No le escuché. Toque 🎙️ para hablar o escriba.");} };
+} else { $("btnMic").disabled=true; }
+function listen(){ if(!rec||listening||S.speaking) return; try{rec.start();listening=true;$("btnMic").classList.add("on");hint("Escuchando… hable como el operador.");}catch(_){} }
+function stopListen(){ listening=false; $("btnMic").classList.remove("on"); try{rec&&rec.abort();}catch(_){} }
+function hint(t){$("hint").textContent=t;}
+
+// ---------- Interfaz ----------
+function addMsg(kind, text, cls=""){
+  const d=document.createElement("div"); d.className=`msg ${kind} ${cls}`;
+  if(kind!=="sys"){const s=document.createElement("small");s.textContent=kind==="ia"?`IA (${IA_NAME})`:"Operador";d.appendChild(s);}
+  d.appendChild(document.createTextNode(text)); $("tx").appendChild(d); $("tx").scrollTop=$("tx").scrollHeight;
+}
+function setStatus(t, dot=""){ $("statusTxt").textContent=t; $("dot").className="dot "+dot; }
+function expecting(){ return ["greeting","askLocation","collect","confirm"].includes(S.phase); }
+function currentKey(){ if(S.phase==="collect")return FIELDS[S.idx].k; return S.phase; }
+function renderChips(){
+  const box=$("chips"); box.innerHTML="";
+  if(!expecting()||S.auto) return;
+  (OP_LINES[currentKey()]||[]).forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{stopListen();speechSynthesis.cancel();handleOperator(t);};box.appendChild(b);});
+}
+function afterAISpeech(){
+  renderChips();
+  if(!expecting()||S.ended) return;
+  if(S.auto){ autoOperator(); return; }
+  if(S.handsFree) setTimeout(listen, 250); else hint("Toque 🎙️ para responder, escriba o use una frase.");
+}
+async function autoOperator(){
+  await sleep(700); if(S.ended||!S.auto||!expecting()) return;
+  let k=currentKey(); let line=(OP_LINES[k]||[""])[0];
+  if(!line) return;
+  addMsg("op", line); await speak(line,"op"); handleOperator(line, true);
+}
+
+// ---------- Mapa ----------
+let map=null, layers={};
+function initMap(){
+  if(!window.L){ $("map").innerHTML='<p class="empty" style="padding:20px">Mapa no disponible sin conexión.</p>'; return; }
+  map=L.map("map",{zoomControl:false,attributionControl:false}).setView([3.43,-76.525],12);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:18,subdomains:"abcd"}).addTo(map);
+}
+function pinIcon(cls, size=16){return L.divIcon({className:"",html:`<div class="pin ${cls}" style="width:${size}px;height:${size}px"></div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]});}
+function renderMap(){
+  if(!map) return;
+  for(const l of LAWYERS){
+    const cls=l.st+(S.winner===l.id?" sel":"");
+    if(!layers[l.id]){layers[l.id]=L.marker(l.c,{icon:pinIcon(cls)}).addTo(map).bindTooltip(l.name);} else {layers[l.id].setLatLng(l.c);layers[l.id].setIcon(pinIcon(cls));}
+  }
+  if(S.acc){
+    if(!layers.acc){layers.acc=L.marker(S.acc.c,{icon:pinIcon("acc",20)}).addTo(map).bindTooltip("Accidente");layers.circ=L.circle(S.acc.c,{radius:S.radius*1000,color:"#3B82F6",weight:1,fillColor:"#1D4ED8",fillOpacity:.08}).addTo(map);}
+    layers.circ.setRadius(S.radius*1000);
+  }
+  if(S.winner && S.acc){const w=LAWYERS.find(x=>x.id===S.winner);if(!layers.route)layers.route=L.polyline([w.c,S.acc.c],{color:"#34D399",dashArray:"6 6",weight:2}).addTo(map);else layers.route.setLatLngs([w.c,S.acc.c]);}
+}
+function clearAcc(){ for(const k of ["acc","circ","route"]){ if(layers[k]&&map){map.removeLayer(layers[k]);} delete layers[k]; } }
+function renderList(){
+  const box=$("lawList"); box.innerHTML="";
+  const rows=LAWYERS.map(l=>({l,d:S.acc?km(l.c,S.acc.c):null})).sort((a,b)=>(a.d??0)-(b.d??0));
+  for(const {l,d} of rows){
+    const div=document.createElement("div"); div.className="law"+(S.offered.includes(l.id)&&!S.winner?" offer":"")+(S.winner===l.id?" win":"");
+    const left=document.createElement("div"); left.innerHTML=`<div></div><div class="km"></div>`; left.firstChild.textContent=l.name;
+    left.lastChild.textContent = d!=null ? `${fmtKm(d)} · ~${etaMin(d)} min${d>S.radius?" · fuera del radio":""}` : "Ubicación en vivo";
+    const st=document.createElement("span"); st.className="st "+l.st; st.textContent=S.winner===l.id?"Asignado":(S.offered.includes(l.id)&&!S.winner?"Notificado":ST_TXT[l.st]);
+    div.append(left,st); box.appendChild(div);
+  }
+}
+function renderAll(){renderMap();renderList();renderApp();}
+// GPS simulado: los abogados se mueven un poco
+setInterval(()=>{for(const l of LAWYERS){if(l.st!=="off"&&S.winner!==l.id){l.c[0]+=(Math.random()-.5)*0.0012;l.c[1]+=(Math.random()-.5)*0.0012;}}renderMap();if(S.acc)renderList();},3000);
+
+// ---------- App del abogado ----------
+let appWho=LAWYERS[0].id, offerTimer=null, offerLeft=0;
+function fillWho(){const s=$("appWho");s.innerHTML="";LAWYERS.forEach(l=>{const o=document.createElement("option");o.value=l.id;o.textContent=l.name.replace("Abg. ","");s.appendChild(o);});s.value=appWho;}
+$("appWho").onchange=(e)=>{appWho=+e.target.value;renderApp();};
+$("swBtn").onclick=()=>{const l=LAWYERS.find(x=>x.id===appWho); if(S.winner===l.id) return; l.st=l.st==="av"?"off":"av"; renderAll();};
+function renderApp(){
+  const l=LAWYERS.find(x=>x.id===appWho); $("appName").textContent=l.name;
+  $("swBtn").classList.toggle("on",l.st==="av"); $("swTxt").textContent=S.winner===l.id?"En servicio":ST_TXT[l.st];
+  const body=$("appBody"); body.innerHTML="";
+  const offered=S.offered.includes(l.id) && !S.winner && S.acc;
+  if(offered||S.winner===l.id){
+    const d=km(l.c,S.acc.c); const o=document.createElement("div"); o.className="offer";
+    const h=document.createElement("h3"); h.textContent=S.winner===l.id?"✅ Servicio asignado a usted":"🚨 Nuevo servicio cerca"; o.appendChild(h);
+    const lines=[`${S.data.direccion||S.acc.name} · ${S.acc.name}`,`A ${fmtKm(d)} · llegada ~${etaMin(d)} min`];
+    if(S.data.placa) lines.push(`Placa ${S.data.placa}`); if(S.data.tipo) lines.push(S.data.tipo); if(S.data.asegurado) lines.push(`Asegurado: ${S.data.asegurado}`);
+    lines.forEach(t=>{const p=document.createElement("p");p.textContent=t;o.appendChild(p);});
+    if(S.winner===l.id){const a=document.createElement("a");a.href=`https://www.google.com/maps/dir/?api=1&destination=${S.acc.c[0]},${S.acc.c[1]}`;a.target="_blank";a.rel="noopener";a.innerHTML='<button class="accept" style="width:100%">Abrir ruta en Maps</button>';o.appendChild(a);
+      if(S.data.telefono){const p=document.createElement("p");p.textContent=`Contacto: ${S.data.telefono}`;o.appendChild(p);}}
+    else{const b=document.createElement("button");b.className="accept";b.textContent=`Aceptar servicio (${offerLeft} s)`;b.onclick=()=>assign(l.id,true);o.appendChild(b);
+      const p=document.createElement("p");p.textContent="El primero que acepte se queda con el servicio.";o.appendChild(p);}
+    body.appendChild(o);
+  } else if(S.winner){ const p=document.createElement("p");p.className="empty";p.textContent="Este servicio ya lo tomó otro abogado.";body.appendChild(p); }
+  else { const p=document.createElement("p");p.className="empty";p.textContent=l.st==="av"?"Esperando servicios… Le llegará una alerta cuando haya un accidente cerca.":"Está como no disponible. No le llegarán servicios.";body.appendChild(p); }
+}
+
+// ---------- Ficha ----------
+function renderFicha(){
+  const f=$("ficha"); f.innerHTML="";
+  const rows=[["Ubicación",S.acc?S.acc.name+(S.acc.aprox?" (aprox.)":""):""],...FIELDS.map(x=>[x.label,S.data[x.k]||""])];
+  if(S.tAvail) rows.push(["Respuesta al operador",`${Math.round((S.tAvail-S.t0)/1000)} s`]);
+  if(S.winner){const w=LAWYERS.find(x=>x.id===S.winner);rows.push(["Abogado asignado",`${w.name} · ~${etaMin(km(w.c,S.acc.c))} min`]);}
+  for(const [k,v] of rows){const dt=document.createElement("dt");dt.textContent=k;const dd=document.createElement("dd");dd.textContent=v||"—";f.append(dt,dd);}
+  $("btnCopy").disabled=!S.data.placa;
+}
+$("btnCopy").onclick=()=>{const t=[...$("ficha").children].reduce((a,el,i)=>a+(i%2?el.textContent+"\n":el.textContent+": "),"");navigator.clipboard&&navigator.clipboard.writeText("Servicio de tránsito\n"+t);$("btnCopy").textContent="Copiada ✓";setTimeout(()=>$("btnCopy").textContent="Copiar ficha",1500);};
+
+// ---------- Tiempos ----------
+let tick=null;
+function startClock(){
+  tick=setInterval(()=>{
+    const s=Math.floor((Date.now()-S.t0)/1000); $("timer").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    if(!S.tAvail){ const p=Math.min(100,s/60*100); $("winFill").style.width=p+"%"; $("winSec").textContent=`${Math.max(0,60-s)} s`; $("winBar").className="bar"+(s>45?" bad":"");
+      if(s>=60 && !S.ended && ["greeting","askLocation","checking","waiting"].includes(S.phase)) operatorHangsUp(); }
+  },250);
+}
+function later(fn,ms){const t=setTimeout(fn,ms);S.timers.push(t);return t;}
+
+// ---------- Motor de la conversación ----------
+function resetCall(){
+  S.timers.forEach(clearTimeout); S.timers=[]; clearInterval(tick); clearInterval(offerTimer); speechSynthesis.cancel(); stopListen();
+  Object.assign(S,{phase:"idle",data:{},idx:0,pending:null,tAvail:null,fails:0,acc:null,offered:[],winner:null,ended:false});
+  for(const l of LAWYERS){ if(l.st==="bz" && l.id!==4) l.st="av"; }
+  clearAcc(); $("tx").innerHTML=""; $("wa").innerHTML=""; $("chips").innerHTML=""; $("winFill").style.width="0"; $("winBar").className="bar"; $("winTxt").textContent="Ventana del operador: 60 s para confirmar abogado"; $("winSec").textContent=""; $("timer").textContent="00:00";
+  $("btnCopy").textContent="Copiar ficha"; renderFicha(); renderAll();
+}
+let audioCtx=null;
+async function ring(times=2){
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){ const o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.frequency.value=440;o2.frequency.value=480;g.gain.value=0.05;o.connect(g);o2.connect(g);g.connect(audioCtx.destination);o.start();o2.start();await sleep(900);o.stop();o2.stop();await sleep(500);} }catch(_){ await sleep(1500); }
+}
+async function startCall(auto){
+  resetCall(); S.auto=auto; S.phase="ringing"; $("btnCall").disabled=true; $("btnAuto").disabled=true; $("btnHang").disabled=false;
+  setStatus("Llamada entrante…","ring"); addMsg("sys","📞 Entra llamada del operador (simulada). La IA contesta sola, a cualquier hora.");
+  // Desbloquea la voz en Safari/Chrome con un gesto del usuario
+  try{speechSynthesis.speak(new SpeechSynthesisUtterance(""));}catch(_){}
+  await ring(2); if(S.phase!=="ringing") return;
+  S.t0=Date.now(); startClock(); setStatus("En llamada","live"); S.phase="greeting";
+  await say(`${saludo()}, ${FIRMA?FIRMA+", ":""}habla ${IA_NAME}. ¿En qué le puedo colaborar?`);
+}
+function endCall(reason){
+  S.ended=true; stopListen(); clearInterval(tick); setStatus(reason||"Llamada terminada",""); $("btnHang").disabled=true; $("btnCall").disabled=false; $("btnAuto").disabled=false; $("chips").innerHTML="";
+}
+async function operatorHangsUp(){
+  S.ended=true; speechSynthesis.cancel(); S.phase="lost"; addMsg("sys","⏱️ Pasó 1 minuto sin confirmar abogado: el operador colgó y llamó a otra firma. Servicio perdido.","bad");
+  $("winTxt").textContent="Servicio perdido por demora"; S.timers.forEach(clearTimeout); endCall("El operador colgó");
+}
+
+async function handleOperator(text, fromAuto=false){
+  text=(text||"").trim(); if(!text||S.ended) return;
+  if(!fromAuto) addMsg("op", text);
+  $("chips").innerHTML="";
+  const ph=S.phase;
+  if(ph==="greeting"||ph==="askLocation"){
+    const loc=geocode(text);
+    if(loc){ setAccident(loc); return goCheck(); }
+    if(ph==="greeting"){ S.phase="askLocation"; return say("Claro que sí. ¿En qué barrio o dirección es el accidente?"); }
+    S.fails++;
+    if(S.fails<2) return say("Disculpe, ¿me dice el barrio o un punto de referencia cercano?");
+    setAccident({name:text.slice(0,60),c:[3.4516,-76.532],aprox:true});
+    addMsg("sys","Ubicación no reconocida en la lista de la demo: se usa el centro de Cali. En producción la dirección se ubica con un geocodificador.");
+    return goCheck();
+  }
+  if(ph==="collect"){
+    const f=FIELDS[S.idx]; const r=extract(f.k,text);
+    if(r.error) return say(r.error);
+    if(f.confirm){ S.pending=r; S.phase="confirm"; return say(r.readback); }
+    S.data[f.k]=r.value; renderFicha(); return nextField(r.ack);
+  }
+  if(ph==="confirm"){
+    const f=FIELDS[S.idx];
+    if(isYes(text) && !isNo(text)){ S.data[f.k]=S.pending.value; S.pending=null; renderFicha(); S.phase="collect"; return nextField(); }
+    const r=extract(f.k,text);
+    if(!r.error && r.value!==S.pending.value && (f.k!=="direccion"||text.length>12)){ S.pending=r; return say(r.readback); }
+    S.phase="collect";
+    return say(f.k==="placa"?"Listo, corrijo. ¿Me la repite despacio, letra por letra? Por ejemplo, de de dado.":"Listo, ¿me lo repite despacio, por favor?");
+  }
+  if(ph==="waiting"){ return say("Sí, ya casi le confirmo, un momentico."); }
+}
+function extract(k,text){
+  const t=text.trim();
+  if(k==="direccion"){
+    const v=t.replace(/^(la\s+)?direcci[oó]n(\s+exacta)?\s+(es\s+)?/i,"").replace(/^(es\s+)?(en\s+)?(la\s+)?/i,"").replace(/[.]+$/,"");
+    if(v.length<4) return {error:"¿Me repite la dirección exacta, por favor?"};
+    const val=v.charAt(0).toUpperCase()+v.slice(1);
+    return {value:val, readback:`Le repito: ${val}. ¿Correcto?`};
+  }
+  if(k==="placa"){
+    const p=parsePlate(t); const kind=plateKind(p);
+    if(!kind){
+      if(p.length===0) return {error:"No le entendí la placa. ¿Me la dicta letra por letra? Por ejemplo, de de dado."};
+      return {error:`Me quedó incompleta, entendí ${spellPlate(p)}. Una placa de carro tiene tres letras y tres números. ¿Me la repite?`};
+    }
+    return {value:p, readback:`Le confirmo la placa de ${kind}: ${spellPlate(p)}. ¿Correcto?`};
+  }
+  if(k==="asegurado"){
+    let v=t.replace(/[.,;]+$/,"").replace(/^(el\s+|la\s+)?(asegurad[oa]|nombre)(\s+del\s+asegurad[oa])?\s+(es\s+|se\s+llama\s+)?/i,"").replace(/^(se\s+llama|es)\s+/i,"").replace(/^(el\s+señor|la\s+señora|el\s+senor|la\s+senora|don|doña)\s+/i,"").replace(/[^\p{L}\s'-]/gu,"").replace(/\s+/g," ").trim().toLowerCase();
+    if(v.length<3) return {error:"¿Me repite el nombre del asegurado?"};
+    v=titleCase(v); return {value:v, ack:`Listo, ${v}.`};
+  }
+  if(k==="tipo"){
+    const n=norm(t); let v;
+    if(/muert|fallec|homicid|fatal/.test(n)) v="Con víctima fatal";
+    else if(/atropell|peaton/.test(n)) v="Atropello a peatón";
+    else if(/fuga|se vol|huy/.test(n)) v="Vehículo en fuga";
+    else if(/herid|lesion|ambulan|golpead/.test(n)) v="Con lesionados";
+    else if(/dano|lata|simple|solo choque|choque simple|material/.test(n)) v="Solo daños (choque simple)";
+    else v=t.charAt(0).toUpperCase()+t.slice(1);
+    const extra=/moto/.test(n)?" · involucra moto":"";
+    return {value:v+extra, ack:"Entendido."};
+  }
+  if(k==="telefono"){
+    const d=digitsOf(t);
+    if(!(d.length===10 && /^(3|60)/.test(d))) return {error: d.length?`Me faltaron números, entendí ${spellPhone(d)}. ¿Me lo repite?`:"¿Me repite el número de contacto, por favor?"};
+    const fmt=`${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}`;
+    return {value:fmt, readback:`Le repito: ${spellPhone(d)}. ¿Correcto?`};
+  }
+  if(k==="obs"){
+    const n=norm(t); if(/^(no\b|nada|ninguno|eso es todo|es todo|no senor|no senora)/.test(n)) return {value:"Sin observaciones", ack:""};
+    return {value:t, ack:"Anotado."};
+  }
+  return {value:t};
+}
+function setAccident(loc){ S.acc=loc; renderAll(); if(map){ map.flyTo(loc.c,13,{duration:1.2}); } renderFicha(); }
+function available(){ return LAWYERS.filter(l=>l.st==="av").map(l=>({l,d:km(l.c,S.acc.c)})).filter(x=>x.d<=S.radius).sort((a,b)=>a.d-b.d); }
+async function goCheck(){
+  S.phase="checking";
+  await say("Permítame un segundo, ya le confirmo.");
+  if(S.ended) return;
+  if(S.mode==="app"){
+    await sleep(700); if(S.ended) return;
+    const av=available();
+    addMsg("sys", av.length?`🔎 App: ${av.length} abogado(s) disponible(s) a menos de ${S.radius} km. El más cercano a ${fmtKm(av[0].d)}.`:`🔎 App: ningún abogado disponible a menos de ${S.radius} km.`, av.length?"good":"bad");
+    if(!av.length){ S.phase="none"; await say("En este momento no tenemos abogado disponible en esa zona. Le agradezco la llamada."); return endCall("Sin abogados cerca"); }
+    return confirmAvailable(av[0].d);
+  }
+  // Modo grupo de WhatsApp
+  S.phase="waiting"; $("waBox").style.display="block"; $("sideTitle").textContent="Grupo de WhatsApp (simulado)";
+  waMsg(`🚨 Servicio en ${S.acc.name}. ¿Quién está disponible y cerca? Responda YO VOY.`, true);
+  addMsg("sys","📲 Mensaje enviado al grupo de abogados. Esperando que alguien responda…");
+  const cands=available();
+  const delay=(S.waDelay+Math.random()*20)*1000;
+  if(cands.length){ later(()=>{ if(S.phase!=="waiting"||S.ended) return; const c=cands[Math.floor(Math.random()*cands.length)]; waMsg(`${c.l.name.replace("Abg. ","")}: Yo voy, estoy cerca.`); S.waWho=c.l.id; confirmAvailable(c.d); }, delay); }
+  const filler=async()=>{ if(S.phase!=="waiting"||S.ended) return; await say("Sigo confirmando, un momentico por favor."); later(filler,14000); };
+  later(filler,14000);
+}
+function waMsg(t,me=false){const d=document.createElement("div");if(me)d.className="me";d.textContent=t;$("wa").appendChild(d);$("wa").scrollTop=$("wa").scrollHeight;}
+async function confirmAvailable(d){
+  S.tAvail=Date.now(); const s=Math.round((S.tAvail-S.t0)/1000);
+  $("winBar").className="bar ok"; $("winFill").style.width="100%"; $("winTxt").textContent=`Abogado confirmado al operador en ${s} s`; $("winSec").textContent="✓";
+  S.phase="collect"; S.idx=0; renderFicha();
+  await say(`Sí, tenemos un abogado disponible a unos ${etaMin(d)} minutos. ${FIELDS[0].ask}`);
+}
+async function nextField(ack=""){
+  S.idx++;
+  if(S.idx<FIELDS.length){ return say(`${ack?ack+" ":""}${FIELDS[S.idx].ask}`.trim()); }
+  S.phase="dispatch";
+  await say(`${ack?ack+" ":""}Perfecto, ya le envío el servicio al abogado. Muchas gracias, que esté muy bien.`);
+  endCall("Llamada terminada · enviando servicio"); dispatch();
+}
+function dispatch(){
+  addMsg("sys","📤 Servicio enviado con ficha completa.","good");
+  if(S.mode==="whatsapp" && S.waWho){
+    waMsg(`Servicio para ${LAWYERS.find(x=>x.id===S.waWho).name.replace("Abg. ","")}: ${S.data.direccion} · Placa ${S.data.placa} · ${S.data.tipo} · Asegurado ${S.data.asegurado} · Contacto ${S.data.telefono}`, true);
+    return assign(S.waWho,false);
+  }
+  const av=available().slice(0,3); if(!av.length){addMsg("sys","Nadie disponible al momento de enviar.","bad");return;}
+  S.offered=av.map(x=>x.l.id); appWho=av[0].l.id; $("appWho").value=appWho;
+  addMsg("sys",`📲 Alerta enviada a la app de los ${av.length} abogados más cercanos. El primero que toque «Aceptar» se queda con el servicio. Pruebe tocando Aceptar en el celular.`);
+  offerLeft=25; renderAll();
+  offerTimer=setInterval(()=>{ offerLeft--; renderApp(); if(offerLeft<=0){clearInterval(offerTimer);} },1000);
+  // Si nadie toca Aceptar en la demo, otro abogado lo toma solo (simulado)
+  later(()=>{ if(!S.winner){ const other=av[1]||av[0]; assign(other.l.id,false); } }, 14000);
+}
+function assign(id, manual){
+  if(S.winner) return; S.winner=id; clearInterval(offerTimer);
+  const l=LAWYERS.find(x=>x.id===id); l.st="bz"; appWho=id; $("appWho").value=id;
+  const d=km(l.c,S.acc.c);
+  addMsg("sys",`✅ ${l.name} ${manual?"aceptó desde la app":"tomó el servicio"}. Va en camino, llegada aproximada ${etaMin(d)} min.`,"good");
+  renderFicha(); renderAll(); if(map) map.fitBounds([l.c,S.acc.c],{padding:[40,40]});
+}
+
+// ---------- Controles ----------
+$("btnCall").onclick=()=>startCall(false);
+$("btnAuto").onclick=()=>startCall(true);
+$("btnHang").onclick=()=>{ addMsg("sys","Llamada colgada manualmente."); S.timers.forEach(clearTimeout); speechSynthesis.cancel(); endCall(); };
+$("btnMic").onclick=()=>{ if(listening){stopListen();return;} speechSynthesis.cancel(); S.speaking=false; listen(); };
+const send=()=>{const v=$("inp").value;$("inp").value="";stopListen();handleOperator(v);};
+$("btnSend").onclick=send; $("inp").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+function setMode(m){S.mode=m;$("mApp").classList.toggle("on",m==="app");$("mWa").classList.toggle("on",m==="whatsapp");$("modeBadge").textContent=m==="app"?"Modo: App con ubicación":"Modo: Grupo de WhatsApp";
+  $("waBox").style.display=m==="whatsapp"?"block":"none"; $("sideTitle").textContent=m==="whatsapp"?"Grupo de WhatsApp (simulado)":"Ficha del servicio";}
+$("mApp").onclick=()=>setMode("app"); $("mWa").onclick=()=>setMode("whatsapp");
+$("rad").oninput=(e)=>{S.radius=+e.target.value;$("radLbl").textContent=S.radius+" km";renderAll();};
+$("waDelay").oninput=(e)=>{S.waDelay=+e.target.value;$("waLbl").textContent=`${S.waDelay}–${S.waDelay+20} s`;};
+$("hfOn").onclick=()=>{S.handsFree=true;$("hfOn").classList.add("on");$("hfOff").classList.remove("on");};
+$("hfOff").onclick=()=>{S.handsFree=false;$("hfOff").classList.add("on");$("hfOn").classList.remove("on");};
+if(params.get("modo")==="whatsapp") setMode("whatsapp");
+if(!SR) hint("Este navegador no reconoce voz. Escriba como el operador o use las frases de ejemplo (mejor en Chrome o Edge).");
+
+initMap(); fillWho(); renderFicha(); renderAll();
+// Exponer para pruebas
+window.__demo={parsePlate,plateKind,digitsOf,geocode,S};
+</script>
+</body>
+</html>
