@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         source: "/demo/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
+      {
+        // Prototipos para clientes: solo por link, fuera de buscadores.
+        source: "/prototipos/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
     ];
   },
 };
