@@ -97,13 +97,15 @@ Pendiente de seguridad (Fase 5): el webhook de n8n no tiene autenticación. Cual
 
 "Marcar programado" solo cambia `video_briefs.estado` a `programado`. La hora sale de `scheduled_at`, que propone Marketing en hora de Bogotá y se guarda en UTC.
 
-### 4. Publicación (futuro, n8n, NO construido)
+### 4. Publicación (n8n → Zernio, activo)
 
-Propuesta: un workflow programado en n8n cada 15 min.
+Workflow "Noveka - Publicar videos en Zernio", cada 15 min:
 
-1. Lee los briefs con `estado = 'programado'`, `scheduled_at <= now()` y `job_id` con `status = 'done'`.
-2. Pide una URL firmada del MP4 (`video-renders/<jobId>.mp4`, 1 h).
-3. Publica en la red del brief y escribe `published_url` y `estado = 'publicado'`.
+1. Lee los briefs con `estado = 'listo'`, video `done` con `output_url`, sin `metricas.zernio_post_id` y `scheduled_at` a más de 10 min.
+2. Sube el MP4 a Zernio y crea **un solo post con las dos redes, Instagram y TikTok**, programado a `scheduled_at` (hora Bogotá). Desde el 11 dic 2026 el campo `red` ya no decide a dónde se publica: todo video sale en ambas. `red` queda como red principal para métricas.
+3. Guarda `metricas.zernio_post_id`, `metricas.zernio_redes = ["instagram","tiktok"]` y pasa el brief a `programado`.
+
+Antes del 11 dic el post usaba solo `red` (y los briefs con `youtube` nunca se tomaban), por eso la mitad del calendario salía en una sola red. Los posts ya programados se corrigieron agregando la red faltante al mismo post de Zernio (misma hora, sin duplicar).
 
 Payload interno de ejemplo, por si se separa en un sub-workflow:
 

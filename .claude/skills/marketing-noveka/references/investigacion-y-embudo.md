@@ -36,11 +36,13 @@ Composición: **1 del nicho** (#ferreteria), **1 de ubicación** (#cali o #colom
 - Nada de #fyp, #viral, #parati ni hashtags de otra marca.
 - Rota los de problema entre videos del lote; repite los de nicho y ubicación para que la cuenta se asocie a ellos.
 
-## 5. Título y copy por red
+## 5. Título y copy (uno solo para Instagram y TikTok)
 
-- **TikTok**: título corto que repite el gancho; el copy agrega una línea de contexto y la palabra del CTA.
-- **Instagram Reels**: copy de 1–3 frases con la idea que se guarda; la palabra del CTA en mayúsculas.
-- **YouTube Shorts**: título que alguien buscaría ("Por qué el cliente pregunta precio y no vuelve"), máximo 60 caracteres.
+Cada video sale en Instagram Reels y en TikTok a la misma hora con el mismo copy (un solo post de Zernio con las dos redes). Escribe un copy que funcione en las dos:
+
+- Título corto que empieza con la palabra de búsqueda y repite el gancho (sirve al buscador de TikTok).
+- Descripción de 1–3 frases con la idea que se guarda (lo que premia Instagram) y la palabra del CTA en mayúsculas.
+- YouTube Shorts no se publica: el flujo no lo soporta.
 
 ## 6. Aprender del lote anterior
 
