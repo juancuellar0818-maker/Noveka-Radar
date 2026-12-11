@@ -26,7 +26,7 @@ function clearTimers() { S.timers.forEach(clearTimeout); S.timers.forEach(clearI
 const later = (ms, fn) => { const t = setTimeout(fn, ms); S.timers.push(t); return t; };
 
 /* ---------- mapa ---------- */
-let map = null, ready = false;
+let map = null, ready = false, booted = false;
 const markers = {};
 try {
   if (!window.maplibregl) throw new Error('sin MapLibre');
@@ -37,7 +37,8 @@ try {
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' }), 'bottom-left');
   map.on('load', onMapLoad);
-  map.once('idle', () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } });
+  const collapse = () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } };
+  map.on('load', () => { setTimeout(collapse, 400); setTimeout(collapse, 2500); });
   map.on('rotate', () => { $('fabCmp').firstChild && ($('fabCmp').firstChild.style.transform = `rotate(${-map.getBearing()}deg)`); });
   map.on('error', (e) => console.warn('mapa:', e && e.error && e.error.message));
 } catch (e) { $('map').classList.add('nomap'); console.warn('Mapa no disponible:', e.message); }
@@ -55,7 +56,16 @@ function onMapLoad() {
     map.addLayer({ id: id + '-dash', type: 'line', source: src, layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#93C5FD', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 18, 8], 'line-dasharray': [0.1, 2] } });
   }
   addMe();
-  boot();
+  syncMap();
+}
+// cuando el mapa termina de cargar, dibuja lo que corresponda a la pantalla actual
+function syncMap() {
+  if (!booted) return;
+  if (S.role === 'admin') { if (markers.me) markers.me.getElement().style.display = 'none'; addLawyers(); if (S.admin === 'idle') fit(D.lawyers.map((l) => l.lngLat), { maxZoom: 14 }); return; }
+  if (S.mode === 'idle') { meState(S.avail ? '' : 'off'); map.jumpTo({ center: ME.lngLat, zoom: 15.4, padding: padding() }); }
+  else if (S.mode === 'offer') { addIncident(); setRoute('route', ROUTE.coords, true); addEta(along(ROUTE, ROUTE.total * 0.45).p, '7 min', km(D.routeMe.distance)); fit([...ROUTE.coords, inc.lngLat], { duration: 0 }); }
+  else if (S.mode === 'nav') { addIncident(); meState('nav'); }
+  else { addIncident(); meState(''); markers.me && markers.me.setLngLat(inc.lngLat); map.jumpTo({ center: inc.lngLat, zoom: 17.4 }); }
 }
 const line = (coords) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords } });
 function setRoute(id, coords, dashed) {
@@ -473,7 +483,6 @@ $('logo').innerHTML = I('shield-check', 17, 2.4);
 addEventListener('resize', () => setSnap(S.snap));
 
 /* ---------- arranque (con atajos para capturas: ?v=...) ---------- */
-let booted = false;
 function boot() {
   if (booted) return; booted = true;
   const v = new URLSearchParams(location.search).get('v');
@@ -487,8 +496,7 @@ function boot() {
   if (v === 'hist') openPage('hist');
   if (v === 'menu') later(600, openMenu);
 }
-// si el mapa no carga (sin internet o sin WebGL), la app sigue funcionando
-setTimeout(() => { if (!booted) { console.warn('Arranque sin mapa'); boot(); } }, map ? 6000 : 0);
+boot();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
