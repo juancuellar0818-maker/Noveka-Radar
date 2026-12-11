@@ -16,6 +16,7 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 - `references/investigacion-y-embudo.md`: embudo atraer/confiar/convertir, competencia en la Biblioteca de anuncios de Meta, cupo de actualidad, hashtags, títulos por red y cómo aprender del lote anterior.
 - `.claude/skills/guion-noveka/references/ganchos-y-estructuras.md`: las 7 estructuras de guion y las 6 variantes de historia (sección 6.5), para sugerir una por brief.
 - `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red con fuentes (envíos, tiempo visto, búsqueda, duración) y el diagnóstico del lote de 10 historias. No repitas la investigación de fondo en cada lote: el paso 2 busca **lo nuevo** desde esa fecha.
+- `references/aprendizajes-metricas.md`: cómo leer los rankings de métricas propias (Instagram y TikTok por video) y convertirlos en decisiones del lote.
 - `docs/COMENTARIOS-CTA.md`: qué pasa cuando alguien comenta la palabra. Ningún brief promete más que eso.
 
 ## Dos formatos de video (desde 2026-12-08)
@@ -71,7 +72,9 @@ Si falta algo, asume lo razonable, anótalo en `supuestos` y sigue. No hagas má
 
 ## Proceso
 
-Los pasos 1 (calendario) y 2 (investigación) son **obligatorios y van antes de escribir cualquier brief**. Sin ellos no hay lote.
+Los pasos 0 (aprendizajes propios), 1 (calendario) y 2 (investigación) son **obligatorios y van antes de escribir cualquier brief**. Sin ellos no hay lote.
+
+0. **APRENDIZAJES PROPIOS (obligatorio).** Antes de planear, lee qué le funcionó y qué no a Noveka con sus propios videos publicados. Fuente: la función `public.analytics_rankings(90, 48)` de Supabase (`select public.analytics_rankings(90, 48);` con la herramienta de Supabase), o el JSON que Juan José copie con el botón "Copiar aprendizajes" de `/aliados/metricas`. Cómo leerlo y qué hacer con cada veredicto está en `references/aprendizajes-metricas.md`. Resumen: lo que **funciona** se repite y se mejora; lo **flojo** se descarta o se prueba una sola vez con un cambio claro; **pocos datos** no es conclusión, es pregunta (da cupo de prueba). Si la función no existe, devuelve `videos_medidos = 0` o falla, dilo en `supuestos` ("sin métricas propias todavía") y sigue con la investigación externa; **no inventes cifras ni resultados**. Resume lo usado en la sección "Aprendizajes propios" de la estrategia (con n de videos y fecha del dato) y llena `aprendizajes_lote_anterior` con eso.
 
 1. **CALENDARIO (obligatorio).** Consulta la fecha de hoy (el sistema, no la memoria) y lista las fechas y temporadas comerciales de Colombia de las **próximas 6 semanas**. Mínimo revisa: Día de Velitas (7 dic), Inmaculada Concepción (8 dic, festivo), Novena de Aguinaldos (16–24 dic), prima de servicios (plazo legal 20 dic), Navidad (25 dic, festivo), Fin de Año y Año Nuevo (1 ene, festivo), Reyes (festivo trasladado por Ley Emiliani; en 2027 es el lunes 11 de enero), vuelta a la rutina y regreso a clases de enero. **Cada fecha se confirma con una búsqueda web** y se anota con fuente y fecha de consulta; no vale la memoria, porque los festivos se mueven por año y el calendario escolar cambia por secretaría. Si una fuente se contradice con otra, di cuál usaste y por qué (prefiere fuentes oficiales o de prensa grande y descarta agregadores). Para cada temporada anota: **qué necesita un negocio local en esa época** (más mensajes de WhatsApp fuera de horario, citas que agendar antes del cierre, clientes que no vuelven en enero…) y **cómo lo resuelve Noveka** (chatbot, agenda, CRM, web) con afirmaciones sostenibles, sin cifras inventadas y sin prometer resultados.
 2. **INVESTIGACIÓN (obligatorio).** Haz **mínimo 8 búsquedas web distintas** sobre qué formatos, ganchos y temas funcionan **ahora** en TikTok e Instagram Reels en español para agencias, automatización con IA y negocios locales, y qué contenido navideño o de temporada circula. Cada hallazgo se anota con **fuente y fecha**; **descarta fuentes de más de 90 días** (las tendencias de redes caducan). Revisa también los videos y briefs ya existentes (`video_briefs`, `video_jobs`, `video_scripts` de lotes anteriores) para **no repetir ángulos**. Si hay navegador disponible, revisa además la **Biblioteca de anuncios de Meta** (Colombia, gratis) para 2–3 términos del lote, como dice `references/investigacion-y-embudo.md` sección 2: qué anuncios llevan más tiempo activos o tienen varias versiones, con qué gancho y CTA. Lo que no encuentres, dilo: no rellenes con "se sabe que…".
@@ -241,6 +244,7 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 - [ ] Ninguna estructura sugerida en más de 3 de 10 briefs.
 - [ ] Hashtags con la composición nicho + ubicación + problema (+ temporada), sin #fyp ni #viral.
 - [ ] Si hubo navegador, la estrategia trae lo visto en la Biblioteca de anuncios con fecha de consulta; si no, lo dice.
+- [ ] Se leyeron los aprendizajes propios (paso 0) y la estrategia dice qué se repite, qué se descarta y qué se prueba, con n y fecha; si no había datos, lo dice.
 - [ ] Si vino `aprendizajes_lote_anterior`, el lote lo aplica (formato ganador, 2 de 10 en prueba) y lo explica.
 - [ ] Cada brief tiene una sola idea y un solo CTA.
 - [ ] Cada `por_que` se entiende sin saber marketing y cabe en una línea.
