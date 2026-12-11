@@ -29,7 +29,8 @@ const later = (ms, fn) => { const t = setTimeout(fn, ms); S.timers.push(t); retu
 let map = null, ready = false;
 const markers = {};
 try {
-  if (!window.maplibregl || !maplibregl.supported || (maplibregl.supported && !maplibregl.supported())) throw new Error('sin WebGL');
+  if (!window.maplibregl) throw new Error('sin MapLibre');
+  const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('sin WebGL');
   map = new maplibregl.Map({
     container: 'map', style: window.NOVEKA_MAP_STYLE, center: ME.lngLat, zoom: 15.2, minZoom: 10, maxZoom: 19,
     attributionControl: false, pitchWithRotate: true, fadeDuration: 150,
