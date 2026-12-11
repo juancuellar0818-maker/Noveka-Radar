@@ -37,6 +37,7 @@ try {
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' }), 'bottom-left');
   map.on('load', onMapLoad);
+  map.once('idle', () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } });
   map.on('rotate', () => { $('fabCmp').firstChild && ($('fabCmp').firstChild.style.transform = `rotate(${-map.getBearing()}deg)`); });
   map.on('error', (e) => console.warn('mapa:', e && e.error && e.error.message));
 } catch (e) { $('map').classList.add('nomap'); console.warn('Mapa no disponible:', e.message); }
@@ -113,7 +114,7 @@ function fit(coords, opts = {}) {
 const sheet = $('sheet'), sbody = $('sbody');
 function render(html, { snap = 0, extra = false } = {}) {
   sbody.innerHTML = html; sbody.scrollTop = 0;
-  requestAnimationFrame(() => {
+  setTimeout(() => {
     const H = sheet.offsetHeight, grab = $('grab').offsetHeight;
     const peekEl = sbody.querySelector('.peek');
     const peek = Math.round(grab + (peekEl ? peekEl.offsetHeight : 160) + 18);
@@ -121,7 +122,7 @@ function render(html, { snap = 0, extra = false } = {}) {
     const snaps = [Math.min(peek, H)];
     if (extra) { const half = Math.min(Math.round(innerHeight * 0.58), contentH); if (half > peek + 40) snaps.push(half); if (contentH > (snaps[snaps.length - 1] + 40)) snaps.push(Math.min(contentH, H)); }
     S.snaps = snaps; setSnap(Math.min(snap, snaps.length - 1));
-  });
+  }, 0);
 }
 function setSnap(i, animateMap = true) {
   S.snap = i; const H = sheet.offsetHeight, v = S.snaps[i];

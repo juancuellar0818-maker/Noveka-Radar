@@ -3,7 +3,7 @@
   const C = {
     land: '#0D121B', resid: '#10161F', park: '#0E1D1A', wood: '#0F1F1B', water: '#0A1A2C',
     bldg: '#151C27', bldgLine: '#1B2431',
-    minor: '#1A2230', sec: '#222C3D', pri: '#2A374C', trunk: '#33435C', moto: '#3B4D6B', casing: '#0A0E15',
+    minor: '#1E2737', sec: '#283347', pri: '#313F57', trunk: '#3A4B67', moto: '#435677', casing: '#0A0E15',
     label: '#8A97AD', labelMajor: '#B4BFD0', halo: '#0D121B', place: '#C3CCDA', suburb: '#64728A', waterLbl: '#3E6A99',
   };
   const F = ['Noto Sans Regular'], FB = ['Noto Sans Bold'];
