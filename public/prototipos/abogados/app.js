@@ -35,10 +35,7 @@ try {
     container: 'map', style: window.NOVEKA_MAP_STYLE, center: ME.lngLat, zoom: 15.2, minZoom: 10, maxZoom: 19,
     attributionControl: false, pitchWithRotate: true, fadeDuration: 150,
   });
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' }), 'bottom-left');
   map.on('load', onMapLoad); window.__map = map;
-  const collapse = () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } };
-  map.on('load', () => { setTimeout(collapse, 400); setTimeout(collapse, 2500); });
   map.on('rotate', () => { $('fabCmp').firstChild && ($('fabCmp').firstChild.style.transform = `rotate(${-map.getBearing()}deg)`); });
   map.on('error', (e) => console.warn('mapa:', e && e.error && e.error.message));
 } catch (e) { $('map').classList.add('nomap'); console.warn('Mapa no disponible:', e.message); }
@@ -446,7 +443,7 @@ async function adminCall() {
   S.halfFrac = 0.42; later(80, () => { recalc(1); later(120, () => win && fit([...ROUTE_A.coords, inc.lngLat], { maxZoom: 16 })); });
   $('again').onclick = adminCall;
   // el abogado se mueve hacia el sitio
-  if (win && ready) { let d = 0; const step = () => { if (!alive()) return; d += 6; const a = along(ROUTE_A, d); const m = markers['l_' + win.id]; if (m) m.setLngLat(a.p); if (d < ROUTE_A.total * 0.92) S.timers.push(setTimeout(step, 120)); }; step(); }
+  if (win && ready) { let d = 0; const step = () => { if (!alive()) return; d += 6; const a = along(ROUTE_A, d); const m = markers['l_' + win.id]; if (m) m.setLngLat(a.p); if (ready) map.getSource('routeA').setData(line(remaining(ROUTE_A, d))); if (d < ROUTE_A.total * 0.92) S.timers.push(setTimeout(step, 120)); }; step(); }
 }
 
 /* =================== menú, páginas y rol =================== */
@@ -489,6 +486,7 @@ $('fabLoc').innerHTML = I('locate-fixed', 22); $('fabCmp').innerHTML = `<span st
 $('fabLoc').onclick = () => { if (!ready) return; if (S.role === 'admin') fit(D.lawyers.map((l) => l.lngLat), { maxZoom: 14 }); else map.easeTo({ center: S.mode === 'arrived' || S.mode === 'onsite' ? inc.lngLat : ME.lngLat, zoom: 16, duration: 800, padding: padding() }); };
 $('fabCmp').onclick = () => ready && map.easeTo({ bearing: 0, pitch: 0, duration: 600 });
 $('logo').innerHTML = I('shield-check', 17, 2.4);
+$('osm').onclick = () => snack('Mapa: © colaboradores de OpenStreetMap · OpenMapTiles · OpenFreeMap', 'map', 4000);
 addEventListener('resize', () => setSnap(S.snap));
 
 /* ---------- arranque (con atajos para capturas: ?v=...) ---------- */

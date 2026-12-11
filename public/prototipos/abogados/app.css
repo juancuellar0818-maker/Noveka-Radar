@@ -240,3 +240,4 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .snack svg{flex:none;color:#1D4ED8}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.osm{position:fixed;left:10px;z-index:14;bottom:calc(var(--vis) + 6px);font-size:10.5px;color:rgba(148,163,184,.75);padding:6px 4px;transition:bottom .45s var(--ease)}
