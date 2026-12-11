@@ -122,7 +122,7 @@ export function FloatingIsland({ pathname, owner, userKey, onOrderChange }: Floa
       bandeja: { id: "bandeja", label: "Bandeja de chats", Icon: MessageSquare, href: "/aliados/bandeja", badge: "Nuevo", tone: "green" },
       agentes: { id: "agentes", label: "Agentes IA", Icon: Bot, badge: "Próximamente", tone: "muted" },
       cotizador: { id: "cotizador", label: "Cotizador PDF", Icon: FileText, badge: "Próximamente", tone: "muted" },
-      metricas: { id: "metricas", label: "Métricas & Comisiones", Icon: BarChart3, badge: "Próximamente", tone: "muted" },
+      metricas: { id: "metricas", label: "Métricas de videos", Icon: BarChart3, href: "/aliados/metricas", badge: "Nuevo", tone: "green" },
     }),
     [owner]
   );
@@ -509,4 +509,5 @@ export const ISLAND_ROUTES: Partial<Record<IslandToolId, string>> = {
   "estudio-video": "/aliados/estudio-video",
   plantillas: "/aliados/plantillas",
   bandeja: "/aliados/bandeja",
+  metricas: "/aliados/metricas",
 };
