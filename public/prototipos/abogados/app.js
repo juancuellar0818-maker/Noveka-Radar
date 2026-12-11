@@ -36,7 +36,7 @@ try {
     attributionControl: false, pitchWithRotate: true, fadeDuration: 150,
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' }), 'bottom-left');
-  map.on('load', onMapLoad);
+  map.on('load', onMapLoad); window.__map = map;
   const collapse = () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } };
   map.on('load', () => { setTimeout(collapse, 400); setTimeout(collapse, 2500); });
   map.on('rotate', () => { $('fabCmp').firstChild && ($('fabCmp').firstChild.style.transform = `rotate(${-map.getBearing()}deg)`); });
@@ -116,25 +116,31 @@ function lawCls(id, cls) { const m = markers['l_' + id]; if (!m) return; const l
 function rmLawyers() { D.lawyers.forEach((l) => rmMarker('l_' + l.id)); }
 const stLabel = (s) => ({ on: 'Disponible', busy: 'En servicio', off: 'Desconectado' }[s]);
 
-function padding() { const v = Math.min(S.snaps[S.snap] || 200, innerHeight * 0.6); return { top: S.mode === 'nav' ? 170 : 130, bottom: v + 24, left: 48, right: 48 }; }
+function padding() { const v = Math.min(S.snaps[S.snap] || 200, innerHeight * 0.6); return { top: S.mode === 'nav' ? 170 : 140, bottom: v + 56, left: 48, right: 48 }; }
 function fit(coords, opts = {}) {
   if (!ready) return; const b = coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
-  map.fitBounds(b, { padding: padding(), duration: REDUCED ? 0 : 1200, maxZoom: 16.5, bearing: 0, pitch: 0, ...opts });
+  // MapLibre suma el padding del mapa al de fitBounds: se fija el del mapa y se deja un margen pequeño
+  map.stop(); map.setPadding(padding());
+  map.fitBounds(b, { padding: 24, duration: REDUCED ? 0 : 1200, maxZoom: 16.5, bearing: 0, pitch: 0, ...opts });
 }
 
 /* ---------- hoja inferior ---------- */
 const sheet = $('sheet'), sbody = $('sbody');
 function render(html, { snap = 0, extra = false } = {}) {
   sbody.innerHTML = html; sbody.scrollTop = 0;
-  setTimeout(() => {
+  S.extra = extra;
+  setTimeout(() => recalc(snap), 0);
+}
+function recalc(snap = S.snap, extra = S.extra) {
+  {
     const H = sheet.offsetHeight, grab = $('grab').offsetHeight;
     const peekEl = sbody.querySelector('.peek');
     const peek = Math.round(grab + (peekEl ? peekEl.offsetHeight : 160) + 18);
     const contentH = grab + sbody.scrollHeight;
     const snaps = [Math.min(peek, H)];
-    if (extra) { const half = Math.min(Math.round(innerHeight * 0.58), contentH); if (half > peek + 40) snaps.push(half); if (contentH > (snaps[snaps.length - 1] + 40)) snaps.push(Math.min(contentH, H)); }
+    if (extra) { const half = Math.min(Math.round(innerHeight * (S.halfFrac || 0.58)), contentH); if (half > peek + 40) snaps.push(half); if (contentH > (snaps[snaps.length - 1] + 40)) snaps.push(Math.min(contentH, H)); }
     S.snaps = snaps; setSnap(Math.min(snap, snaps.length - 1));
-  }, 0);
+  }
 }
 function setSnap(i, animateMap = true) {
   S.snap = i; const H = sheet.offsetHeight, v = S.snaps[i];
@@ -142,7 +148,7 @@ function setSnap(i, animateMap = true) {
   document.documentElement.style.setProperty('--vis', `${Math.min(v, innerHeight * 0.62)}px`);
   sheet.classList.toggle('full', i === S.snaps.length - 1 && S.snaps.length > 1);
   const hideFabs = v > innerHeight * 0.62; $('fabLoc').classList.toggle('hide', hideFabs); $('fabCmp').classList.toggle('hide', hideFabs || S.mode === 'nav');
-  if (ready && animateMap && S.mode !== 'nav') map.easeTo({ padding: padding(), duration: 450 });
+  if (ready && animateMap && S.mode !== 'nav' && !map.isMoving()) map.easeTo({ padding: padding(), duration: 450 });
 }
 // arrastre
 (() => {
@@ -359,6 +365,7 @@ function done() {
 
 /* =================== VISTA COORDINADOR =================== */
 function adminIdle() {
+  S.halfFrac = 0;
   S.mode = 'admin'; S.admin = 'idle'; clearTimers(); setRoute('route', null); setRoute('routeA', null); setRadius(null); rmMarker('inc'); rmMarker('eta');
   $('navbar').classList.remove('on'); $('top').classList.remove('hide'); if (markers.me) markers.me.getElement().style.display = 'none';
   D.lawyers.find((l) => l.id === 'andres').st = 'on'; D.lawyers.find((l) => l.id === 'andres').lngLat = D.routeAndres.coords[0];
@@ -383,15 +390,15 @@ function lawRow(l, ref) {
 }
 async function adminCall() {
   if (S.admin !== 'idle') { adminIdle(); await sleep(300); }
-  S.admin = 'call'; clearTimers();
+  S.admin = 'call'; clearTimers(); S.halfFrac = 0;
   top({ dot: 'live', text: 'Llamada en curso', sub: 'Operador central · IA contestando', ava: '' });
   let secs = 0;
-  render(`<div class="peek" style="position:sticky;top:0;z-index:2;background:rgba(14,19,28,.98);padding-bottom:10px;margin:0 -16px;padding-left:16px;padding-right:16px">
+  render(`<div class="peek">
     <div class="callhead"><div class="callic" id="cic">${I('phone-call', 22)}</div>
       <div style="flex:1"><div class="h2" id="ctitle">Llamada del operador</div><div class="sub tnum" style="margin-top:2px" id="csub">La IA contestó · 00:00</div></div>
       <div class="wave" id="cwave"><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
-  <div class="chat" id="chat"></div>
+  <div class="chatbox nodrag" id="chatbox"><div class="chat" id="chat"></div></div>
   <div id="assign"></div>`, { extra: true });
   later(80, () => setSnap(Math.min(1, S.snaps.length - 1)));
   const iv = setInterval(() => { secs++; $('csub') && S.admin === 'call' && ($('csub').textContent = `La IA contestó · ${mmss(secs)}`); }, 1000); S.timers.push(iv);
@@ -404,8 +411,7 @@ async function adminCall() {
   const run = S.runId = Math.random();
   const wait = (ms) => new Promise((r) => later(ms, r));
   const alive = () => S.runId === run && S.role === 'admin';
-  const grow = () => { const content = $('grab').offsetHeight + sbody.scrollHeight; const H = sheet.offsetHeight; const want = Math.min(content + 10, Math.round(innerHeight * 0.62));
-    if (want > S.snaps[S.snap]) { S.snaps = [S.snaps[0], want, H].filter((v, i, a) => i === 0 || v > a[i - 1]); setSnap(1, false); } sbody.scrollTop = sbody.scrollHeight; };
+  const grow = () => { const cb = $('chatbox'); if (cb) cb.scrollTop = cb.scrollHeight; recalc(1); };
 
   await wait(500); if (!alive()) return; await say(D.call[0]);
   await wait(500); if (!alive()) return; await say(D.call[1]);
@@ -430,14 +436,15 @@ async function adminCall() {
     cands.slice(1).forEach((l) => { lawCls(l.id, ''); const t2 = $('t_' + l.id); if (t2) { t2.className = 'tag gray'; t2.textContent = 'Cerrada'; } });
     setRoute('routeA', ROUTE_A.coords, false); setRadius(null);
     addEta(along(ROUTE_A, ROUTE_A.total * 0.5).p, '5 min', km(D.routeAndres.distance));
-    fit([...ROUTE_A.coords, inc.lngLat], { maxZoom: 16 });
   }
   S.admin = 'done';
   $('cic').classList.add('end'); $('cwave').classList.add('off'); $('ctitle').textContent = 'Servicio asignado'; $('csub').textContent = `Llamada finalizada · ${mmss(secs)}`;
   top({ dot: 'ok', text: 'Servicio asignado', sub: `${win ? win.name : ''} · llega en 5 min`, ava: '' }); adminChips();
   $('assign').insertAdjacentHTML('beforeend', `<div class="sec">Resumen</div><div class="kv">${[['Servicio', `#${inc.code} · ${inc.type}`], ['Dirección', inc.addr], ['Placa', inc.plate + ' · confirmada letra por letra'], ['Asignado', `${win ? win.name : '—'} · ${km(D.routeAndres.distance)}`], ['Duración', `${mmss(secs)} de llamada`]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
   <button class="btn out full" style="margin:14px 0 4px" id="again">${I('phone-call', 18)}Simular otra llamada</button>`);
-  grow(); $('again').onclick = adminCall;
+  const cb = $('chatbox'); if (cb) { cb.classList.add('min'); cb.insertAdjacentHTML('afterend', `<button class="btn out sm" id="tr" style="margin-top:12px">${I('file-text', 16)}Ver transcripción · ${D.call.length} mensajes</button>`); $('tr').onclick = () => { cb.classList.toggle('min'); recalc(S.snap); }; }
+  S.halfFrac = 0.42; later(80, () => { recalc(1); later(120, () => win && fit([...ROUTE_A.coords, inc.lngLat], { maxZoom: 16 })); });
+  $('again').onclick = adminCall;
   // el abogado se mueve hacia el sitio
   if (win && ready) { let d = 0; const step = () => { if (!alive()) return; d += 6; const a = along(ROUTE_A, d); const m = markers['l_' + win.id]; if (m) m.setLngLat(a.p); if (d < ROUTE_A.total * 0.92) S.timers.push(setTimeout(step, 120)); }; step(); }
 }
