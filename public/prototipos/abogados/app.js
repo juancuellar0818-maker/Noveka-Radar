@@ -63,7 +63,7 @@ function syncMap() {
   if (!booted) return;
   if (S.role === 'admin') { if (markers.me) markers.me.getElement().style.display = 'none'; addLawyers(); if (S.admin === 'idle') fit(D.lawyers.map((l) => l.lngLat), { maxZoom: 14 }); return; }
   if (S.mode === 'idle') { meState(S.avail ? '' : 'off'); map.jumpTo({ center: ME.lngLat, zoom: 15.4, padding: padding() }); }
-  else if (S.mode === 'offer') { addIncident(); setRoute('route', ROUTE.coords, true); addEta(along(ROUTE, ROUTE.total * 0.45).p, '7 min', km(D.routeMe.distance)); fit([...ROUTE.coords, inc.lngLat], { duration: 0 }); }
+  else if (S.mode === 'offer') { meState(''); addIncident(); setRoute('route', ROUTE.coords, true); addEta(along(ROUTE, ROUTE.total * 0.45).p, '7 min', km(D.routeMe.distance)); setTimeout(() => fit([...ROUTE.coords, inc.lngLat], { duration: 600 }), 150); }
   else if (S.mode === 'nav') { addIncident(); meState('nav'); }
   else { addIncident(); meState(''); markers.me && markers.me.setLngLat(inc.lngLat); map.jumpTo({ center: inc.lngLat, zoom: 17.4 }); }
 }
@@ -88,12 +88,14 @@ function addMe() {
   markers.me = new maplibregl.Marker({ element: e, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(ME.lngLat).addTo(map);
   markers.me.getElement().querySelector('.cone').style.transform = 'rotate(200deg)';
 }
-function meState(cls) { if (markers.me) markers.me.getElement().className = 'mk-me ' + cls; }
+// cambia clases propias sin borrar las que MapLibre usa para posicionar el marcador
+function setCls(e, cls) { const keep = [...e.classList].filter((c) => c.startsWith('maplibregl')); e.className = [...keep, ...cls.split(' ').filter(Boolean)].join(' '); }
+function meState(cls) { if (markers.me) setCls(markers.me.getElement(), 'mk-me ' + cls); }
 function addIncident() {
   if (!ready || markers.inc) return;
-  const e = el(`<div class="ring"></div><div class="halo"></div>
+  const e = el(`<div class="mk-inc-in"><div class="ring"></div><div class="halo"></div>
     <svg width="44" height="56" viewBox="0 0 44 56" style="position:relative"><path d="M22 2C11 2 3 10.4 3 21c0 13.6 16.2 29.6 17.6 31a2 2 0 0 0 2.8 0C24.8 50.6 41 34.6 41 21 41 10.4 33 2 22 2z" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.5"/>
-    <circle cx="22" cy="21" r="10" fill="#fff"/><g transform="translate(13 12) scale(.75)" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${window.ICONS.car}</g></svg>`, 'mk-inc');
+    <circle cx="22" cy="21" r="10" fill="#fff"/><g transform="translate(13 12) scale(.75)" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${window.ICONS.car}</g></svg></div>`, 'mk-inc');
   markers.inc = new maplibregl.Marker({ element: e, anchor: 'bottom' }).setLngLat(inc.lngLat).addTo(map);
 }
 function rmMarker(k) { if (markers[k]) { markers[k].remove(); delete markers[k]; } }
@@ -110,7 +112,7 @@ function addLawyers() {
     markers['l_' + l.id] = new maplibregl.Marker({ element: e, anchor: 'top', offset: [0, -19] }).setLngLat(l.lngLat).addTo(map);
   });
 }
-function lawCls(id, cls) { const m = markers['l_' + id]; if (!m) return; const l = D.lawyers.find((x) => x.id === id); m.getElement().className = 'mk-law ' + l.st + (cls ? ' ' + cls : ''); }
+function lawCls(id, cls) { const m = markers['l_' + id]; if (!m) return; const l = D.lawyers.find((x) => x.id === id); setCls(m.getElement(), 'mk-law ' + l.st + (cls ? ' ' + cls : '')); }
 function rmLawyers() { D.lawyers.forEach((l) => rmMarker('l_' + l.id)); }
 const stLabel = (s) => ({ on: 'Disponible', busy: 'En servicio', off: 'Desconectado' }[s]);
 
