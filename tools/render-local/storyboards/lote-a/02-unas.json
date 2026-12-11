@@ -1,0 +1,155 @@
+{
+  "nicho": "unas",
+  "semilla": 52817,
+  "voz": "../../render/preview/voces/lote-a-02-unas",
+  "cta": {
+    "palabra": "MANICURE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Veintitrés de diciembre, tres de la tarde. La silla de uñas está vacía.",
+      "visual": "objeto-nicho",
+      "sujeto": "esmalte",
+      "ancla": [
+        "unas",
+        "vacia"
+      ],
+      "rol": "gancho",
+      "porque": "El esmalte listo y sin usar: la cita de uñas de las tres está vacía.",
+      "titular": {
+        "texto": "23 dic, 3 p. m.",
+        "cursiva": "3 p. m."
+      }
+    },
+    {
+      "frase": "La clienta pidió ese cupo hace una semana, y no llegó ni avisó.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "llego",
+        "aviso"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj pasa de las tres a las tres y cuarenta y la clienta no llega ni avisa.",
+      "textos": {
+        "reloj": [
+          "3:00 p. m.",
+          "3:40 p. m."
+        ],
+        "visto": "No llegó ni avisó"
+      }
+    },
+    {
+      "frase": "Y tú le dijiste que no a tres que querían esa hora.",
+      "visual": "tarjetas",
+      "ancla": [
+        "tres"
+      ],
+      "relacion": "contraste",
+      "porque": "Tres mensajes que pedían esa misma hora y a los que les dijiste que no.",
+      "textos": {
+        "items": [
+          {
+            "t": "¿Tienes a las 3?",
+            "sub": "le dijiste que no",
+            "icono": "chat",
+            "at": "tres"
+          },
+          {
+            "t": "¿Y el 23 a las 3?",
+            "sub": "le dijiste que no",
+            "icono": "chat",
+            "at": "querian"
+          },
+          {
+            "t": "¿Algún cupo el 23?",
+            "sub": "le dijiste que no",
+            "icono": "chat",
+            "duda": true,
+            "at": "hora"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Por eso, en tu salón de uñas, un asistente le escribe el día antes: ¿confirmas tu cita?",
+      "visual": "recordatorio-cita",
+      "ancla": [
+        "antes",
+        "cita"
+      ],
+      "relacion": "revela",
+      "porque": "Un día antes le llega a la clienta el recordatorio de su cita de uñas para que la confirme.",
+      "textos": {
+        "etiqueta": "Cita de mañana",
+        "hora": "3:00",
+        "periodo": "p. m.",
+        "recordatorio": "Hola, te recordamos tus uñas de mañana a las 3:00 p. m. ¿Confirmas tu cita?",
+        "confirma": "Sí, confirmo",
+        "reservada": "está reservada",
+        "objetoAntes": "La silla de las 3:00"
+      }
+    },
+    {
+      "frase": "Si confirma, queda. Si no contesta en dos horas, el cupo se libera.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "cupo",
+        "libera"
+      ],
+      "relacion": "causa",
+      "porque": "En la agenda, el cupo de las tres vuelve a quedar libre porque nadie lo confirmó.",
+      "textos": {
+        "respuesta": "El cupo de las 3:00 quedó libre:",
+        "palabraCupos": "cupo",
+        "dias": [
+          "23 dic",
+          "24 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Y se lo ofrece a la primera de la lista de espera.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "ofrece"
+      ],
+      "relacion": "continua",
+      "porque": "El asistente le escribe a la primera de la lista de espera y le ofrece el cupo que se liberó.",
+      "textos": {
+        "nombre": "Tu salón de uñas",
+        "cliente": "Estoy en la lista de espera para el 23",
+        "respuesta": "¡Se liberó un cupo el 23 a las 3:00 p. m.! ¿Te lo dejo?",
+        "hora": "1:10 p. m.",
+        "horaRespuesta": "1:10 p. m.",
+        "palabraRespuesta": "ofrece",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que confirma citas, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta MANICURE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "esmalte",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra MANICURE se compone a su lado."
+    }
+  ]
+}

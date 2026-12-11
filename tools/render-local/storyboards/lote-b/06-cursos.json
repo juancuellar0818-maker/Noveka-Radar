@@ -1,0 +1,230 @@
+{
+  "nicho": "cursos",
+  "semilla": 39815,
+  "voz": "../../render/preview/voces/lote-b-06-cursos",
+  "cta": {
+    "palabra": "CURSO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Todavía hay cupo en el curso de vacaciones para mi hija?",
+      "visual": "objeto-nicho",
+      "sujeto": "lapices",
+      "ancla": [
+        "curso",
+        "vacaciones"
+      ],
+      "rol": "gancho",
+      "porque": "Los lápices de colores caen en el vaso: preguntan por el curso de vacaciones.",
+      "titular": {
+        "texto": "¿Hay cupo?",
+        "cursiva": "cupo"
+      }
+    },
+    {
+      "frase": "Lo preguntan el veintitrés en la noche, con la academia cerrada por fiestas.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "noche",
+        "cerrada"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj del veintitrés en la noche con la academia cerrada por fiestas.",
+      "textos": {
+        "reloj": [
+          "23 dic 9:00 p. m.",
+          "26 dic 9:00 a. m."
+        ],
+        "visto": "Academia cerrada por fiestas"
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pregunta la edad de la niña.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "El diagrama por dentro enciende el primer paso: la edad de la niña.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Edad",
+            "cursiva": "de la niña",
+            "icono": "persona"
+          },
+          {
+            "t": "Cursos",
+            "cursiva": "para esa edad",
+            "icono": "lupa"
+          },
+          {
+            "t": "Lista",
+            "cursiva": "de espera",
+            "icono": "chat"
+          },
+          {
+            "t": "Primer día",
+            "cursiva": "qué llevar",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego muestra los cursos que le sirven a esa edad, con horario y valor.",
+      "visual": "tarjetas",
+      "ancla": [
+        "cursos"
+      ],
+      "relacion": "continua",
+      "porque": "Aparecen los cursos que le sirven a esa edad, con horario y valor.",
+      "textos": {
+        "items": [
+          {
+            "t": "Pintura",
+            "sub": "8 a 10 a. m. · ejemplo",
+            "icono": "chat",
+            "at": "cursos"
+          },
+          {
+            "t": "Robótica",
+            "sub": "10 a 12 m. · ejemplo",
+            "icono": "chat",
+            "at": "horario"
+          },
+          {
+            "t": "Inglés",
+            "sub": "2 a 4 p. m. · ejemplo",
+            "icono": "chat",
+            "at": "valor"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Si el grupo está lleno, la anota en la lista de espera.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "lleno",
+        "espera"
+      ],
+      "relacion": "foco",
+      "porque": "El grupo lleno se marca y la niña queda en la lista de espera.",
+      "textos": {
+        "titulo": [
+          "Grupos",
+          "de enero"
+        ],
+        "items": [
+          [
+            "Robótica, mañana",
+            false
+          ],
+          [
+            "Robótica, tarde",
+            true
+          ],
+          [
+            "Lista de espera",
+            true
+          ]
+        ],
+        "sello": "LLENO"
+      }
+    },
+    {
+      "frase": "No promete un cupo que no hay.",
+      "visual": "frase-grande",
+      "ancla": [
+        "promete"
+      ],
+      "relacion": "foco",
+      "porque": "La regla queda escrita: no promete un cupo que no existe.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "No promete",
+            "at": "promete"
+          },
+          {
+            "t": "un cupo",
+            "at": "cupo",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "que no hay",
+            "at": "hay",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Y al inscribirse, le manda lo que debe llevar el primer día.",
+      "visual": "ficha",
+      "ancla": [
+        "inscribirse"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha de inscripción con lo que debe llevar el primer día.",
+      "textos": {
+        "etiqueta": "Inscripción",
+        "titulo": "Primer",
+        "tituloCursiva": "día",
+        "filas": [
+          [
+            "Curso",
+            "Pintura (ejemplo)",
+            true,
+            "inscribirse"
+          ],
+          [
+            "Llevar",
+            "Delantal y cuaderno",
+            true,
+            "llevar"
+          ],
+          [
+            "Inicia",
+            "Enero (ejemplo)",
+            true,
+            "dia"
+          ]
+        ],
+        "sello": "INSCRITA",
+        "selloAt": "dia"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que informa y anota, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta CURSO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "lapices",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra CURSO se compone a su lado."
+    }
+  ]
+}

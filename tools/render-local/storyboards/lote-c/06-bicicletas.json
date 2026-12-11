@@ -1,0 +1,176 @@
+{
+  "nicho": "bicicletas",
+  "semilla": 35078,
+  "voz": "../../render/preview/voces/lote-c-06-bicicletas",
+  "cta": {
+    "palabra": "BICI",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Al niño le regalaron una bicicleta, y ya se le soltó la cadena.",
+      "visual": "objeto-nicho",
+      "sujeto": "rueda",
+      "ancla": [
+        "bicicleta",
+        "cadena"
+      ],
+      "rol": "gancho",
+      "porque": "La rueda de la bicicleta nueva gira y se frena: se soltó la cadena.",
+      "titular": {
+        "texto": "Regalo de Navidad",
+        "cursiva": "Navidad"
+      }
+    },
+    {
+      "frase": "Escriben al taller el veinticinco, y nadie contesta.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "veinticinco",
+        "nadie"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj del veinticinco corre y el taller no contesta.",
+      "textos": {
+        "reloj": [
+          "25 dic 10:00 a. m.",
+          "25 dic 6:00 p. m."
+        ],
+        "visto": "Nadie contesta"
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pide una foto de la bicicleta.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "El diagrama por dentro enciende el primer paso: la foto de la bicicleta.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Foto",
+            "cursiva": "de la bici",
+            "icono": "foto"
+          },
+          {
+            "t": "Arreglo",
+            "cursiva": "rápido o no",
+            "icono": "lupa"
+          },
+          {
+            "t": "Hora",
+            "cursiva": "libre",
+            "icono": "persona"
+          },
+          {
+            "t": "Ficha",
+            "cursiva": "del arreglo",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego dice si el arreglo se hace en el momento o hay que dejarla.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "momento"
+      ],
+      "relacion": "continua",
+      "porque": "El asistente contesta si el arreglo se hace en el momento o si hay que dejarla.",
+      "textos": {
+        "nombre": "Tu taller de bicicletas",
+        "cliente": "Se le soltó la cadena",
+        "respuesta": "Por la foto, se arregla en el momento. ¿Te sirve mañana?",
+        "hora": "10:02 a. m.",
+        "horaRespuesta": "10:02 a. m.",
+        "palabraRespuesta": "momento",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Después ofrece la hora libre de mañana, con el valor.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "hora",
+        "libre"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda del taller con las horas libres de mañana.",
+      "textos": {
+        "respuesta": "Horas libres para mañana:",
+        "palabraCupos": "hora",
+        "dias": [
+          "26 dic",
+          "27 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Y te llega la ficha del arreglo, lista para cuando llegue.",
+      "visual": "ficha",
+      "ancla": [
+        "ficha",
+        "lista"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del arreglo con la foto, el daño y la hora, lista para cuando llegue.",
+      "textos": {
+        "etiqueta": "Arreglo de bicicleta",
+        "titulo": "Lista para",
+        "tituloCursiva": "mañana",
+        "filas": [
+          [
+            "Daño",
+            "Cadena suelta",
+            true,
+            "ficha"
+          ],
+          [
+            "Hora",
+            "26 dic · 9:00 a. m.",
+            true,
+            "arreglo"
+          ],
+          [
+            "Valor",
+            "Ejemplo",
+            true,
+            "llegue"
+          ]
+        ],
+        "sello": "AGENDADA",
+        "selloAt": "llegue"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que diagnostica con la foto, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta BICI y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "rueda",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra BICI se compone a su lado."
+    }
+  ]
+}

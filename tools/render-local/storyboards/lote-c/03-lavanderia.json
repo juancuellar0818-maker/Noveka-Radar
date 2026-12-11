@@ -1,0 +1,172 @@
+{
+  "nicho": "lavanderia",
+  "semilla": 48823,
+  "voz": "../../render/preview/voces/lote-c-03-lavanderia",
+  "cta": {
+    "palabra": "MANTEL",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Mañana me reciben el mantel de la cena? Quedó lleno de vino.",
+      "visual": "objeto-nicho",
+      "sujeto": "ropa-doblada",
+      "ancla": [
+        "mantel",
+        "vino"
+      ],
+      "rol": "gancho",
+      "porque": "La pila de ropa doblada con el mantel encima: piden lavar el mantel manchado de vino.",
+      "titular": {
+        "texto": "Mancha de vino",
+        "cursiva": "vino"
+      }
+    },
+    {
+      "frase": "Lo preguntan el veinticuatro en la noche, con la lavandería cerrada.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "noche",
+        "cerrada"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre en la noche del veinticuatro con la lavandería cerrada.",
+      "textos": {
+        "reloj": [
+          "24 dic 11:30 p. m.",
+          "26 dic 8:00 a. m."
+        ],
+        "visto": "Lavandería cerrada"
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pide una foto de la mancha.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "El diagrama por dentro enciende el primer paso: la foto de la mancha.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Foto",
+            "cursiva": "de la mancha",
+            "icono": "foto"
+          },
+          {
+            "t": "Servicio",
+            "cursiva": "y valor",
+            "icono": "lupa"
+          },
+          {
+            "t": "Hora",
+            "cursiva": "para dejarlo",
+            "icono": "persona"
+          },
+          {
+            "t": "Aviso",
+            "cursiva": "de listo",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego dice qué servicio sirve y cuánto vale, con tu lista real.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "vale"
+      ],
+      "relacion": "continua",
+      "porque": "La etiqueta del servicio se compara con tu lista real: sale el valor de verdad.",
+      "textos": {
+        "producto": "Mantel, desmanchado",
+        "precio": "$25.000",
+        "filas": [
+          [
+            "Mantel, desmanchado",
+            "$25.000",
+            true
+          ],
+          [
+            "Mantel, desmanchado",
+            "$15.000",
+            false
+          ],
+          [
+            "Mantel, lavado normal",
+            "$15.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Después ofrece la hora para dejarlo o para pasar a recogerlo.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "hora"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda con las horas para dejar el mantel o para que lo recojan.",
+      "textos": {
+        "respuesta": "Horas para dejarlo o recogerlo:",
+        "palabraCupos": "hora",
+        "dias": [
+          "26 dic",
+          "27 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Y avisa el día que está listo, sin que tengan que preguntar.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "avisa"
+      ],
+      "relacion": "continua",
+      "porque": "El asistente avisa que el mantel está listo sin que el cliente pregunte.",
+      "textos": {
+        "nombre": "Tu lavandería",
+        "cliente": "Dejé el mantel de la cena",
+        "respuesta": "¡Tu mantel ya está listo! Puedes pasar por él hoy.",
+        "hora": "10:15 a. m.",
+        "horaRespuesta": "10:15 a. m.",
+        "palabraRespuesta": "avisa",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que cotiza y avisa, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta MANTEL y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "ropa-doblada",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra MANTEL se compone a su lado."
+    }
+  ]
+}

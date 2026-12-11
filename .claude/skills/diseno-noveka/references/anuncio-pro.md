@@ -233,3 +233,14 @@ Antes de renderizar, el ADN se compara con el de los últimos 10 videos (`estado
 - Si las **animaciones**, las **cámaras** o la **secuencia de transiciones** se parecen más de 20 %, se rediseña el plan.
 
 Después del render, `similitud.mjs` compara los cuadros con los de los últimos 10. La meta es menos de 10 %.
+
+## Errores conocidos del storyboard (revisar antes de renderizar)
+
+Cada uno salió en un lote real; el primero ya lo rechaza `anuncio.mjs` solo, los demás se revisan a mano en la hoja de contactos (`hoja.png`) antes de subir.
+
+1. **`diagrama-pasos` con `activos` parcial.** Solo se encienden los pasos de `activos`; el resto no se ve y el plano queda con rayitas vacías unos 5 s. Regla: no pongas `activos` (se encienden todos, en orden), o cubre los pasos que faltan en otro `diagrama-pasos` posterior con el mismo `titulo`. Si el plano dura más de 3 s, dale a cada paso un `at` con la palabra que lo dice. (Lote de diciembre 2026: óptica, flores, fotógrafo y viajes salieron así y hubo que rehacerlos.)
+2. **Textos por defecto de otro nicho.** `recordatorio-cita` trae por defecto "¿quedará vacía?" (de uñas): en otro nicho define siempre `vacia`, `reservada` y `objetoAntes`. Antes de subir, lee todos los textos visibles de la hoja y busca palabras de otro negocio.
+3. **Planos sin nada que mirar.** Si en la hoja de contactos un plano muestra más de 2 s un marco vacío o pasos apagados, está mal: arréglalo antes de gastar tiempo de render en el resto.
+4. **Nunca lances pruebas de coherencia (`--cuadros=0,0`) mientras hay un render en marcha:** compiten por la GPU y el render falla por timeout (pasó con el video de técnico).
+5. **Revisión obligatoria antes de subir:** `qa-video.mjs` + mirar `hoja.png` completa. Los "saltos" en el cambio al CTA y el destello de luz son normales; un plano vacío, un texto de otro nicho o un objeto cortado no.
+6. **El disco C: se llena si quedan bundles de Remotion.** Cada `bundle()` copia todo `public/` (con los fotogramas de Blender, ~5 GB) a `%TEMP%\remotion-webpack-bundle-*` y Remotion no lo borra: el 10 dic 2026 había 205 carpetas, 352 GB, y los renders fallaron con "no space left on device". Desde ahora `lib/motor.mjs` borra su bundle y `public/blender` al terminar, fallar o ser detenido, y al arrancar limpia bundles de más de 20 min. Regla: empaquetar siempre con `empaquetar()` o `empaquetarPublico()` (nunca `bundle()` directo) y, antes de un lote, mirar el espacio libre (mínimo 30 GB). Si un render falla por falta de espacio, no lo repitas: libera primero.

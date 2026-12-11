@@ -1,0 +1,189 @@
+{
+  "nicho": "carniceria",
+  "semilla": 22681,
+  "voz": "../../render/preview/voces/lote-c-02-carniceria",
+  "cta": {
+    "palabra": "CARNE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Quiero encargar la carne para el treinta y uno.",
+      "visual": "objeto-nicho",
+      "sujeto": "tabla",
+      "ancla": [
+        "carne",
+        "encargar"
+      ],
+      "rol": "gancho",
+      "porque": "El corte cae sobre la tabla: quieren encargar la carne para el treinta y uno.",
+      "titular": {
+        "texto": "Para el 31",
+        "cursiva": "31"
+      }
+    },
+    {
+      "frase": "¿Hasta cuándo reciben?",
+      "visual": "notificacion",
+      "ancla": [
+        "reciben"
+      ],
+      "relacion": "causa",
+      "porque": "Entra la pregunta por el encargo en una notificación de noche.",
+      "textos": {
+        "titulo": "Cliente · 9:40 p. m.",
+        "pregunta": "Quiero encargar la carne para el 31. ¿Hasta cuándo reciben?",
+        "palabraEscribe": "reciben"
+      }
+    },
+    {
+      "frase": "Escriben el veinticuatro en la noche, y la carnicería abre el veintiséis.",
+      "visual": "reloj-espera",
+      "ancla": [
+        "noche",
+        "veintiseis"
+      ],
+      "relacion": "tiempo",
+      "porque": "El reloj corre de la noche del veinticuatro al veintiséis con la carnicería cerrada.",
+      "textos": {
+        "reloj": [
+          "24 dic 9:40 p. m.",
+          "26 dic 7:00 a. m."
+        ],
+        "visto": "Carnicería cerrada"
+      }
+    },
+    {
+      "frase": "Para el veintiséis, ya encargaron en otra parte.",
+      "visual": "dos-chats",
+      "ancla": [
+        "parte"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: la carnicería abre el veintiséis y otra parte ya tomó el encargo.",
+      "textos": {
+        "nombres": [
+          "Tu carnicería",
+          "Otra parte"
+        ],
+        "pregunta": "Carne para el 31",
+        "respuesta": "Encargo recibido"
+      }
+    },
+    {
+      "frase": "Un asistente toma el encargo aunque la carnicería esté cerrada.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "toma"
+      ],
+      "relacion": "revela",
+      "porque": "Con la carnicería cerrada, el asistente contesta y toma el encargo.",
+      "textos": {
+        "nombre": "Tu carnicería",
+        "cliente": "Quiero encargar la carne para el 31",
+        "respuesta": "¡Claro! Te tomo el encargo. ¿Qué corte y cuántos kilos?",
+        "hora": "9:40 p. m.",
+        "horaRespuesta": "9:40 p. m.",
+        "palabraRespuesta": "toma",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Pregunta el corte, cuántos kilos y el día para recoger.",
+      "visual": "ficha",
+      "ancla": [
+        "corte"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del encargo con el corte, los kilos y el día para recoger.",
+      "textos": {
+        "etiqueta": "Encargo del 31",
+        "titulo": "Encargo",
+        "tituloCursiva": "completo",
+        "filas": [
+          [
+            "Corte",
+            "Lomo (ejemplo)",
+            true,
+            "corte"
+          ],
+          [
+            "Cantidad",
+            "3 kilos (ejemplo)",
+            true,
+            "kilos"
+          ],
+          [
+            "Recoge",
+            "30 de diciembre",
+            true,
+            "recoger"
+          ]
+        ],
+        "sello": "ENCARGADO",
+        "selloAt": "recoger"
+      }
+    },
+    {
+      "frase": "Y si ese día ya está lleno de encargos, ofrece otro antes de cobrar.",
+      "visual": "menu-agotado",
+      "ancla": [
+        "lleno",
+        "cobrar"
+      ],
+      "relacion": "foco",
+      "porque": "El día lleno se tacha y aparece otro día para recoger antes de cobrar.",
+      "textos": {
+        "titulo": [
+          "Días para",
+          "recoger"
+        ],
+        "items": [
+          [
+            "30 de diciembre",
+            false
+          ],
+          [
+            "29 de diciembre",
+            true
+          ],
+          [
+            "31, en la mañana",
+            true
+          ]
+        ],
+        "sello": "LLENO"
+      },
+      "titular": {
+        "texto": "Antes de cobrar",
+        "cursiva": "cobrar"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que toma encargos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta CARNE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "tabla",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra CARNE se compone a su lado."
+    }
+  ]
+}

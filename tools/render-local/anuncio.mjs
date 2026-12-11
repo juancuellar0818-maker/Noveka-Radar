@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { renderStill, selectComposition } from "@remotion/renderer";
-import { AQUI, chrome, empaquetar, renderizar, GL } from "./lib/motor.mjs";
+import { AQUI, chrome, empaquetar, empaquetarPublico, renderizar, GL } from "./lib/motor.mjs";
 import { compararAdn, crearPlan, MOV_2D, MOV_3D } from "./src/anuncio/diseno.js";
 import { FFMPEG, mezclar } from "./lib/mezcla.mjs";
 import { guardarMetricasPro3d } from "./lib/metricas.mjs";
@@ -160,7 +160,7 @@ for (const p of plan.planos) {
   const f = Math.round((p.ini + Math.min(p.dur * 0.7, p.dur - 0.2)) * plan.fps);
   spawnSync(FFMPEG, ["-v", "error", "-y", "-ss", String(f / plan.fps), "-i", mp4, "-frames:v", "1", "-vf", "scale=300:-1", path.join(pub, carpetaPub, `plano-${p.i + 1}.jpg`)]);
 }
-const serve2 = await (async () => { const { bundle } = await import("@remotion/bundler"); return bundle({ entryPoint: path.join(AQUI, "src", "index.tsx"), publicDir: pub }); })();
+const serve2 = await empaquetarPublico();
 const sbProps = { titulo: `Storyboard · ${nombre}`, filas: plan.planos, carpeta: carpetaPub, resumen: `Semilla ${plan.semilla} · paleta ${plan.paleta.clave} · ${plan.tipografia.sans} + ${plan.tipografia.serif} cursiva · 3D ${reglas.proporcion_3d_pct} % del tiempo · coherencia ${plan.planos.length}/${plan.planos.length}` };
 const sbComp = await selectComposition({ serveUrl: serve2, id: "Storyboard", inputProps: sbProps, browserExecutable });
 await renderStill({ composition: sbComp, serveUrl: serve2, output: path.join(salida, "storyboard.png"), inputProps: sbProps, frame: 0, browserExecutable, imageFormat: "png", overwrite: true });

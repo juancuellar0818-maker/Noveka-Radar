@@ -402,6 +402,488 @@ export const RECETAS = {
       return { pesa: { pos: [0, m.radio + arco * 0.45, 0], rot: [m.cara + arco * 0.25, 0, arco * 0.12] } };
     },
   },
+
+  // ════ Lote A de diciembre (2026-12-10): ropa, uñas, flores, juguetes, óptica, tienda, técnico, fiesta, spa y joyería ════
+  // ── Blusa en gancho sobre un perchero de pie ──
+  prenda: {
+    params: (r) => ({
+      color: uno(r, ["#2A2A31", "#1F2026", "#33313A"]), gancho: uno(r, ["madera", "metal"]), boton: uno(r, ["#D9B86A", "#F4F3EF", "#111114"]),
+      ancho: rango(r, 0.95, 1.1), largo: rango(r, 1.05, 1.2), poste: uno(r, ["#1B1B1F", "#C9CDD4"]),
+    }),
+    build(m) {
+      const a = armar(); const W = m.ancho, L = m.largo, H = 1.55;
+      a.p(G.torno(perfilCilindro(0.32, 0.3, 0.05, 0.02), 64), M.metal(m.poste, 0.35));
+      a.p(G.torno(perfilCilindro(0.025, 0.025, H, 0.01), 24), M.metal(m.poste, 0.3), { pos: [0, 0.05, 0] });
+      a.g("cuelga", null, [0, H - 0.05, 0]);
+      a.p(G.tubo([[0, 0.12, 0], [0, 0.2, 0], [0.07, 0.24, 0], [0.12, 0.18, 0]], 0.012, 40), M.metal("#C9CDD4", 0.25), { g: "cuelga", pos: [-0.06, -0.1, 0] });
+      const gm = m.gancho === "madera" ? M.mate("#9A6B43", 0.5) : M.metal("#C9CDD4", 0.25);
+      a.p(G.tubo([[-W * 0.52, -0.28, 0], [-W * 0.25, -0.16, 0], [0, -0.06, 0], [W * 0.25, -0.16, 0], [W * 0.52, -0.28, 0]], 0.025, 60), gm, { g: "cuelga" });
+      const s = [[-W * 0.18, -0.12], [-W * 0.5, -0.26], [-W * 0.62, -0.55], [-W * 0.46, -0.62], [-W * 0.38, -0.46], [-W * 0.4, -0.12 - L], [W * 0.4, -0.12 - L], [W * 0.38, -0.46], [W * 0.46, -0.62], [W * 0.62, -0.55], [W * 0.5, -0.26], [W * 0.18, -0.12], [0, -0.26]];
+      const tela = m.color === "#F1ECE3" ? M.mate(m.color, 0.85) : M.mate(m.color, 0.8);
+      a.p(G.extruido(s, 0.08, 0.04), tela, { g: "cuelga" });
+      for (let i = 0; i < 4; i++) a.p(G.torno(perfilCilindro(0.028, 0.028, 0.02, 0.006), 20), M.plastico(m.boton, 0.3, 0.6), { g: "cuelga", pos: [0, -0.38 - i * L * 0.2, 0.08], rot: [Math.PI / 2, 0, 0] });
+      a.p(G.tubo([[-W * 0.18, -0.12, 0.07], [-W * 0.08, -0.22, 0.09], [0, -0.28, 0.09], [W * 0.08, -0.22, 0.09], [W * 0.18, -0.12, 0.07]], 0.022, 40), tela, { g: "cuelga" });
+      return { ...a, alto: H + 0.1, ancho: W * 1.4 };
+    },
+    anim(m, t, dur, visual) {
+      const H = 1.55; const k = visual === "producto-cierre" ? 0.4 : 1;
+      const sw = Math.exp(-2.2 * t) * Math.sin(t * 4.2) * 0.12 * k;
+      return { cuelga: { pos: [0, H - 0.05, 0], rot: [0, 0.35 * ease(t / dur) * (visual === "producto-cierre" ? 1 : 0.4), sw] } };
+    },
+  },
+
+  // ── Frasco de esmalte de uñas con tapa alta y pincel ──
+  esmalte: {
+    params: (r) => ({
+      color: uno(r, ["#C1121F", "#E85D9A", "#7A1E3A", "#D9A441", "#5B2A86"]), tapa: uno(r, ["#111114", "#D9B86A", "#F4F3EF"]),
+      ancho: rango(r, 0.5, 0.6), alto: rango(r, 0.55, 0.68), segundo: r() > 0.4, color2: uno(r, ["#F2C6D2", "#1B1B1F", "#E9E3D6"]),
+    }),
+    build(m) {
+      const a = armar(); const W = m.ancho, A = m.alto;
+      a.p(G.caja(W, A, W * 0.8, 0.09), M.vidrio("#F6F2F2", { espesor: 0.04 }), { pos: [0, A / 2, 0] });
+      a.p(G.caja(W * 0.86, A * 0.82, W * 0.66, 0.07), { color: m.color, rough: 0.15, coat: 0.9 }, { pos: [0, A * 0.45, 0] });
+      a.p(G.torno(perfilCilindro(W * 0.22, W * 0.22, 0.08, 0.01), 40), M.vidrio("#F6F2F2"), { pos: [0, A, 0] });
+      a.g("tapa", null, [0, A + 0.06, 0]);
+      a.p(G.torno(perfilCilindro(W * 0.2, W * 0.18, A * 1.05, 0.03), 48), M.plastico(m.tapa, 0.25, 0.8), { g: "tapa" });
+      a.p(G.torno(perfilCilindro(0.012, 0.012, A * 0.7, 0.004), 12), M.metal("#C9CDD4", 0.3), { g: "tapa", pos: [0, -A * 0.7, 0] });
+      a.p(G.torno(perfilCapsula(0.035, 0.16), 16), { color: m.color, rough: 0.2, coat: 0.8 }, { g: "tapa", pos: [0, -A * 0.78, 0] });
+      if (m.segundo) {
+        a.p(G.caja(W * 0.7, A * 0.7, W * 0.56, 0.07), M.vidrio("#F6F2F2", { espesor: 0.03 }), { pos: [W * 1.05, A * 0.35, -W * 0.5], rot: [0, -0.4, 0] });
+        a.p(G.caja(W * 0.6, A * 0.56, W * 0.46, 0.05), { color: m.color2, rough: 0.2, coat: 0.9 }, { pos: [W * 1.05, A * 0.31, -W * 0.5], rot: [0, -0.4, 0] });
+        a.p(G.torno(perfilCilindro(W * 0.15, W * 0.13, A * 0.7, 0.02), 40), M.plastico(m.tapa, 0.25, 0.8), { pos: [W * 1.05, A * 0.72, -W * 0.5] });
+      }
+      return { ...a, alto: A * 2.2, ancho: W * (m.segundo ? 2.4 : 1.5) };
+    },
+    anim(m, t, dur, visual) {
+      const base = m.alto + 0.06;
+      if (visual === "producto-cierre") { const k = ease((t - 0.2) / 1.2); return { tapa: { pos: [0, base + 0.5 * k, 0], rot: [0, k * 2.2, 0.25 * k] } }; }
+      const k = ease((t - 0.3) / 1.6); return { tapa: { pos: [0, base + 0.04 * k, 0], rot: [0, k * 1.2, 0] } };
+    },
+  },
+
+  // ── Florero con rosas ──
+  ramo: {
+    params: (r) => ({
+      rosa: uno(r, ["#C1121F", "#E85D9A", "#F4EFE6", "#E9A23B"]), florero: uno(r, ["#E9E6E0", "#1B1B1F", "#2F5D62", "#B9C7D6"]), n: Math.floor(rango(r, 5, 8)), alto: rango(r, 0.7, 0.85),
+    }),
+    build(m) {
+      const a = armar(); const A = m.alto;
+      const pts = [V2(0.0001, 0), V2(0.26, 0), V2(0.32, A * 0.3), V2(0.28, A * 0.7), V2(0.17, A * 0.92), V2(0.2, A), V2(0.17, A), V2(0.0001, A * 0.95)];
+      a.p(G.torno(pts, 72), m.florero === "#B9C7D6" ? M.vidrio(m.florero) : M.ceramica(m.florero));
+      a.g("flores", null, [0, A, 0]);
+      const r = rng(Math.round(A * 1e5) + m.n);
+      for (let i = 0; i < m.n; i++) {
+        const an = (i / m.n) * Math.PI * 2 + rango(r, -0.3, 0.3); const ab = i === 0 ? 0 : rango(r, 0.18, 0.42); const L = rango(r, 0.75, 1.0);
+        const x = Math.sin(ab) * Math.cos(an) * L, z = Math.sin(ab) * Math.sin(an) * L, y = Math.cos(ab) * L;
+        a.p(G.tubo([[0, -0.1, 0], [x * 0.4, y * 0.45, z * 0.4], [x, y, z]], 0.014, 30), M.mate("#2E5A2C", 0.6), { g: "flores" });
+        const cab = [V2(0.0001, -0.05), V2(0.07, -0.04), V2(0.12, 0.03), V2(0.13, 0.1), V2(0.1, 0.12), V2(0.0001, 0.08)];
+        a.p(G.torno(cab, 24), { color: m.rosa, rough: 0.55, coat: 0.2, ruido: 0.12 }, { g: "flores", pos: [x, y, z], rot: [ab * Math.sin(an), 0, -ab * Math.cos(an)] });
+        a.p(G.torno(perfilAnillo(0.05, 0.02, 12), 24), { color: m.rosa, rough: 0.5, ruido: 0.1 }, { g: "flores", pos: [x, y + 0.09, z], rot: [ab * Math.sin(an), 0, -ab * Math.cos(an)], esc: [1, 0.7, 1] });
+        const hoja = [[0, 0], [0.08, 0.05], [0.16, 0], [0.08, -0.04]];
+        a.p(G.extruido(hoja, 0.01, 0.004), M.mate("#3E7A3A", 0.55), { g: "flores", pos: [x * 0.6, y * 0.6, z * 0.6], rot: [0, an, 0.5] });
+      }
+      return { ...a, alto: A + 1.15, ancho: 1.3 };
+    },
+    anim(m, t, dur, visual) {
+      const sw = Math.exp(-2.5 * t) * Math.sin(t * 5) * 0.06;
+      return { flores: { pos: [0, m.alto, 0], rot: [sw, (visual === "producto-cierre" ? 0.5 : 0.2) * ease(t / dur), sw * 0.6] } };
+    },
+  },
+
+  // ── Carro de juguete ──
+  carrito: {
+    params: (r) => ({
+      color: uno(r, ["#C1121F", "#2F6FAE", "#F2C230", "#1B1B1F"]), franja: uno(r, ["#F4F3EF", "#111114", "acento"]), largo: rango(r, 1.4, 1.6),
+    }),
+    build(m, semilla, extra = {}) {
+      const a = armar(); const L = m.largo, W = L * 0.5, rr = L * 0.15;
+      a.g("auto");
+      a.p(G.caja(L, L * 0.2, W, 0.08), M.plastico(m.color, 0.25, 0.9), { g: "auto", pos: [0, rr + L * 0.08, 0] });
+      a.p(G.caja(L * 0.52, L * 0.18, W * 0.86, 0.07), M.plastico(m.color, 0.25, 0.9), { g: "auto", pos: [-L * 0.05, rr + L * 0.27, 0] });
+      for (const s of [-1, 1]) a.p(G.caja(L * 0.44, L * 0.12, 0.01, 0.02), M.vidrio("#1E2A38", { trans: 0.3 }), { g: "auto", pos: [-L * 0.05, rr + L * 0.28, s * W * 0.43] });
+      a.p(G.caja(0.01, L * 0.12, W * 0.74, 0.02), M.vidrio("#1E2A38", { trans: 0.3 }), { g: "auto", pos: [L * 0.21, rr + L * 0.28, 0], rot: [0, 0, -0.35] });
+      const fr = m.franja === "acento" ? (extra.acento ?? "#5B9BFF") : m.franja;
+      a.p(G.caja(L * 1.005, L * 0.035, W * 0.2, 0.01), M.plastico(fr, 0.4, 0.5), { g: "auto", pos: [0, rr + L * 0.185, 0] });
+      for (const s of [-1, 1]) a.p(G.caja(0.03, 0.05, 0.1, 0.01), M.emisivo("#FFF3C4", 1.5), { g: "auto", pos: [L * 0.5, rr + L * 0.1, s * W * 0.32] });
+      for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const id = `rueda${x}${z}`; a.g(id, "auto", [x * L * 0.32, rr, z * W * 0.5]);
+        a.p(G.torno(perfilAnillo(rr * 0.68, rr * 0.32, 14), 32), M.mate("#141416", 0.7), { g: id, rot: [Math.PI / 2, 0, 0] });
+        a.p(G.torno(perfilCilindro(rr * 0.42, rr * 0.42, 0.06, 0.01), 24), M.metal("#C9CDD4", 0.25), { g: id, pos: [0, 0, z * 0.02], rot: [Math.PI / 2, 0, 0] });
+      }
+      return { ...a, alto: rr + L * 0.4, ancho: L * 1.1 };
+    },
+    anim(m, t, dur, visual) {
+      const L = m.largo, rr = L * 0.15;
+      const k = visual === "producto-cierre" ? 1 : expo(t / 1.3); const x = -(1 - k) * 2.2;
+      const giro = -x / rr; const out = { auto: { pos: [x, 0, 0], rot: [0, visual === "producto-cierre" ? 0.4 * ease(t / dur) : 0, 0] } };
+      for (const [a1, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) out[`rueda${a1}${z}`] = { pos: [a1 * L * 0.32, rr, z * L * 0.25], rot: [0, 0, giro] };
+      return out;
+    },
+  },
+
+  // ── Gafas formuladas ──
+  gafas: {
+    params: (r) => ({
+      marco: uno(r, ["#141417", "#6B3F20", "#C9A35A", "#2B3A55"]), forma: uno(r, ["redonda", "cuadrada"]), lente: uno(r, ["#DDE8F2", "#E8E0D2"]),
+    }),
+    build(m) {
+      const a = armar(); const R = 0.3, y = 0.42;
+      a.g("gafas");
+      const mm = m.marco === "#C9A35A" ? M.metal(m.marco, 0.25) : M.plastico(m.marco, 0.3, 0.7);
+      for (const s of [-1, 1]) {
+        if (m.forma === "redonda") a.p(G.torno(perfilAnillo(R, 0.035, 12), 64), mm, { g: "gafas", pos: [s * 0.37, y, 0], rot: [Math.PI / 2, 0, 0] });
+        else { const e = R * 0.95, i = R * 0.82; a.p(G.extruido([[-e, -e * 0.8], [e, -e * 0.8], [e, e * 0.8], [-e, e * 0.8]], 0.05, 0.02, [[[-i, -i * 0.78], [-i, i * 0.78], [i, i * 0.78], [i, -i * 0.78]]]), mm, { g: "gafas", pos: [s * 0.37, y, 0] }); }
+        a.p(G.torno(perfilCilindro(R * 0.92, R * 0.92, 0.012, 0.004), 64), M.vidrio(m.lente, { trans: 0.95 }), { g: "gafas", pos: [s * 0.37, y, 0], rot: [Math.PI / 2, 0, 0] });
+        a.p(G.tubo([[s * 0.66, y + 0.12, 0], [s * 0.7, y + 0.12, -0.3], [s * 0.7, y + 0.08, -0.75], [s * 0.69, y - 0.12, -0.95]], 0.022, 40), mm, { g: "gafas" });
+      }
+      a.p(G.tubo([[-0.1, y + 0.08, 0], [0, y + 0.14, 0], [0.1, y + 0.08, 0]], 0.025, 30), mm, { g: "gafas" });
+      return { ...a, alto: y + 0.45, ancho: 1.6 };
+    },
+    anim(m, t, dur, visual) {
+      if (visual === "producto-cierre") return { gafas: { pos: [0, 0, 0], rot: [0, -0.5 + 0.7 * ease(t / dur), 0] } };
+      const k = ease(t / Math.min(dur, 2.4)); return { gafas: { pos: [0, 0.25 * (1 - k), 0], rot: [0.25 * (1 - k), -0.9 + 0.9 * k, 0] } };
+    },
+  },
+
+  // ── Canasta de mercado con panela, harina y velitas ──
+  canasta: {
+    params: (r) => ({
+      tejido: uno(r, ["#B88A55", "#8E6A3E", "#C9A46E"]), asa: uno(r, ["#6E4529", "#1B1B1F"]), harina: uno(r, ["#F4F1EA", "#E9E3D6"]), velas: Math.floor(rango(r, 3, 6)),
+    }),
+    build(m) {
+      const a = armar(); const R = 0.62, A = 0.5;
+      a.p(G.torno([V2(0.0001, 0), V2(R * 0.85, 0), V2(R, A), V2(R - 0.04, A), V2(R * 0.81, 0.04), V2(0.0001, 0.04)], 72), M.mate(m.tejido, 0.85));
+      for (let i = 0; i < 5; i++) a.p(G.torno(perfilAnillo(R * (0.86 + i * 0.035), 0.018, 8), 72), M.mate(m.tejido, 0.9), { pos: [0, 0.08 + i * 0.1, 0] });
+      a.p(G.tubo(Array.from({ length: 13 }, (_, i) => { const t = (i / 12) * Math.PI; return [Math.cos(t) * R * 0.95, A + Math.sin(t) * 0.7, 0]; }), 0.035, 60), M.mate(m.asa, 0.6));
+      a.g("panela", null, [-0.2, 0.25, 0.1]); a.p(G.caja(0.34, 0.2, 0.28, 0.04), M.mate("#8A5A2B", 0.75), { g: "panela" });
+      a.g("harina", null, [0.18, 0.3, -0.12]); a.p(G.caja(0.32, 0.6, 0.22, 0.07), M.mate(m.harina, 0.8), { g: "harina" }); a.p(G.caja(0.325, 0.14, 0.225, 0.02), { color: "#C1121F", rough: 0.6 }, { g: "harina", pos: [0, 0.05, 0] });
+      for (let i = 0; i < m.velas; i++) { const id = `vela${i}`; a.g(id, null, [-0.05 + i * 0.07, 0.35, 0.22], [0.2, 0, -0.3 + i * 0.12]); a.p(G.torno(perfilCilindro(0.025, 0.025, 0.55, 0.005), 16), M.mate("#F7F4EC", 0.6), { g: id }); }
+      return { ...a, alto: A + 0.8, ancho: R * 2.3, _items: ["panela", "harina", ...Array.from({ length: m.velas }, (_, i) => `vela${i}`)] };
+    },
+    anim(m, t, dur, visual, b) {
+      const out = {}; if (!b?._items) return out;
+      b._items.forEach((id, i) => { const g = b.grupos.find((x) => x.id === id); const k = visual === "producto-cierre" ? 1 : expo((t - 0.1 - i * 0.12) / 0.55); out[id] = { pos: [g.pos[0], g.pos[1] + (1 - k) * 1.1, g.pos[2]], rot: g.rot }; });
+      return out;
+    },
+  },
+
+  // ── Caja de herramientas que se abre ──
+  "caja-herramientas": {
+    params: (r) => ({ color: uno(r, ["#C1121F", "#1F4E8C", "#E2B007", "#2F2F33"]), mango: uno(r, ["#111114", "#C9CDD4"]), largo: rango(r, 1.3, 1.5) }),
+    build(m) {
+      const a = armar(); const L = m.largo, W = L * 0.45, H = L * 0.35;
+      const cm = M.plastico(m.color, 0.35, 0.5);
+      a.p(G.caja(L, H, W, 0.05), cm, { pos: [0, H / 2, 0] });
+      for (const s of [-1, 1]) a.p(G.caja(0.08, 0.07, 0.04, 0.01), M.metal("#C9CDD4", 0.3), { pos: [s * L * 0.3, H - 0.03, W / 2 + 0.02] });
+      a.g("tapa", null, [0, H, -W / 2]);
+      a.p(G.caja(L * 1.01, H * 0.28, W * 1.01, 0.05), cm, { g: "tapa", pos: [0, H * 0.14, W / 2] });
+      a.p(G.tubo([[-L * 0.25, H * 0.28, W / 2], [-L * 0.22, H * 0.55, W / 2], [L * 0.22, H * 0.55, W / 2], [L * 0.25, H * 0.28, W / 2]], 0.035, 40), M.plastico(m.mango, 0.4, 0.4), { g: "tapa" });
+      a.p(G.caja(L * 0.6, 0.04, 0.1, 0.02), M.metal("#C9CDD4", 0.25), { pos: [-L * 0.1, H - 0.08, 0.05], rot: [0, 0.2, 0] });
+      a.p(G.torno(perfilCilindro(0.05, 0.05, 0.3, 0.02), 20), { color: "#E2B007", rough: 0.4 }, { pos: [L * 0.25, H - 0.05, -0.05], rot: [0, 0, Math.PI / 2] });
+      return { ...a, alto: H * 1.9, ancho: L * 1.1 };
+    },
+    anim(m, t, dur, visual) {
+      const L = m.largo, W = L * 0.45, H = L * 0.35; const k = ease((t - (visual === "producto-cierre" ? 0.2 : 0.5)) / 0.9);
+      return { tapa: { pos: [0, H, -W / 2], rot: [-1.6 * k, 0, 0] } };
+    },
+  },
+
+  // ── Globos de fiesta con su peso ──
+  globo: {
+    params: (r) => ({ c1: uno(r, ["#C1121F", "#D9B86A", "#E85D9A"]), c2: uno(r, ["#F4F3EF", "#2F6FAE", "#111114"]), c3: uno(r, ["#D9B86A", "#7A1E3A", "#5B2A86"]), alto: rango(r, 1.6, 1.9) }),
+    build(m) {
+      const a = armar(); const A = m.alto;
+      a.p(G.caja(0.22, 0.16, 0.22, 0.04), M.metal("#D9B86A", 0.25), { pos: [0, 0.08, 0] });
+      const gota = Array.from({ length: 22 }, (_, i) => { const t = (i / 21) * Math.PI; const rr = Math.sin(t) * (0.28 + 0.05 * Math.cos(t)); return V2(Math.max(0.0001, rr), -Math.cos(t) * 0.36); });
+      [[m.c1, -0.32, A, 0.1], [m.c2, 0.3, A - 0.18, -0.1], [m.c3, 0.02, A + 0.25, -0.2]].forEach(([c, x, y, z], i) => {
+        const id = `g${i}`; a.g(id, null, [x, y, z]);
+        a.p(G.torno(gota, 48), { color: c, rough: 0.12, coat: 1 }, { g: id });
+        a.p(G.torno(perfilCilindro(0.03, 0.018, 0.05, 0.005), 12), { color: c, rough: 0.3 }, { g: id, pos: [0, -0.41, 0] });
+        a.p(G.tubo([[x, y - 0.41, z], [x * 0.6, (y - 0.4) * 0.55, z * 0.5], [0, 0.16, 0]], 0.006, 40), M.mate("#E9E6E0", 0.6));
+      });
+      return { ...a, alto: A + 0.65, ancho: 1.4 };
+    },
+    anim(m, t, dur, visual) {
+      const A = m.alto; const out = {}; const base = [[-0.32, A, 0.1], [0.3, A - 0.18, -0.1], [0.02, A + 0.25, -0.2]];
+      base.forEach(([x, y, z], i) => { const k = visual === "producto-cierre" ? 1 : expo((t - i * 0.12) / 0.9); const sw = Math.exp(-1.8 * t) * Math.sin(t * 3 + i) * 0.08; out[`g${i}`] = { pos: [x, y - (1 - k) * 0.5, z], rot: [sw, 0, sw] }; });
+      return out;
+    },
+  },
+
+  // ── Vela aromática en frasco de vidrio ──
+  vela: {
+    params: (r) => ({ vidrio: uno(r, ["#D8CBB8", "#9A5414", "#E9E6E0", "#2F4F4F"]), cera: uno(r, ["#F4EFE6", "#EAD9C6", "#F2D7DE"]), tapa: uno(r, ["#D9B86A", "#C9CDD4", "#6E4529"]), radio: rango(r, 0.38, 0.45) }),
+    build(m) {
+      const a = armar(); const R = m.radio, A = R * 1.9;
+      a.p(G.torno(perfilCilindro(R, R, A, 0.04), 72), M.vidrio(m.vidrio, { espesor: 0.04 }));
+      a.p(G.torno(perfilCilindro(R * 0.9, R * 0.9, A * 0.72, 0.02), 72), M.mate(m.cera, 0.6), { pos: [0, 0.03, 0] });
+      a.p(G.torno(perfilCilindro(0.012, 0.012, 0.09, 0.004), 10), M.mate("#1B1B1F", 0.8), { pos: [0, A * 0.74, 0] });
+      a.g("llama", null, [0, A * 0.74 + 0.09, 0]);
+      a.p(G.torno(Array.from({ length: 14 }, (_, i) => { const t = (i / 13) * Math.PI; return V2(Math.max(0.0001, Math.sin(t) * 0.045 * (1 - i / 16)), -Math.cos(t) * 0.09 + 0.09); }), 24), M.emisivo("#FFB547", 4), { g: "llama" });
+      a.p(G.torno(perfilCilindro(R * 1.03, R * 1.03, 0.08, 0.02), 72), M.metal(m.tapa, 0.3), { pos: [R * 1.6, 0, 0.3], rot: [0, 0, 0] });
+      for (let i = 0; i < 3; i++) a.p(G.torno(perfilCilindro(0.015, 0.015, 0.9, 0.005), 8), M.mate("#6E4529", 0.8), { pos: [-R * 1.3 + i * 0.05, 0.02, 0.35 - i * 0.04], rot: [0, i * 0.3, Math.PI / 2 - 0.12] });
+      return { ...a, alto: A + 0.35, ancho: R * 4 };
+    },
+    anim(m, t, dur) {
+      const A = m.radio * 1.9; const k = expo((t - 0.2) / 0.8); const parpadeo = 1 + Math.exp(-1.5 * t) * Math.sin(t * 9) * 0.08;
+      return { llama: { pos: [0, A * 0.74 + 0.09, 0], esc: [k * parpadeo, k * parpadeo, k * parpadeo] } };
+    },
+  },
+
+  // ── Anillo con piedra en su estuche ──
+  anillo: {
+    params: (r) => ({ metal: uno(r, ["#D9B86A", "#D5D8DD", "#E0B4A0"]), piedra: uno(r, ["#F4F8FF", "#9BD3FF", "#FF9AB2"]), estuche: uno(r, ["#6B1E2E", "#141417", "#1F3A5F"]) }),
+    build(m) {
+      const a = armar(); const W = 0.8, H = 0.42;
+      const terc = M.mate(m.estuche, 0.9);
+      a.p(G.caja(W, H, W, 0.06), terc, { pos: [0, H / 2, 0] });
+      a.p(G.caja(W * 0.86, 0.05, W * 0.86, 0.02), M.mate("#E9E3D6", 0.95), { pos: [0, H + 0.005, 0] });
+      a.g("tapa", null, [0, H, -W / 2]);
+      a.p(G.caja(W, H * 0.6, W, 0.06), terc, { g: "tapa", pos: [0, H * 0.3, W / 2] });
+      a.g("anillo", null, [0, H + 0.25, 0.02]);
+      a.p(G.torno(perfilAnillo(0.2, 0.035, 14), 72), M.metal(m.metal, 0.15), { g: "anillo", rot: [Math.PI / 2, 0, 0] });
+      a.p(G.torno([V2(0.0001, -0.03), V2(0.08, 0.04), V2(0.06, 0.08), V2(0.0001, 0.09)], 8), { color: m.piedra, rough: 0.02, trans: 0.9, ior: 2.4, coat: 1 }, { g: "anillo", pos: [0, 0.24, 0] });
+      for (let i = 0; i < 4; i++) { const an = (i / 4) * Math.PI * 2 + 0.4; a.p(G.caja(0.015, 0.08, 0.015, 0.005), M.metal(m.metal, 0.15), { g: "anillo", pos: [Math.cos(an) * 0.065, 0.24, Math.sin(an) * 0.065] }); }
+      return { ...a, alto: H + 0.75, ancho: W * 1.5 };
+    },
+    anim(m, t, dur, visual) {
+      const H = 0.42, W = 0.8; const k = ease((t - (visual === "producto-cierre" ? 0.1 : 0.35)) / 0.9);
+      return { tapa: { pos: [0, H, -W / 2], rot: [-1.9 * k, 0, 0] }, anillo: { pos: [0, H + 0.25, 0.02], rot: [0, 0.8 * ease(t / dur), 0] } };
+    },
+  },
+
+  // ── Balde con esponja del lavadero ──
+  balde: {
+    params: (r) => ({ color: uno(r, ["#1F4E8C", "#C1121F", "#E2B007", "#2F2F33"]), esponja: uno(r, ["#F2C94C", "#7BC67E", "#F28C38"]) }),
+    build(m) {
+      const a = armar(); const R = 0.55, A = 0.75;
+      const pm = M.plastico(m.color, 0.35, 0.5);
+      a.p(G.torno([V2(0.0001, 0), V2(R * 0.78, 0), V2(R, A), V2(R - 0.035, A), V2(R * 0.74, 0.035), V2(0.0001, 0.035)], 72), pm);
+      a.p(G.torno(perfilAnillo(R * 1.0, 0.025, 10), 72), pm, { pos: [0, A, 0] });
+      a.p(G.torno(perfilCilindro(R * 0.93, R * 0.93, 0.02, 0.005), 72), { color: "#DCEBFA", rough: 0.05, trans: 0.6, ior: 1.33 }, { pos: [0, A * 0.8, 0] });
+      a.p(G.tubo(Array.from({ length: 13 }, (_, i) => { const t = (i / 12) * Math.PI; return [Math.cos(t) * R * 0.98, A + Math.sin(t) * 0.5, 0]; }), 0.02, 60), M.metal("#C9CDD4", 0.3));
+      a.g("esponja", null, [0.08, A + 0.08, 0.05]);
+      a.p(G.caja(0.42, 0.18, 0.28, 0.06), M.mate(m.esponja, 0.95), { g: "esponja" });
+      for (let i = 0; i < 5; i++) a.p(G.torno(Array.from({ length: 10 }, (_, j) => { const t = (j / 9) * Math.PI; return V2(Math.max(0.0001, Math.sin(t) * 0.07), -Math.cos(t) * 0.07); }), 16), { color: "#FFFFFF", rough: 0.05, trans: 0.7, ior: 1.33 }, { pos: [-0.25 + i * 0.12, A + 0.04 + (i % 2) * 0.05, -0.15 + (i % 3) * 0.1] });
+      return { ...a, alto: A + 0.6, ancho: R * 2.4 };
+    },
+    anim(m, t, dur, visual) {
+      const A = 0.75; const k = visual === "producto-cierre" ? 1 : expo((t - 0.15) / 0.7);
+      return { esponja: { pos: [0.08, A + 0.08 + (1 - k) * 1.0, 0.05], rot: [0, 0.6 * (1 - k), 0.3 * (1 - k)] } };
+    },
+  },
+
+  // ── Carrete de hilo con aguja y cinta de medir ──
+  carrete: {
+    params: (r) => ({ hilo: uno(r, ["#C1121F", "#1F4E8C", "#7A1E3A", "#2F6F4E"]), madera: uno(r, ["#C9A46E", "#B88A55"]), cinta: uno(r, ["#E2B007", "#F4F3EF"]) }),
+    build(m) {
+      const a = armar(); const H = 0.8;
+      a.g("carrete", null, [0, 0, 0]);
+      for (const y of [0, H - 0.08]) a.p(G.torno(perfilCilindro(0.42, 0.42, 0.08, 0.02), 64), M.mate(m.madera, 0.6), { g: "carrete", pos: [0, y, 0] });
+      a.p(G.torno(perfilCilindro(0.33, 0.33, H - 0.16, 0.01), 64), M.mate(m.hilo, 0.8), { g: "carrete", pos: [0, 0.08, 0] });
+      for (let i = 0; i < 9; i++) a.p(G.torno(perfilAnillo(0.333, 0.008, 6), 64), M.mate(m.hilo, 0.7), { g: "carrete", pos: [0, 0.12 + i * 0.065, 0] });
+      a.g("aguja", null, [0.55, 0.5, 0.2], [0, 0, -0.5]);
+      a.p(G.torno(perfilCilindro(0.012, 0.004, 0.9, 0.003), 12), M.metal("#D5D8DD", 0.12), { g: "aguja", pos: [0, -0.45, 0] });
+      a.p(G.tubo([[0.33, 0.45, 0.05], [0.5, 0.6, 0.2], [0.55, 0.9, 0.2]], 0.006, 30), M.mate(m.hilo, 0.7));
+      a.p(G.torno(perfilAnillo(0.3, 0.035, 8), 64), M.mate(m.cinta, 0.7), { pos: [-0.55, 0.04, 0.25], rot: [0, 0, 0] });
+      return { ...a, alto: H + 0.5, ancho: 1.8 };
+    },
+    anim(m, t, dur, visual) {
+      const k = visual === "producto-cierre" ? 1 : expo((t - 0.1) / 0.8);
+      return { carrete: { pos: [0, 0, 0], rot: [0, 2.4 * (1 - k) + 0.3 * ease(t / dur), 0] }, aguja: { pos: [0.55, 0.5 + (1 - k) * 0.8, 0.2], rot: [0, 0, -0.5] } };
+    },
+  },
+
+  // ── Cámara de fotos con lente ──
+  camara: {
+    params: (r) => ({ cuerpo: uno(r, ["#141417", "#2F2F33"]), detalle: uno(r, ["#C9CDD4", "#D9B86A"]), ancho: rango(r, 1.1, 1.25) }),
+    build(m) {
+      const a = armar(); const W = m.ancho, H = W * 0.62, D = W * 0.35;
+      const cm = M.mate(m.cuerpo, 0.55);
+      a.p(G.caja(W, H, D, 0.08), cm, { pos: [0, H / 2, 0] });
+      a.p(G.caja(W * 0.32, H * 0.25, D * 0.8, 0.05), cm, { pos: [-W * 0.05, H + H * 0.1, 0] });
+      a.p(G.caja(W * 0.22, H * 0.85, D * 0.4, 0.06), M.mate("#1B1B1F", 0.9), { pos: [W * 0.38, H / 2, D * 0.55] });
+      a.p(G.torno(perfilCilindro(0.07, 0.07, 0.06, 0.01), 24), M.metal(m.detalle, 0.3), { pos: [W * 0.3, H + 0.02, 0] });
+      a.g("lente", null, [-W * 0.05, H * 0.48, D / 2]);
+      a.p(G.torno(perfilCilindro(H * 0.36, H * 0.33, D * 1.1, 0.02), 64), M.mate("#1B1B1F", 0.5), { g: "lente", rot: [Math.PI / 2, 0, 0] });
+      a.p(G.torno(perfilAnillo(H * 0.36, 0.015, 8), 64), M.metal(m.detalle, 0.25), { g: "lente", pos: [0, 0, D * 0.6], rot: [Math.PI / 2, 0, 0] });
+      a.p(G.torno(perfilCilindro(H * 0.27, H * 0.27, 0.02, 0.005), 64), { color: "#1E2A44", rough: 0.02, coat: 1 }, { g: "lente", pos: [0, 0, D * 1.1], rot: [Math.PI / 2, 0, 0] });
+      a.g("flash", null, [W * 0.3, H + 0.1, 0]);
+      a.p(G.caja(0.18, 0.08, 0.1, 0.02), { color: "#F4F3EF", rough: 0.15, coat: 1 }, { g: "flash" });
+      return { ...a, alto: H * 1.5, ancho: W * 1.2 };
+    },
+    anim(m, t, dur, visual) {
+      const W = m.ancho, H = W * 0.62, D = W * 0.35; const k = visual === "producto-cierre" ? 1 : expo((t - 0.1) / 0.8);
+      const f = Math.max(0, 1 - Math.abs(t - 1.2) * 6);
+      return { lente: { pos: [-W * 0.05, H * 0.48, D / 2 + (1 - k) * 0.4], rot: [0, 0, 0] }, flash: { pos: [W * 0.3, H + 0.1, 0], esc: [1 + f * 0.3, 1 + f * 0.3, 1 + f * 0.3] } };
+    },
+  },
+
+  // ── Maleta de viaje con ruedas ──
+  maleta: {
+    params: (r) => ({ color: uno(r, ["#1F4E8C", "#C1121F", "#2F6F4E", "#E2B007", "#141417"]), alto: rango(r, 1.15, 1.3) }),
+    build(m) {
+      const a = armar(); const H = m.alto, W = H * 0.68, D = H * 0.36;
+      const pm = M.plastico(m.color, 0.3, 0.6);
+      a.p(G.caja(W, H, D, 0.1), pm, { pos: [0, H / 2 + 0.08, 0] });
+      for (let i = 0; i < 4; i++) a.p(G.caja(0.03, H * 0.86, D * 1.02, 0.01), M.plastico(m.color, 0.2, 0.7), { pos: [-W * 0.3 + i * W * 0.2, H / 2 + 0.08, 0] });
+      for (const s of [-1, 1]) for (const z of [-1, 1]) a.p(G.torno(perfilCilindro(0.05, 0.05, 0.05, 0.01), 20), M.mate("#1B1B1F", 0.5), { pos: [s * W * 0.38, 0.05, z * D * 0.35], rot: [0, 0, Math.PI / 2] });
+      a.g("asa", null, [0, H + 0.08, 0]);
+      for (const s of [-1, 1]) a.p(G.caja(0.03, 0.55, 0.03, 0.01), M.metal("#C9CDD4", 0.25), { g: "asa", pos: [s * W * 0.18, 0.27 - 0.55, 0] });
+      a.p(G.caja(W * 0.42, 0.05, 0.06, 0.02), M.mate("#1B1B1F", 0.5), { g: "asa", pos: [0, 0.0, 0] });
+      a.p(G.caja(0.28, 0.16, 0.02, 0.01), { color: "#F4F3EF", rough: 0.6 }, { pos: [W * 0.2, H * 0.7, D / 2 + 0.02], rot: [0, 0, 0.15] });
+      return { ...a, alto: H + 0.75, ancho: W * 1.5 };
+    },
+    anim(m, t, dur, visual) {
+      const H = m.alto; const k = ease((t - (visual === "producto-cierre" ? 0.1 : 0.4)) / 0.8);
+      return { asa: { pos: [0, H + 0.08 + k * 0.5, 0], rot: [0, 0, 0] } };
+    },
+  },
+
+  // ── Caja de regalo con moño ──
+  regalo: {
+    params: (r) => ({ papel: uno(r, ["#C1121F", "#2F6F4E", "#1F4E8C", "#7A1E3A"]), cinta: uno(r, ["#D9B86A", "#F4F3EF", "#C9CDD4"]), lado: rango(r, 0.85, 1.0) }),
+    build(m) {
+      const a = armar(); const L = m.lado, H = L * 0.75;
+      const pm = M.mate(m.papel, 0.55); const cm = { color: m.cinta, rough: 0.3, coat: 0.6 };
+      a.p(G.caja(L * 0.96, H, L * 0.96, 0.02), pm, { pos: [0, H / 2, 0] });
+      a.p(G.caja(L * 0.12, H * 1.002, L * 0.97, 0.005), cm, { pos: [0, H / 2, 0] });
+      a.p(G.caja(L * 0.97, H * 1.002, L * 0.12, 0.005), cm, { pos: [0, H / 2, 0] });
+      a.g("tapa", null, [0, H, 0]);
+      a.p(G.caja(L, H * 0.22, L, 0.02), pm, { g: "tapa", pos: [0, H * 0.11, 0] });
+      a.p(G.caja(L * 0.12, H * 0.225, L * 1.005, 0.005), cm, { g: "tapa", pos: [0, H * 0.11, 0] });
+      a.p(G.caja(L * 1.005, H * 0.225, L * 0.12, 0.005), cm, { g: "tapa", pos: [0, H * 0.11, 0] });
+      for (const s of [-1, 1]) a.p(G.torno(perfilAnillo(0.13, 0.035, 10), 40), cm, { g: "tapa", pos: [s * 0.12, H * 0.22 + 0.1, 0], rot: [Math.PI / 2, s * 0.5, 0] });
+      a.p(G.torno(perfilCilindro(0.05, 0.05, 0.07, 0.02), 20), cm, { g: "tapa", pos: [0, H * 0.22, 0] });
+      return { ...a, alto: H + 0.65, ancho: L * 1.6 };
+    },
+    anim(m, t, dur, visual) {
+      const H = m.lado * 0.75; if (visual === "producto-cierre") return { tapa: { pos: [0, H, 0], rot: [0, 0.4 * ease(t / dur), 0] } };
+      const k = expo((t - 0.1) / 0.8); return { tapa: { pos: [0, H + (1 - k) * 0.9, 0], rot: [0, 1.2 * (1 - k), 0] } };
+    },
+  },
+
+  // ── Vaso con lápices de colores ──
+  lapices: {
+    params: (r) => ({ vaso: uno(r, ["#E9E6E0", "#1F4E8C", "#2F2F33"]), n: Math.floor(rango(r, 6, 9)) }),
+    build(m) {
+      const a = armar(); const R = 0.32, A = 0.7;
+      a.p(G.torno([V2(0.0001, 0), V2(R, 0), V2(R * 1.05, A), V2(R * 1.0, A), V2(R * 0.95, 0.03), V2(0.0001, 0.03)], 64), M.ceramica(m.vaso));
+      const cols = ["#C1121F", "#E2B007", "#2F6F4E", "#1F4E8C", "#E85D9A", "#F28C38", "#5B2A86", "#111114", "#7BC67E"];
+      const items = [];
+      for (let i = 0; i < m.n; i++) {
+        const id = `l${i}`; items.push(id); const an = (i / m.n) * Math.PI * 2; const rr = 0.17;
+        a.g(id, null, [Math.cos(an) * rr, 0.08, Math.sin(an) * rr], [Math.sin(an) * 0.18, 0, -Math.cos(an) * 0.18]);
+        a.p(G.torno(perfilCilindro(0.035, 0.035, 1.0, 0.004), 6), M.mate(cols[i % cols.length], 0.5), { g: id });
+        a.p(G.torno([V2(0.035, 0), V2(0.0001, 0.12)], 6), M.mate("#E9C99A", 0.7), { g: id, pos: [0, 1.0, 0] });
+        a.p(G.torno([V2(0.012, 0), V2(0.0001, 0.04)], 6), M.mate(cols[i % cols.length], 0.5), { g: id, pos: [0, 1.08, 0] });
+      }
+      return { ...a, alto: 1.45, ancho: 1.0, _items: items };
+    },
+    anim(m, t, dur, visual, b) {
+      const out = {}; if (!b?._items) return out;
+      b._items.forEach((id, i) => { const g = b.grupos.find((x) => x.id === id); const k = visual === "producto-cierre" ? 1 : expo((t - 0.1 - i * 0.07) / 0.5); out[id] = { pos: [g.pos[0], g.pos[1] + (1 - k) * 1.2, g.pos[2]], rot: g.rot }; });
+      return out;
+    },
+  },
+
+  // ── Copa de helado con tres bolas ──
+  helado: {
+    params: (r) => ({ b1: uno(r, ["#F7E7CE", "#F4B6C2", "#7B4B2A"]), b2: uno(r, ["#9BD3A8", "#F7E7CE", "#E85D75"]), b3: uno(r, ["#5B3A21", "#F4B6C2", "#FCE38A"]), copa: uno(r, ["#E9F2FF", "#F4EFE6"]) }),
+    build(m) {
+      const a = armar();
+      a.p(G.torno([V2(0.0001, 0), V2(0.3, 0), V2(0.3, 0.04), V2(0.05, 0.08), V2(0.04, 0.4), V2(0.42, 0.62), V2(0.45, 0.66), V2(0.0001, 0.6)], 72), M.vidrio(m.copa, { espesor: 0.03 }));
+      const bola = Array.from({ length: 18 }, (_, i) => { const t = (i / 17) * Math.PI; return V2(Math.max(0.0001, Math.sin(t) * 0.24), -Math.cos(t) * 0.22); });
+      [[m.b1, -0.16, 0.8, 0.05], [m.b2, 0.17, 0.8, -0.04], [m.b3, 0.0, 1.05, 0.0]].forEach(([c, x, y, z], i) => { const id = `b${i}`; a.g(id, null, [x, y, z]); a.p(G.torno(bola, 40), { color: c, rough: 0.55, ruido: 0.05 }, { g: id }); });
+      a.g("cereza", null, [0.0, 1.32, 0.02]);
+      a.p(G.torno(Array.from({ length: 12 }, (_, i) => { const t = (i / 11) * Math.PI; return V2(Math.max(0.0001, Math.sin(t) * 0.07), -Math.cos(t) * 0.07); }), 24), { color: "#C1121F", rough: 0.1, coat: 1 }, { g: "cereza" });
+      a.p(G.tubo([[0, 0.06, 0], [0.03, 0.14, 0], [0.08, 0.2, 0]], 0.006, 20), M.mate("#2F6F4E", 0.6), { g: "cereza" });
+      a.p(G.caja(0.05, 0.5, 0.02, 0.01), M.mate("#D9A860", 0.7), { pos: [0.28, 1.05, 0], rot: [0, 0, -0.4] });
+      return { ...a, alto: 1.55, ancho: 1.1 };
+    },
+    anim(m, t, dur, visual) {
+      const out = {}; const base = [[-0.16, 0.8, 0.05], [0.17, 0.8, -0.04], [0.0, 1.05, 0.0], [0, 1.32, 0.02]];
+      ["b0", "b1", "b2", "cereza"].forEach((id, i) => { const k = visual === "producto-cierre" ? 1 : expo((t - 0.1 - i * 0.15) / 0.5); const [x, y, z] = base[i]; out[id] = { pos: [x, y + (1 - k) * 1.3, z], rot: [0, 0, 0] }; });
+      return out;
+    },
+  },
+
+  // ── Tabla de picar con un corte de carne y cuchillo ──
+  tabla: {
+    params: (r) => ({ madera: uno(r, ["#A9773F", "#8E5E2E", "#C08A50"]), carne: uno(r, ["#A4282E", "#B23A3A"]) }),
+    build(m) {
+      const a = armar(); const L = 1.4, W = 0.85;
+      a.p(G.caja(L, 0.09, W, 0.04), M.mate(m.madera, 0.65), { pos: [0, 0.045, 0] });
+      a.p(G.torno(perfilAnillo(0.06, 0.015, 8), 24), M.mate(m.madera, 0.6), { pos: [L / 2 - 0.12, 0.09, 0], rot: [Math.PI / 2, 0, 0] });
+      a.g("carne", null, [-0.12, 0.09, 0.02]);
+      a.p(G.caja(0.7, 0.16, 0.45, 0.07), { color: m.carne, rough: 0.45, coat: 0.3, ruido: 0.06 }, { g: "carne", pos: [0, 0.08, 0] });
+      a.p(G.caja(0.72, 0.05, 0.08, 0.02), M.mate("#F1E4D3", 0.6), { g: "carne", pos: [0, 0.14, -0.2] });
+      a.g("cuchillo", null, [0.3, 0.12, 0.3], [0, -0.5, 0]);
+      a.p(G.caja(0.6, 0.012, 0.11, 0.005), M.metal("#D5D8DD", 0.12), { g: "cuchillo", pos: [0.3, 0, 0] });
+      a.p(G.caja(0.32, 0.05, 0.07, 0.02), M.mate("#1B1B1F", 0.5), { g: "cuchillo", pos: [-0.16, 0, 0] });
+      for (let i = 0; i < 2; i++) a.p(G.torno(perfilCilindro(0.05, 0.05, 0.04, 0.01), 16), M.mate("#3E7A3A", 0.7), { pos: [-0.55 + i * 0.1, 0.11, 0.3 - i * 0.05], rot: [Math.PI / 2, 0, 0] });
+      return { ...a, alto: 0.7, ancho: L * 1.1 };
+    },
+    anim(m, t, dur, visual) {
+      const k = visual === "producto-cierre" ? 1 : expo((t - 0.15) / 0.7); const k2 = visual === "producto-cierre" ? 1 : expo((t - 0.45) / 0.6);
+      return { carne: { pos: [-0.12, 0.09 + (1 - k) * 0.9, 0.02], rot: [0, 0.5 * (1 - k), 0] }, cuchillo: { pos: [0.3 + (1 - k2) * 0.8, 0.12, 0.3], rot: [0, -0.5, 0] } };
+    },
+  },
+
+  // ── Pila de ropa doblada (mantel y toallas) ──
+  "ropa-doblada": {
+    params: (r) => ({ c1: uno(r, ["#F4F3EF", "#E9E3D6"]), c2: uno(r, ["#1F4E8C", "#7A1E3A", "#2F6F4E"]), c3: uno(r, ["#E9E6E0", "#D9B86A", "#9BD3FF"]), mantel: uno(r, ["#C1121F", "#F4F3EF"]) }),
+    build(m) {
+      const a = armar(); const items = [];
+      [[m.c1, 0.16], [m.c2, 0.13], [m.c3, 0.14], [m.mantel, 0.12]].reduce((y, [c, h], i) => { const id = `p${i}`; items.push(id); a.g(id, null, [((i % 2) - 0.5) * 0.04, y + h / 2, 0], [0, (i - 1.5) * 0.05, 0]); a.p(G.caja(1.0, h, 0.7, h * 0.45), M.mate(c, 0.95), { g: id }); return y + h; }, 0);
+      a.p(G.caja(1.01, 0.03, 0.12, 0.01), M.mate("#D9B86A", 0.5), { g: "p3", pos: [0, 0.0, 0.2] });
+      return { ...a, alto: 1.0, ancho: 1.4, _items: items };
+    },
+    anim(m, t, dur, visual, b) {
+      const out = {}; if (!b?._items) return out;
+      b._items.forEach((id, i) => { const g = b.grupos.find((x) => x.id === id); const k = visual === "producto-cierre" ? 1 : expo((t - 0.1 - i * 0.14) / 0.5); out[id] = { pos: [g.pos[0], g.pos[1] + (1 - k) * 1.2, g.pos[2]], rot: [0, g.rot[1] + (1 - k) * 0.6, 0] }; });
+      return out;
+    },
+  },
+
+  // ── Par de maracas ──
+  maracas: {
+    params: (r) => ({ c1: uno(r, ["#C1121F", "#E2B007", "#2F6F4E"]), c2: uno(r, ["#1F4E8C", "#F28C38", "#E85D9A"]), franja: uno(r, ["#F4F3EF", "#111114"]) }),
+    build(m) {
+      const a = armar();
+      const perfil = [V2(0.0001, 0), V2(0.035, 0), V2(0.035, 0.45), V2(0.12, 0.55), V2(0.2, 0.7), V2(0.22, 0.82), V2(0.18, 0.95), V2(0.0001, 1.0)];
+      [[m.c1, "m0", -0.25, -0.25], [m.c2, "m1", 0.25, 0.25]].forEach(([c, id, x, rz]) => {
+        a.g(id, null, [x, 0.05, 0], [0, 0, rz]);
+        a.p(G.torno(perfil, 48), { color: c, rough: 0.25, coat: 1 }, { g: id });
+        a.p(G.torno(perfilAnillo(0.215, 0.018, 8), 48), { color: m.franja, rough: 0.3, coat: 1 }, { g: id, pos: [0, 0.78, 0] });
+        a.p(G.torno(perfilCilindro(0.036, 0.036, 0.42, 0.01), 16), M.mate("#8E5E2E", 0.6), { g: id });
+      });
+      return { ...a, alto: 1.25, ancho: 1.3 };
+    },
+    anim(m, t, dur, visual) {
+      const s = visual === "producto-cierre" ? 0.6 : 1; const w = Math.sin(t * 11) * 0.12 * s * Math.exp(-0.4 * t);
+      return { m0: { pos: [-0.25, 0.05, 0], rot: [0, 0, -0.25 + w] }, m1: { pos: [0.25, 0.05, 0], rot: [0, 0, 0.25 - w] } };
+    },
+  },
+
+  // ── Rueda de bicicleta con rayos ──
+  rueda: {
+    params: (r) => ({ rin: uno(r, ["#C1121F", "#1F4E8C", "#E2B007", "#C9CDD4"]) }),
+    build(m) {
+      const a = armar(); const R = 0.62;
+      a.g("rueda", null, [0, R + 0.05, 0]);
+      a.p(G.torno(perfilAnillo(R, 0.05, 14), 96), M.mate("#1B1B1F", 0.75), { g: "rueda", rot: [Math.PI / 2, 0, 0] });
+      a.p(G.torno(perfilAnillo(R - 0.07, 0.022, 10), 96), M.metal(m.rin, 0.25), { g: "rueda", rot: [Math.PI / 2, 0, 0] });
+      a.p(G.torno(perfilCilindro(0.06, 0.06, 0.12, 0.02), 24), M.metal("#C9CDD4", 0.25), { g: "rueda", pos: [0, 0, -0.06], rot: [Math.PI / 2, 0, 0] });
+      for (let i = 0; i < 16; i++) { const an = (i / 16) * Math.PI * 2; a.p(G.tubo([[Math.cos(an) * 0.05, Math.sin(an) * 0.05, (i % 2 ? 0.04 : -0.04)], [Math.cos(an + 0.3) * (R - 0.08), Math.sin(an + 0.3) * (R - 0.08), 0]], 0.005, 4), M.metal("#D5D8DD", 0.2), { g: "rueda" }); }
+      a.p(G.torno(perfilAnillo(0.16, 0.012, 8), 48), M.metal("#8A8F98", 0.3), { g: "rueda", pos: [0, 0, 0.09], rot: [Math.PI / 2, 0, 0] });
+      return { ...a, alto: R * 2 + 0.2, ancho: R * 2.4 };
+    },
+    anim(m, t, dur, visual) {
+      const R = 0.62; const giro = visual === "producto-cierre" ? -t * 1.2 : -t * 5 * Math.exp(-0.35 * t);
+      return { rueda: { pos: [0, R + 0.05, 0], rot: [0, 0.5, giro] } };
+    },
+  },
 };
 // La consola, el zapato y el frasco usan el acento del video (franja de luz, banda).
 export const SUJETOS_DECLARATIVOS = new Set(Object.keys(RECETAS));

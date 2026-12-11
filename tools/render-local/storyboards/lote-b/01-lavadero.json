@@ -1,0 +1,170 @@
+{
+  "nicho": "lavadero",
+  "semilla": 61237,
+  "voz": "../../render/preview/voces/lote-b-01-lavadero",
+  "cta": {
+    "palabra": "LAVADO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Me lavan el carro hoy?",
+      "visual": "objeto-nicho",
+      "sujeto": "balde",
+      "ancla": [
+        "lavan",
+        "carro"
+      ],
+      "rol": "gancho",
+      "porque": "El balde con la esponja del lavadero: piden que les laven el carro hoy.",
+      "titular": {
+        "texto": "¿Hoy?",
+        "cursiva": "Hoy"
+      }
+    },
+    {
+      "frase": "Salimos de viaje el veinticuatro.",
+      "visual": "notificacion",
+      "ancla": [
+        "viaje"
+      ],
+      "relacion": "causa",
+      "porque": "Entra el mensaje: salen de viaje el veinticuatro y necesitan el carro limpio.",
+      "textos": {
+        "titulo": "Cliente · 7:02 a. m.",
+        "pregunta": "¿Me lavan el carro hoy? Salimos de viaje el 24",
+        "palabraEscribe": "viaje"
+      }
+    },
+    {
+      "frase": "Lo escriben a las siete de la mañana, y tú estás con la manguera en la mano.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "manguera"
+      ],
+      "relacion": "contraste",
+      "porque": "Mientras lavas con la manguera, los mensajes se acumulan sin leer.",
+      "textos": {
+        "estado": "Con la manguera en la mano",
+        "sub": "7:02 a. m.",
+        "mensajes": [
+          "¿Me lavan el carro hoy?",
+          "¿Tienen turno?",
+          "¿Cuánto vale?"
+        ]
+      }
+    },
+    {
+      "frase": "Al mediodía contestas. Ya lo llevaron al lavadero de la esquina.",
+      "visual": "dos-chats",
+      "ancla": [
+        "esquina"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: tú contestas al mediodía y el lavadero de la esquina ya lo recibió.",
+      "textos": {
+        "nombres": [
+          "Tu lavadero",
+          "El de la esquina"
+        ],
+        "pregunta": "¿Me lavan el carro hoy?",
+        "respuesta": "Tráelo ya, hay turno"
+      }
+    },
+    {
+      "frase": "Un asistente contesta mientras lavas, con tus servicios y tus precios reales.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "precios"
+      ],
+      "relacion": "revela",
+      "porque": "La etiqueta del servicio se compara con tus precios reales: el asistente no inventa el valor.",
+      "textos": {
+        "producto": "Lavado general",
+        "precio": "$35.000",
+        "filas": [
+          [
+            "Lavado general",
+            "$35.000",
+            true
+          ],
+          [
+            "Lavado general",
+            "$25.000",
+            false
+          ],
+          [
+            "Lavado y polichado",
+            "$80.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Le ofrece los turnos libres del día y le guarda uno con la placa.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "turnos",
+        "libres"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda del día con los turnos libres; uno queda guardado con la placa.",
+      "textos": {
+        "respuesta": "Turnos libres para hoy:",
+        "palabraCupos": "turnos",
+        "dias": [
+          "Hoy",
+          "Mañana"
+        ]
+      }
+    },
+    {
+      "frase": "Y cuando el carro está listo, le avisa para que pase por él.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "avisa"
+      ],
+      "relacion": "continua",
+      "porque": "Cuando termina el lavado, el asistente le avisa al cliente que pase por el carro.",
+      "textos": {
+        "nombre": "Tu lavadero",
+        "cliente": "¿Ya está mi carro?",
+        "respuesta": "¡Tu carro ya está listo! Puedes pasar por él.",
+        "hora": "11:40 a. m.",
+        "horaRespuesta": "11:40 a. m.",
+        "palabraRespuesta": "avisa",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que contesta mientras trabajas, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta LAVADO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "balde",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra LAVADO se compone a su lado."
+    }
+  ]
+}

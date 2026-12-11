@@ -1,0 +1,207 @@
+{
+  "nicho": "fotografia",
+  "semilla": 84402,
+  "voz": "../../render/preview/voces/lote-b-03-fotografo",
+  "cta": {
+    "palabra": "FOTOS",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Cuánto vale la sesión de fotos en familia para el veinticuatro?",
+      "visual": "objeto-nicho",
+      "sujeto": "camara",
+      "ancla": [
+        "sesion",
+        "fotos"
+      ],
+      "rol": "gancho",
+      "porque": "La cámara del fotógrafo: preguntan por la sesión de fotos en familia.",
+      "titular": {
+        "texto": "¿Cuánto vale?",
+        "cursiva": "vale"
+      }
+    },
+    {
+      "frase": "Preguntan lo mismo en varios chats, y tú estás editando.",
+      "visual": "tarjetas",
+      "ancla": [
+        "varios"
+      ],
+      "relacion": "contraste",
+      "porque": "Varios chats con la misma pregunta mientras el fotógrafo edita.",
+      "textos": {
+        "items": [
+          {
+            "t": "¿Cuánto vale la sesión?",
+            "sub": "sin leer",
+            "icono": "chat",
+            "at": "preguntan"
+          },
+          {
+            "t": "¿Tienes el 24?",
+            "sub": "sin leer",
+            "icono": "chat",
+            "at": "varios"
+          },
+          {
+            "t": "¿Es en exterior?",
+            "sub": "sin leer",
+            "icono": "chat",
+            "duda": true,
+            "at": "editando"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Así se arma por dentro. Primero, el asistente pregunta cuántas personas son y dónde.",
+      "visual": "diagrama-pasos",
+      "ancla": [
+        "dentro",
+        "primero"
+      ],
+      "relacion": "revela",
+      "porque": "El diagrama por dentro enciende el primer paso: cuántas personas y dónde.",
+      "textos": {
+        "titulo": "Así se arma por dentro",
+        "pasos": [
+          {
+            "t": "Personas",
+            "cursiva": "y lugar",
+            "icono": "persona"
+          },
+          {
+            "t": "Valor",
+            "cursiva": "del paquete",
+            "icono": "lupa"
+          },
+          {
+            "t": "Fechas",
+            "cursiva": "libres",
+            "icono": "chat"
+          },
+          {
+            "t": "Abono",
+            "cursiva": "y separa",
+            "icono": "chat"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Luego da el valor de tu paquete, sin inventar descuentos.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "valor"
+      ],
+      "relacion": "continua",
+      "porque": "La etiqueta del paquete con tu valor real, sin descuentos inventados.",
+      "textos": {
+        "producto": "Sesión en familia",
+        "precio": "$250.000",
+        "filas": [
+          [
+            "Sesión en familia",
+            "$250.000",
+            true
+          ],
+          [
+            "Sesión con descuento",
+            "$150.000",
+            false
+          ],
+          [
+            "Sesión y álbum",
+            "$400.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Después muestra las fechas que tú dejaste libres.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "fechas",
+        "libres"
+      ],
+      "relacion": "continua",
+      "porque": "La agenda muestra solo las fechas que el fotógrafo dejó libres.",
+      "textos": {
+        "respuesta": "Fechas libres para tu sesión:",
+        "palabraCupos": "fechas",
+        "dias": [
+          "23 dic",
+          "24 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Y con el abono, la sesión queda separada a su nombre.",
+      "visual": "ficha",
+      "ancla": [
+        "abono",
+        "separada"
+      ],
+      "relacion": "causa",
+      "porque": "La ficha de la sesión: con el abono queda separada a nombre del cliente.",
+      "textos": {
+        "etiqueta": "Sesión en familia",
+        "titulo": "Sesión",
+        "tituloCursiva": "separada",
+        "filas": [
+          [
+            "Fecha",
+            "24 dic · 10:00 a. m.",
+            true,
+            "abono"
+          ],
+          [
+            "Abono",
+            "Recibido",
+            true,
+            "separada"
+          ],
+          [
+            "A nombre de",
+            "Familia (ejemplo)",
+            true,
+            "nombre"
+          ]
+        ],
+        "sello": "SEPARADA",
+        "selloAt": "nombre"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que cotiza y agenda, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta FOTOS y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "camara",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra FOTOS se compone a su lado."
+    }
+  ]
+}

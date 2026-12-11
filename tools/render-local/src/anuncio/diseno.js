@@ -173,6 +173,274 @@ export const LEXICO = {
 };
 // Palabras nuevas de los conceptos existentes (mismo significado, otros nichos).
 for (const [k, v] of Object.entries({"ocupado":["cuchara","mano","contestas","encargos","natillas","bunuelos","diciembre","nueva","cambiarla","chats","pregunta","espera","pie","bravo","memoria","plancha","anotaste","pedido","sin","contestar"],"tiempo":["cerraste","manana","respuesta","dia","todo","acaba","conversacion","lee","mismo","lo"],"competencia":["otra","reserva","compro","otro"],"verdad":["alcanza","olla","acabo","hay","tomada","aparece","inventa","ofrece","tabla","lista","vale","modelo","estado"],"agenda":["calendario","libre","lleno","veintisiete","horarios","semana","visitas","cupos","escoge"],"recordatorio":["avisa","acepta","acabe","clase","dia","le"],"traspaso":["apruebas","cotizacion","toque","decides","farmaceutico","responde","cobra","confirma","llega"],"producto":["mensaje","whatsapp","novena","manana","reserva","muestra","celular","asistente"],"pregunta":["turista","ingles","formula","llega","escribe","disponible","chats"],"asistente":["contesta","anota","toma","falta","oferta","recibe","ingles","disponibilidad","real","acaba"],"cta":["mandaselo","cuentanos","comentarios","agenda","link","bio","cual","repiten"],"cocina":["memoria","plancha","anotaste","pedido"],"cliente":["domicilio","barrio","pagan","turista"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+// Lote A de diciembre (2026-12-10): paletas y objetos 3D de 10 nichos nuevos.
+Object.assign(PALETAS, {
+  "ropa": [
+    { clave: "vitrina-noche", fondo: ["#0C0709", "#241319"], acento: "#FF8FB1", acento2: "#BE185D", superficie: "#30191F" },
+    { clave: "lino", fondo: ["#0D0B08", "#252016"], acento: "#F2D3A2", acento2: "#A16207", superficie: "#302A1D" },
+    { clave: "indigo", fondo: ["#06070F", "#121530"], acento: "#9DA8FF", acento2: "#4338CA", superficie: "#191D3D" },
+  ],
+  "unas": [
+    { clave: "esmalte", fondo: ["#100507", "#2A0D13"], acento: "#FF6B81", acento2: "#BE123C", superficie: "#37131A" },
+    { clave: "nude", fondo: ["#0E0A09", "#261C19"], acento: "#F7C6B4", acento2: "#C2410C", superficie: "#322521" },
+    { clave: "lila", fondo: ["#0A0710", "#1C1430"], acento: "#D3B4FF", acento2: "#7E22CE", superficie: "#251B3D" },
+  ],
+  "floristeria": [
+    { clave: "rosal", fondo: ["#0F0608", "#2A1015"], acento: "#FF7A8C", acento2: "#BE123C", superficie: "#36141B" },
+    { clave: "tallo", fondo: ["#070D08", "#142616"], acento: "#9BE7A6", acento2: "#15803D", superficie: "#1B321E" },
+    { clave: "girasol", fondo: ["#110D04", "#2B220A"], acento: "#FFD56B", acento2: "#B45309", superficie: "#382C0E" },
+  ],
+  "jugueteria": [
+    { clave: "lego", fondo: ["#0F0605", "#2B0F0B"], acento: "#FF6E5A", acento2: "#DC2626", superficie: "#38150F" },
+    { clave: "carrusel", fondo: ["#05090F", "#0E1A2E"], acento: "#6FB8FF", acento2: "#1D4ED8", superficie: "#13233D" },
+    { clave: "piñata", fondo: ["#0F0D04", "#29240A"], acento: "#FFE066", acento2: "#CA8A04", superficie: "#352F0E" },
+  ],
+  "optica": [
+    { clave: "cristal", fondo: ["#05090D", "#0F1B26"], acento: "#8FD3FF", acento2: "#0369A1", superficie: "#142533" },
+    { clave: "carey", fondo: ["#0E0906", "#271A10"], acento: "#E9B880", acento2: "#9A3412", superficie: "#332216" },
+    { clave: "menta-opt", fondo: ["#050D0B", "#0E231E"], acento: "#7BE0C3", acento2: "#0F766E", superficie: "#142E27" },
+  ],
+  "tienda": [
+    { clave: "panela", fondo: ["#0E0905", "#2A1A0C"], acento: "#FFB066", acento2: "#C2410C", superficie: "#372210" },
+    { clave: "mostrador", fondo: ["#070A0E", "#141B24"], acento: "#A8C8F0", acento2: "#1D4ED8", superficie: "#1B2430" },
+    { clave: "velitas", fondo: ["#0F0C05", "#2B220C"], acento: "#FFD27A", acento2: "#B45309", superficie: "#382C10" },
+  ],
+  "tecnico": [
+    { clave: "voltio", fondo: ["#0B0B04", "#22220A"], acento: "#F5E663", acento2: "#CA8A04", superficie: "#2D2D0E" },
+    { clave: "overol", fondo: ["#05080F", "#0E172B"], acento: "#7FA8FF", acento2: "#1D4ED8", superficie: "#142039" },
+    { clave: "cobre", fondo: ["#0F0806", "#2A160E"], acento: "#FF9F6E", acento2: "#C2410C", superficie: "#371D13" },
+  ],
+  "fiesta": [
+    { clave: "dorado", fondo: ["#0E0B05", "#29200B"], acento: "#FFD580", acento2: "#B45309", superficie: "#352A10" },
+    { clave: "confeti", fondo: ["#0C0610", "#25112E"], acento: "#F49BFF", acento2: "#A21CAF", superficie: "#30173B" },
+    { clave: "medianoche", fondo: ["#05070F", "#0E142B"], acento: "#8FA8FF", acento2: "#3730A3", superficie: "#141C39" },
+  ],
+  "spa": [
+    { clave: "eucalipto", fondo: ["#060C0A", "#12231D"], acento: "#9FE3C9", acento2: "#0F766E", superficie: "#182F27" },
+    { clave: "arena", fondo: ["#0E0B08", "#262018"], acento: "#EBCFA8", acento2: "#A16207", superficie: "#312A20" },
+    { clave: "lavanda", fondo: ["#09070F", "#1A152B"], acento: "#C7B8FF", acento2: "#6D28D9", superficie: "#221C39" },
+  ],
+  "joyeria": [
+    { clave: "oro", fondo: ["#0D0A05", "#261E0E"], acento: "#F2CC7A", acento2: "#A16207", superficie: "#322814" },
+    { clave: "diamante", fondo: ["#05080E", "#0F1828"], acento: "#B9D9FF", acento2: "#2563EB", superficie: "#152136" },
+    { clave: "rubi", fondo: ["#0F0507", "#2A0D14"], acento: "#FF7F96", acento2: "#BE123C", superficie: "#36121A" },
+  ],
+});
+for (const [k, v] of Object.entries({"tiempo":["cerro","visto"],"competencia":["llevo"],"ficha":["apartada"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+for (const [k, v] of Object.entries({"tiempo":["llego","aviso","nadie","diez","tiempo","lunes","todavia","treinta"],"agenda":["cupo","libera","hora","examen","franjas"],"asistente":["ofrece","pide","direccion","agendar"],"ocupado":["llena","fila","mostrador"],"proceso":["pregunta","direccion","incompleto"],"cliente":["pidio"],"opciones":["parecido"],"ficha":["aparta","abono","bloqueada","bono","talla","separada"],"competencia":["compara"],"pregunta":["bono"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+Object.assign(LEXICO, {
+  "obj-prenda": ["blusa", "negra", "separas", "prenda", "ropa", "talla"],
+  "obj-esmalte": ["unas", "esmalte", "silla", "manicure", "vacia"],
+  "obj-ramo": ["ramo", "rosas", "mama", "flores"],
+  "obj-carrito": ["carro", "juguete", "nino", "carta", "tienen"],
+  "obj-gafas": ["lentes", "gafas", "formula", "valen"],
+  "obj-canasta": ["harina", "panela", "velitas", "mandado"],
+  "obj-caja-herramientas": ["venir", "luz", "tecnico", "herramientas"],
+  "obj-globo": ["decoracion", "fiesta", "globos", "treinta", "uno"],
+  "obj-vela": ["masaje", "regalarle", "spa", "mama"],
+  "obj-anillo": ["anillo", "fotos", "tallas", "propuesta"],
+});
+Object.assign(PALETAS, {
+ "lavadero": [
+  {
+   "clave": "espuma",
+   "fondo": [
+    "#05080F",
+    "#0F1A2E"
+   ],
+   "acento": "#7CC4FF",
+   "acento2": "#1D4ED8",
+   "superficie": "#15233B"
+  },
+  {
+   "clave": "manguera",
+   "fondo": [
+    "#060B09",
+    "#11241B"
+   ],
+   "acento": "#7EE0B0",
+   "acento2": "#15803D",
+   "superficie": "#183126"
+  },
+  {
+   "clave": "amanecer",
+   "fondo": [
+    "#0D0907",
+    "#2A1A10"
+   ],
+   "acento": "#FFB86B",
+   "acento2": "#C2410C",
+   "superficie": "#33221A"
+  }
+ ],
+ "sastreria": [
+  {
+   "clave": "tiza",
+   "fondo": [
+    "#0B0A0C",
+    "#1E1B22"
+   ],
+   "acento": "#E9D8B4",
+   "acento2": "#A16207",
+   "superficie": "#2A262E"
+  },
+  {
+   "clave": "terciopelo",
+   "fondo": [
+    "#0C0609",
+    "#2A0F1A"
+   ],
+   "acento": "#FF8FA3",
+   "acento2": "#9F1239",
+   "superficie": "#341623"
+  },
+  {
+   "clave": "paño",
+   "fondo": [
+    "#06080D",
+    "#141C2C"
+   ],
+   "acento": "#A9C1FF",
+   "acento2": "#3B5BDB",
+   "superficie": "#1B2438"
+  }
+ ],
+ "fotografia": [
+  {
+   "clave": "revelado",
+   "fondo": [
+    "#0B0606",
+    "#261010"
+   ],
+   "acento": "#FF8A7A",
+   "acento2": "#B91C1C",
+   "superficie": "#301818"
+  },
+  {
+   "clave": "estudio",
+   "fondo": [
+    "#07080A",
+    "#16191F"
+   ],
+   "acento": "#E5E7EB",
+   "acento2": "#64748B",
+   "superficie": "#1F232B"
+  },
+  {
+   "clave": "dorada",
+   "fondo": [
+    "#0D0A06",
+    "#2A2010"
+   ],
+   "acento": "#FFD27A",
+   "acento2": "#B45309",
+   "superficie": "#33281A"
+  }
+ ],
+ "viajes": [
+  {
+   "clave": "mar",
+   "fondo": [
+    "#04090D",
+    "#0C2230"
+   ],
+   "acento": "#6EE7F9",
+   "acento2": "#0E7490",
+   "superficie": "#12303D"
+  },
+  {
+   "clave": "atardecer",
+   "fondo": [
+    "#0D0708",
+    "#2C1416"
+   ],
+   "acento": "#FFA987",
+   "acento2": "#C2410C",
+   "superficie": "#35191B"
+  },
+  {
+   "clave": "noche",
+   "fondo": [
+    "#05060E",
+    "#10142E"
+   ],
+   "acento": "#A5B4FC",
+   "acento2": "#4338CA",
+   "superficie": "#181D3C"
+  }
+ ],
+ "papeleria": [
+  {
+   "clave": "navidad",
+   "fondo": [
+    "#0B0606",
+    "#24100F"
+   ],
+   "acento": "#FF9B8A",
+   "acento2": "#B91C1C",
+   "superficie": "#2F1716"
+  },
+  {
+   "clave": "pino",
+   "fondo": [
+    "#050A07",
+    "#0F2418"
+   ],
+   "acento": "#86EFAC",
+   "acento2": "#15803D",
+   "superficie": "#16301F"
+  },
+  {
+   "clave": "oro",
+   "fondo": [
+    "#0C0A05",
+    "#26200E"
+   ],
+   "acento": "#F5D58A",
+   "acento2": "#A16207",
+   "superficie": "#302A17"
+  }
+ ],
+ "cursos": [
+  {
+   "clave": "tablero",
+   "fondo": [
+    "#05090A",
+    "#10231F"
+   ],
+   "acento": "#99F6E4",
+   "acento2": "#0F766E",
+   "superficie": "#163029"
+  },
+  {
+   "clave": "crayola",
+   "fondo": [
+    "#0C0A05",
+    "#2A2110"
+   ],
+   "acento": "#FDE68A",
+   "acento2": "#CA8A04",
+   "superficie": "#342B18"
+  },
+  {
+   "clave": "cielo",
+   "fondo": [
+    "#05080F",
+    "#0F1C33"
+   ],
+   "acento": "#93C5FD",
+   "acento2": "#2563EB",
+   "superficie": "#16253F"
+  }
+ ]
+});
+for (const [k, v] of Object.entries({"pregunta":["viaje","arreglan","varios"],"ocupado":["manguera"],"asistente":["avisa"],"tiempo":["alcanzas"],"ficha":["medirse"],"verdad":["valor","lleno","espera"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+Object.assign(PALETAS, {"heladeria":[{"clave":"fresa","fondo":["#0C0709","#26121A"],"acento":"#FFB3C7","acento2":"#DB2777","superficie":"#30181F"},{"clave":"menta","fondo":["#050A09","#10241F"],"acento":"#A7F3D0","acento2":"#059669","superficie":"#16302A"},{"clave":"vainilla","fondo":["#0C0A06","#262013"],"acento":"#FDE7B0","acento2":"#B45309","superficie":"#302A1B"}],"carniceria":[{"clave":"brasa","fondo":["#0C0606","#2A0E0E"],"acento":"#FF8A7A","acento2":"#B91C1C","superficie":"#331616"},{"clave":"madera","fondo":["#0C0906","#261B10"],"acento":"#F2C38A","acento2":"#9A3412","superficie":"#30241A"},{"clave":"hielo","fondo":["#05080C","#101C2A"],"acento":"#A5D8FF","acento2":"#1D4ED8","superficie":"#162433"}],"lavanderia":[{"clave":"agua","fondo":["#04090D","#0C2230"],"acento":"#7DD3FC","acento2":"#0284C7","superficie":"#12303D"},{"clave":"lavanda","fondo":["#08060D","#1C1530"],"acento":"#C4B5FD","acento2":"#6D28D9","superficie":"#231C3A"},{"clave":"limpio","fondo":["#07090B","#151A20"],"acento":"#E2E8F0","acento2":"#475569","superficie":"#1C2229"}],"cerrajeria":[{"clave":"laton","fondo":["#0C0A05","#26200E"],"acento":"#F5D58A","acento2":"#A16207","superficie":"#302A17"},{"clave":"acero","fondo":["#06080A","#151A20"],"acento":"#CBD5E1","acento2":"#475569","superficie":"#1C2229"},{"clave":"noche","fondo":["#05060E","#10142E"],"acento":"#A5B4FC","acento2":"#4338CA","superficie":"#181D3C"}],"salsa":[{"clave":"feria","fondo":["#0C0606","#2A0E12"],"acento":"#FF8FA3","acento2":"#E11D48","superficie":"#341620"},{"clave":"tropical","fondo":["#0B0905","#2A1F0B"],"acento":"#FDE047","acento2":"#EA580C","superficie":"#33271A"},{"clave":"noche-caleña","fondo":["#06050E","#1A1033"],"acento":"#D8B4FE","acento2":"#9333EA","superficie":"#22173D"}],"bicicletas":[{"clave":"asfalto","fondo":["#06080A","#151A20"],"acento":"#FDBA74","acento2":"#EA580C","superficie":"#1C2229"},{"clave":"parque","fondo":["#050A07","#0F2418"],"acento":"#86EFAC","acento2":"#16A34A","superficie":"#16301F"},{"clave":"cielo","fondo":["#05080F","#0F1C33"],"acento":"#93C5FD","acento2":"#2563EB","superficie":"#16253F"}]});
+Object.assign(LEXICO, {"obj-helado":["helado","cena","noche","postre"],"obj-tabla":["carne","encargar","treinta","uno"],"obj-ropa-doblada":["mantel","cena","vino","reciben"],"obj-maracas":["clases","salsa","bailar","feria"],"obj-rueda":["bicicleta","cadena","regalaron","nino"]});
+for (const [k, v] of Object.entries({"obj-llaves":["llave","abre","fiesta","atienden"],"tiempo":["mediodia","cinco","veintiseis","vacaciones","empezo","cerrada","veinticinco"],"competencia":["parte"],"ocupado":["llena","celular","mensajes"],"asistente":["contesta","toma","pide","explica","dice"],"proceso":["dentro","primero","foto"],"agenda":["hora","libre","dia"],"ficha":["pedido","listo","lista","inscrita","ficha","encargo","orden","corte"],"verdad":["valor","vale","lleno"],"pregunta":["personas","corte","baila","momento","reciben","atienden"],"opciones":["sabores","niveles","servicio"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+Object.assign(LEXICO, {"obj-balde":["lavan","carro","lavado","lavadero"],"obj-carrete":["vestido","arreglan","grande","arreglo"],"obj-camara":["sesion","fotos","familia","vale"],"obj-maleta":["costa","cuatro","ir","viaje","ano"],"obj-regalo":["envuelven","regalos","mandan","regalo"],"obj-lapices":["curso","vacaciones","hija","cupo"]});
+for (const [k, v] of Object.entries({"tiempo":["mediodia","domingo","siete","noche","leer"],"competencia":["esquina","pagina","compraron"],"asistente":["contesta","mira","pregunta","toma","dice","muestra","pasa"],"agenda":["turnos","libres","fechas","entrega","lleno"],"ocupado":["llena","pared","gente","alcanzas"],"ficha":["placa","separada","listos","inscribirse","nombre"],"opciones":["opciones","cursos","hay"],"proceso":["personas","edad","dentro"]})) LEXICO[k] = [...new Set([...(LEXICO[k] ?? []), ...v])];
+
 
 /** Visuales disponibles (cada uno es una RECETA de código, no un archivo): técnica, qué ilustra,
  *  dónde puede ir el sujeto y si es un recurso "de una vez por video". */
@@ -379,8 +647,20 @@ export function crearPlan({ config, voz, semilla, evitar = {} }) {
   let ultimoLayout = evitar.layoutInicial ?? null;
   const unaVez = new Set();
   const vistos3d = {};
-  planos.forEach((p) => {
+  // Un diagrama de pasos no puede dejar pasos que nunca se encienden (se ve a medio hacer): todo paso debe
+  // estar en `activos` de este plano, haber quedado hecho antes (índice menor) o encenderse en un diagrama posterior.
+  const pasosOcultos = (p, i) => {
+    if (p.visual !== "diagrama-pasos") return null;
+    const pasos = p.textos?.pasos ?? []; const act = p.textos?.activos ?? pasos.map((_, k) => k);
+    const lit = new Set(act); const min = Math.min(...act);
+    planos.slice(i + 1).filter((q) => q.visual === "diagrama-pasos" && q.textos?.titulo === p.textos?.titulo).forEach((q) => (q.textos?.activos ?? []).forEach((k) => lit.add(k)));
+    const ocultos = pasos.map((_, k) => k).filter((k) => k >= min && !lit.has(k));
+    return ocultos.length ? ocultos : null;
+  };
+  planos.forEach((p, i) => {
     p.coherencia = revisarCoherencia(p);
+    const oc = pasosOcultos(p, i);
+    if (oc) p.coherencia = { ok: false, motivo: `diagrama-pasos: los pasos ${oc.map((k) => k + 1).join(", ")} nunca se encienden (quita "activos" o agrégalos en un diagrama posterior)` };
     const v = VISUALES[p.visual] ?? {};
     p.tecnica = v.tecnica ?? "2d";
     void 0;

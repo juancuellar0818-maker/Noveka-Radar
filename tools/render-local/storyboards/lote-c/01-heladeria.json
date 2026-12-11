@@ -1,0 +1,173 @@
+{
+  "nicho": "heladeria",
+  "semilla": 73104,
+  "voz": "../../render/preview/voces/lote-c-01-heladeria",
+  "cta": {
+    "palabra": "HELADO",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "¿Tienen helado para la cena de esta noche? Somos como veinte.",
+      "visual": "objeto-nicho",
+      "sujeto": "helado",
+      "ancla": [
+        "helado",
+        "cena"
+      ],
+      "rol": "gancho",
+      "porque": "Las bolas de helado caen en la copa: piden helado para la cena de esta noche.",
+      "titular": {
+        "texto": "Para esta noche",
+        "cursiva": "noche"
+      }
+    },
+    {
+      "frase": "Lo preguntan al mediodía del veinticuatro, con la heladería llena.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "llena"
+      ],
+      "relacion": "contraste",
+      "porque": "La heladería llena el veinticuatro y los mensajes acumulándose sin leer.",
+      "textos": {
+        "estado": "Heladería llena",
+        "sub": "24 dic · 12:00 m.",
+        "mensajes": [
+          "¿Tienen helado para 20?",
+          "¿Hay de mora?",
+          "¿A qué hora cierran?"
+        ]
+      }
+    },
+    {
+      "frase": "Contestas a las cinco. Ya compraron el postre en otra parte.",
+      "visual": "dos-chats",
+      "ancla": [
+        "parte"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats: tú contestas a las cinco y otra parte ya les vendió el postre.",
+      "textos": {
+        "nombres": [
+          "Tu heladería",
+          "Otra parte"
+        ],
+        "pregunta": "¿Helado para 20 esta noche?",
+        "respuesta": "Listo, ya va empacado"
+      }
+    },
+    {
+      "frase": "Un asistente contesta con tus sabores y tus presentaciones reales.",
+      "visual": "tarjetas",
+      "ancla": [
+        "sabores"
+      ],
+      "relacion": "revela",
+      "porque": "Aparecen los sabores y presentaciones que de verdad tiene la heladería.",
+      "textos": {
+        "items": [
+          {
+            "t": "Litro",
+            "sub": "vainilla, fresa (ejemplo)",
+            "icono": "chat",
+            "at": "sabores"
+          },
+          {
+            "t": "Medio galón",
+            "sub": "3 sabores (ejemplo)",
+            "icono": "chat",
+            "at": "presentaciones"
+          },
+          {
+            "t": "Torta helada",
+            "sub": "por encargo",
+            "icono": "chat",
+            "duda": true,
+            "at": "reales"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Pregunta para cuántas personas es y a qué hora lo recogen.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "personas"
+      ],
+      "relacion": "continua",
+      "porque": "En el chat, el asistente pregunta para cuántas personas y a qué hora lo recogen.",
+      "textos": {
+        "nombre": "Tu heladería",
+        "cliente": "¿Tienen helado para la cena de esta noche?",
+        "respuesta": "¡Sí! ¿Para cuántas personas es y a qué hora lo recoges?",
+        "hora": "12:05 p. m.",
+        "horaRespuesta": "12:05 p. m.",
+        "palabraRespuesta": "pregunta",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Y te deja el pedido listo para empacar antes del cierre.",
+      "visual": "ficha",
+      "ancla": [
+        "pedido",
+        "listo"
+      ],
+      "relacion": "continua",
+      "porque": "La ficha del pedido de helado, lista para empacar antes del cierre.",
+      "textos": {
+        "etiqueta": "Pedido para la cena",
+        "titulo": "Listo para",
+        "tituloCursiva": "empacar",
+        "filas": [
+          [
+            "Para",
+            "20 personas (ejemplo)",
+            true,
+            "pedido"
+          ],
+          [
+            "Sabores",
+            "Vainilla y fresa",
+            true,
+            "listo"
+          ],
+          [
+            "Recoge",
+            "6:00 p. m.",
+            true,
+            "cierre"
+          ]
+        ],
+        "sello": "LISTO",
+        "selloAt": "cierre"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que contesta con tu catálogo, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta HELADO y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "helado",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra HELADO se compone a su lado."
+    }
+  ]
+}

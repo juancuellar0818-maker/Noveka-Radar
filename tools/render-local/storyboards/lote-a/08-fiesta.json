@@ -1,0 +1,194 @@
+{
+  "nicho": "fiesta",
+  "semilla": 13379,
+  "voz": "../../render/preview/voces/lote-a-08-fiesta",
+  "cta": {
+    "palabra": "FIESTA",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Dos clientes quieren la decoración para el treinta y uno.",
+      "visual": "objeto-nicho",
+      "sujeto": "globo",
+      "ancla": [
+        "decoracion"
+      ],
+      "rol": "gancho",
+      "porque": "Los globos de la decoración suben: es la fiesta del treinta y uno que piden dos clientes.",
+      "titular": {
+        "texto": "Para el 31",
+        "cursiva": "31"
+      }
+    },
+    {
+      "frase": "Y a los dos les dijiste que sí.",
+      "visual": "frase-grande",
+      "ancla": [
+        "dijiste"
+      ],
+      "relacion": "foco",
+      "porque": "El error se escribe en pantalla: a los dos les dijiste que sí.",
+      "textos": {
+        "lineas": [
+          {
+            "t": "A los dos",
+            "at": "dos",
+            "tenue": true,
+            "tam": "S"
+          },
+          {
+            "t": "les dijiste",
+            "at": "dijiste"
+          },
+          {
+            "t": "que sí",
+            "at": "si",
+            "acento": true,
+            "tam": "L"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Uno escribió el lunes, el otro el martes, en chats distintos.",
+      "visual": "dos-chats",
+      "ancla": [
+        "otro"
+      ],
+      "relacion": "contraste",
+      "porque": "Dos chats distintos, uno del lunes y otro del martes, piden la misma fecha.",
+      "textos": {
+        "nombres": [
+          "Chat del lunes",
+          "Chat del martes"
+        ],
+        "pregunta": "¿Tienen libre el 31?",
+        "respuesta": "¡Sí, el 31 es tuyo!"
+      }
+    },
+    {
+      "frase": "Te das cuenta el treinta, cuando ya no hay cómo cumplirle a los dos.",
+      "visual": "tarjetas",
+      "ancla": [
+        "dos"
+      ],
+      "relacion": "causa",
+      "porque": "Las dos fiestas del treinta y uno aparecen juntas: no hay cómo cumplirle a las dos.",
+      "textos": {
+        "items": [
+          {
+            "t": "Fiesta del lunes",
+            "sub": "31 dic · 7 p. m.",
+            "icono": "persona",
+            "at": "treinta"
+          },
+          {
+            "t": "Fiesta del martes",
+            "sub": "31 dic · 8 p. m.",
+            "icono": "persona",
+            "duda": true,
+            "at": "dos"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Con un asistente, cada cotización mira el mismo calendario.",
+      "visual": "agenda-cupos",
+      "ancla": [
+        "calendario"
+      ],
+      "relacion": "revela",
+      "porque": "Una sola agenda para todas las cotizaciones: el calendario muestra las fechas libres y tomadas.",
+      "textos": {
+        "respuesta": "Fechas libres para tu decoración:",
+        "palabraCupos": "calendario",
+        "dias": [
+          "30 dic",
+          "31 dic"
+        ]
+      }
+    },
+    {
+      "frase": "Cuando alguien paga el abono, la fecha queda bloqueada.",
+      "visual": "ficha",
+      "ancla": [
+        "abono",
+        "bloqueada"
+      ],
+      "relacion": "causa",
+      "porque": "La ficha de la fiesta: con el abono recibido, la fecha queda bloqueada.",
+      "textos": {
+        "etiqueta": "Fiesta de fin de año",
+        "titulo": "Fecha",
+        "tituloCursiva": "bloqueada",
+        "filas": [
+          [
+            "Fecha",
+            "31 de diciembre",
+            true,
+            "fecha"
+          ],
+          [
+            "Abono",
+            "Recibido",
+            true,
+            "abono"
+          ],
+          [
+            "Estado",
+            "Bloqueada",
+            true,
+            "bloqueada"
+          ]
+        ],
+        "sello": "BLOQUEADA",
+        "selloAt": "bloqueada"
+      }
+    },
+    {
+      "frase": "Y al siguiente le dice que el treinta y uno ya está tomado, y le ofrece otra fecha.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "ofrece"
+      ],
+      "relacion": "continua",
+      "porque": "Al siguiente cliente el asistente le contesta que el treinta y uno está tomado y le ofrece otra fecha.",
+      "textos": {
+        "nombre": "Tu decoración de eventos",
+        "cliente": "¿Tienen libre el 31?",
+        "respuesta": "El 31 ya está tomado. Tengo libre el 30 o el 2 de enero, ¿te sirve?",
+        "hora": "6:15 p. m.",
+        "horaRespuesta": "6:15 p. m.",
+        "palabraRespuesta": "ofrece",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "barras-perspectiva",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente con una sola agenda, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta FIESTA y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "globo",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra FIESTA se compone a su lado."
+    }
+  ]
+}

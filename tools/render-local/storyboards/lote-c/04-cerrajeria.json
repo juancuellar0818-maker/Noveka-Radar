@@ -1,0 +1,208 @@
+{
+  "nicho": "cerrajeria",
+  "semilla": 91552,
+  "voz": "../../render/preview/voces/lote-c-04-cerrajeria",
+  "cta": {
+    "palabra": "LLAVE",
+    "sub": "y te decimos cómo"
+  },
+  "planos": [
+    {
+      "frase": "Llegamos de la fiesta y la llave no abre.",
+      "visual": "objeto-nicho",
+      "sujeto": "llaves",
+      "ancla": [
+        "llave",
+        "abre"
+      ],
+      "rol": "gancho",
+      "porque": "Las llaves en primer plano: al volver de la fiesta la llave no abre.",
+      "titular": {
+        "texto": "No abre",
+        "cursiva": "abre"
+      }
+    },
+    {
+      "frase": "¿Atienden hoy?",
+      "visual": "notificacion",
+      "ancla": [
+        "atienden"
+      ],
+      "relacion": "causa",
+      "porque": "Entra la pregunta al cerrajero en una notificación de Navidad.",
+      "textos": {
+        "titulo": "25 dic · 2:10 a. m.",
+        "pregunta": "Llegamos de la fiesta y la llave no abre. ¿Atienden hoy?",
+        "palabraEscribe": "atienden"
+      }
+    },
+    {
+      "frase": "Es Navidad, y el cerrajero tiene el celular lleno de mensajes.",
+      "visual": "fila-clientes",
+      "ancla": [
+        "celular",
+        "mensajes"
+      ],
+      "relacion": "contraste",
+      "porque": "El celular del cerrajero lleno de mensajes en Navidad.",
+      "textos": {
+        "estado": "Celular lleno",
+        "sub": "25 de diciembre",
+        "mensajes": [
+          "La llave no abre",
+          "¿Atienden hoy?",
+          "Urgente, porfa"
+        ]
+      }
+    },
+    {
+      "frase": "Uno sin dirección, otro sin foto, otro que ya consiguió a alguien.",
+      "visual": "tarjetas",
+      "ancla": [
+        "direccion",
+        "foto"
+      ],
+      "relacion": "foco",
+      "porque": "Tres mensajes, cada uno con algo que falta o que ya no sirve.",
+      "textos": {
+        "items": [
+          {
+            "t": "Sin dirección",
+            "sub": "no se puede ir",
+            "icono": "chat",
+            "duda": true,
+            "at": "direccion"
+          },
+          {
+            "t": "Sin foto",
+            "sub": "no se sabe qué chapa",
+            "icono": "foto",
+            "duda": true,
+            "at": "foto"
+          },
+          {
+            "t": "Ya consiguió",
+            "sub": "a otro cerrajero",
+            "icono": "persona",
+            "at": "consiguio"
+          }
+        ]
+      }
+    },
+    {
+      "frase": "Un asistente pide la dirección y una foto de la chapa.",
+      "visual": "chat-respuesta",
+      "ancla": [
+        "asistente",
+        "pide"
+      ],
+      "relacion": "revela",
+      "porque": "El asistente contesta y pide la dirección y la foto de la chapa.",
+      "textos": {
+        "nombre": "Tu cerrajería",
+        "cliente": "La llave no abre, ¿atienden hoy?",
+        "respuesta": "Ya te ayudo. ¿Me mandas la dirección y una foto de la chapa?",
+        "hora": "2:10 a. m.",
+        "horaRespuesta": "2:10 a. m.",
+        "palabraRespuesta": "pide",
+        "ejemplo": true
+      }
+    },
+    {
+      "frase": "Le dice si hoy hay servicio y cuánto vale la visita.",
+      "visual": "etiqueta-verifica",
+      "sujeto": "etiqueta",
+      "layouts": [
+        "sujeto-abajo"
+      ],
+      "ancla": [
+        "vale"
+      ],
+      "relacion": "continua",
+      "porque": "La etiqueta de la visita con tu valor real para hoy.",
+      "textos": {
+        "producto": "Visita festivo",
+        "precio": "$90.000",
+        "filas": [
+          [
+            "Visita festivo",
+            "$90.000",
+            true
+          ],
+          [
+            "Visita festivo",
+            "$60.000",
+            false
+          ],
+          [
+            "Cambio de guarda",
+            "$120.000",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "frase": "Y te deja la lista en orden, con lo urgente primero.",
+      "visual": "ficha",
+      "ancla": [
+        "lista",
+        "orden"
+      ],
+      "relacion": "continua",
+      "porque": "La lista de visitas ordenada, con lo urgente arriba.",
+      "textos": {
+        "etiqueta": "Visitas de hoy",
+        "titulo": "Lo urgente",
+        "tituloCursiva": "primero",
+        "filas": [
+          [
+            "1",
+            "Puerta que no abre",
+            true,
+            "lista"
+          ],
+          [
+            "2",
+            "Cambio de guarda",
+            true,
+            "orden"
+          ],
+          [
+            "3",
+            "Copia de llave",
+            true,
+            "urgente"
+          ]
+        ],
+        "sello": "EN ORDEN",
+        "selloAt": "primero"
+      }
+    },
+    {
+      "frase": "Es una de las seis piezas de un WhatsApp que sí vende.",
+      "visual": "reticula-piezas",
+      "ancla": [
+        "seis",
+        "piezas"
+      ],
+      "relacion": "lista",
+      "porque": "Seis piezas; se enciende la del asistente que pide los datos completos, que es la de este video.",
+      "titular": {
+        "texto": "1 de 6 piezas",
+        "cursiva": "piezas"
+      }
+    },
+    {
+      "frase": "Comenta LLAVE y te decimos cómo.",
+      "visual": "producto-cierre",
+      "sujeto": "llaves",
+      "ancla": [
+        "comenta"
+      ],
+      "rol": "cta",
+      "relacion": "cierre",
+      "porque": "El objeto vuelve desde otro ángulo y la palabra LLAVE se compone a su lado."
+    }
+  ]
+}
