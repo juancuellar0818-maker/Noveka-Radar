@@ -10,6 +10,16 @@ Estado: construido, aplicado y activo desde el 2026-12-11 (migraciones `20261211
 | Pantalla | `/aliados/metricas` (`src/components/MetricsApp.tsx`), icono "Métricas de videos" de la isla |
 | Lectura para la skill | `select public.analytics_rankings(90, 48);` y `.claude/skills/marketing-noveka/references/aprendizajes-metricas.md` |
 
+## Horarios y estrategia (desde 2026-12-12)
+Sección nueva en `/aliados/metricas` (`src/components/MetricsHorarios.tsx`). Se calcula en el navegador con `social_post_latest`, `social_post_metrics` y `cta_comment_events`; no necesita migración. Filtro Ambas redes / Instagram / TikTok.
+- **A qué hora llegan las vistas:** diferencia de vistas entre dos mediciones seguidas, repartida por igual entre esas horas (hora de Colombia). Es aproximada (mediciones cada ~6 h) y casi todas las vistas llegan en las primeras 24 h, así que también refleja la hora de subida.
+- **Cuándo conviene publicar:** cuadrícula día × franja, más listas por franja, día y hora exacta de subida. Con ambas redes usa un índice (vistas / mediana de su red) porque TikTok saca unas 3 veces más vistas que Instagram; con una red, la mediana de vistas. Cuentan publicaciones con 24 h o más (el ranking general sigue en 48 h).
+- **Instagram frente a TikTok:** vistas, tiempo visto, % del video visto, interacción, compartidos por 1.000, comentarios, comentarios con la palabra (y por 1.000 vistas), tasa de salto (IG) o % completo (TikTok).
+- **Duración:** menos de 20 s, 20–29, 30–39 y 40 s o más, con % visto.
+- **Lecturas automáticas:** frases cortas solo cuando cada grupo tiene 3 o más publicaciones. Menos de 3 = "pocos datos".
+
+Comentarios con la palabra: `cta_comment_events.post_id` es otro id de Zernio que no coincide con `social_posts`, por eso `cta_comentarios` daba 0. La pantalla los vincula por red + palabra del brief + fecha posterior a publicar. La migración `20261212120000_analiticas_cta_por_palabra.sql` (propuesta, sin aplicar) hace lo mismo en la vista para que `analytics_rankings` y la skill también los vean.
+
 ## Fuente de datos (elegida y alternativas)
 - **Elegida: Zernio.** Ya publica los videos y ya está conectado a n8n. Sus analíticas vienen incluidas ("bundled", sin costo extra según su página; los primeros 2 perfiles son gratis). Da por publicación: vistas, alcance, me gusta, comentarios, compartidos, guardados, clics, seguidores ganados y, en video, tiempo visto promedio, % que lo ve completo, tasa de salto (Reels) y curva de retención. Cuenta: seguidores por día (Instagram `follower-history`, TikTok `account-insights`). Es el único camino que resuelve el vínculo con el brief con el mismo id de publicación.
 - Windsor.ai (conector ya conectado a `noveka_agencia` y `noveka.ia`): plan **Trial**, no pagado; sirve como respaldo de solo lectura, pero no se usa en el flujo para no depender de un plan que vence.
