@@ -58,7 +58,7 @@ Vale solo para briefs con `formato_video = "anuncio"`; historias y series quedan
   "cantidad": 10,
   "formato": "publicidad | historia | mixto",
   "nichos_prioritarios": ["opcional; si no viene, usa los de la estrategia"],
-  "redes": ["tiktok", "instagram", "youtube"],
+  "redes": ["instagram", "tiktok"],
   "aprendizajes_lote_anterior": "opcional: qué funcionó y qué no, con datos",
   "notas": "opcional"
 }
@@ -137,7 +137,7 @@ Después, un JSON:
       "hashtags": ["#...", "#..."],
       "cta": "Comenta SONRISA y te mando la checklist",
       "cta_keyword": "SONRISA",
-      "red": "tiktok",
+      "red": "instagram",
       "scheduled_at": "2026-12-14T12:00:00Z",
       "notas_retencion": "string: qué tiene que pasar en los primeros 3 s y dónde está la tensión",
       "por_que": {
@@ -172,8 +172,8 @@ Reglas de campos:
 - `format_type`: exactamente uno de `VIDEO_FORMAT_TYPES`. `estilo_animacion`: `F1`…`F12` (F11 = diagrama paso a paso para estructuras explicativo y error común; F12 = historia 2.5D). La columna de `video_briefs` solo acepta F1–F6: para F7–F12 guarda `F2` y el estilo real en `por_que.estilo_real`. Las historias usan `format_type` "UI Código Problema-Solución" (no "Caso Operativo / ROI Real": no hay cifras reales) y `por_que.formato_video = "historia"`.
 - `duration_seconds`: entero entre 15 y 60 (la tabla `video_jobs` lo exige). Recomendado 25–45.
 - `hashtags`: 3–5, en español: 1 del nicho, 1 de ubicación, 1 del problema y, si aplica, 1 de temporada (ver `references/investigacion-y-embudo.md` sección 4). Que existan y tengan uso real. Nada de #fyp, #viral ni #parati.
-- `titulo` y `descripcion`: según la red del brief (sección 5 de la referencia). En YouTube Shorts, un título que alguien buscaría.
-- `red`: red **principal** del brief (la que guía el título y la medición). **Todo video se publica en Instagram y TikTok a la vez**: el flujo n8n "Publicar videos en Zernio" crea una sola publicación con las dos redes sin importar este campo. Por eso `titulo`, `descripcion` y `hashtags` deben funcionar en ambas; nunca planees un video para una sola red.
+- `red`: **todo video se publica en Instagram Y TikTok**, a la misma hora y con el mismo copy (el flujo de n8n crea un solo post en Zernio con las dos redes, sin importar este campo). `red` solo marca la red principal para leer métricas: `instagram` o `tiktok`, nunca `youtube` ni otra (el flujo no las publica). No repartas videos entre redes.
+- `titulo` y `descripcion`: un solo copy que sirva en las dos redes (sección 5 de la referencia): la palabra de búsqueda al inicio sirve para TikTok y para Instagram.
 - `por_que.etapa_embudo` y `por_que.estructura_sugerida`: obligatorios en todos los briefs (van dentro del JSON `por_que`, no requieren cambio de tabla).
 - `scheduled_at`: instante en **UTC** (`...Z`) equivalente a la hora fija de Bogotá elegida (Bogotá = UTC−5). Un video por día; los de temporada primero y nunca después de su `fecha_limite`.
 - `cta_keyword`: una palabra en mayúsculas, sin tildes, fácil de escribir. Solo si el recurso prometido existe (hoy existe la checklist "6 piezas de un WhatsApp que vende"); si no, CTA "link en el perfil".
@@ -250,6 +250,7 @@ El lote ya existe (lo crea el botón "Generar lote de 10" en estado `pendiente_b
 - [ ] Cada brief tiene una sola idea y un solo CTA.
 - [ ] Cada `por_que` se entiende sin saber marketing y cabe en una línea.
 - [ ] `format_type` válido, `duration_seconds` entre 15 y 60, `scheduled_at` en UTC.
+- [ ] Todos los briefs van a Instagram y TikTok (ninguno a una sola red); `red` es `instagram` o `tiktok`, nunca `youtube`.
 - [ ] Ninguna cifra de resultados, cliente, logo ni testimonio inventado.
 - [ ] Las horas están presentadas como hipótesis, no como "la mejor hora".
 - [ ] Revisé la ruta del comentario y ningún CTA promete algo que hoy no se cumple.
