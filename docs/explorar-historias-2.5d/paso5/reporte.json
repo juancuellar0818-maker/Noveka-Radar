@@ -1,9 +1,9 @@
 {
   "render": {
-    "segundos_render": 89.3,
+    "segundos_render": 104.8,
     "cuadros": 1349,
-    "seg_por_cuadro": 0.066,
-    "vram_max_mb_gpu_total": 5536,
+    "seg_por_cuadro": 0.078,
+    "vram_max_mb_gpu_total": 4767,
     "gl": "angle",
     "concurrencia": 4
   },
@@ -25,7 +25,7 @@
   ],
   "conteo_zonas": 5,
   "conteo_angulos": 18,
-  "camara_en_movimiento_pct": 80.2,
+  "camara_en_movimiento_pct": 82.3,
   "plano_quieto_mas_largo_s": 2.77,
   "plano_quieto_mas_largo_en_s": 42.2,
   "transiciones": [
@@ -411,6 +411,7 @@
       "celebrar",
       "celular",
       "hombros",
+      "mostrar-celular",
       "senalar"
     ],
     "props": [

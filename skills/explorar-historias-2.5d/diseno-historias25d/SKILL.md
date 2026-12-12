@@ -20,6 +20,14 @@ Motor: **three.js dentro de Remotion** (regla del piloto: 3D + personajes 2D/int
 9. **ADN por video:** `node historia25d.mjs video <json>` escribe `metricas.json` con el ADN (nicho, receta, protagonista, reparto, zonas, secuencia de cámara, transiciones, color script, gestos, props) y lo compara con los últimos 10 (`tools/render-local/estado/historial-historia25d.json`). Si una parte se parece más de 20 % a alguno, cambia esa parte antes de entregar (otra receta, otro reparto, otra secuencia de cámara). También corre la similitud de cuadros contra esos videos.
 10. **Acabado:** la referencia de calidad es `docs/explorar-historias-2.5d/referencia-acabado/` (copia de Anuncio Pro v1 adaptada a tono cálido; ver su `ACABADO-HISTORIAS.md`).
 
+11. **Errores ya vistos en la demo (no repetir):**
+   - **El objeto del giro tiene que leerse.** Si un personaje le muestra el celular a otro, usa la pose `mostrar-celular` (brazo estirado, celular 1,3 veces más grande, chat legible, lejos de la cara) y apunta la cámara al celular al empezar el rack focus. La pose `celular` es para mirar uno mismo la pantalla, no para mostrarla.
+   - **Planos de tele o desde la calle hacia adentro** (dolly zoom, fov < 30): los haces de luz aditivos se apagan solos (`Escena25D`) y la niebla empieza detrás del sujeto. No agregues haces, humo ni vidrios opacos entre la cámara y el sujeto en esos planos.
+   - **Metal sin brillo duro:** con `roughness` < 0,5 el reflejo pasa de 1,0 y el ajuste de saturación del color script lo vuelve un punto verde. Usa metal satinado (`roughness` ≥ 0,6, `metalness` ≤ 0,3).
+   - **El sujeto no tapa el objeto clave:** en el horno, el personaje va al lado de la boca (de perfil, mirándola), no entre la cámara y la boca.
+   - **El letrero se lee completo** en los primeros 1,5 s del plano de calle: nombre en 2 líneas, la escena espera a que cargue la fuente (si no, cada pestaña del render usa otra y el tamaño titila).
+   - Revisa siempre `contact.png` buscando: caras cortadas sin intención, objeto clave tapado, imagen lavada, puntos de color raros.
+
 Entrega: MP4, `storyboard.png`, contact sheet (`render/preview/tools/contact-sheet.mjs <mp4> contact.png 0.5 10`), `reporte-render.json` y `metricas.json`.
 
 ---

@@ -62,8 +62,10 @@ Noveka aparece en 1 sola frase, dentro del giro (b7).
 | 34,5 s | Yolanda | frente → 3/4 | en el movimiento (órbita) |
 | 35,0 s | Yolanda | 3/4 → frente | en el corte |
 
-## Lo que todavía se puede mejorar
+## Correcciones después de la revisión (12 dic)
 
-- El inicio del dolly zoom (35,5–36,5 s) se ve algo lavado a través del vidrio de la fachada.
-- En el b7 el celular de Brayan se ve pequeño. Se lee el gesto, no la pantalla.
-- En la repisa del horno queda un punto de brillo verdoso pequeño (reflejo del metal).
+- **Dolly zoom lavado:** los haces de luz aditivos se apilaban al mirar desde la calle con tele. Ahora se apagan en esos planos, y el vidrio de la fachada es más transparente.
+- **Celular de Brayan pequeño:** gesto nuevo `mostrar-celular`. Brayan estira el brazo y el celular sale 1,3 veces más grande, con el chat legible (mensaje → respuesta automática → pedido anotado). El plano arranca apuntando al celular.
+- **Punto verde en la repisa del horno:** el brillo duro del metal pasaba de 1,0 y el ajuste de saturación lo volvía verde. Ahora el metal es satinado.
+- Las tres reglas quedaron en la skill `diseno-historias25d` (regla 11) para no repetirlas.
+- Render final: 104,8 s, VRAM máxima 4,8 GB, cámara en movimiento el 82 % del tiempo, coherencia 10 de 10.

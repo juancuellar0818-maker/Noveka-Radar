@@ -9,7 +9,7 @@ export const INK = "#1B1B22";
 
 export type Vista = "frente" | "tres4" | "perfil";
 export type Expr = "neutral" | "feliz" | "preocupado" | "estresado" | "cansado" | "sorpresa" | "alivio" | "duda" | "triste" | "orgullo";
-export type Pose = "abajo" | "cabeza" | "celebrar" | "celular" | "hombros" | "senalar" | "amasar" | "bandeja" | "brazos-cruzados";
+export type Pose = "abajo" | "cabeza" | "celebrar" | "celular" | "mostrar-celular" | "hombros" | "senalar" | "amasar" | "bandeja" | "brazos-cruzados";
 export type Visema = "X" | "A" | "E" | "I" | "O" | "U" | "M" | "F";
 
 export type Look = {
@@ -180,14 +180,17 @@ export function dibujarPersonaje(g: CanvasRenderingContext2D, look: Look, e: Est
   if (V === "tres4" && lejosAdelante) {
     dibujarBrazo(g, look, lejos, "ant", false);
     if (e.pose === "celular") dibujarCelularMano(g, lejos.mano, t, V);
+    if (e.pose === "mostrar-celular") dibujarCelularMostrado(g, lejos.mano, t);
   }
   if (V === "frente") {
     if (!sobreCabeza) dibujarBrazo(g, look, lejos, "todo", false);
     if (e.pose === "celular") dibujarCelularMano(g, lejos.mano, t, V);
+    if (e.pose === "mostrar-celular") dibujarCelularMostrado(g, lejos.mano, t);
   }
   if (!sobreCabeza) {
     dibujarBrazo(g, look, cerca, "todo", false);
     if (e.pose === "celular" && celularEn === "cerca") dibujarCelularMano(g, cerca.mano, t, V);
+    if (e.pose === "mostrar-celular" && V === "perfil") dibujarCelularMostrado(g, cerca.mano, t);
   }
 
   // en 3/4 con manos en la cabeza el brazo lejano pasa detrás de la cara (solo asoma la mano)
@@ -317,6 +320,7 @@ function brazosDePose(e: EstadoPersonaje, V: Vista, hY: number): { cerca: Brazo;
       celular: { cerca: B(HN, [HN[0] - 6, hY + 150], [-10, hY + 96]), lejos: B(HL, [HL[0] + 18, hY + 150], [36, hY + 80]) },
       hombros: { cerca: B(HN, [HN[0] - 14, hY + 136], [HN[0] - 4, hY + 246]), lejos: B(HL, [HL[0] + 14, hY + 136], [HL[0] + 4, hY + 246]) },
       senalar: { cerca: abajoN, lejos: B(HL, [HL[0] + 110, hY + 40], [HL[0] + 196, hY - 10]) },
+      "mostrar-celular": { cerca: abajoN, lejos: B(HL, [HL[0] + 70, hY + 60], [HL[0] + 90, hY - 40]) },
       amasar: { cerca: B(HN, [HN[0] - 10, hY + 150], [-30 + a * 0.4, hY + 190 + a]), lejos: B(HL, [HL[0] + 10, hY + 150], [50 - a * 0.4, hY + 190 - a]) },
       bandeja: { cerca: B(HN, [HN[0] - 4, hY + 150], [-40, hY + 150]), lejos: B(HL, [HL[0] + 4, hY + 150], [80, hY + 150]) },
       "brazos-cruzados": { cerca: B(HN, [HN[0] - 20, hY + 150], [50, hY + 120]), lejos: B(HL, [HL[0] + 20, hY + 150], [-50, hY + 130]) },
@@ -327,6 +331,7 @@ function brazosDePose(e: EstadoPersonaje, V: Vista, hY: number): { cerca: Brazo;
       celular: { cerca: B(HN, [-84, hY + 146], [-36, hY + 172]), lejos: B(HL, [98, hY + 156], [88, hY + 98]) },
       hombros: { cerca: B(HN, [-80, hY + 136], [-72, hY + 244]), lejos: B(HL, [66, hY + 132], [80, hY + 236]) },
       senalar: { cerca: abajoN, lejos: B(HL, [150, hY + 40], [236, hY - 10]) },
+      "mostrar-celular": { cerca: abajoN, lejos: B(HL, [140, hY + 50], [214, hY - 10]) },
       amasar: { cerca: B(HN, [-64, hY + 162], [26 + a * 0.4, hY + 196 + a]), lejos: B(HL, [100, hY + 150], [104 - a * 0.4, hY + 186 - a]) },
       bandeja: { cerca: B(HN, [-56, hY + 160], [26, hY + 150]), lejos: B(HL, [112, hY + 140], [132, hY + 146]) },
       "brazos-cruzados": { cerca: B(HN, [-64, hY + 150], [60, hY + 120]), lejos: B(HL, [78, hY + 150], [-8, hY + 132]) },
@@ -337,6 +342,7 @@ function brazosDePose(e: EstadoPersonaje, V: Vista, hY: number): { cerca: Brazo;
       celular: { cerca: B(HN, [30, hY + 156], [100, hY + 112]), lejos: abajoL },
       hombros: { cerca: B(HN, [10, hY + 136], [22, hY + 244]), lejos: abajoL },
       senalar: { cerca: B(HN, [100, hY + 40], [200, hY - 10]), lejos: abajoL },
+      "mostrar-celular": { cerca: B(HN, [110, hY + 50], [214, hY - 10]), lejos: abajoL },
       amasar: { cerca: B(HN, [52, hY + 160], [100 + a * 0.4, hY + 190 + a]), lejos: B(HL, [74, hY + 150], [126 - a * 0.4, hY + 184 - a]) },
       bandeja: { cerca: B(HN, [52, hY + 160], [96, hY + 150]), lejos: B(HL, [84, hY + 150], [140, hY + 146]) },
       "brazos-cruzados": { cerca: B(HN, [52, hY + 150], [40, hY + 120]), lejos: abajoL },
@@ -394,6 +400,32 @@ function dibujarCelularMano(g: CanvasRenderingContext2D, mano: Pt, t: number, V:
   P(g, "M-26 -40 h40 v10 h-40 Z", "rgba(255,255,255,0.9)");
   P(g, "M-26 -22 h30 v10 h-30 Z", "rgba(255,255,255,0.7)");
   P(g, "M-10 -2 h36 v10 h-36 Z", "rgba(29,78,216,0.85)");
+  g.restore();
+}
+
+/**
+ * Celular mostrado a otro (el giro): grande, pantalla hacia la cámara, con el chat legible
+ * (mensaje del cliente → respuesta automática → pedido anotado). Mide ~1,3 veces el celular normal y va con el brazo estirado, lejos de la cara.
+ */
+function dibujarCelularMostrado(g: CanvasRenderingContext2D, mano: Pt, t: number) {
+  const [x, y] = mano;
+  g.save();
+  g.translate(x + 4, y - 80);
+  g.rotate(0.08);
+  g.scale(1.3, 1.3);
+  P(g, "M-34 -66 h68 a12 12 0 0 1 12 12 v112 a12 12 0 0 1 -12 12 h-68 a12 12 0 0 1 -12 -12 v-112 a12 12 0 0 1 12 -12 Z", "#151922", INK, 4);
+  P(g, "M-38 -56 h76 v106 h-76 Z", "#ECF3FF");
+  P(g, "M-38 -56 h76 v14 h-76 Z", "#1D4ED8");
+  elipse(g, -30, -49, 4, 4, "#FFFFFF");
+  const k = (i: number) => clamp01((t * 1.6) % 4 - i * 0.6); // las burbujas aparecen una tras otra
+  g.globalAlpha = k(0); P(g, "M-34 -36 h48 a6 6 0 0 1 6 6 v8 a6 6 0 0 1 -6 6 h-48 Z", "#FFFFFF", "rgba(27,27,34,0.25)", 1.5);
+  linea(g, [-30, -27, 4, -27], "rgba(27,27,34,0.6)", 3);
+  g.globalAlpha = k(1); P(g, "M34 -12 h-50 a6 6 0 0 0 -6 6 v8 a6 6 0 0 0 6 6 h50 Z", "#3B82F6");
+  linea(g, [-14, -3, 28, -3], "rgba(255,255,255,0.9)", 3);
+  g.globalAlpha = k(2); P(g, "M-34 14 h64 v26 h-64 Z", "#FFFFFF", "#22A06B", 2);
+  linea(g, [-28, 22, 0, 22], "rgba(27,27,34,0.6)", 3); linea(g, [-28, 31, 18, 31], "rgba(27,27,34,0.4)", 3);
+  P(g, "M18 22 l4 4 l8 -9", null, "#22A06B", 3);
+  g.globalAlpha = 1;
   g.restore();
 }
 
@@ -639,7 +671,7 @@ function dibujarCabeza(g: CanvasRenderingContext2D, look: Look, e: EstadoPersona
     elipse(g, o.x + (V === "perfil" ? -4 : 10), 20 + ((t * 40) % 60), 7, 10, "rgba(125,211,252,0.9)", INK, 3);
   }
   // luz de la pantalla del celular: tinte suave del color de la pantalla, desde abajo y adelante
-  const lc = e.luzCelular ?? (e.pose === "celular" ? 0.8 : 0);
+  const lc = e.luzCelular ?? (e.pose === "celular" ? 0.8 : e.pose === "mostrar-celular" ? 0.35 : 0);
   if (lc > 0) {
     const cx = V === "frente" ? 20 : V === "tres4" ? 90 : 140;
     const gr = g.createRadialGradient(cx, 170, 10, cx, 90, 240);

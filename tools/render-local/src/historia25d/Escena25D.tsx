@@ -41,6 +41,10 @@ export const Escena25D: React.FC<{
   // La calidez del color script tiñe la luz de relleno (frío ↔ cálido) en vez de un filtro plano.
   const relleno = new THREE.Color(pal.amb).lerp(new THREE.Color(g.calidez >= 0 ? "#FFC58A" : "#7FA2E0"), Math.min(1, Math.abs(g.calidez)) * 0.6);
   const noche = set.hora === "noche" || set.hora === "madrugada";
+  // Los haces aditivos se apilan cuando la cámara los atraviesa a lo largo (tele largo o desde la calle
+  // mirando hacia adentro) y lavan toda la imagen: se apagan en esos planos.
+  const kTele = Math.min(1, Math.max(0, (cam.fov - 16) / 24));
+  const kHaz = kTele * kTele * (3 - 2 * kTele) * (cam.pos[2] > 4 ? 0.25 : 1);
   return (
     <ThreeCanvas width={W} height={H} shadows={set.efectos?.sombras !== false} gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }} camera={{ fov: cam.fov, position: cam.pos }}>
       <Camara c={cam} />
@@ -54,10 +58,10 @@ export const Escena25D: React.FC<{
         shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.02}
         shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} />
       {!noche && (<>
-        <Haz desde={[2.0, 2.4, 4.1]} hacia={[0.6, 0.0, 0.6]} ancho={1.3} color={pal.sol} opacidad={0.16} />
-        <Haz desde={[0, 2.3, 4.1]} hacia={[-0.7, 0.0, 1.6]} ancho={0.8} color={pal.sol} opacidad={0.12} />
+        <Haz desde={[2.0, 2.4, 4.1]} hacia={[0.6, 0.0, 0.6]} ancho={1.3} color={pal.sol} opacidad={0.16 * kHaz} />
+        <Haz desde={[0, 2.3, 4.1]} hacia={[-0.7, 0.0, 1.6]} ancho={0.8} color={pal.sol} opacidad={0.12 * kHaz} />
       </>)}
-      {[-1.8, 0, 1.8].map((x) => <Haz key={x} desde={[x, 2.62, -0.6]} hacia={[x, 0.9, -0.6]} ancho={0.55} color="#FFC77A" opacidad={noche ? 0.14 : 0.07} />)}
+      {[-1.8, 0, 1.8].map((x) => <Haz key={x} desde={[x, 2.62, -0.6]} hacia={[x, 0.9, -0.6]} ancho={0.55} color="#FFC77A" opacidad={(noche ? 0.14 : 0.07) * kHaz} />)}
       <SetPanaderia e={set} semilla={semilla} />
       <Props25D props={set.props} />
       {personajes.map((p, i) => <Personaje3D key={i} p={p} t={t} semilla={semilla + i * 7} camara={camV} registro={registro} />)}

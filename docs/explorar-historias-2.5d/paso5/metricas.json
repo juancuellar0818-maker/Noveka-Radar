@@ -86,6 +86,7 @@
         "celebrar",
         "celular",
         "hombros",
+        "mostrar-celular",
         "senalar"
       ],
       "props": [
@@ -103,10 +104,10 @@
       "regla": "Si una parte se parece más de 20 % a uno de los últimos 10, el Diseñador cambia esa parte (otra receta, otro reparto, otra secuencia de cámara) antes de entregar."
     },
     "render": {
-      "segundos_render": 89.3,
+      "segundos_render": 104.8,
       "cuadros": 1349,
-      "seg_por_cuadro": 0.066,
-      "vram_max_mb_gpu_total": 5536,
+      "seg_por_cuadro": 0.078,
+      "vram_max_mb_gpu_total": 4767,
       "gl": "angle",
       "concurrencia": 4
     },

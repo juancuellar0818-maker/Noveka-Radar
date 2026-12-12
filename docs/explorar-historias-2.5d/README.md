@@ -57,7 +57,5 @@ El MP4 de la demo está **directo en git**, sin Git LFS ni enlace externo: pesa 
 
 ## Pendientes conocidos
 
-- El inicio del dolly zoom se ve algo lavado detrás del vidrio.
-- El celular de Brayan se ve pequeño en el giro.
-- Hay un punto de brillo verdoso en la repisa del horno.
 - Llevarlo a otros nichos: el set de panadería es el único construido. Las recetas cambian la paleta, no la distribución del local.
+- En el b10 el gesto de señalar en "Link" queda por debajo del cuadro.

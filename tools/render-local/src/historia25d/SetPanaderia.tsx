@@ -150,8 +150,9 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
     madera: mat({ map: texMadera(rc.madera, semilla + 5, [2, 1]), roughness: 0.65 }),
     maderaClara: mat({ map: texMadera("#C98B55", semilla + 6, [2, 1]), roughness: 0.7 }),
     ladrillo: mat({ map: texLadrillo(semilla + 7, [1.5, 1.2]) }),
-    metal: mat({ color: "#2D3A46", roughness: 0.35, metalness: 0.6 }),
-    vidrio: new THREE.MeshPhysicalMaterial({ color: "#DFF2F7", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }),
+    // metal satinado: con brillo duro el reflejo pasa de 1.0 y el ajuste de saturación lo vuelve verde
+    metal: mat({ color: "#2D3A46", roughness: 0.62, metalness: 0.3 }),
+    vidrio: new THREE.MeshPhysicalMaterial({ color: "#DFF2F7", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.04, side: THREE.DoubleSide, depthWrite: false }),
     marcoVerde: mat({ color: rc.marco, roughness: 0.5 }),
     acera: mat({ map: texBaldosa("#BDB3A6", "#CFC6B8", semilla + 8, [10, 4]) }),
     asfalto: mat({ color: "#4A4E57", roughness: 0.95 }),

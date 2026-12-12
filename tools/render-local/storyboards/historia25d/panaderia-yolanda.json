@@ -619,16 +619,16 @@
         "curva": "entra-sale",
         "desde": {
           "pos": [
-            2.5,
-            1.45,
-            1.8
+            1.55,
+            1.3,
+            0.75
           ],
           "mira": [
-            0.3,
-            1.05,
-            -1.15
+            -0.05,
+            1.02,
+            -1.2
           ],
-          "fov": 38
+          "fov": 30
         },
         "hasta": {
           "pos": [
@@ -644,9 +644,9 @@
           "fov": 42
         },
         "foco": [
-          0.3,
-          1.05,
-          -1.15
+          -0.05,
+          1.02,
+          -1.2
         ],
         "focoHasta": [
           -1.3,
@@ -669,7 +669,7 @@
           ],
           "rumbo": -0.7,
           "expr": "orgullo",
-          "pose": "celular"
+          "pose": "mostrar-celular"
         },
         {
           "quien": "yolanda",
