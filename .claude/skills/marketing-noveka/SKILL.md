@@ -173,6 +173,7 @@ Reglas de campos:
 - `duration_seconds`: entero entre 15 y 60 (la tabla `video_jobs` lo exige). Recomendado 25–45.
 - `hashtags`: 3–5, en español: 1 del nicho, 1 de ubicación, 1 del problema y, si aplica, 1 de temporada (ver `references/investigacion-y-embudo.md` sección 4). Que existan y tengan uso real. Nada de #fyp, #viral ni #parati.
 - `titulo` y `descripcion`: según la red del brief (sección 5 de la referencia). En YouTube Shorts, un título que alguien buscaría.
+- `red`: red **principal** del brief (la que guía el título y la medición). **Todo video se publica en Instagram y TikTok a la vez**: el flujo n8n "Publicar videos en Zernio" crea una sola publicación con las dos redes sin importar este campo. Por eso `titulo`, `descripcion` y `hashtags` deben funcionar en ambas; nunca planees un video para una sola red.
 - `por_que.etapa_embudo` y `por_que.estructura_sugerida`: obligatorios en todos los briefs (van dentro del JSON `por_que`, no requieren cambio de tabla).
 - `scheduled_at`: instante en **UTC** (`...Z`) equivalente a la hora fija de Bogotá elegida (Bogotá = UTC−5). Un video por día; los de temporada primero y nunca después de su `fecha_limite`.
 - `cta_keyword`: una palabra en mayúsculas, sin tildes, fácil de escribir. Solo si el recurso prometido existe (hoy existe la checklist "6 piezas de un WhatsApp que vende"); si no, CTA "link en el perfil".
