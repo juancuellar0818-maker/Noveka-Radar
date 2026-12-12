@@ -1,0 +1,253 @@
+{
+  "semilla": 51017,
+  "paleta": {
+    "clave": "ambar",
+    "fondo": [
+      "#0A0806",
+      "#1B150D"
+    ],
+    "acento": "#FFC15A",
+    "acento2": "#B45309",
+    "superficie": "#221B12"
+  },
+  "tipografia": {
+    "sans": "Archivo Black",
+    "serif": "Instrument Serif",
+    "escala": {
+      "S": 46,
+      "M": 84,
+      "L": 136
+    }
+  },
+  "adn": {
+    "paleta": "ambar",
+    "tipografia": "Archivo Black|Instrument Serif",
+    "modelos": {
+      "celular": {
+        "ancho": 0.7724013747181744,
+        "alto": 1.5,
+        "grosor": 0.08791966679506004,
+        "radio": 0.09560958274872974,
+        "modulo": "isla-cuadrada",
+        "lentes": 4,
+        "marco": "metal-pulido",
+        "dorso": "mate-suave",
+        "botones": 3,
+        "botonLado": "ambos",
+        "colorIni": "#5A3A44",
+        "colorFin": "#2F6BFF",
+        "desgaste": 0.062382018892094486,
+        "pantalla": "degradado"
+      },
+      "caja-celular": {
+        "ancho": 1.0606055605225266,
+        "alto": 1.6353276322130115,
+        "fondo": 0.26309552595950664,
+        "radio": 0.04967250916408375,
+        "carton": "#E6E9EE",
+        "tapa": 0.4461265765596181,
+        "grabado": "linea"
+      },
+      "etiqueta": {
+        "ancho": 1.0433836149866693,
+        "alto": 1.3478320063557476,
+        "radio": 0.0665004785032943,
+        "corte": "recta",
+        "papel": "#EDE7DA",
+        "cordel": "#B9824E",
+        "giro0": -0.39260820555500686
+      }
+    },
+    "animaciones": [
+      {
+        "tipo": "elevacion",
+        "easing": "cubic-inout",
+        "ang0": -19.1,
+        "ang1": 16.8,
+        "velocidad": 14.9053
+      },
+      {
+        "tipo": "paneo-guiado",
+        "easing": "back-suave",
+        "ang0": -12.8,
+        "ang1": 25.2,
+        "velocidad": 0.0538
+      },
+      {
+        "tipo": "asentamiento",
+        "easing": "bezier-noveka",
+        "ang0": -25.4,
+        "ang1": 22,
+        "velocidad": 0.0229
+      },
+      {
+        "tipo": "inclinacion-luz",
+        "easing": "cubic-inout",
+        "ang0": -28.3,
+        "ang1": 9,
+        "velocidad": 16.0318
+      },
+      {
+        "tipo": "zoom-revela",
+        "easing": "back-suave",
+        "ang0": -23.8,
+        "ang1": 17.3,
+        "velocidad": 0.0146
+      },
+      {
+        "tipo": "barrido-lateral",
+        "easing": "cubic-inout",
+        "ang0": -33.7,
+        "ang1": 30.8,
+        "velocidad": 0.0254
+      },
+      {
+        "tipo": "rotacion-suave",
+        "easing": "expo-out",
+        "ang0": -33.5,
+        "ang1": 29.5,
+        "velocidad": 0.0179
+      },
+      {
+        "tipo": "push-macro",
+        "easing": "resorte",
+        "ang0": -30.1,
+        "ang1": 10.4,
+        "velocidad": 19.4896
+      },
+      {
+        "tipo": "inclinacion-perspectiva",
+        "easing": "cubic-inout",
+        "ang0": -10.4,
+        "ang1": 31.8,
+        "velocidad": 0.0296
+      },
+      {
+        "tipo": "descenso",
+        "easing": "cubic-inout",
+        "ang0": -11,
+        "ang1": 8.5,
+        "velocidad": 0.0138
+      },
+      {
+        "tipo": "grua-baja",
+        "easing": "resorte",
+        "ang0": -8.4,
+        "ang1": 8.2,
+        "velocidad": 10.5863
+      }
+    ],
+    "camaras": [
+      "elevacion",
+      "paneo-guiado",
+      "asentamiento",
+      "inclinacion-luz",
+      "zoom-revela",
+      "barrido-lateral",
+      "rotacion-suave",
+      "push-macro",
+      "inclinacion-perspectiva",
+      "descenso",
+      "grua-baja"
+    ],
+    "transiciones": [
+      "whip-pan",
+      "zoom-a-traves",
+      "barrido-luz",
+      "whip-tilt",
+      "corte-seco",
+      "corte-movimiento",
+      "enfoque",
+      "empuje-paralaje",
+      "cinta",
+      "mascara-forma"
+    ],
+    "layouts": [
+      "sujeto-arriba",
+      "sujeto-abajo",
+      "sujeto-arriba",
+      "sujeto-centro",
+      "sujeto-abajo",
+      "sujeto-centro",
+      "sujeto-arriba",
+      "sujeto-abajo",
+      "sujeto-centro",
+      "sujeto-arriba",
+      "sujeto-arriba"
+    ],
+    "visuales": [
+      "producto-color",
+      "fila-clientes",
+      "inventario-lupa",
+      "caja-abre",
+      "calle-frente",
+      "catalogo-escaneo",
+      "cinta-iconos",
+      "etiqueta-verifica",
+      "traspaso",
+      "barras-perspectiva",
+      "producto-cierre"
+    ]
+  },
+  "modelos": {
+    "celular": {
+      "ancho": 0.7724013747181744,
+      "alto": 1.5,
+      "grosor": 0.08791966679506004,
+      "radio": 0.09560958274872974,
+      "modulo": "isla-cuadrada",
+      "lentes": 4,
+      "marco": "metal-pulido",
+      "dorso": "mate-suave",
+      "botones": 3,
+      "botonLado": "ambos",
+      "colorIni": "#5A3A44",
+      "colorFin": "#2F6BFF",
+      "desgaste": 0.062382018892094486,
+      "pantalla": "degradado"
+    },
+    "caja-celular": {
+      "ancho": 1.0606055605225266,
+      "alto": 1.6353276322130115,
+      "fondo": 0.26309552595950664,
+      "radio": 0.04967250916408375,
+      "carton": "#E6E9EE",
+      "tapa": 0.4461265765596181,
+      "grabado": "linea"
+    },
+    "etiqueta": {
+      "ancho": 1.0433836149866693,
+      "alto": 1.3478320063557476,
+      "radio": 0.0665004785032943,
+      "corte": "recta",
+      "papel": "#EDE7DA",
+      "cordel": "#B9824E",
+      "giro0": -0.39260820555500686
+    }
+  },
+  "transiciones": [
+    "whip-pan",
+    "zoom-a-traves",
+    "barrido-luz",
+    "whip-tilt",
+    "corte-seco",
+    "corte-movimiento",
+    "enfoque",
+    "empuje-paralaje",
+    "cinta",
+    "mascara-forma"
+  ],
+  "movimientos": [
+    "elevacion",
+    "paneo-guiado",
+    "asentamiento",
+    "inclinacion-luz",
+    "zoom-revela",
+    "barrido-lateral",
+    "rotacion-suave",
+    "push-macro",
+    "inclinacion-perspectiva",
+    "descenso",
+    "grua-baja"
+  ]
+}

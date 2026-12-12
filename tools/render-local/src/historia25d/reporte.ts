@@ -2,6 +2,7 @@
 // plano quieto más largo, coherencia por beat, cambios de vista de cada personaje y transiciones.
 import { calcularTiempos, camaraEn, chequearCoherencia, personajesEn, Storyboard } from "./storyboard";
 import { vistaPorAngulo } from "./personaje2d";
+import { recetaSet } from "./receta";
 
 const FPS = 30;
 
@@ -73,4 +74,52 @@ export function reporte(sb: Storyboard) {
       duracion_35_45: tm.total >= 35 && tm.total <= 45,
     },
   };
+}
+
+// ───── ADN de la historia: lo que la hace distinta. Se compara con los últimos 10 videos. ─────
+export type AdnHistoria = {
+  nicho: string; semilla: number; receta: string; negocio: string;
+  protagonista: string; reparto: string[];
+  zonas: string[]; movimientos: string[]; transiciones: string[]; color: string[];
+  expresiones: string[]; poses: string[]; props: string[]; duracion_s: number;
+};
+
+export function adnHistoria(sb: Storyboard): AdnHistoria {
+  const tm = calcularTiempos(sb);
+  const unicos = (xs: string[]) => [...new Set(xs)].sort();
+  const pers = sb.beats.flatMap((b) => b.personajes);
+  return {
+    nicho: sb.nicho, semilla: sb.semilla, receta: recetaSet(sb.semilla, sb.receta).clave, negocio: sb.negocio,
+    protagonista: sb.beats[0]?.personajes[0]?.quien ?? "",
+    reparto: unicos(pers.map((p) => p.quien)),
+    zonas: sb.beats.map((b) => b.zona),
+    movimientos: sb.beats.map((b) => b.camara.mov),
+    transiciones: sb.beats.map((b) => b.transicion.tipo),
+    color: sb.beats.map((b) => b.hora),
+    expresiones: unicos(pers.flatMap((p) => [p.expr, ...(p.cambios ?? []).map((c: any) => c.expr).filter(Boolean)])),
+    poses: unicos(pers.flatMap((p) => [p.pose, ...(p.cambios ?? []).map((c: any) => c.pose).filter(Boolean)])),
+    props: unicos(sb.beats.flatMap((b) => (b.set?.props ?? []).map((p) => p.tipo))),
+    duracion_s: +tm.total.toFixed(1),
+  };
+}
+
+/** Parecido por parte (0–100 %): secuencias por posición, conjuntos por Jaccard, valores por igualdad. */
+export function compararAdn(a: AdnHistoria, b: AdnHistoria) {
+  const sec = (x: string[], y: string[]) => { const n = Math.max(x.length, y.length); if (!n) return 0; let k = 0; for (let i = 0; i < n; i++) if (x[i] === y[i]) k++; return k / n; };
+  const jac = (x: string[], y: string[]) => { const A = new Set(x), B = new Set(y); const i = [...A].filter((v) => B.has(v)).length; const u = new Set([...A, ...B]).size; return u ? i / u : 0; };
+  const eq = (x: unknown, y: unknown) => (x === y ? 1 : 0);
+  const partes: Record<string, number> = {
+    nicho_y_set: (eq(a.nicho, b.nicho) + eq(a.receta, b.receta)) / 2,
+    protagonista: eq(a.protagonista, b.protagonista),
+    reparto: jac(a.reparto, b.reparto),
+    zonas: sec(a.zonas, b.zonas),
+    camara: sec(a.movimientos, b.movimientos),
+    transiciones: sec(a.transiciones, b.transiciones),
+    color_script: sec(a.color, b.color),
+    gestos: (jac(a.expresiones, b.expresiones) + jac(a.poses, b.poses)) / 2,
+    props: jac(a.props, b.props),
+  };
+  const pct = Object.fromEntries(Object.entries(partes).map(([k, v]) => [k, Math.round(v * 100)]));
+  const repetidas = Object.entries(pct).filter(([, v]) => v > 20).map(([k]) => k);
+  return { partes_pct: pct, promedio_pct: Math.round(Object.values(partes).reduce((s, v) => s + v, 0) / Object.keys(partes).length * 100), repetidas };
 }

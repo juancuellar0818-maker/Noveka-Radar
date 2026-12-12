@@ -1,0 +1,120 @@
+{
+  "historia25d": {
+    "version": 1,
+    "id": "panaderia-yolanda",
+    "nicho": "panaderia",
+    "semilla": 311,
+    "adn": {
+      "nicho": "panaderia",
+      "semilla": 311,
+      "receta": "durazno",
+      "negocio": "PANADERÍA YOLY",
+      "protagonista": "yolanda",
+      "reparto": [
+        "brayan",
+        "dona_marta",
+        "jhon",
+        "lucia",
+        "yolanda"
+      ],
+      "zonas": [
+        "calle",
+        "mostrador",
+        "mostrador",
+        "horno",
+        "mostrador",
+        "mostrador",
+        "mostrador",
+        "mostrador",
+        "calle",
+        "mostrador"
+      ],
+      "movimientos": [
+        "dolly-entrada",
+        "truck",
+        "detalle",
+        "push-in",
+        "grua",
+        "push-in",
+        "rack-focus",
+        "orbita",
+        "dolly-zoom",
+        "push-in"
+      ],
+      "transiciones": [
+        "puerta",
+        "continua",
+        "barrido",
+        "humo",
+        "continua",
+        "match",
+        "continua",
+        "match",
+        "continua",
+        "continua"
+      ],
+      "color": [
+        "madrugada",
+        "manana",
+        "manana",
+        "manana",
+        "noche",
+        "noche",
+        "noche",
+        "noche",
+        "dia",
+        "dia"
+      ],
+      "expresiones": [
+        "alivio",
+        "cansado",
+        "duda",
+        "estresado",
+        "feliz",
+        "neutral",
+        "orgullo",
+        "preocupado",
+        "sorpresa",
+        "triste"
+      ],
+      "poses": [
+        "abajo",
+        "amasar",
+        "bandeja",
+        "brazos-cruzados",
+        "cabeza",
+        "celebrar",
+        "celular",
+        "hombros",
+        "senalar"
+      ],
+      "props": [
+        "bandeja",
+        "caja",
+        "servilleta"
+      ],
+      "duracion_s": 45
+    },
+    "adn_contra_ultimos_10": {
+      "comparado_con": 0,
+      "contra": [],
+      "partes_repetidas": [],
+      "similitud_cuadros": [],
+      "regla": "Si una parte se parece más de 20 % a uno de los últimos 10, el Diseñador cambia esa parte (otra receta, otro reparto, otra secuencia de cámara) antes de entregar."
+    },
+    "render": {
+      "segundos_render": 89.3,
+      "cuadros": 1349,
+      "seg_por_cuadro": 0.066,
+      "vram_max_mb_gpu_total": 5536,
+      "gl": "angle",
+      "concurrencia": 4
+    },
+    "reglas": {
+      "zonas_minimo_4": true,
+      "ningun_plano_quieto_mas_de_4s": true,
+      "sin_fundidos": true,
+      "duracion_35_45": true
+    }
+  }
+}

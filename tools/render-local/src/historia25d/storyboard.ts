@@ -2,6 +2,7 @@
 // cámara con intención calculada a la duración exacta del plano (sin bucles), transiciones motivadas,
 // color script por beat y estado del set y de los personajes en cada instante.
 // Todo es puro y determinista: (storyboard, t) → estado del cuadro.
+import { recetaSet } from "./receta";
 import type { PoseCamara, Grado } from "./Escena25D";
 import type { PersonajeEnSet } from "./Personaje3D";
 import type { EstadoSet, Hora, Zona } from "./SetPanaderia";
@@ -66,6 +67,8 @@ export type Beat = {
 
 export type Storyboard = {
   id: string; nicho: string; titulo: string; negocio: string; semilla: number;
+  /** Clave de la receta del set (menta, terracota, amarillo-pueblo, durazno); si falta, sale de la semilla. */
+  receta?: string;
   palabrasPorSegundo: number; pausaFrase: number; entrada: number; cola: number;
   beats: Beat[];
 };
@@ -256,9 +259,11 @@ export function setEn(sb: Storyboard, tm: Tiempos, t: number): EstadoSet & { pro
     hornoQuemado = clamp01((t - tc) / 0.8) * (s.hornoQuemado ?? 1);
   }
   const { a, b: fin } = tm.beats[i];
-  const k = ENTRA_SALE(clamp01((t - a) / (fin - a)));
+  let k = ENTRA_SALE(clamp01((t - a) / (fin - a)));
+  // si el beat tiene una palabra de arranque (abrir el horno), los props se mueven desde esa palabra
+  if (s.hornoQuemadoDesde) k = ENTRA_SALE(clamp01((t - tiempoPalabra(tm, i, s.hornoQuemadoDesde)) / 0.9));
   const props = (s.props ?? []).map((p) => ("posHasta" in p && p.posHasta ? { ...p, pos: lerp3(p.pos, p.posHasta, k) } : p)) as PropSet[];
-  return { ...s, t, hora: b.hora, hornoQuemado, nombre: sb.negocio, props };
+  return { ...s, t, hora: b.hora, hornoQuemado, nombre: sb.negocio, props, receta: recetaSet(sb.semilla, sb.receta) };
 }
 
 // ───── chequeos (para el reporte) ─────

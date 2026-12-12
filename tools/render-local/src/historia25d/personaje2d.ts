@@ -116,155 +116,260 @@ export const ESC = 1.28; // unidades de dibujo → px del lienzo
 /** Altura del personaje en unidades de dibujo (pies a coronilla) ≈ 820. */
 export const ALTO_DIBUJO = 830;
 
+
+// ───────────────────────────────────────────────────────────────────────────────
+// Dibujo por vista. Cada vista tiene su propio dibujo (no es la de frente corrida):
+// - frente: simétrico, dos ojos, dos orejas a los lados.
+// - tres4: torso girado y más angosto (hombro cercano adelante), brazo lejano medio oculto detrás
+//   del pecho, pies en diagonal, nariz que asoma por el contorno, ojo lejano angosto junto al borde,
+//   oreja al costado de la cabeza (del lado de la nuca) y mandíbula marcada.
+// - perfil: silueta de perfil (frente, nariz, labios y mentón en el contorno), un ojo de lado, oreja al
+//   centro de la cabeza, torso y piernas de lado, un solo brazo a la vista.
+// Pelo, trenzas, gorra (visera hacia donde mira), gorro, gafas y delantal se redibujan en cada vista.
+// Coordenadas: origen en los pies, y hacia arriba negativa, el personaje mira hacia +x (dir voltea).
+// ───────────────────────────────────────────────────────────────────────────────
+
+type Pt = [number, number];
+type Brazo = { hombro: Pt; codo: Pt; mano: Pt; abierta?: boolean };
+
 /** Dibuja el personaje completo. `dir` = 1 mira a la derecha de la pantalla, -1 a la izquierda. */
 export function dibujarPersonaje(g: CanvasRenderingContext2D, look: Look, e: EstadoPersonaje, dir: 1 | -1) {
   g.save();
   g.clearRect(0, 0, CW, CH);
   g.translate(CW / 2, CH - 30);
   g.scale(ESC * dir, ESC);
-  const k = e.vista === "frente" ? 0 : e.vista === "tres4" ? 0.55 : 1; // giro hacia el perfil
+  const V = e.vista;
   const t = e.t;
   const sd = e.semilla;
   const resp = Math.sin(t * 2.1 + sd) * 3; // respiración: el torso sube y baja
   const respira = 1 + 0.014 * Math.sin(t * 2.1 + sd);
   const fb = Math.floor(t * 30 + sd * 17) % 104; // parpadeo cada ~3,5 s
   const blink = fb < 2 ? 0.08 : fb < 4 ? 0.5 : 1;
-  const mayor = look.edad === "mayor";
-  const sw = 8;
   const bob = e.caminando ? Math.abs(Math.sin(t * 6.2)) * -10 : 0;
-  g.translate(0, bob);
+  const balanceo = e.caminando ? 0 : Math.sin(t * 0.9 + sd * 2) * 2.5; // peso que se mece en reposo
+  g.translate(balanceo, bob);
 
-  // Hombros caídos o erguidos según la expresión/pose.
   const caida = e.pose === "hombros" || e.expr === "triste" || e.expr === "cansado" ? 16 : e.expr === "orgullo" ? -8 : 0;
-  const anchoT = lerp(1, 0.6, k);
+  const hY = -446 + caida;
 
-  // ── piernas y zapatos ──
-  const paso = e.caminando ? Math.sin(t * 6.2) * 26 : 0;
-  const pierna = (x: number, dx: number) => {
-    linea(g, [x, -236, x + dx * 0.6, -120, x + dx, -14], INK, 36);
-    linea(g, [x, -236, x + dx * 0.6, -120, x + dx, -14], look.pantalon, 28);
-  };
-  const xl = lerp(-30, -8, k), xr = lerp(30, 14, k);
-  pierna(xl, -12 - paso);
-  pierna(xr, 12 + paso);
-  const zapato = (x: number) => P(g, `M${x - 40 + 30 * k} -4 Q ${x - 44 + 30 * k} -26 ${x} -24 Q ${x + 46 + 26 * k} -22 ${x + 50 + 30 * k} -2 Z`, look.zapatos, INK, 6);
-  zapato(xl - 12 - paso); zapato(xr + 12 + paso);
+  // ── piernas ──
+  dibujarPiernas(g, look, V, e.caminando ? Math.sin(t * 6.2) : 0);
 
   g.save();
   g.translate(0, resp);
   g.scale(1, respira);
 
-  // ── brazo de atrás (en 3/4 y perfil queda detrás del torso) ──
-  const hombroY = -446 + caida;
-  const hX = 92 * anchoT;
-  const manos = brazosDePose(e, hX, hombroY, k);
-  if (k > 0.3) dibujarBrazo(g, look, manos.izq, true);
+  const cabY = -612 + caida * 0.6 + (e.pose === "cabeza" ? 6 : 0);
+  const inclina = (e.expr === "triste" || e.expr === "cansado" ? 0.06 : e.expr === "duda" ? -0.08 : 0) + 0.018 * Math.sin(t * 1.3 + sd);
+  const enCabeza = (fn: () => void) => { g.save(); g.translate(0, cabY); g.rotate(inclina); fn(); g.restore(); };
 
-  // ── torso ──
-  const tw = 100 * anchoT;
-  P(g, `M${-tw} -230 C ${-tw - 6} ${-410 + caida} ${-tw * 0.72} ${-470 + caida} 0 ${-472 + caida} C ${tw * 0.72} ${-470 + caida} ${tw + 6} ${-410 + caida} ${tw} -230 Z`, look.camisa, INK, 9);
-  // volumen: luz lateral y sombra suave
-  P(g, `M${tw * 0.35} ${-462 + caida} C ${tw * 0.85} ${-440 + caida} ${tw * 0.95} -380 ${tw * 0.94} -236 L ${tw * 0.6} -236 C ${tw * 0.64} -356 ${tw * 0.58} -420 ${tw * 0.35} ${-462 + caida} Z`, "rgba(255,255,255,0.16)");
-  P(g, `M${-tw * 0.94} -300 C ${-tw * 0.6} -290 ${-tw * 0.4} -240 ${-tw * 0.4} -230 L ${-tw} -228 Z`, "rgba(0,0,0,0.13)");
-  if (look.acc === "delantal") {
-    const vuelo = Math.sin(t * 1.7 + sd) * 5 + (e.caminando ? Math.sin(t * 6.2) * 8 : 0); // movimiento secundario
-    const aw = 74 * anchoT, off = 18 * k;
-    P(g, `M${-aw + off} -410 L ${aw + off} -410 L ${aw * 1.18 + off + vuelo} -200 Q ${off} ${-188 + Math.abs(vuelo) * 0.5} ${-aw * 1.18 + off + vuelo} -200 Z`, look.accColor ?? "#F3EBDD", INK, 7);
-    linea(g, [-aw + off, -410, -aw * 0.6 + off, -466 + caida], INK, 6);
-    linea(g, [aw + off, -410, aw * 0.6 + off, -466 + caida], INK, 6);
-    P(g, `M${-30 * anchoT + off} -340 h ${60 * anchoT} v 40 h ${-60 * anchoT} Z`, null, "rgba(27,27,34,0.55)", 5);
-    // harina en el delantal
-    elipse(g, 22 * anchoT + off, -280, 16, 9, "rgba(255,255,255,0.55)");
-    elipse(g, -34 * anchoT + off, -250, 10, 6, "rgba(255,255,255,0.45)");
+  // pelo de atrás (trenzas, moño, melena): detrás del cuerpo
+  enCabeza(() => peloAtras(g, look, V, t, sd));
+
+  const { cerca, lejos } = brazosDePose(e, V, hY);
+  const sobreCabeza = e.pose === "cabeza" || e.pose === "celebrar";
+  const lejosAdelante = V === "tres4" && !["abajo", "hombros", "cabeza", "celebrar"].includes(e.pose);
+
+  // brazo lejano: en 3/4 el brazo queda detrás del pecho (se asoma); en perfil queda oculto por el cuerpo
+  if (V === "perfil") dibujarBrazo(g, look, lejos, "todo", true);
+  if (V === "tres4" && !sobreCabeza) dibujarBrazo(g, look, lejos, lejosAdelante ? "sup" : "todo", true);
+
+  dibujarTorso(g, look, V, caida, t, sd, !!e.caminando);
+
+  const celularEn: "cerca" | "lejos" = V === "perfil" ? "cerca" : "lejos";
+  if (V === "tres4" && lejosAdelante) {
+    dibujarBrazo(g, look, lejos, "ant", false);
+    if (e.pose === "celular") dibujarCelularMano(g, lejos.mano, t, V);
   }
-  // cuello de la camisa
-  linea(g, [-40 * anchoT + 20 * k, -466 + caida, 20 * k, -432 + caida, 40 * anchoT + 20 * k, -466 + caida], INK, 7);
+  if (V === "frente") {
+    if (!sobreCabeza) dibujarBrazo(g, look, lejos, "todo", false);
+    if (e.pose === "celular") dibujarCelularMano(g, lejos.mano, t, V);
+  }
+  if (!sobreCabeza) {
+    dibujarBrazo(g, look, cerca, "todo", false);
+    if (e.pose === "celular" && celularEn === "cerca") dibujarCelularMano(g, cerca.mano, t, V);
+  }
 
-  // ── celular en la mano (perspectiva, pantalla encendida) ──
-  if (e.pose === "celular") dibujarCelularMano(g, manos.der, t, k);
-
-  // ── brazo delantero(s) ──
-  if (k <= 0.3) dibujarBrazo(g, look, manos.izq, false);
-  dibujarBrazo(g, look, manos.der, false);
+  // en 3/4 con manos en la cabeza el brazo lejano pasa detrás de la cara (solo asoma la mano)
+  if (sobreCabeza && V === "tres4") dibujarBrazo(g, look, lejos, "todo", false);
 
   // ── cabeza ──
-  g.save();
-  const cabY = -612 + caida * 0.6 + (e.pose === "cabeza" ? 6 : 0);
-  const inclina = e.expr === "triste" || e.expr === "cansado" ? 0.06 : e.expr === "duda" ? -0.08 : 0;
-  g.translate(0, cabY);
-  g.rotate(inclina);
-  dibujarCabeza(g, look, e, k, blink, t, sd, sw);
-  g.restore();
+  enCabeza(() => dibujarCabeza(g, look, e, V, blink, t, sd));
+
+  // manos en la cabeza / celebrar: los dos brazos van encima de la cabeza para que se vean completos
+  if (sobreCabeza) {
+    if (V === "frente") dibujarBrazo(g, look, lejos, "todo", false);
+    dibujarBrazo(g, look, cerca, "todo", false);
+  }
 
   g.restore(); // respiración
   g.restore();
 }
 
-type Brazo = { hombro: [number, number]; codo: [number, number]; mano: [number, number]; abierta?: boolean };
-
-function brazosDePose(e: EstadoPersonaje, hX: number, hY: number, k: number): { izq: Brazo; der: Brazo } {
-  const t = e.t;
-  const off = 16 * k; // en 3/4 los hombros se corren hacia el frente
-  const L: [number, number] = [-hX + off, hY + 14];
-  const R: [number, number] = [hX + off, hY + 14];
-  const g = clamp01(e.gesto ?? 1);
-  const mezcla = (a: [number, number], b: [number, number]): [number, number] => [lerp(a[0], b[0], g), lerp(a[1], b[1], g)];
-  const abajoI: Brazo = { hombro: L, codo: [L[0] - 26, hY + 130], mano: [L[0] - 18, hY + 236] };
-  const abajoD: Brazo = { hombro: R, codo: [R[0] + 26, hY + 130], mano: [R[0] + 18, hY + 236] };
-  const conGesto = (a: Brazo, b: Brazo): Brazo => ({ hombro: a.hombro, codo: mezcla(a.codo, b.codo), mano: mezcla(a.mano, b.mano), abierta: b.abierta });
-  switch (e.pose) {
-    case "cabeza":
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 90, hY - 40], mano: [-70 + off, hY - 210], abierta: true }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 90, hY - 40], mano: [70 + off, hY - 210], abierta: true }),
-      };
-    case "celebrar": {
-      const w = Math.sin(t * 9) * 14;
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 70, hY - 90], mano: [L[0] - 60 + w, hY - 250], abierta: true }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 70, hY - 90], mano: [R[0] + 60 - w, hY - 250], abierta: true }),
-      };
-    }
-    case "celular":
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 6, hY + 150], mano: [-10 + off, hY + 96] }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 18, hY + 150], mano: [36 + off * 1.6, hY + 80] }),
-      };
-    case "hombros":
-      return { izq: { ...abajoI, codo: [L[0] - 14, hY + 136], mano: [L[0] - 4, hY + 246] }, der: { ...abajoD, codo: [R[0] + 14, hY + 136], mano: [R[0] + 4, hY + 246] } };
-    case "senalar":
-      return { izq: abajoI, der: conGesto(abajoD, { hombro: R, codo: [R[0] + 110, hY + 40], mano: [R[0] + 210, hY - 10] }) };
-    case "amasar": {
-      const a = Math.sin(t * 5.5) * 18;
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 10, hY + 150], mano: [-30 + off + a * 0.4, hY + 190 + a] }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 10, hY + 150], mano: [50 + off - a * 0.4, hY + 190 - a] }),
-      };
-    }
-    case "bandeja":
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 4, hY + 150], mano: [-40 + off, hY + 150] }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 4, hY + 150], mano: [80 + off, hY + 150] }),
-      };
-    case "brazos-cruzados":
-      return {
-        izq: conGesto(abajoI, { hombro: L, codo: [L[0] - 20, hY + 150], mano: [50 + off, hY + 120] }),
-        der: conGesto(abajoD, { hombro: R, codo: [R[0] + 20, hY + 150], mano: [-50 + off, hY + 130] }),
-      };
-    default:
-      return { izq: abajoI, der: abajoD };
+// ───── piernas y zapatos ─────
+function dibujarPiernas(g: CanvasRenderingContext2D, look: Look, V: Vista, paso: number) {
+  const pierna = (cad: Pt, pie: Pt, oscura: boolean) => {
+    const rod: Pt = [lerp(cad[0], pie[0], 0.55) + (V === "perfil" ? 6 : 0), -120];
+    linea(g, [cad[0], cad[1], rod[0], rod[1], pie[0], pie[1]], INK, 36);
+    linea(g, [cad[0], cad[1], rod[0], rod[1], pie[0], pie[1]], oscura ? sombrear(look.pantalon) : look.pantalon, 28);
+  };
+  const zapatoFrente = (x: number, lado: 1 | -1) =>
+    P(g, `M${x - 40 * lado} -4 Q ${x - 44 * lado} -26 ${x} -24 Q ${x + 30 * lado} -22 ${x + 34 * lado} -2 Z`, look.zapatos, INK, 6);
+  const zapatoDiag = (x: number, oscuro: boolean) =>
+    P(g, `M${x - 24} -2 Q ${x - 30} -26 ${x - 2} -26 Q ${x + 34} -26 ${x + 50} -8 Q ${x + 52} 0 ${x + 40} 0 Z`, oscuro ? sombrear(look.zapatos) : look.zapatos, INK, 6);
+  const zapatoPerfil = (x: number, oscuro: boolean) =>
+    P(g, `M${x - 30} -2 Q ${x - 34} -30 ${x - 6} -30 Q ${x + 26} -30 ${x + 56} -12 Q ${x + 64} -2 ${x + 52} 0 Z`, oscuro ? sombrear(look.zapatos) : look.zapatos, INK, 6);
+  if (V === "frente") {
+    const s = paso * 10;
+    pierna([-30, -236], [-42 - s, -14], false); pierna([30, -236], [42 + s, -14], false);
+    zapatoFrente(-42 - s, -1); zapatoFrente(42 + s, 1);
+  } else if (V === "tres4") {
+    const s = paso * 22;
+    pierna([18, -236], [30 + s, -16], true); zapatoDiag(30 + s, true);  // pierna lejana, detrás
+    pierna([-22, -236], [-30 - s, -14], false); zapatoDiag(-30 - s, false);
+  } else {
+    const s = paso * 34;
+    pierna([4, -236], [10 + s, -16], true); zapatoPerfil(10 + s, true);
+    pierna([-4, -236], [-4 - s, -14], false); zapatoPerfil(-4 - s, false);
   }
 }
 
-function dibujarBrazo(g: CanvasRenderingContext2D, look: Look, b: Brazo, atras: boolean) {
-  const pts = [b.hombro[0], b.hombro[1], b.codo[0], b.codo[1], b.mano[0], b.mano[1]];
-  linea(g, pts, INK, 30);
-  linea(g, pts, atras ? sombrear(look.camisa) : look.camisa, 22);
-  // manga hasta el codo, antebrazo de piel
-  const mx = (b.codo[0] + b.mano[0]) / 2, my = (b.codo[1] + b.mano[1]) / 2;
-  linea(g, [mx, my, b.mano[0], b.mano[1]], atras ? look.pielSombra : look.piel, 20);
-  elipse(g, b.mano[0], b.mano[1], b.abierta ? 22 : 18, b.abierta ? 20 : 17, atras ? look.pielSombra : look.piel, INK, 6);
-  if (b.abierta) for (let i = -1; i <= 1; i++) linea(g, [b.mano[0] + i * 10, b.mano[1] - 16, b.mano[0] + i * 13, b.mano[1] - 32], INK, 5);
+// ───── torso, delantal y cuello por vista ─────
+function dibujarTorso(g: CanvasRenderingContext2D, look: Look, V: Vista, c: number, t: number, sd: number, caminando: boolean) {
+  const vuelo = Math.sin(t * 1.7 + sd) * 5 + (caminando ? Math.sin(t * 6.2) * 8 : 0); // movimiento secundario del delantal
+  const delantal = look.acc === "delantal";
+  const tela = look.accColor ?? "#F3EBDD";
+  if (V === "frente") {
+    const tw = 100;
+    P(g, `M${-tw} -230 C ${-tw - 6} ${-410 + c} ${-tw * 0.72} ${-470 + c} 0 ${-472 + c} C ${tw * 0.72} ${-470 + c} ${tw + 6} ${-410 + c} ${tw} -230 Z`, look.camisa, INK, 9);
+    P(g, `M${tw * 0.35} ${-462 + c} C ${tw * 0.85} ${-440 + c} ${tw * 0.95} -380 ${tw * 0.94} -236 L ${tw * 0.6} -236 C ${tw * 0.64} -356 ${tw * 0.58} -420 ${tw * 0.35} ${-462 + c} Z`, "rgba(255,255,255,0.16)");
+    P(g, `M${-tw * 0.94} -300 C ${-tw * 0.6} -290 ${-tw * 0.4} -240 ${-tw * 0.4} -230 L ${-tw} -228 Z`, "rgba(0,0,0,0.13)");
+    if (delantal) {
+      const aw = 74;
+      P(g, `M${-aw} -410 L ${aw} -410 L ${aw * 1.18 + vuelo} -200 Q 0 ${-188 + Math.abs(vuelo) * 0.5} ${-aw * 1.18 + vuelo} -200 Z`, tela, INK, 7);
+      linea(g, [-aw, -410, -aw * 0.6, -466 + c], INK, 6);
+      linea(g, [aw, -410, aw * 0.6, -466 + c], INK, 6);
+      P(g, `M-30 -340 h 60 v 40 h -60 Z`, null, "rgba(27,27,34,0.55)", 5);
+      elipse(g, 22, -280, 16, 9, "rgba(255,255,255,0.55)");
+      elipse(g, -34, -250, 10, 6, "rgba(255,255,255,0.45)");
+    }
+    linea(g, [-40, -466 + c, 0, -432 + c, 40, -466 + c], INK, 7);
+    return;
+  }
+  if (V === "tres4") {
+    P(g, `M-80 -230 C -90 ${-400 + c} -66 ${-468 + c} 8 ${-472 + c} C 64 ${-470 + c} 88 ${-420 + c} 78 -230 Z`, look.camisa, INK, 9);
+    P(g, `M30 ${-462 + c} C 70 ${-440 + c} 80 -380 74 -236 L 48 -236 C 54 -356 52 -420 30 ${-462 + c} Z`, "rgba(255,255,255,0.16)");
+    P(g, `M-80 -420 C -62 -360 -58 -300 -60 -232 L -80 -230 C -88 -320 -88 -380 -80 -420 Z`, "rgba(0,0,0,0.16)");
+    linea(g, [26, -458 + c, 36, -360, 30, -238], "rgba(27,27,34,0.22)", 4); // línea central: muestra el giro
+    if (delantal) {
+      P(g, `M-24 -410 L 62 -410 L ${84 + vuelo} -200 Q 26 ${-190 + Math.abs(vuelo) * 0.5} ${-40 + vuelo} -200 Z`, tela, INK, 7);
+      linea(g, [-24, -410, -12, -466 + c], INK, 6);
+      linea(g, [62, -410, 44, -466 + c], INK, 6);
+      linea(g, [-26, -328, -82, -322], INK, 6); // cinta hacia la espalda
+      P(g, `M-82 -322 q -22 -16 -26 4 q 4 16 26 -4 Z`, tela, INK, 5); // moño de la cinta
+      P(g, `M0 -342 h 48 v 38 h -48 Z`, null, "rgba(27,27,34,0.55)", 5);
+      elipse(g, 46, -272, 14, 8, "rgba(255,255,255,0.55)");
+      elipse(g, -6, -248, 9, 6, "rgba(255,255,255,0.45)");
+    }
+    linea(g, [-18, -466 + c, 24, -434 + c, 58, -462 + c], INK, 7);
+    return;
+  }
+  // perfil
+  P(g, `M-50 -230 C -60 -320 -64 ${-420 + c} -28 ${-464 + c} C -6 ${-478 + c} 30 ${-472 + c} 46 ${-432 + c} C 62 -384 64 -300 50 -230 Z`, look.camisa, INK, 9);
+  P(g, `M-50 -400 C -42 -340 -40 -280 -42 -232 L -50 -230 C -58 -310 -60 -360 -50 -400 Z`, "rgba(0,0,0,0.16)");
+  P(g, `M28 ${-458 + c} C 48 -420 56 -360 52 -240 L 38 -240 C 42 -350 38 -410 28 ${-458 + c} Z`, "rgba(255,255,255,0.14)");
+  if (delantal) {
+    P(g, `M20 -412 C 48 -416 58 -382 60 -330 C 64 -280 66 -240 ${70 + vuelo} -196 Q 46 -188 24 -196 C 22 -260 16 -340 20 -412 Z`, tela, INK, 7);
+    linea(g, [20, -412, 6, -466 + c], INK, 6);
+    linea(g, [22, -320, -50, -314], INK, 6);
+    P(g, `M-52 -314 q -22 -16 -26 4 q 4 16 26 -4 Z`, tela, INK, 5);
+    elipse(g, 46, -268, 10, 7, "rgba(255,255,255,0.55)");
+  }
+  linea(g, [-4, -468 + c, 20, -442 + c, 36, -462 + c], INK, 7);
+}
+
+// ───── poses: manos por vista. "cerca" = brazo del lado de la cámara; "lejos" = el otro ─────
+function brazosDePose(e: EstadoPersonaje, V: Vista, hY: number): { cerca: Brazo; lejos: Brazo } {
+  const t = e.t;
+  const gs = clamp01(e.gesto ?? 1);
+  const mez = (a: Pt, b: Pt): Pt => [lerp(a[0], b[0], gs), lerp(a[1], b[1], gs)];
+  const pasoBrazo = e.caminando ? Math.sin(t * 6.2) : 0;
+  // hombros por vista
+  const HN: Pt = V === "frente" ? [-92, hY + 14] : V === "tres4" ? [-70, hY + 16] : [-4, hY + 16];
+  const HL: Pt = V === "frente" ? [92, hY + 14] : V === "tres4" ? [48, hY + 10] : [14, hY + 10];
+  const B = (h: Pt, codo: Pt, mano: Pt, abierta?: boolean): Brazo => ({ hombro: h, codo, mano, abierta });
+  // brazos abajo (reposo), con balanceo al caminar
+  const sw = pasoBrazo * (V === "frente" ? 6 : 24);
+  const abajoN = V === "frente" ? B(HN, [HN[0] - 26, hY + 130], [HN[0] - 18, hY + 236])
+    : V === "tres4" ? B(HN, [HN[0] - 14 - sw * 0.5, hY + 130], [HN[0] - 10 - sw, hY + 234])
+    : B(HN, [HN[0] + 8 - sw * 0.5, hY + 130], [HN[0] + 20 - sw, hY + 232]);
+  const abajoL = V === "frente" ? B(HL, [HL[0] + 26, hY + 130], [HL[0] + 18, hY + 236])
+    : V === "tres4" ? B(HL, [HL[0] + 24 + sw * 0.5, hY + 126], [HL[0] + 36 + sw, hY + 226])
+    : B(HL, [HL[0] + 6 + sw * 0.5, hY + 126], [HL[0] + 16 + sw, hY + 226]);
+  const con = (a: Brazo, b: Brazo): Brazo => ({ hombro: a.hombro, codo: mez(a.codo, b.codo), mano: mez(a.mano, b.mano), abierta: b.abierta });
+  const w = Math.sin(t * 9) * 14;
+  const a = Math.sin(t * 5.5) * 18;
+  type Par = { cerca: Brazo; lejos: Brazo };
+  const tabla: Record<Vista, Partial<Record<Pose, Par>>> = {
+    frente: {
+      cabeza: { cerca: B(HN, [-206, hY - 70], [-122, hY - 232], true), lejos: B(HL, [206, hY - 70], [122, hY - 232], true) },
+      celebrar: { cerca: B(HN, [HN[0] - 70, hY - 90], [HN[0] - 60 + w, hY - 250], true), lejos: B(HL, [HL[0] + 70, hY - 90], [HL[0] + 60 - w, hY - 250], true) },
+      celular: { cerca: B(HN, [HN[0] - 6, hY + 150], [-10, hY + 96]), lejos: B(HL, [HL[0] + 18, hY + 150], [36, hY + 80]) },
+      hombros: { cerca: B(HN, [HN[0] - 14, hY + 136], [HN[0] - 4, hY + 246]), lejos: B(HL, [HL[0] + 14, hY + 136], [HL[0] + 4, hY + 246]) },
+      senalar: { cerca: abajoN, lejos: B(HL, [HL[0] + 110, hY + 40], [HL[0] + 196, hY - 10]) },
+      amasar: { cerca: B(HN, [HN[0] - 10, hY + 150], [-30 + a * 0.4, hY + 190 + a]), lejos: B(HL, [HL[0] + 10, hY + 150], [50 - a * 0.4, hY + 190 - a]) },
+      bandeja: { cerca: B(HN, [HN[0] - 4, hY + 150], [-40, hY + 150]), lejos: B(HL, [HL[0] + 4, hY + 150], [80, hY + 150]) },
+      "brazos-cruzados": { cerca: B(HN, [HN[0] - 20, hY + 150], [50, hY + 120]), lejos: B(HL, [HL[0] + 20, hY + 150], [-50, hY + 130]) },
+    },
+    tres4: {
+      cabeza: { cerca: B(HN, [-196, hY - 64], [-104, hY - 236], true), lejos: B(HL, [196, hY - 96], [140, hY - 262], true) },
+      celebrar: { cerca: B(HN, [-140, hY - 90], [-128 + w, hY - 250], true), lejos: B(HL, [132, hY - 100], [140 - w, hY - 256], true) },
+      celular: { cerca: B(HN, [-84, hY + 146], [-36, hY + 172]), lejos: B(HL, [98, hY + 156], [88, hY + 98]) },
+      hombros: { cerca: B(HN, [-80, hY + 136], [-72, hY + 244]), lejos: B(HL, [66, hY + 132], [80, hY + 236]) },
+      senalar: { cerca: abajoN, lejos: B(HL, [150, hY + 40], [236, hY - 10]) },
+      amasar: { cerca: B(HN, [-64, hY + 162], [26 + a * 0.4, hY + 196 + a]), lejos: B(HL, [100, hY + 150], [104 - a * 0.4, hY + 186 - a]) },
+      bandeja: { cerca: B(HN, [-56, hY + 160], [26, hY + 150]), lejos: B(HL, [112, hY + 140], [132, hY + 146]) },
+      "brazos-cruzados": { cerca: B(HN, [-64, hY + 150], [60, hY + 120]), lejos: B(HL, [78, hY + 150], [-8, hY + 132]) },
+    },
+    perfil: {
+      cabeza: { cerca: B(HN, [-166, hY - 74], [-30, hY - 272], true), lejos: B(HL, [-40, hY - 150], [-70, hY - 286], true) },
+      celebrar: { cerca: B(HN, [60, hY - 90], [70 + w, hY - 252], true), lejos: B(HL, [40, hY - 100], [26 - w, hY - 256], true) },
+      celular: { cerca: B(HN, [30, hY + 156], [100, hY + 112]), lejos: abajoL },
+      hombros: { cerca: B(HN, [10, hY + 136], [22, hY + 244]), lejos: abajoL },
+      senalar: { cerca: B(HN, [100, hY + 40], [200, hY - 10]), lejos: abajoL },
+      amasar: { cerca: B(HN, [52, hY + 160], [100 + a * 0.4, hY + 190 + a]), lejos: B(HL, [74, hY + 150], [126 - a * 0.4, hY + 184 - a]) },
+      bandeja: { cerca: B(HN, [52, hY + 160], [96, hY + 150]), lejos: B(HL, [84, hY + 150], [140, hY + 146]) },
+      "brazos-cruzados": { cerca: B(HN, [52, hY + 150], [40, hY + 120]), lejos: abajoL },
+    },
+  };
+  const par = tabla[V][e.pose];
+  if (!par) return { cerca: abajoN, lejos: abajoL };
+  if (e.pose === "hombros") return par;
+  return { cerca: con(abajoN, par.cerca), lejos: con(abajoL, par.lejos) };
+}
+
+/** Brazo en dos tramos: manga (hombro→codo) y antebrazo de piel (codo→mano). */
+function dibujarBrazo(g: CanvasRenderingContext2D, look: Look, b: Brazo, parte: "todo" | "sup" | "ant", atras: boolean) {
+  const sup = [b.hombro[0], b.hombro[1], b.codo[0], b.codo[1]];
+  const ant = [b.codo[0], b.codo[1], b.mano[0], b.mano[1]];
+  const piel = atras ? look.pielSombra : look.piel;
+  const camisa = atras ? sombrear(look.camisa) : look.camisa;
+  if (parte !== "ant") linea(g, sup, INK, 32);
+  if (parte !== "sup") linea(g, ant, INK, 28);
+  if (parte !== "ant") linea(g, sup, camisa, 24);
+  if (parte !== "sup") {
+    linea(g, ant, piel, 20);
+    // puño de la manga en el codo
+    elipse(g, b.codo[0], b.codo[1], 13, 13, camisa);
+    elipse(g, b.mano[0], b.mano[1], b.abierta ? 22 : 18, b.abierta ? 20 : 17, piel, INK, 6);
+    if (b.abierta) {
+      const ang = Math.atan2(b.mano[1] - b.codo[1], b.mano[0] - b.codo[0]);
+      for (let i = -1; i <= 1; i++) {
+        const aa = ang + i * 0.38;
+        linea(g, [b.mano[0] + Math.cos(aa) * 14, b.mano[1] + Math.sin(aa) * 14, b.mano[0] + Math.cos(aa) * 32, b.mano[1] + Math.sin(aa) * 32], INK, 5);
+      }
+    }
+  }
 }
 
 function sombrear(hex: string): string {
@@ -273,176 +378,348 @@ function sombrear(hex: string): string {
   return `rgb(${r},${gg},${b})`;
 }
 
-function dibujarCelularMano(g: CanvasRenderingContext2D, mano: Brazo, t: number, k: number) {
-  const [x, y] = mano.mano;
+/** Color de la pantalla del celular: el mismo tinte cae en la cara. */
+const PANTALLA = { r: 150, g: 196, b: 255 };
+
+function dibujarCelularMano(g: CanvasRenderingContext2D, mano: Pt, t: number, V: Vista) {
+  const [x, y] = mano;
   g.save();
-  g.translate(x - 8, y - 70);
-  g.rotate(-0.16 + 0.1 * k);
-  g.transform(1, 0, -0.18, 1, 0, 0); // perspectiva: la pantalla mira hacia la cara
+  g.translate(x - 6, y - 62);
+  if (V === "frente") { g.rotate(-0.16); g.transform(1, 0, -0.18, 1, 0, 0); }
+  else if (V === "tres4") { g.rotate(-0.42); g.transform(0.7, 0, -0.2, 1, 0, 0); }
+  else { g.rotate(-0.75); g.transform(0.42, 0, 0, 1, 0, 0); }
   P(g, "M-30 -60 h60 a12 12 0 0 1 12 12 v100 a12 12 0 0 1 -12 12 h-60 a12 12 0 0 1 -12 -12 v-100 a12 12 0 0 1 12 -12 Z", "#151922", INK, 6);
-  const brillo = 0.75 + 0.1 * Math.sin(t * 3);
-  P(g, "M-32 -50 h64 v94 h-64 Z", `rgba(150,200,255,${brillo})`);
+  const brillo = 0.78 + 0.08 * Math.sin(t * 3);
+  P(g, "M-32 -50 h64 v94 h-64 Z", `rgba(${PANTALLA.r},${PANTALLA.g},${PANTALLA.b},${brillo})`);
   P(g, "M-26 -40 h40 v10 h-40 Z", "rgba(255,255,255,0.9)");
   P(g, "M-26 -22 h30 v10 h-30 Z", "rgba(255,255,255,0.7)");
   P(g, "M-10 -2 h36 v10 h-36 Z", "rgba(29,78,216,0.85)");
   g.restore();
 }
 
-function dibujarPelo(g: CanvasRenderingContext2D, look: Look, capa: "atras" | "frente", k: number, t: number, sd: number) {
+// ───── pelo ─────
+function trenza(g: CanvasRenderingContext2D, x0: number, y0: number, largo: number, swing: number, c: string, cuenta: string) {
+  const d = `M${x0} ${y0} Q ${x0 - 16 + swing} ${y0 + largo * 0.55} ${x0 - 6 + swing * 1.6} ${y0 + largo}`;
+  P(g, d, null, INK, 30);
+  P(g, d, null, c, 22);
+  for (let j = 0; j < 5; j++) elipse(g, x0 - 10 + swing * (0.3 + j * 0.25), y0 + 40 + j * (largo / 6), 10, 6, "rgba(255,255,255,0.08)");
+  elipse(g, x0 - 6 + swing * 1.6, y0 + largo + 8, 12, 10, cuenta, INK, 4);
+}
+
+function peloAtras(g: CanvasRenderingContext2D, look: Look, V: Vista, t: number, sd: number) {
   const c = look.colorPelo;
   const sw = 8;
-  const fx = 40 * k; // la cara se corre hacia el frente en 3/4 y perfil
-  const swing = Math.sin(t * 1.9 + sd) * 6; // movimiento secundario del pelo
-  if (capa === "atras") {
-    if (look.pelo === "trenzas") {
-      // trenzas que caen por la espalda con balanceo
-      for (let i = 0; i < 3; i++) {
-        const x0 = -110 + i * 40 - fx * 1.2;
-        const pts: number[] = [];
-        P(g, `M${x0} -40 Q ${x0 - 20 + swing} 120 ${x0 - 6 + swing * 1.6} 250`, null, INK, 30);
-        P(g, `M${x0} -40 Q ${x0 - 20 + swing} 120 ${x0 - 6 + swing * 1.6} 250`, null, c, 22);
-        for (let j = 0; j < 5; j++) elipse(g, x0 - 12 + swing * (0.3 + j * 0.25), 10 + j * 50, 11, 7, "rgba(255,255,255,0.08)");
-        elipse(g, x0 - 6 + swing * 1.6, 258, 12, 10, look.aretes ?? "#F2C14E", INK, 4);
-        void pts;
-      }
-      P(g, `M${-150 + fx * 0.3} -10 C -170 -150 -80 -176 ${fx * 0.4} -176 C 90 -176 170 -150 ${156 - fx * 0.2} -10 Z`, c, INK, sw);
-    }
-    if (look.pelo === "mono") elipse(g, -10 - fx * 1.6, -168, 56, 50, c, INK, sw);
-    if (look.pelo === "cola") P(g, `M${100 - fx * 2.4} -120 C ${210 - fx * 3} ${-110 + swing} ${220 - fx * 3} ${50 + swing} ${176 - fx * 3} 140 C 160 50 150 -20 ${96 - fx * 2.4} -60 Z`, c, INK, sw);
-    if (look.pelo === "afro") for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2; elipse(g, Math.cos(a) * 150 - fx * 0.6, -40 + Math.sin(a) * 140 - 30, 70, 64, c, INK, sw); }
-    return;
-  }
-  // capa frente
-  const base = (d: string) => P(g, d, c, INK, sw);
+  const swing = Math.sin(t * 1.9 + sd) * 6; // movimiento secundario
+  const cuenta = look.aretes ?? "#F2C14E";
   switch (look.pelo) {
-    case "rapado":
-      P(g, `M${-148 + fx * 0.6} -30 C -150 -140 -70 -158 ${fx} -158 C 80 -158 150 -140 ${146} -30 C 120 -110 70 -128 ${fx} -128 C -60 -128 -120 -110 ${-148 + fx * 0.6} -30 Z`, c, INK, 6);
-      for (let i = 0; i < 14; i++) elipse(g, -120 + i * 18 + fx * 0.4, -134 + Math.abs(i - 7) * 2.5, 2.5, 2.5, "rgba(0,0,0,0.25)");
+    case "trenzas": {
+      const xs = V === "frente" ? [-128, -100, 100, 128] : V === "tres4" ? [-140, -114, -88] : [-150, -126, -102];
+      for (const x of xs) trenza(g, x, -30, 280, swing, c, cuenta);
+      if (V === "frente") P(g, `M-150 -10 C -170 -150 -80 -176 0 -176 C 80 -176 170 -150 150 -10 Z`, c, INK, sw);
       break;
-    case "trenzas":
-      base(`M${-152 + fx * 0.5} -6 C -162 -132 -80 -166 ${fx} -166 C 84 -166 162 -132 ${150} -6 C 130 -90 ${70 + fx} -116 ${fx} -112 C -70 -112 -128 -80 ${-152 + fx * 0.5} -6 Z`);
-      for (let i = -3; i <= 3; i++) linea(g, [i * 34 + fx, -160, i * 38 + fx * 0.8, -112], "rgba(255,255,255,0.12)", 4);
+    }
+    case "mono": {
+      const [x, y] = V === "frente" ? [-10, -168] : V === "tres4" ? [-92, -148] : [-150, -96];
+      elipse(g, x, y, 56, 50, c, INK, sw);
+      linea(g, [x - 30, y - 10, x + 20, y + 14], "rgba(255,255,255,0.18)", 4);
       break;
-    case "mono":
-      base(`M${-152 + fx * 0.5} -4 C -162 -130 -80 -162 ${fx} -162 C 80 -162 162 -130 152 -4 C 110 -80 ${40 + fx} -100 ${-10 + fx} -96 C -70 -96 -130 -64 ${-152 + fx * 0.5} -4 Z`);
+    }
+    case "afro": {
+      const off = V === "frente" ? 0 : V === "tres4" ? -30 : -56;
+      for (let i = 0; i < 11; i++) { const an = (i / 11) * Math.PI * 2; elipse(g, Math.cos(an) * 150 + off, -70 + Math.sin(an) * 140, 70, 64, c, INK, sw); }
       break;
-    case "afro":
-      for (let i = 0; i < 7; i++) elipse(g, -120 + i * 40 + fx * 0.6, -128 - (i % 2) * 16, 46, 40, c, INK, sw);
+    }
+    case "ondulado": {
+      const d = V === "frente" ? `M-150 -40 C -178 80 -162 170 -122 198 C -60 212 60 212 122 198 C 162 170 178 80 150 -40 Z`
+        : V === "tres4" ? `M-156 -40 C -188 80 -172 178 -122 202 C -60 216 10 210 50 196 C 80 150 70 60 50 -40 Z`
+        : `M-150 -40 C -192 80 -178 182 -122 208 C -84 216 -44 208 -24 192 C -34 120 -40 40 -40 -40 Z`;
+      P(g, d, c, INK, sw);
       break;
-    case "ondulado":
-      base(`M${-150 + fx * 0.5} 10 C -168 -120 -90 -168 ${fx} -168 C 90 -168 168 -120 150 10 C 140 -40 120 -80 90 -90 C 60 -70 20 -100 ${-10 + fx} -92 C -40 -74 -90 -96 -120 -70 C -140 -40 ${-148 + fx * 0.5} -10 ${-150 + fx * 0.5} 10 Z`);
+    }
+    case "cola":
+      P(g, `M100 -120 C 210 ${-110 + swing} 220 ${50 + swing} 176 140 C 160 50 150 -20 96 -60 Z`, c, INK, sw);
       break;
-    default:
-      base(`M${-148 + fx * 0.5} -20 C -156 -130 -80 -160 ${fx} -160 C 80 -160 156 -130 148 -20 C 130 -70 90 -84 ${40 + fx} -80 C 10 -100 -40 -100 -60 -80 C -100 -84 -130 -70 ${-148 + fx * 0.5} -20 Z`);
   }
 }
 
-function dibujarCabeza(g: CanvasRenderingContext2D, look: Look, e: EstadoPersonaje, k: number, blink: number, t: number, sd: number, sw: number) {
+function peloFrente(g: CanvasRenderingContext2D, look: Look, V: Vista) {
+  const c = look.colorPelo;
+  const base = (d: string, sw = 8) => P(g, d, c, INK, sw);
+  const brillo = "rgba(0,0,0,0.28)"; // rayas de las trenzas pegadas (surcos), no brillos
+  if (V === "frente") {
+    switch (look.pelo) {
+      case "rapado":
+        base(`M-148 -30 C -150 -140 -70 -158 0 -158 C 80 -158 150 -140 146 -30 C 120 -110 70 -128 0 -128 C -60 -128 -120 -110 -148 -30 Z`, 6);
+        for (let i = 0; i < 14; i++) elipse(g, -120 + i * 18, -134 + Math.abs(i - 7) * 2.5, 2.5, 2.5, "rgba(0,0,0,0.25)");
+        return;
+      case "trenzas":
+        base(`M-152 -6 C -162 -132 -80 -166 0 -166 C 84 -166 162 -132 150 -6 C 130 -90 70 -116 0 -112 C -70 -112 -128 -80 -152 -6 Z`);
+        for (let i = -3; i <= 3; i++) linea(g, [i * 34, -160, i * 38, -112], brillo, 4);
+        return;
+      case "mono":
+        base(`M-152 -4 C -162 -130 -80 -162 0 -162 C 80 -162 162 -130 152 -4 C 110 -80 40 -100 -10 -96 C -70 -96 -130 -64 -152 -4 Z`);
+        return;
+      case "afro":
+        for (let i = 0; i < 7; i++) elipse(g, -120 + i * 40, -128 - (i % 2) * 16, 46, 40, c, INK, 8);
+        return;
+      case "ondulado":
+        base(`M-150 10 C -168 -120 -90 -168 0 -168 C 90 -168 168 -120 150 10 C 140 -40 120 -80 90 -90 C 60 -70 20 -100 -10 -92 C -40 -74 -90 -96 -120 -70 C -140 -40 -148 -10 -150 10 Z`);
+        return;
+      default:
+        base(`M-148 -20 C -156 -130 -80 -160 0 -160 C 80 -160 156 -130 148 -20 C 130 -70 90 -84 40 -80 C 10 -100 -40 -100 -60 -80 C -100 -84 -130 -70 -148 -20 Z`);
+        return;
+    }
+  }
+  if (V === "tres4") {
+    // la nuca queda a la izquierda: el pelo baja hasta detrás de la oreja; la línea de la frente queda a la derecha
+    switch (look.pelo) {
+      case "rapado":
+        base(`M-150 4 C -158 -130 -70 -158 10 -158 C 90 -156 146 -120 140 -44 C 120 -108 70 -128 20 -126 C -40 -124 -96 -96 -112 -40 C -122 -16 -136 0 -150 4 Z`, 6);
+        for (let i = 0; i < 12; i++) elipse(g, -110 + i * 18, -138 + Math.abs(i - 6) * 3, 2.5, 2.5, "rgba(0,0,0,0.25)");
+        return;
+      case "trenzas":
+        base(`M-152 22 C -170 -120 -90 -168 10 -166 C 100 -164 154 -120 144 -34 C 128 -92 76 -116 24 -112 C -20 -108 -58 -86 -76 -50 C -86 -28 -98 0 -108 24 Z`);
+        for (let i = 0; i < 6; i++) P(g, `M${118 - i * 30} ${-142 + i * 6} Q ${50 - i * 30} -128 ${-30 - i * 20} ${-70 + i * 14}`, null, brillo, 4);
+        return;
+      case "mono":
+        base(`M-152 20 C -170 -120 -90 -166 10 -164 C 100 -162 156 -120 144 -36 C 126 -90 76 -112 24 -108 C -24 -104 -62 -84 -80 -48 C -90 -26 -100 0 -110 22 Z`);
+        for (let i = 0; i < 4; i++) P(g, `M${110 - i * 34} -140 Q ${30 - i * 30} -124 ${-60 - i * 16} -90`, null, "rgba(255,255,255,0.10)", 3);
+        return;
+      case "afro":
+        for (let i = 0; i < 7; i++) elipse(g, -150 + i * 36, -126 - (i % 2) * 14, 46, 40, c, INK, 8);
+        return;
+      case "ondulado":
+        base(`M-152 40 C -172 -120 -90 -170 10 -168 C 100 -166 158 -120 146 -24 C 130 -62 110 -84 80 -92 C 50 -74 10 -100 -20 -90 C -50 -76 -80 -60 -96 -20 C -104 10 -120 36 -152 40 Z`);
+        return;
+      default:
+        base(`M-150 12 C -160 -126 -84 -162 10 -160 C 96 -158 150 -124 142 -42 C 124 -84 90 -96 50 -92 C 20 -108 -30 -104 -60 -80 C -84 -60 -100 -20 -110 12 Z`);
+        return;
+    }
+  }
+  // perfil: el pelo cubre la mitad de atrás; la frente queda libre a la derecha
+  switch (look.pelo) {
+    case "rapado":
+      base(`M-152 30 C -164 -120 -80 -166 40 -158 C 92 -152 122 -124 124 -98 C 90 -114 50 -108 20 -92 C -10 -76 -30 -46 -42 -14 C -54 20 -92 48 -152 30 Z`, 6);
+      for (let i = 0; i < 10; i++) elipse(g, -120 + i * 20, -130 + Math.abs(i - 4) * 4, 2.5, 2.5, "rgba(0,0,0,0.25)");
+      return;
+    case "afro":
+      for (let i = 0; i < 6; i++) elipse(g, -150 + i * 40, -126 - (i % 2) * 14, 48, 42, c, INK, 8);
+      return;
+    case "ondulado":
+      base(`M-156 60 C -178 -110 -80 -174 40 -164 C 100 -158 130 -124 130 -90 C 110 -100 90 -96 70 -84 C 40 -96 10 -80 -10 -60 C -30 -40 -40 -10 -46 20 C -60 56 -100 74 -156 60 Z`);
+      return;
+    default: {
+      base(`M-156 50 C -176 -110 -80 -172 40 -162 C 96 -156 126 -124 128 -92 C 96 -110 56 -106 24 -88 C -6 -70 -30 -40 -42 -4 C -50 30 -72 64 -110 72 C -134 74 -150 64 -156 50 Z`);
+      if (look.pelo === "trenzas" || look.pelo === "mono") for (let i = 0; i < 5; i++) P(g, `M${110 - i * 26} ${-150 + i * 10} Q ${30 - i * 26} -130 ${-80 - i * 14} ${-60 + i * 22}`, null, brillo, 4);
+      return;
+    }
+  }
+}
+
+// ───── cabeza ─────
+const R = 150;
+function contornoCabeza(V: Vista): Path2D {
+  if (V === "frente") { const p = new Path2D(); p.ellipse(0, 0, R, R, 0, 0, Math.PI * 2); return p; }
+  if (V === "tres4") return new Path2D(`M0 -150 C 84 -150 146 -88 146 -8 C 146 56 128 108 86 136 C 52 154 12 156 -30 150 C -100 138 -148 78 -148 -6 C -148 -88 -84 -150 0 -150 Z`);
+  // perfil: frente, entrecejo, nariz, labios y mentón en el contorno
+  return new Path2D(`M20 -158 C 90 -150 130 -110 130 -58 C 130 -38 124 -24 127 -8 L 168 24 Q 160 38 136 40 Q 143 52 139 63 Q 131 70 135 76 Q 142 88 131 100 Q 133 126 104 140 C 70 154 10 150 -30 138 C -110 120 -158 60 -156 -20 C -150 -110 -70 -164 20 -158 Z`);
+}
+
+function oreja(g: CanvasRenderingContext2D, look: Look, x: number, y: number, esc: number) {
+  // oreja con forma (no una "c" pintada): borde exterior y pliegue interior, abierta hacia la cara (+x)
+  P(g, `M${x + 8 * esc} ${y - 28} C ${x - 24 * esc} ${y - 34} ${x - 32 * esc} ${y + 22} ${x - 4 * esc} ${y + 42} C ${x + 10 * esc} ${y + 50} ${x + 16 * esc} ${y + 30} ${x + 10 * esc} ${y + 14} C ${x + 6 * esc} ${y} ${x + 14 * esc} ${y - 18} ${x + 8 * esc} ${y - 28} Z`, look.piel, INK, 6);
+  linea(g, [x, y - 14, x - 14 * esc, y + 6, x - 2 * esc, y + 26], "rgba(27,27,34,0.45)", 4);
+  if (look.aretes) elipse(g, x - 4 * esc, y + 48, 7, 9, look.aretes, INK, 4);
+}
+
+function dibujarCabeza(g: CanvasRenderingContext2D, look: Look, e: EstadoPersonaje, V: Vista, blink: number, t: number, sd: number) {
   const expr = e.expr;
-  const fx = 46 * k; // centro de la cara corrido hacia el frente
-  dibujarPelo(g, look, "atras", k, t, sd);
-  // cabeza: en perfil se ve la nariz sobresaliendo del contorno
-  const R = 150;
-  g.beginPath();
-  g.ellipse(0, 0, R * lerp(1, 0.94, k), R, 0, 0, Math.PI * 2);
-  g.fillStyle = look.piel; g.fill();
-  g.strokeStyle = INK; g.lineWidth = 9; g.stroke();
-  if (k > 0.7) {
-    // nariz y mentón de perfil
-    P(g, `M${R * 0.9} -10 Q ${R + 26} 18 ${R * 0.92} 34`, look.piel, INK, 7);
+  const contorno = contornoCabeza(V);
+  g.fillStyle = look.piel; g.fill(contorno);
+  // sombra inferior y brillo (recortados a la cabeza)
+  g.save(); g.clip(contorno);
+  g.beginPath(); g.rect(-220, -220, 440, 440); g.ellipse(V === "frente" ? 0 : 14, -24, 166, 152, 0, 0, Math.PI * 2);
+  g.fillStyle = "rgba(0,0,0,0.12)"; g.fill("evenodd");
+  if (V !== "frente") {
+    // lado de la nuca un poco más oscuro, con degradado suave (sin borde duro)
+    const lg = g.createLinearGradient(-150, 0, V === "tres4" ? -30 : -60, 0);
+    lg.addColorStop(0, "rgba(0,0,0,0.12)"); lg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = lg; g.fillRect(-220, -220, 440, 440);
   }
-  // sombra inferior de la cabeza y brillo
-  P(g, `M-150 10 A150 150 0 0 0 150 10 A150 118 0 0 1 -150 10 Z`, "rgba(0,0,0,0.12)");
-  elipse(g, -58 + fx * 0.4, -78, 36, 24, "rgba(255,255,255,0.18)");
-  // orejas: en 3/4 una sola, en perfil al centro
-  const oreja = (x: number, lado: 1 | -1) => P(g, `M${x} -6 q ${30 * lado} 6 ${26 * lado} 34 q ${-6 * lado} 24 ${-30 * lado} 14`, look.piel, INK, 7);
-  if (k < 0.3) { oreja(-146, -1); oreja(146, 1); }
-  else oreja(lerp(-146, -30, k), -1);
-  if (look.aretes) elipse(g, lerp(-150, -36, k), 44, 8, 10, look.aretes, INK, 4);
-  dibujarPelo(g, look, "frente", k, t, sd);
-  if (look.acc === "gorra") {
-    P(g, `M-134 -56 C -134 -176 134 -176 134 -56 Z`, look.accColor ?? "#C2412D", INK, 8);
-    P(g, `M${70 + fx} -60 L ${196 + fx * 0.6} -46 Q ${200 + fx * 0.6} -30 ${70 + fx} -40 Z`, look.accColor ?? "#C2412D", INK, 7);
-  }
-  if (look.acc === "gorro") {
-    P(g, `M-112 -96 C -156 -236 -40 -256 -8 -204 C 24 -266 156 -236 112 -96 Z`, look.accColor ?? "#FFFFFF", INK, 8);
-    P(g, `M-120 -114 h240 v36 h-240 Z`, "#EDEBE6", INK, 7);
-  }
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = 9; g.lineJoin = "round"; g.stroke(contorno);
+  elipse(g, V === "frente" ? -58 : V === "tres4" ? -30 : -10, -82, 36, 22, "rgba(255,255,255,0.18)");
+
+  // mandíbula en 3/4 (marca el giro)
+  if (V === "tres4") linea(g, [-62, 62, -20, 128, 50, 146], "rgba(27,27,34,0.25)", 4);
+
+  peloFrente(g, look, V);
+  // orejas: frente a los lados; 3/4 al costado de la nuca; perfil al centro de la cabeza
+  if (V === "frente") {
+    const o = (x: number, lado: 1 | -1) => P(g, `M${x} -6 q ${30 * lado} 6 ${26 * lado} 34 q ${-6 * lado} 24 ${-30 * lado} 14`, look.piel, INK, 7);
+    o(-146, -1); o(146, 1);
+    if (look.aretes) { elipse(g, -150, 44, 8, 10, look.aretes, INK, 4); elipse(g, 150, 44, 8, 10, look.aretes, INK, 4); }
+  } else oreja(g, look, V === "tres4" ? -86 : -18, -4, V === "tres4" ? 0.85 : 1.05);
+
+  // accesorios de cabeza
+  if (look.acc === "gorra") gorra(g, look, V);
+  if (look.acc === "gorro") gorro(g, look, V);
 
   // ── cara ──
   const ceja = expr === "preocupado" || expr === "estresado" || expr === "cansado" || expr === "triste" ? 1 : 0;
   const sube = expr === "sorpresa" ? 22 : expr === "feliz" || expr === "alivio" || expr === "orgullo" ? 8 : 0;
   const ojoR = expr === "sorpresa" ? 30 : expr === "cansado" ? 12 : expr === "triste" ? 18 : 23;
-  const mira = e.mira ?? 0;
-  // ojos: en 3/4 el lejano se angosta; en perfil solo se ve el cercano
-  const ojos: { x: number; esc: number }[] = k < 0.3 ? [{ x: -50, esc: 1 }, { x: 50, esc: 1 }] : k < 0.8 ? [{ x: -34 + fx, esc: 0.68 }, { x: 58 + fx, esc: 1 }] : [{ x: 70 + fx * 0.5, esc: 0.9 }];
+  const sacada = 0.12 * Math.sin(t * 0.7 + sd * 3); // mirada viva: micro movimiento de pupilas
+  const mira = (e.mira ?? 0) + sacada;
+  const adelante = V === "frente" ? 0 : V === "tres4" ? 5 : 7; // las pupilas miran hacia donde gira la cara
+  const centro = V === "frente" ? 0 : V === "tres4" ? 56 : 120;
+  const ojos: { x: number; esc: number }[] = V === "frente" ? [{ x: -50, esc: 1 }, { x: 50, esc: 1 }] : V === "tres4" ? [{ x: 8, esc: 1 }, { x: 104, esc: 0.6 }] : [{ x: 88, esc: 0.55 }];
   for (const o of ojos) {
-    const dirCeja = o.x < fx ? -1 : 1;
-    linea(g, [o.x - 32 * o.esc * dirCeja * -1, -50 + 8 * ceja - sube, o.x + 28 * o.esc * dirCeja * -1, -46 - 20 * ceja - sube].map((v, i) => (i % 2 === 0 ? v : v)), INK, 10);
+    const adentro = V === "perfil" ? 1 : Math.sign(centro - o.x) || 1;
+    const yB = -50 - sube;
+    linea(g, [o.x - adentro * 30 * Math.max(o.esc, 0.7), yB + 6 * ceja, o.x + adentro * 26 * Math.max(o.esc, 0.7), yB - 18 * ceja], INK, 10);
     if (expr === "feliz" || expr === "orgullo") {
-      linea(g, [o.x - 28 * o.esc, -4, o.x, -30, o.x + 28 * o.esc, -4], INK, 9);
+      linea(g, [o.x - 26 * o.esc, -4, o.x, -28, o.x + 26 * o.esc, -4], INK, 9);
     } else {
       elipse(g, o.x, -6, 27 * o.esc, ojoR * blink + 2, "#FFFFFF", INK, 6);
       if (blink > 0.6) {
-        elipse(g, o.x + 11 * mira * o.esc + 6 * k, -2 + 6 * Math.abs(mira), 10 * o.esc, 10, "#2A1A12");
-        elipse(g, o.x + 4 + 11 * mira * o.esc + 6 * k, -6 + 6 * Math.abs(mira), 3.5, 3.5, "#FFFFFF");
+        const px = o.x + clamp01(Math.abs(mira)) * Math.sign(mira) * 11 * o.esc + adelante * o.esc;
+        elipse(g, px, -2 + 6 * Math.abs(e.mira ?? 0), 10 * Math.max(o.esc, 0.7), 10, "#2A1A12");
+        elipse(g, px + 4, -6, 3.5, 3.5, "#FFFFFF");
       }
-      if (expr === "cansado") linea(g, [o.x - 28 * o.esc, -14, o.x + 28 * o.esc, -14], INK, 7);
+      if (expr === "cansado") linea(g, [o.x - 26 * o.esc, -14, o.x + 26 * o.esc, -14], INK, 7);
     }
-    if (look.gafas) elipse(g, o.x, -6, 38 * o.esc, 38, "rgba(191,227,245,0.18)", INK, 6);
   }
-  if (look.gafas && ojos.length === 2) linea(g, [ojos[0].x + 36 * ojos[0].esc, -8, ojos[1].x - 36, -8], INK, 6);
+  // gafas por vista (con patilla hacia la oreja en 3/4 y perfil)
+  if (look.gafas) {
+    if (V === "frente") { for (const o of ojos) elipse(g, o.x, -6, 38, 38, "rgba(191,227,245,0.18)", INK, 6); linea(g, [-12, -8, 12, -8], INK, 6); }
+    else if (V === "tres4") {
+      elipse(g, 8, -6, 38, 38, "rgba(191,227,245,0.18)", INK, 6);
+      elipse(g, 106, -6, 22, 36, "rgba(191,227,245,0.18)", INK, 6);
+      linea(g, [46, -8, 84, -8], INK, 6);
+      linea(g, [-30, -10, -78, -14], INK, 6);
+    } else {
+      elipse(g, 100, -6, 12, 36, "rgba(191,227,245,0.22)", INK, 6);
+      linea(g, [90, -14, -8, -12], INK, 6);
+    }
+  }
   // nariz
-  if (k < 0.7) P(g, `M${-2 + fx * 1.1} 14 q ${12 + 8 * k} 14 -2 22`, null, "rgba(27,27,34,0.7)", 5);
-  // mejillas (rubor cálido sobre piel morena: más naranja que rosado)
-  const rub = expr === "feliz" || expr === "alivio" || expr === "orgullo" ? 0.5 : 0.2;
-  for (const o of ojos) elipse(g, o.x + (o.x < fx ? -40 : 40) * o.esc, 36, 22 * o.esc, 12, `rgba(214,104,74,${rub})`);
-  if (look.bigote) P(g, `M${-46 + fx} 40 Q ${-20 + fx} 26 ${fx} 38 Q ${20 + fx} 26 ${46 + fx} 40 Q ${30 + fx} 50 ${fx} 44 Q ${-30 + fx} 50 ${-46 + fx} 40 Z`, look.colorPelo, INK, 5);
-  // arrugas de expresión para personajes mayores
-  if (look.edad === "mayor") { linea(g, [-96 + fx, 10, -88 + fx, 30], "rgba(27,27,34,0.35)", 3); linea(g, [96 + fx, 10, 88 + fx, 30], "rgba(27,27,34,0.35)", 3); }
-  // boca
-  const v = VISEMAS[e.visema ?? "X"];
-  const bx = fx * 1.05 + (k > 0.8 ? 24 : 0);
-  if (v.open > 0.04) {
-    const mw = 40 * v.ancho + 8, mh = 6 + 62 * v.open;
-    elipse(g, bx, 70, mw * lerp(1, 0.6, k), mh / 2 + 3, "#5A1E1E", INK, 6);
-    if (v.dientes) linea(g, [bx - mw * 0.6, 70 - mh / 2 + 5, bx + mw * 0.6, 70 - mh / 2 + 5], "#FFFFFF", 7);
-  } else {
-    const anch = lerp(1, 0.6, k);
-    switch (expr) {
-      case "feliz": case "alivio": case "orgullo":
-        P(g, `M${bx - 44 * anch} 58 Q ${bx} 106 ${bx + 44 * anch} 58 Q ${bx} 74 ${bx - 44 * anch} 58 Z`, "#5A1E1E", INK, 6); break;
-      case "sorpresa": elipse(g, bx, 74, 18 * anch, 24, "#5A1E1E", INK, 6); break;
-      case "estresado": P(g, `M${bx - 40 * anch} 74 l ${16 * anch} -10 l ${16 * anch} 10 l ${16 * anch} -10 l ${16 * anch} 10`, null, INK, 7); break;
-      case "triste": case "cansado": linea(g, [bx - 32 * anch, 82, bx, 66, bx + 32 * anch, 82], INK, 8); break;
-      case "preocupado": linea(g, [bx - 30 * anch, 76, bx, 68, bx + 30 * anch, 78], INK, 8); break;
-      case "duda": linea(g, [bx - 28 * anch, 74, bx + 30 * anch, 66], INK, 8); break;
-      default: linea(g, [bx - 30 * anch, 70, bx, 80, bx + 30 * anch, 70], INK, 8);
-    }
+  if (V === "frente") P(g, `M-2 14 q 12 14 -2 22`, null, "rgba(27,27,34,0.7)", 5);
+  if (V === "tres4") {
+    P(g, `M134 -4 Q 168 22 136 36 Z`, look.piel);
+    P(g, `M138 -2 Q 168 22 136 36`, null, INK, 7);
+    linea(g, [118, 30, 128, 34], "rgba(27,27,34,0.5)", 4);
   }
+  if (V === "perfil") linea(g, [150, 32, 156, 28], "rgba(27,27,34,0.5)", 4); // aleta de la nariz
+  // mejillas: rubor cálido (más naranja que rosado sobre piel morena)
+  const rub = expr === "feliz" || expr === "alivio" || expr === "orgullo" ? 0.5 : 0.2;
+  const rubor = `rgba(214,104,74,${rub})`;
+  if (V === "frente") { elipse(g, -90, 36, 22, 12, rubor); elipse(g, 90, 36, 22, 12, rubor); }
+  else if (V === "tres4") { elipse(g, -26, 38, 24, 13, rubor); elipse(g, 120, 38, 10, 11, rubor); }
+  else elipse(g, 66, 40, 22, 13, rubor);
+  if (look.bigote) {
+    if (V === "perfil") P(g, `M136 42 Q 118 38 92 52 Q 116 60 138 54 Z`, look.colorPelo, INK, 5);
+    else { const fx = V === "frente" ? 0 : 74, s = V === "frente" ? 1 : 0.8; P(g, `M${fx - 46 * s} 40 Q ${fx - 20 * s} 26 ${fx} 38 Q ${fx + 20 * s} 26 ${fx + 46 * s} 40 Q ${fx + 30 * s} 50 ${fx} 44 Q ${fx - 30 * s} 50 ${fx - 46 * s} 40 Z`, look.colorPelo, INK, 5); }
+  }
+  if (look.edad === "mayor") {
+    if (V === "frente") { linea(g, [-96, 10, -88, 30], "rgba(27,27,34,0.35)", 3); linea(g, [96, 10, 88, 30], "rgba(27,27,34,0.35)", 3); }
+    else if (V === "tres4") { linea(g, [-30, 10, -22, 34], "rgba(27,27,34,0.35)", 3); linea(g, [126, 54, 116, 72], "rgba(27,27,34,0.3)", 3); }
+    else linea(g, [112, 50, 100, 72], "rgba(27,27,34,0.35)", 3);
+  }
+  boca(g, e, V, expr);
   // sudor / lágrima
   if (expr === "estresado" || expr === "preocupado") {
-    const o = expr === "estresado" ? 0.6 + 0.4 * Math.sin(t * 2) : 0.85;
-    g.globalAlpha = o;
-    P(g, `M${118 - fx * 0.3} -112 q-24 38 0 56 q24 -18 0 -56 z`, "#7DD3FC", INK, 5);
+    g.globalAlpha = expr === "estresado" ? 0.6 + 0.4 * Math.sin(t * 2) : 0.85;
+    const [sx, sy] = V === "frente" ? [118, -112] : V === "tres4" ? [128, -104] : [104, -104];
+    P(g, `M${sx} ${sy} q-24 38 0 56 q24 -18 0 -56 z`, "#7DD3FC", INK, 5);
     g.globalAlpha = 1;
   }
   if (expr === "triste") {
-    const y = 20 + ((t * 40) % 60);
-    elipse(g, ojos[ojos.length - 1].x + 10, y, 7, 10, "rgba(125,211,252,0.9)", INK, 3);
+    const o = ojos[0];
+    elipse(g, o.x + (V === "perfil" ? -4 : 10), 20 + ((t * 40) % 60), 7, 10, "rgba(125,211,252,0.9)", INK, 3);
   }
-  // luz de la pantalla del celular en la cara: degradado frío desde abajo
+  // luz de la pantalla del celular: tinte suave del color de la pantalla, desde abajo y adelante
   const lc = e.luzCelular ?? (e.pose === "celular" ? 0.8 : 0);
   if (lc > 0) {
-    const gr = g.createRadialGradient(fx, 130, 10, fx, 60, 210);
-    gr.addColorStop(0, `rgba(150,200,255,${0.42 * lc})`);
-    gr.addColorStop(1, "rgba(150,200,255,0)");
-    g.save();
-    g.beginPath(); g.ellipse(0, 0, R * lerp(1, 0.94, k), R, 0, 0, Math.PI * 2); g.clip();
-    g.globalCompositeOperation = "lighter";
-    g.fillStyle = gr; g.fillRect(-R, -R, R * 2, R * 2);
+    const cx = V === "frente" ? 20 : V === "tres4" ? 90 : 140;
+    const gr = g.createRadialGradient(cx, 170, 10, cx, 90, 240);
+    gr.addColorStop(0, `rgba(${PANTALLA.r},${PANTALLA.g},${PANTALLA.b},${0.55 * lc})`);
+    gr.addColorStop(1, `rgba(${PANTALLA.r},${PANTALLA.g},${PANTALLA.b},0)`);
+    g.save(); g.clip(contorno);
+    g.globalCompositeOperation = "soft-light";
+    g.fillStyle = gr; g.fillRect(-220, -220, 440, 440);
+    g.globalCompositeOperation = "source-over";
+    g.globalAlpha = 0.35;
+    g.fillStyle = gr; g.fillRect(-220, -220, 440, 440);
     g.restore();
   }
+}
+
+function boca(g: CanvasRenderingContext2D, e: EstadoPersonaje, V: Vista, expr: Expr) {
+  const v = VISEMAS[e.visema ?? "X"];
+  const oscuro = "#5A1E1E";
+  if (V === "perfil") {
+    // la boca vive en el contorno: el labio está en x≈134
+    if (v.open > 0.04) { elipse(g, 128, 76, 8 + 8 * v.ancho, 4 + 16 * v.open, oscuro, INK, 5); return; }
+    switch (expr) {
+      case "feliz": case "alivio": case "orgullo": P(g, `M136 68 Q 124 92 102 70 Q 120 78 136 68 Z`, oscuro, INK, 5); return;
+      case "sorpresa": elipse(g, 130, 78, 10, 14, oscuro, INK, 5); return;
+      case "estresado": P(g, `M134 74 l -8 -6 l -8 6 l -8 -6 l -8 6`, null, INK, 6); return;
+      case "triste": case "cansado": linea(g, [134, 76, 120, 70, 104, 80], INK, 7); return;
+      case "preocupado": linea(g, [134, 74, 108, 78], INK, 7); return;
+      case "duda": linea(g, [134, 70, 110, 78], INK, 7); return;
+      default: linea(g, [134, 72, 112, 74], INK, 7); return;
+    }
+  }
+  const bx = V === "frente" ? 0 : 74;
+  const anch = V === "frente" ? 1 : 0.78;
+  if (v.open > 0.04) {
+    const mw = 40 * v.ancho + 8, mh = 6 + 62 * v.open;
+    elipse(g, bx, 70, mw * anch, mh / 2 + 3, oscuro, INK, 6);
+    if (v.dientes) linea(g, [bx - mw * 0.6 * anch, 70 - mh / 2 + 5, bx + mw * 0.6 * anch, 70 - mh / 2 + 5], "#FFFFFF", 7);
+    return;
+  }
+  // en 3/4 la mitad lejana de la boca se acorta
+  const iz = 44 * anch, de = V === "tres4" ? 30 : 44;
+  switch (expr) {
+    case "feliz": case "alivio": case "orgullo":
+      P(g, `M${bx - iz} 58 Q ${bx} 106 ${bx + de} 58 Q ${bx} 74 ${bx - iz} 58 Z`, oscuro, INK, 6); break;
+    case "sorpresa": elipse(g, bx, 74, 18 * anch, 24, oscuro, INK, 6); break;
+    case "estresado": P(g, `M${bx - iz * 0.9} 74 l ${16 * anch} -10 l ${16 * anch} 10 l ${16 * anch} -10 l ${16 * anch} 10`, null, INK, 7); break;
+    case "triste": case "cansado": linea(g, [bx - iz * 0.72, 82, bx, 66, bx + de * 0.72, 82], INK, 8); break;
+    case "preocupado": linea(g, [bx - iz * 0.68, 76, bx, 68, bx + de * 0.68, 78], INK, 8); break;
+    case "duda": linea(g, [bx - iz * 0.64, 74, bx + de * 0.68, 66], INK, 8); break;
+    default: linea(g, [bx - iz * 0.68, 70, bx, 80, bx + de * 0.68, 70], INK, 8);
+  }
+}
+
+function gorra(g: CanvasRenderingContext2D, look: Look, V: Vista) {
+  const col = look.accColor ?? "#C2412D";
+  const osc = sombrear(col);
+  if (V === "frente") {
+    // visera de frente: un ala curva que tapa un poco la frente
+    P(g, `M-136 -56 C -136 -178 136 -178 136 -56 Z`, col, INK, 8);
+    linea(g, [0, -170, 0, -60], "rgba(27,27,34,0.25)", 4);
+    P(g, `M-126 -60 Q 0 -6 126 -60 Q 0 -34 -126 -60 Z`, osc, INK, 7);
+    return;
+  }
+  if (V === "tres4") {
+    P(g, `M-146 -50 C -150 -180 120 -186 138 -60 Z`, col, INK, 8);
+    linea(g, [30, -172, 50, -62], "rgba(27,27,34,0.25)", 4);
+    P(g, `M40 -66 Q 150 -72 204 -46 Q 150 -30 34 -46 Z`, osc, INK, 7); // visera hacia adelante en diagonal
+    return;
+  }
+  P(g, `M-148 -48 C -156 -176 110 -188 130 -66 Z`, col, INK, 8);
+  linea(g, [40, -174, 70, -64], "rgba(27,27,34,0.25)", 4);
+  P(g, `M96 -70 L 220 -58 Q 226 -46 100 -48 Z`, osc, INK, 7); // visera de perfil, recta hacia donde mira
+}
+
+function gorro(g: CanvasRenderingContext2D, look: Look, V: Vista) {
+  const col = look.accColor ?? "#FFFFFF";
+  const dx = V === "frente" ? 0 : V === "tres4" ? -12 : -24;
+  P(g, `M${-112 + dx} -96 C ${-156 + dx} -236 ${-40 + dx} -256 ${-8 + dx} -204 C ${24 + dx} -266 ${156 + dx} -236 ${112 + dx} -96 Z`, col, INK, 8);
+  if (V === "frente") P(g, `M-120 -114 h240 v36 h-240 Z`, "#EDEBE6", INK, 7);
+  else P(g, `M${-132} -112 Q ${dx + 10} -122 ${122} -110 v 36 Q ${dx + 10} -86 -132 -76 Z`, "#EDEBE6", INK, 7);
 }
 
 /**

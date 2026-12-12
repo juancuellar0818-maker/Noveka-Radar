@@ -1,0 +1,413 @@
+{
+  "anuncio": {
+    "version": 2,
+    "nicho": "comida-rapida",
+    "semilla": 72203,
+    "intentos": 7,
+    "adn": {
+      "paleta": "tomate",
+      "tipografia": "Sora|Playfair Display",
+      "modelos": {
+        "comanda": {
+          "ancho": 0.9158881373237818,
+          "largo": 2.11690906456206,
+          "curva": 0.3724138884572312,
+          "lineas": 6,
+          "papel": "#F4F1EA"
+        },
+        "hamburguesa": {
+          "radio": 0.9156658938154578,
+          "panAlto": 0.5636543661961332,
+          "carnes": 1,
+          "queso": true,
+          "lechuga": true,
+          "tomate": true,
+          "ajonjoli": 32,
+          "tostado": 0.5619000267004595,
+          "inclinacion": -0.15615141053684056,
+          "salsa": "roja"
+        },
+        "celular": {
+          "ancho": 0.7006307198945433,
+          "alto": 1.5,
+          "grosor": 0.1077484021242708,
+          "radio": 0.10468944990308957,
+          "modulo": "circulo",
+          "lentes": 3,
+          "marco": "plastico-satinado",
+          "dorso": "vidrio-esmerilado",
+          "botones": 4,
+          "botonLado": "ambos",
+          "colorIni": "#2B2B30",
+          "colorFin": "#1E5BD8",
+          "desgaste": 0.05499005542369559,
+          "pantalla": "ondas"
+        }
+      },
+      "animaciones": [
+        {
+          "tipo": "grua-baja",
+          "easing": "resorte",
+          "ang0": -35,
+          "ang1": 22.3,
+          "velocidad": 11.7613
+        },
+        {
+          "tipo": "inclinacion-perspectiva",
+          "easing": "back-suave",
+          "ang0": -21.7,
+          "ang1": 12.7,
+          "velocidad": 0.0173
+        },
+        {
+          "tipo": "giro-revela",
+          "easing": "expo-out",
+          "ang0": -23.3,
+          "ang1": 21.7,
+          "velocidad": 20.11
+        },
+        {
+          "tipo": "descenso",
+          "easing": "bezier-noveka",
+          "ang0": -33.4,
+          "ang1": 23.1,
+          "velocidad": 0.0231
+        },
+        {
+          "tipo": "paneo-guiado",
+          "easing": "cubic-inout",
+          "ang0": -21.7,
+          "ang1": 23.5,
+          "velocidad": 0.0395
+        },
+        {
+          "tipo": "acercamiento-foco",
+          "easing": "back-suave",
+          "ang0": -13.6,
+          "ang1": 14.7,
+          "velocidad": 0.0388
+        },
+        {
+          "tipo": "elevacion",
+          "easing": "back-suave",
+          "ang0": -26.3,
+          "ang1": 17.6,
+          "velocidad": 15.0445
+        },
+        {
+          "tipo": "rotacion-suave",
+          "easing": "bezier-noveka",
+          "ang0": -29.2,
+          "ang1": 11.7,
+          "velocidad": 0.0204
+        },
+        {
+          "tipo": "elevacion-2d",
+          "easing": "quint-inout",
+          "ang0": -8.3,
+          "ang1": 9.3,
+          "velocidad": 0.0186
+        },
+        {
+          "tipo": "zoom-revela",
+          "easing": "quint-inout",
+          "ang0": -31.9,
+          "ang1": 16.8,
+          "velocidad": 0.0259
+        },
+        {
+          "tipo": "asentamiento",
+          "easing": "back-suave",
+          "ang0": -8.2,
+          "ang1": 31.3,
+          "velocidad": 0.0285
+        },
+        {
+          "tipo": "orbita-corta",
+          "easing": "cubic-inout",
+          "ang0": -26,
+          "ang1": 31,
+          "velocidad": 8.8448
+        }
+      ],
+      "camaras": [
+        "grua-baja",
+        "inclinacion-perspectiva",
+        "giro-revela",
+        "descenso",
+        "paneo-guiado",
+        "acercamiento-foco",
+        "elevacion",
+        "rotacion-suave",
+        "elevacion-2d",
+        "zoom-revela",
+        "asentamiento",
+        "orbita-corta"
+      ],
+      "transiciones": [
+        "mascara-circulo",
+        "corte-seco",
+        "corte-movimiento",
+        "empuje-paralaje",
+        "zoom-a-traves",
+        "whip-pan",
+        "barrido-luz",
+        "enfoque",
+        "cinta",
+        "match-color",
+        "match-forma"
+      ],
+      "layouts": [
+        "sujeto-derecha",
+        "sujeto-centro",
+        "sujeto-abajo",
+        "sujeto-centro",
+        "sujeto-abajo",
+        "sujeto-arriba",
+        "sujeto-arriba",
+        "sujeto-abajo",
+        "sujeto-centro",
+        "sujeto-arriba",
+        "sujeto-centro",
+        "sujeto-arriba"
+      ],
+      "visuales": [
+        "comanda-imprime",
+        "notificacion",
+        "hamburguesa-arma",
+        "dos-chats",
+        "riel-comandas",
+        "reloj-espera",
+        "chat-vidrio",
+        "cinta-iconos",
+        "menu-agotado",
+        "traspaso",
+        "reticula-piezas",
+        "producto-cierre"
+      ]
+    },
+    "adn_distancias": [
+      {
+        "contra": "celulares",
+        "modelo": 0.14,
+        "modelos": {
+          "celular": 0.14
+        },
+        "animacion": 0.07,
+        "camara": 0,
+        "transicion": 0.09,
+        "paleta": 0
+      }
+    ],
+    "coherencia": {
+      "ok": true,
+      "planos": [
+        {
+          "plano": 1,
+          "ok": true,
+          "cruces": [
+            "sabado→tiempo",
+            "noche→tiempo"
+          ]
+        },
+        {
+          "plano": 2,
+          "ok": true,
+          "cruces": [
+            "mesa→mesa",
+            "cuatro→mesa"
+          ]
+        },
+        {
+          "plano": 3,
+          "ok": true,
+          "cruces": [
+            "cocina→cocina",
+            "celular→cocina",
+            "cocina→comida"
+          ]
+        },
+        {
+          "plano": 4,
+          "ok": true,
+          "cruces": [
+            "otro→competencia",
+            "lado→competencia"
+          ]
+        },
+        {
+          "plano": 5,
+          "ok": true,
+          "cruces": [
+            "manos→cocina",
+            "llenas→cocina",
+            "manos→ocupado",
+            "llenas→ocupado"
+          ]
+        },
+        {
+          "plano": 6,
+          "ok": true,
+          "cruces": [
+            "media→tiempo",
+            "hora→tiempo"
+          ]
+        },
+        {
+          "plano": 7,
+          "ok": true,
+          "cruces": [
+            "asistente→asistente",
+            "respuesta→asistente"
+          ]
+        },
+        {
+          "plano": 8,
+          "ok": true,
+          "cruces": [
+            "menu→atributos",
+            "horario→atributos",
+            "mesa→atributos"
+          ]
+        },
+        {
+          "plano": 9,
+          "ok": true,
+          "cruces": [
+            "promete→verdad",
+            "piden→comida"
+          ]
+        },
+        {
+          "plano": 10,
+          "ok": true,
+          "cruces": [
+            "avisa→traspaso",
+            "decidas→traspaso"
+          ]
+        },
+        {
+          "plano": 11,
+          "ok": true,
+          "cruces": [
+            "seis→piezas",
+            "piezas→piezas"
+          ]
+        },
+        {
+          "plano": 12,
+          "ok": true,
+          "cruces": [
+            "comenta→cta"
+          ]
+        }
+      ]
+    },
+    "reglas": {
+      "transiciones_repetidas": 0,
+      "movimientos_repetidos": 0,
+      "giros_de_producto": 1,
+      "proporcion_3d_pct": 33,
+      "objetos_3d_por_plano_max": 1
+    },
+    "bucles": {
+      "ok": true,
+      "planos": [
+        {
+          "plano": 1,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 2,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 3,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 4,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 5,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 6,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 7,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 8,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 9,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 10,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 11,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        },
+        {
+          "plano": 12,
+          "saltos": [],
+          "ciclos": [],
+          "ok": true
+        }
+      ]
+    },
+    "similitud": {
+      "max_pct": 8,
+      "contra": [
+        {
+          "contra": "celulares",
+          "planos_pct": 8
+        }
+      ]
+    },
+    "audio": {
+      "musica": "tension",
+      "lufs": -14.2,
+      "pico_dbtp": -1.4,
+      "ok": true
+    },
+    "tiempo": {
+      "total_s": 29.8,
+      "pct_3d": 33,
+      "pct_2d": 67
+    },
+    "render_s": 51.8,
+    "listo": true
+  }
+}

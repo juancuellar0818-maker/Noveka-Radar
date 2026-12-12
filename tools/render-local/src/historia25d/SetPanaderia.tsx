@@ -5,6 +5,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { mulberry32 } from "../comun3d";
+import { RecetaSet, recetaSet } from "./receta";
 import { texBaldosa, texCielo, texHaz, texLadrillo, texLetrero, texMadera, texPared, texRadial, texToldo } from "./texturas";
 
 export type Hora = "madrugada" | "manana" | "dia" | "tarde" | "noche";
@@ -119,28 +120,42 @@ export type EstadoSet = {
   fila?: number;
   /** Letrero de la fachada. */
   nombre?: string;
+  /** Receta de colores del local (si no viene, sale de la semilla). */
+  receta?: RecetaSet;
   /** Interruptores para medir el costo de cada efecto. */
   efectos?: { particulas?: boolean; sombras?: boolean; humo?: boolean; post?: boolean };
 };
 
+/** Muro frontal del horno: 1,6 × 1,3 m, 0,55 m de fondo, con el arco de la boca calado. */
+const geoMuroHorno = (() => {
+  const sh = new THREE.Shape();
+  sh.moveTo(-0.8, 0); sh.lineTo(0.8, 0); sh.lineTo(0.8, 1.3); sh.lineTo(-0.8, 1.3); sh.lineTo(-0.8, 0);
+  const boca = new THREE.Path();
+  boca.moveTo(-0.38, 0.6); boca.lineTo(-0.38, 0.86); boca.absarc(0, 0.86, 0.38, Math.PI, 0, true); boca.lineTo(0.38, 0.6); boca.lineTo(-0.38, 0.6);
+  sh.holes.push(boca);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.55, bevelEnabled: false, curveSegments: 20 });
+  return geo;
+})();
+
 export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, semilla }) => {
   const pal = PALETA_HORA[e.hora];
   const noche = e.hora === "noche" || e.hora === "madrugada";
+  const rc = e.receta ?? recetaSet(semilla);
   const M = useMemo(() => ({
-    piso: mat({ map: texBaldosa("#C9774E", "#F1E2C8", semilla, [8, 9]), roughness: 0.6 }),
-    pared: mat({ map: texPared("#F4C98E", semilla + 1, [3, 1.4], { color: "#3E8E9C", alto: 0.34 }) }),
-    paredLado: mat({ map: texPared("#F0B97E", semilla + 2, [3, 1.4], { color: "#3E8E9C", alto: 0.34 }) }),
+    piso: mat({ map: texBaldosa(rc.piso[0], rc.piso[1], semilla, [8, 9]), roughness: 0.6 }),
+    pared: mat({ map: texPared(rc.pared, semilla + 1, [3, 1.4], { color: rc.azulejo, alto: 0.34 }) }),
+    paredLado: mat({ map: texPared(rc.paredLado, semilla + 2, [3, 1.4], { color: rc.azulejo, alto: 0.34 }) }),
     techo: mat({ color: "#E8D2B4" }),
-    fachada: mat({ map: texPared("#F5A75E", semilla + 4, [4, 2]) }),
-    madera: mat({ map: texMadera("#9A5B34", semilla + 5, [2, 1]), roughness: 0.65 }),
+    fachada: mat({ map: texPared(rc.fachada, semilla + 4, [4, 2]) }),
+    madera: mat({ map: texMadera(rc.madera, semilla + 5, [2, 1]), roughness: 0.65 }),
     maderaClara: mat({ map: texMadera("#C98B55", semilla + 6, [2, 1]), roughness: 0.7 }),
     ladrillo: mat({ map: texLadrillo(semilla + 7, [1.5, 1.2]) }),
     metal: mat({ color: "#2D3A46", roughness: 0.35, metalness: 0.6 }),
     vidrio: new THREE.MeshPhysicalMaterial({ color: "#DFF2F7", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }),
-    marcoVerde: mat({ color: "#2E7D6B", roughness: 0.5 }),
+    marcoVerde: mat({ color: rc.marco, roughness: 0.5 }),
     acera: mat({ map: texBaldosa("#BDB3A6", "#CFC6B8", semilla + 8, [10, 4]) }),
     asfalto: mat({ color: "#4A4E57", roughness: 0.95 }),
-    toldo: mat({ map: texToldo("#D9413A", "#F7EBDD"), side: THREE.DoubleSide }),
+    toldo: mat({ map: texToldo(rc.toldo[0], rc.toldo[1]), side: THREE.DoubleSide }),
     letrero: mat({ map: texLetrero(e.nombre ?? "PANADERÍA", "del barrio · desde 1998", "#FBE7C2", "#8A2E1E"), emissive: new THREE.Color(noche ? "#FFE0A8" : "#000000"), emissiveIntensity: noche ? 0.35 : 0, emissiveMap: texLetrero(e.nombre ?? "PANADERÍA", "del barrio · desde 1998", "#FBE7C2", "#8A2E1E") }),
     canasto: mat({ color: "#B07A3E", roughness: 0.9 }),
     bandeja: mat({ color: "#9AA3AD", roughness: 0.3, metalness: 0.7 }),
@@ -150,10 +165,13 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
     pantallaCaja: mat({ color: "#111", emissive: new THREE.Color("#7DD3FC"), emissiveIntensity: 0.6 }),
     bombillo: new THREE.MeshBasicMaterial({ color: "#FFE3A3" }),
     pantalla: mat({ color: "#2E7D6B", roughness: 0.5, side: THREE.DoubleSide }),
-    bocaHorno: new THREE.MeshBasicMaterial({ color: new THREE.Color("#FF8A2A").lerp(new THREE.Color("#5A1A06"), (e.hornoQuemado ?? 0) * 0.6) }),
+    hollin: mat({ color: "#2A1A14", roughness: 1, side: THREE.BackSide }),
+    hollinPlano: mat({ color: "#2A1A14", roughness: 1 }),
+    brasaFondo: new THREE.MeshBasicMaterial({ map: texRadial("brasa", "rgba(255,120,30,0.95)"), color: new THREE.Color("#FFFFFF").lerp(new THREE.Color("#7A2A10"), (e.hornoQuemado ?? 0) * 0.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    brasaPiso: new THREE.MeshBasicMaterial({ map: texRadial("brasaPiso", "rgba(255,90,20,1)"), color: new THREE.Color("#FFFFFF").lerp(new THREE.Color("#6A2008"), (e.hornoQuemado ?? 0) * 0.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
     cielo: new THREE.MeshBasicMaterial({ map: texCielo(pal.cielo[0], pal.cielo[1]), fog: false }),
     casas: [mat({ color: "#7FB7A8" }), mat({ color: "#E9C46A" }), mat({ color: "#9C89B8" }), mat({ color: "#F4A261" })],
-  }), [semilla, e.hora, e.nombre, e.hornoQuemado, noche, pal]);
+  }), [semilla, e.hora, e.nombre, e.hornoQuemado, noche, pal, rc]);
 
   const r = useMemo(() => mulberry32(semilla + 99), [semilla]);
   void r;
@@ -225,7 +243,7 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
         <Caja pos={[1.95, 1.7, 0]} tam={[2.5, 1.6, 0.03]} m={M.vidrio} sombra={false} />
         <Caja pos={[1.95, 1.7, 0.05]} tam={[0.05, 1.6, 0.06]} m={M.marcoVerde} />
         {/* letrero y toldo */}
-        <mesh position={[0, 3.62, 0.14]} material={M.letrero}><planeGeometry args={[3.4, 1.06]} /></mesh>
+        <mesh position={[0, 3.55, 0.14]} material={M.letrero}><planeGeometry args={[2.6, 1.3]} /></mesh>
         <mesh position={[1.95, 2.72, 0.5]} rotation={[-0.55, 0, 0]} material={M.toldo} castShadow><planeGeometry args={[2.8, 1.1]} /></mesh>
         <mesh position={[0, 2.85, 0.4]} rotation={[-0.55, 0, 0]} material={M.toldo} castShadow><planeGeometry args={[1.7, 0.9]} /></mesh>
       </group>
@@ -259,15 +277,26 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
         {panesVitrina}
       </group>
 
-      {/* horno de ladrillo con boca encendida */}
+      {/* horno de ladrillo con boca hueca de verdad: muro frontal extruido con el arco calado,
+          túnel con hollín por dentro, piso de brasas y pared de fondo iluminada por el fuego */}
       <group position={[-2.75, 0, -2.85]}>
-        <Caja pos={[0, 0.55, 0]} tam={[1.6, 1.1, 1.3]} m={M.ladrillo} />
-        <mesh position={[0, 1.1, 0]} material={M.ladrillo} castShadow><sphereGeometry args={[0.8, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
-        <Caja pos={[0, 2.4, -0.3]} tam={[0.35, 2.2, 0.35]} m={M.ladrillo} />
-        <mesh position={[0, 0.95, 0.66]} material={M.bocaHorno}><circleGeometry args={[0.34, 24, 0, Math.PI]} /></mesh>
-        <Caja pos={[0, 0.94, 0.68]} tam={[0.75, 0.04, 0.06]} m={M.metal} />
+        <Caja pos={[0, 0.65, -0.275]} tam={[1.6, 1.3, 0.75]} m={M.ladrillo} />
+        <mesh position={[0, 0, 0.1]} geometry={geoMuroHorno} material={M.ladrillo} castShadow receiveShadow />
+        <mesh position={[0, 1.3, 0]} scale={[1, 0.7, 1]} material={M.ladrillo} castShadow><sphereGeometry args={[0.8, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+        <Caja pos={[0, 2.45, -0.3]} tam={[0.35, 2.1, 0.35]} m={M.ladrillo} />
+        {/* interior: bóveda y paredes con hollín (se ven por dentro) */}
+        <mesh position={[0, 0.86, 0.375]} rotation={[Math.PI / 2, 0, 0]} material={M.hollin}><cylinderGeometry args={[0.37, 0.37, 0.55, 24, 1, true]} /></mesh>
+        <mesh position={[-0.37, 0.73, 0.375]} rotation={[0, Math.PI / 2, 0]} material={M.hollinPlano}><planeGeometry args={[0.55, 0.27]} /></mesh>
+        <mesh position={[0.37, 0.73, 0.375]} rotation={[0, -Math.PI / 2, 0]} material={M.hollinPlano}><planeGeometry args={[0.55, 0.27]} /></mesh>
+        <mesh position={[0, 0.605, 0.375]} rotation={[-Math.PI / 2, 0, 0]} material={M.hollinPlano}><planeGeometry args={[0.74, 0.55]} /></mesh>
+        {/* brasas al fondo y en el piso del horno */}
+        <mesh position={[0, 0.8, 0.11]} material={M.brasaFondo}><planeGeometry args={[0.9, 0.7]} /></mesh>
+        <mesh position={[0, 0.612, 0.22]} rotation={[-Math.PI / 2, 0, 0]} material={M.brasaPiso}><planeGeometry args={[0.72, 0.3]} /></mesh>
+        {/* repisa de metal frente a la boca */}
+        <Caja pos={[0, 0.585, 0.72]} tam={[0.9, 0.04, 0.16]} m={M.metal} />
+        <pointLight position={[0, 0.85, 0.3]} color="#FF7A2A" intensity={2.4 * llama * (1 - (e.hornoQuemado ?? 0) * 0.45)} distance={1.6} decay={2} />
         <pointLight position={[0, 1.0, 1.0]} color="#FF8A3A" intensity={3.2 * llama * (1 - (e.hornoQuemado ?? 0) * 0.3)} distance={4.5} decay={2} />
-        {e.efectos?.humo !== false && <Humo t={t} desde={[0, 1.0, 0.6]} fuerza={e.hornoQuemado ?? 0} semilla={semilla + 12} />}
+        {e.efectos?.humo !== false && <Humo t={t} desde={[0, 0.95, 0.62]} fuerza={e.hornoQuemado ?? 0} semilla={semilla + 12} />}
       </group>
 
       {/* estantería de canastos */}

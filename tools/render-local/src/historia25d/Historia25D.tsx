@@ -11,11 +11,15 @@ export const FPS = 30;
 
 function useFuentes() {
   const [h] = useState(() => delayRender("fuentes"));
+  const [lista, setLista] = useState(false);
   useEffect(() => {
     Promise.all([new FontFace("Archivo Black", `url(${archivoBlack})`).load(), new FontFace("Inter Tight", `url(${inter800})`, { weight: "800" }).load()])
-      .then((fs) => { fs.forEach((f) => (document as any).fonts.add(f)); continueRender(h); })
-      .catch(() => continueRender(h));
+      .then((fs) => { fs.forEach((f) => (document as any).fonts.add(f)); setLista(true); })
+      .catch(() => setLista(true));
   }, [h]);
+  // se libera después de montar la escena 3D (los efectos de los hijos corren antes que este)
+  useEffect(() => { if (lista) continueRender(h); }, [lista, h]);
+  return lista;
 }
 
 /** Subtítulos palabra por palabra: grupos de hasta 3 palabras, la palabra activa en dorado cálido. */
@@ -60,7 +64,7 @@ const HumoDelante: React.FC<{ k: number; t: number }> = ({ k, t }) => {
 };
 
 export const Historia25D: React.FC<{ sb: Storyboard; subtitulos?: boolean }> = ({ sb, subtitulos = true }) => {
-  useFuentes();
+  const fuentesListas = useFuentes();
   const f = useCurrentFrame();
   const t = f / FPS;
   const tm = useMemo(() => calcularTiempos(sb), [sb]);
@@ -76,7 +80,7 @@ export const Historia25D: React.FC<{ sb: Storyboard; subtitulos?: boolean }> = (
   return (
     <AbsoluteFill style={{ background: "#05070B" }}>
       <AbsoluteFill style={{ filter: barrido > 0.05 ? `blur(${(barrido * 14).toFixed(1)}px)` : undefined }}>
-        <Escena25D t={t} semilla={sb.semilla} cam={cam} set={set} personajes={personajes} grado={grado} />
+        {fuentesListas && <Escena25D t={t} semilla={sb.semilla} cam={cam} set={set} personajes={personajes} grado={grado} />}
       </AbsoluteFill>
       {barrido > 0.05 && <AbsoluteFill style={{ background: `linear-gradient(90deg, rgba(255,240,220,0) 0%, rgba(255,240,220,${0.25 * barrido}) 50%, rgba(255,240,220,0) 100%)` }} />}
       <HumoDelante k={Math.max(0, Math.min(1, humo))} t={t} />

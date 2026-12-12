@@ -111,13 +111,28 @@ export function texToldo(a: string, b: string) {
 }
 
 export function texLetrero(texto: string, sub: string, fondo: string, tinta: string) {
-  return memo(`let${texto}${sub}`, () => {
-    const { c, g } = lienzo(1024, 320);
-    g.fillStyle = fondo; g.beginPath(); g.roundRect(8, 8, 1008, 304, 40); g.fill();
-    g.strokeStyle = "#1B1B22"; g.lineWidth = 12; g.stroke();
+  // la clave incluye si la fuente ya cargó: así nunca se queda pegada una textura con la fuente de respaldo
+  const lista = typeof document !== "undefined" && (document as any).fonts?.check?.("400 40px 'Archivo Black'");
+  return memo(`let${texto}${sub}${lista}`, () => {
+    // 2 líneas para que el nombre quepa completo en cuadro vertical; cada línea se ajusta al ancho.
+    // Peso 400: es el único que trae Archivo Black (pedir 900 hace que el navegador lo "engorde" o use otra fuente).
+    const { c, g } = lienzo(1024, 512);
+    g.fillStyle = fondo; g.beginPath(); g.roundRect(10, 10, 1004, 492, 48); g.fill();
+    g.strokeStyle = "#1B1B22"; g.lineWidth = 14; g.stroke();
     g.fillStyle = tinta; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "900 128px 'Archivo Black', 'Arial Black', sans-serif"; g.fillText(texto, 512, 140);
-    g.font = "700 54px 'Inter Tight', Arial, sans-serif"; g.fillText(sub, 512, 250);
+    const partes = texto.trim().split(/\s+/);
+    const l1 = partes.length > 1 ? partes[0] : "";
+    const l2 = partes.length > 1 ? partes.slice(1).join(" ") : partes[0];
+    const ajustar = (txt: string, tam: number, fam: string, maxW: number) => {
+      let s = tam;
+      g.font = `400 ${s}px ${fam}`;
+      while (g.measureText(txt).width > maxW && s > 20) { s -= 4; g.font = `400 ${s}px ${fam}`; }
+      return s;
+    };
+    const fam = "'Archivo Black', 'Arial Black', sans-serif";
+    if (l1) { ajustar(l1, 96, fam, 860); g.fillText(l1, 512, 120); }
+    ajustar(l2, 190, fam, 900); g.fillText(l2, 512, l1 ? 275 : 230);
+    g.font = "800 46px 'Inter Tight', Arial, sans-serif"; g.fillText(sub, 512, 430);
     return tex(c);
   });
 }

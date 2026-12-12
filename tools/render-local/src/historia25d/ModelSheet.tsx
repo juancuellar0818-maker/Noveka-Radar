@@ -12,7 +12,7 @@ const Celda: React.FC<{ quien: string; vista: Vista; expr: Expr; pose: Pose; dir
   return <canvas ref={ref} width={CW} height={CH} style={{ width: w, height: (w * CH) / CW }} />;
 };
 
-export const ModelSheet: React.FC<{ hoja: "vistas" | "expresiones" }> = ({ hoja }) => {
+export const ModelSheet: React.FC<{ hoja: "vistas" | "expresiones" | "poses" }> = ({ hoja }) => {
   const nombres = Object.keys(REPARTO25D);
   const txt: React.CSSProperties = { color: "#F8FAFC", fontFamily: "Inter, Arial", fontSize: 30, fontWeight: 700 };
   if (hoja === "vistas") {
@@ -23,6 +23,20 @@ export const ModelSheet: React.FC<{ hoja: "vistas" | "expresiones" }> = ({ hoja 
           <div key={n} style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 440 }}>
             <div style={{ ...txt, width: 150, alignSelf: "center" }}>{REPARTO25D[n].nombre}</div>
             {(["frente", "tres4", "perfil"] as Vista[]).map((v) => <Celda key={v} quien={n} vista={v} expr="neutral" pose="abajo" w={280} />)}
+          </div>
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  if (hoja === "poses") {
+    const ps: [Expr, Pose][] = [["preocupado", "celular"], ["estresado", "cabeza"], ["sorpresa", "bandeja"], ["feliz", "senalar"], ["neutral", "amasar"]];
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(#0B0F17,#141B2A)", padding: 30 }}>
+        <div style={{ ...txt, fontSize: 44, marginBottom: 10 }}>Gestos en cada vista · frente / 3/4 / perfil</div>
+        {ps.map(([e, p]) => (
+          <div key={p} style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 360 }}>
+            <div style={{ ...txt, width: 150, alignSelf: "center", fontSize: 24 }}>{p}</div>
+            {(["frente", "tres4", "perfil"] as Vista[]).map((v) => <Celda key={v} quien={p === "celular" ? "brayan" : "yolanda"} vista={v} expr={e} pose={p} w={225} />)}
           </div>
         ))}
       </AbsoluteFill>

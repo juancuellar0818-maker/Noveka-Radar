@@ -23,8 +23,11 @@ async function hacerReporte(sb) {
   const { build } = await import("esbuild");
   const tmp = path.join(OUT, "_reporte.mjs");
   await build({ entryPoints: [path.join(AQUI, "src", "historia25d", "reporte.ts")], bundle: true, platform: "node", format: "esm", outfile: tmp, logLevel: "error" });
-  const { reporte } = await import("file://" + tmp.replace(/\\/g, "/") + "?v=" + Date.now());
-  return reporte(sb);
+  const m = await import("file://" + tmp.replace(/\\/g, "/") + "?v=" + Date.now());
+  const rep = m.reporte(sb);
+  rep.adn = m.adnHistoria(sb);
+  rep._comparar = m.compararAdn;
+  return rep;
 }
 if (cmd === "prueba") {
   const serveUrl = await serve();
@@ -38,7 +41,7 @@ if (cmd === "prueba") {
     await renderStill({ composition: comp, serveUrl, inputProps, output: salida, frame: 40, chromiumOptions, browserExecutable, overwrite: true });
     console.log(`toma ${toma}: ${((Date.now() - t0) / 1000).toFixed(1)} s → ${salida}`);
   }
-  for (const hoja of ["vistas", "expresiones"]) {
+  for (const hoja of ["vistas", "expresiones", "poses"]) {
     const inputProps = { hoja };
     const comp = await selectComposition({ serveUrl, id: "ModelSheet", inputProps, chromiumOptions, browserExecutable });
     const salida = path.join(OUT, `model-sheet-${hoja}.png`);
@@ -106,6 +109,7 @@ if (cmd === "storyboard" || cmd === "video") {
     void build;
     const tabla = await selectComposition({ serveUrl, id: "StoryboardTabla", inputProps: { sb, filas }, chromiumOptions, browserExecutable });
     await renderStill({ composition: tabla, serveUrl, inputProps: { sb, filas }, output: path.join(dir, "storyboard.png"), frame: 0, chromiumOptions, browserExecutable, overwrite: true });
+    delete rep._comparar;
     fs.writeFileSync(path.join(dir, "reporte-storyboard.json"), JSON.stringify(rep, null, 2));
     console.log(JSON.stringify(rep.reglas), "zonas", rep.conteo_zonas, "angulos", rep.conteo_angulos, "mov%", rep.camara_en_movimiento_pct, "quieto max", rep.plano_quieto_mas_largo_s);
     process.exit(0);
@@ -116,7 +120,30 @@ if (cmd === "storyboard" || cmd === "video") {
     onProgress: ({ progress }) => process.stderr.write(`  ${Math.round(progress * 100)} %\r`) }));
   const seg = (Date.now() - t0) / 1000;
   const render = { segundos_render: +seg.toFixed(1), cuadros: comp.durationInFrames, seg_por_cuadro: +(seg / comp.durationInFrames).toFixed(3), vram_max_mb_gpu_total: vramMaxMB, gl: GL, concurrencia: CONCURRENCIA };
+  // ADN contra los últimos 10 (historial local en estado/, fuera de git). --sin-historial no lo cuenta.
+  const HIST = path.join(AQUI, "estado", "historial-historia25d.json");
+  fs.mkdirSync(path.dirname(HIST), { recursive: true });
+  const historial = fs.existsSync(HIST) ? JSON.parse(fs.readFileSync(HIST, "utf8")) : [];
+  const sinHist = process.argv.includes("--sin-historial");
+  const previos = historial.filter((h) => h.id !== sb.id).slice(-10);
+  const comparar = rep._comparar; delete rep._comparar;
+  const contra = previos.map((h) => ({ contra: h.id, ...comparar(rep.adn, h.adn) }));
+  const { spawnSync } = await import("node:child_process");
+  const PREVIEW = path.join(AQUI, "..", "..", "render", "preview");
+  const simil = previos.filter((h) => h.video && fs.existsSync(h.video)).map((h) => {
+    const r = spawnSync(process.execPath, [path.join(PREVIEW, "tools", "similitud.mjs"), salida, h.video], { cwd: PREVIEW, encoding: "utf8" });
+    try { return { contra: h.id, planos_pct: JSON.parse(r.stdout).similitud_planos_pct }; } catch { return { contra: h.id, error: true }; }
+  });
+  const adnCheck = {
+    comparado_con: previos.length,
+    contra,
+    partes_repetidas: [...new Set(contra.flatMap((c) => c.repetidas))],
+    similitud_cuadros: simil,
+    regla: "Si una parte se parece más de 20 % a uno de los últimos 10, el Diseñador cambia esa parte (otra receta, otro reparto, otra secuencia de cámara) antes de entregar.",
+  };
+  if (!sinHist) fs.writeFileSync(HIST, JSON.stringify([...historial.filter((h) => h.id !== sb.id), { id: sb.id, fecha: new Date().toISOString(), video: salida, adn: rep.adn }].slice(-30), null, 2));
   fs.writeFileSync(path.join(dir, "reporte-render.json"), JSON.stringify({ render, ...rep }, null, 2));
+  fs.writeFileSync(path.join(dir, "metricas.json"), JSON.stringify({ historia25d: { version: 1, id: sb.id, nicho: sb.nicho, semilla: sb.semilla, adn: rep.adn, adn_contra_ultimos_10: adnCheck, render, reglas: rep.reglas } }, null, 2));
   console.log("\n", JSON.stringify(render));
   process.exit(0);
 }

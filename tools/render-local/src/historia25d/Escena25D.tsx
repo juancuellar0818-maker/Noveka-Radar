@@ -45,7 +45,8 @@ export const Escena25D: React.FC<{
     <ThreeCanvas width={W} height={H} shadows={set.efectos?.sombras !== false} gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }} camera={{ fov: cam.fov, position: cam.pos }}>
       <Camara c={cam} />
       <color attach="background" args={[pal.cielo[1]]} />
-      <fog attach="fog" args={[pal.niebla, 7, 26]} />
+      {/* la niebla empieza detrás del sujeto: en un tele largo (dolly zoom desde la calle) no lava la imagen */}
+      <fog attach="fog" args={[pal.niebla, Math.max(7, Math.hypot(cam.pos[0] - cam.mira[0], cam.pos[2] - cam.mira[2]) + 1.5), 26]} />
       <hemisphereLight args={[relleno, new THREE.Color("#7A4A2E"), pal.ambI]} />
       <ambientLight color={relleno} intensity={0.25} />
       {/* sol (o luna) entrando por la vitrina y la puerta: sombras largas y haz con volumen */}

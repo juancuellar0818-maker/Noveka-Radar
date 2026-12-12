@@ -1,0 +1,423 @@
+{
+  "render": {
+    "segundos_render": 89.3,
+    "cuadros": 1349,
+    "seg_por_cuadro": 0.066,
+    "vram_max_mb_gpu_total": 5536,
+    "gl": "angle",
+    "concurrencia": 4
+  },
+  "duracion_s": 44.95,
+  "cuadros": 1349,
+  "palabras": 103,
+  "palabras_por_segundo": 2.5,
+  "zonas_principales": [
+    "calle",
+    "mostrador",
+    "horno"
+  ],
+  "zonas_visibles": [
+    "calle",
+    "entrada",
+    "mostrador",
+    "vitrina",
+    "horno"
+  ],
+  "conteo_zonas": 5,
+  "conteo_angulos": 18,
+  "camara_en_movimiento_pct": 80.2,
+  "plano_quieto_mas_largo_s": 2.77,
+  "plano_quieto_mas_largo_en_s": 42.2,
+  "transiciones": [
+    {
+      "de": "b1",
+      "a": "b2",
+      "tipo": "puerta",
+      "t": 4.03,
+      "desc": "La cámara cruza la puerta sin corte: de la calle al mostrador."
+    },
+    {
+      "de": "b2",
+      "a": "b3",
+      "tipo": "continua",
+      "t": 8.28,
+      "desc": "El movimiento sigue y se cierra hacia sus manos."
+    },
+    {
+      "de": "b3",
+      "a": "b4",
+      "tipo": "barrido",
+      "t": 11.33,
+      "desc": "Whip pan hacia el horno: el olor a quemado le voltea la cabeza."
+    },
+    {
+      "de": "b4",
+      "a": "b5",
+      "tipo": "humo",
+      "t": 15.18,
+      "desc": "El humo del horno llena el cuadro y al abrirse ya es de noche."
+    },
+    {
+      "de": "b5",
+      "a": "b6",
+      "tipo": "continua",
+      "t": 21.82,
+      "desc": "La grúa termina y empieza un acercamiento lento."
+    },
+    {
+      "de": "b6",
+      "a": "b7",
+      "tipo": "match",
+      "t": 26.07,
+      "desc": "Match cut por objeto: la servilleta de papel (centro abajo) se vuelve el celular de Brayan en el mismo lugar del cuadro."
+    },
+    {
+      "de": "b7",
+      "a": "b8",
+      "tipo": "continua",
+      "t": 32.32,
+      "desc": "La cámara sigue abriéndose y empieza a girar alrededor de Yolanda."
+    },
+    {
+      "de": "b8",
+      "a": "b9",
+      "tipo": "match",
+      "t": 34.97,
+      "desc": "Corte por forma: la masa redonda en sus manos → el pan dorado de la vitrina a la mañana siguiente."
+    },
+    {
+      "de": "b9",
+      "a": "b10",
+      "tipo": "continua",
+      "t": 40.43,
+      "desc": "El dolly zoom termina cerca de ella y sigue el acercamiento."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "desde": 0,
+      "hasta": 4.03,
+      "frase": "Cinco de la mañana. Yolanda ya huele a pandebono.",
+      "zona": "calle",
+      "camara": "dolly-entrada"
+    },
+    {
+      "id": "b2",
+      "desde": 4.03,
+      "hasta": 8.28,
+      "frase": "Pero el celular no para: audios, pedidos, «¿me guarda seis?»",
+      "zona": "mostrador",
+      "camara": "truck"
+    },
+    {
+      "id": "b3",
+      "desde": 8.28,
+      "hasta": 11.33,
+      "frase": "Contesta uno, anota otro en una servilleta…",
+      "zona": "mostrador",
+      "camara": "detalle"
+    },
+    {
+      "id": "b4",
+      "desde": 11.33,
+      "hasta": 15.18,
+      "frase": "…y al abrir el horno, la bandeja salió negra.",
+      "zona": "horno",
+      "camara": "push-in"
+    },
+    {
+      "id": "b5",
+      "desde": 15.18,
+      "hasta": 21.82,
+      "frase": "De noche encontró la servilleta: los pandebonos de doña Marta, para el cumple de la nieta.",
+      "zona": "mostrador",
+      "camara": "grua"
+    },
+    {
+      "id": "b6",
+      "desde": 21.82,
+      "hasta": 26.07,
+      "frase": "Le quedó mal a la vecina de toda la vida.",
+      "zona": "mostrador",
+      "camara": "push-in"
+    },
+    {
+      "id": "b7",
+      "desde": 26.07,
+      "hasta": 32.32,
+      "frase": "Brayan le mostró un asistente de Noveka que contesta el WhatsApp y anota cada pedido.",
+      "zona": "mostrador",
+      "camara": "rack-focus"
+    },
+    {
+      "id": "b8",
+      "desde": 32.32,
+      "hasta": 34.97,
+      "frase": "Ella vuelve a lo suyo: hornear.",
+      "zona": "mostrador",
+      "camara": "orbita"
+    },
+    {
+      "id": "b9",
+      "desde": 34.97,
+      "hasta": 40.43,
+      "frase": "Al otro día, la caja de doña Marta fue la primera en salir.",
+      "zona": "calle",
+      "camara": "dolly-zoom"
+    },
+    {
+      "id": "b10",
+      "desde": 40.43,
+      "hasta": 44.95,
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in"
+    }
+  ],
+  "coherencia": [
+    {
+      "beat": "b1",
+      "frase": "Cinco de la mañana. Yolanda ya huele a pandebono.",
+      "zona": "calle + entrada",
+      "porque": "Presenta el lugar y a la protagonista antes de que amanezca: la hora y el olor del pan se ven, no se explican.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b2",
+      "frase": "Pero el celular no para: audios, pedidos, «¿me guarda seis?»",
+      "zona": "mostrador + entrada + vitrina",
+      "porque": "La frase es el celular que no para: se ve el celular en su mano y su cara cambiando mientras camina.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b3",
+      "frase": "Contesta uno, anota otro en una servilleta…",
+      "zona": "mostrador",
+      "porque": "La servilleta es el objeto que va a fallar: la mostramos de cerca para que luego se reconozca.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b4",
+      "frase": "…y al abrir el horno, la bandeja salió negra.",
+      "zona": "horno",
+      "porque": "La frase dice horno y bandeja: la cámara está en el horno y la bandeja quemada sale hacia la cámara.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b5",
+      "frase": "De noche encontró la servilleta: los pandebonos de doña Marta, para el cumple de la nieta.",
+      "zona": "mostrador + vitrina",
+      "porque": "La grúa revela el olvido: primero el local vacío, después la servilleta con el pedido que no salió.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b6",
+      "frase": "Le quedó mal a la vecina de toda la vida.",
+      "zona": "mostrador",
+      "porque": "El punto más bajo: la tensión se marca con un push-in lento, sin cortar.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b7",
+      "frase": "Brayan le mostró un asistente de Noveka que contesta el WhatsApp y anota cada pedido.",
+      "zona": "mostrador",
+      "porque": "El giro llega por el celular: rack focus del celular a la cara para ver cómo lo entiende.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b8",
+      "frase": "Ella vuelve a lo suyo: hornear.",
+      "zona": "mostrador",
+      "porque": "Vuelve a lo suyo: la órbita la pone en el centro de su mundo otra vez, con las manos en la masa.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b9",
+      "frase": "Al otro día, la caja de doña Marta fue la primera en salir.",
+      "zona": "calle + vitrina + mostrador + entrada",
+      "porque": "El clímax: el dolly zoom deja a Yolanda del mismo tamaño mientras todo crece alrededor; la caja está en sus manos cuando la frase la nombra.",
+      "ok": true,
+      "fallas": []
+    },
+    {
+      "beat": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador + vitrina",
+      "porque": "Ruptura de la cuarta pared después del clímax: ella nos habla a nosotros.",
+      "ok": true,
+      "fallas": []
+    }
+  ],
+  "cambios_de_vista": [
+    {
+      "t": 4.03,
+      "quien": "yolanda",
+      "de": "frente",
+      "a": "tres4",
+      "como": "en el corte"
+    },
+    {
+      "t": 6.73,
+      "quien": "yolanda",
+      "de": "tres4",
+      "a": "frente",
+      "como": "en el movimiento"
+    },
+    {
+      "t": 11.4,
+      "quien": "yolanda",
+      "de": "frente",
+      "a": "perfil",
+      "como": "en el corte"
+    },
+    {
+      "t": 15.2,
+      "quien": "yolanda",
+      "de": "perfil",
+      "a": "frente",
+      "como": "en el corte"
+    },
+    {
+      "t": 26.1,
+      "quien": "brayan",
+      "de": "tres4",
+      "a": "perfil",
+      "como": "en el corte"
+    },
+    {
+      "t": 32.33,
+      "quien": "yolanda",
+      "de": "frente",
+      "a": "tres4",
+      "como": "en el corte"
+    },
+    {
+      "t": 32.97,
+      "quien": "yolanda",
+      "de": "tres4",
+      "a": "frente",
+      "como": "en el movimiento"
+    },
+    {
+      "t": 34.47,
+      "quien": "yolanda",
+      "de": "frente",
+      "a": "tres4",
+      "como": "en el movimiento"
+    },
+    {
+      "t": 35,
+      "quien": "yolanda",
+      "de": "tres4",
+      "a": "frente",
+      "como": "en el corte"
+    }
+  ],
+  "vistas_de_espalda": "ninguna",
+  "reglas": {
+    "zonas_minimo_4": true,
+    "ningun_plano_quieto_mas_de_4s": true,
+    "sin_fundidos": true,
+    "duracion_35_45": true
+  },
+  "adn": {
+    "nicho": "panaderia",
+    "semilla": 311,
+    "receta": "durazno",
+    "negocio": "PANADERÍA YOLY",
+    "protagonista": "yolanda",
+    "reparto": [
+      "brayan",
+      "dona_marta",
+      "jhon",
+      "lucia",
+      "yolanda"
+    ],
+    "zonas": [
+      "calle",
+      "mostrador",
+      "mostrador",
+      "horno",
+      "mostrador",
+      "mostrador",
+      "mostrador",
+      "mostrador",
+      "calle",
+      "mostrador"
+    ],
+    "movimientos": [
+      "dolly-entrada",
+      "truck",
+      "detalle",
+      "push-in",
+      "grua",
+      "push-in",
+      "rack-focus",
+      "orbita",
+      "dolly-zoom",
+      "push-in"
+    ],
+    "transiciones": [
+      "puerta",
+      "continua",
+      "barrido",
+      "humo",
+      "continua",
+      "match",
+      "continua",
+      "match",
+      "continua",
+      "continua"
+    ],
+    "color": [
+      "madrugada",
+      "manana",
+      "manana",
+      "manana",
+      "noche",
+      "noche",
+      "noche",
+      "noche",
+      "dia",
+      "dia"
+    ],
+    "expresiones": [
+      "alivio",
+      "cansado",
+      "duda",
+      "estresado",
+      "feliz",
+      "neutral",
+      "orgullo",
+      "preocupado",
+      "sorpresa",
+      "triste"
+    ],
+    "poses": [
+      "abajo",
+      "amasar",
+      "bandeja",
+      "brazos-cruzados",
+      "cabeza",
+      "celebrar",
+      "celular",
+      "hombros",
+      "senalar"
+    ],
+    "props": [
+      "bandeja",
+      "caja",
+      "servilleta"
+    ],
+    "duracion_s": 45
+  }
+}
