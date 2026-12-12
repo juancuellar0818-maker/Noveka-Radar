@@ -1,0 +1,1727 @@
+{
+  "id": "quesos-nubia",
+  "nicho": "Quesería",
+  "titulo": "Quesería: dos bolsas iguales y dos pedidos cruzados",
+  "negocio": "QUESOS DOÑA NUBIA",
+  "semilla": 1207,
+  "receta": "menta",
+  "kit": "quesos",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "nubia": {
+      "nombre": "Doña Nubia",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#C2412D",
+      "pelo": "corto",
+      "colorPelo": "#2B1B14",
+      "acc": "panoleta",
+      "accColor": "#F3EEE2",
+      "edad": "mayor"
+    },
+    "mateo": {
+      "nombre": "Mateo",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2F6DB5",
+      "pelo": "corto",
+      "colorPelo": "#17100C",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Vecina",
+      "piel": "#7A4A2E",
+      "pielSombra": "#5E3721",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#9C89B8",
+      "pelo": "trenzas",
+      "colorPelo": "#1A1110",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/quesos-nubia.mp3",
+    "words": [
+      {
+        "w": "Seis",
+        "start": 0,
+        "end": 0.24,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.32,
+        "end": 0.4,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.44,
+        "end": 0.48,
+        "scene": 0
+      },
+      {
+        "w": "mañana,",
+        "start": 0.56,
+        "end": 1.2,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.24,
+        "end": 1.28,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 1.32,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "celular",
+        "start": 1.44,
+        "end": 1.84,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 2,
+        "end": 2.16,
+        "scene": 0
+      },
+      {
+        "w": "deja",
+        "start": 2.24,
+        "end": 2.48,
+        "scene": 0
+      },
+      {
+        "w": "que",
+        "start": 2.56,
+        "end": 2.64,
+        "scene": 0
+      },
+      {
+        "w": "doña",
+        "start": 2.72,
+        "end": 2.88,
+        "scene": 0
+      },
+      {
+        "w": "Nubia",
+        "start": 2.92,
+        "end": 3.2,
+        "scene": 0
+      },
+      {
+        "w": "corte",
+        "start": 3.28,
+        "end": 3.52,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 3.56,
+        "end": 3.6,
+        "scene": 0
+      },
+      {
+        "w": "queso",
+        "start": 3.68,
+        "end": 3.92,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 3.96,
+        "end": 4,
+        "scene": 0
+      },
+      {
+        "w": "los",
+        "start": 4.08,
+        "end": 4.16,
+        "scene": 0
+      },
+      {
+        "w": "buñuelos.",
+        "start": 4.24,
+        "end": 5.04,
+        "scene": 0
+      },
+      {
+        "w": "Los",
+        "start": 5.28,
+        "end": 5.36,
+        "scene": 1
+      },
+      {
+        "w": "domicilios",
+        "start": 5.44,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "le",
+        "start": 6.04,
+        "end": 6.08,
+        "scene": 1
+      },
+      {
+        "w": "llegan",
+        "start": 6.16,
+        "end": 6.4,
+        "scene": 1
+      },
+      {
+        "w": "por",
+        "start": 6.52,
+        "end": 6.64,
+        "scene": 1
+      },
+      {
+        "w": "audio,",
+        "start": 6.88,
+        "end": 7.28,
+        "scene": 1
+      },
+      {
+        "w": "por",
+        "start": 7.32,
+        "end": 7.36,
+        "scene": 1
+      },
+      {
+        "w": "chat",
+        "start": 7.52,
+        "end": 7.84,
+        "scene": 1
+      },
+      {
+        "w": "y",
+        "start": 7.92,
+        "end": 8,
+        "scene": 1
+      },
+      {
+        "w": "por",
+        "start": 8.08,
+        "end": 8.16,
+        "scene": 1
+      },
+      {
+        "w": "llamada.",
+        "start": 8.2,
+        "end": 8.88,
+        "scene": 1
+      },
+      {
+        "w": "Ella",
+        "start": 9.12,
+        "end": 9.28,
+        "scene": 2
+      },
+      {
+        "w": "los",
+        "start": 9.36,
+        "end": 9.44,
+        "scene": 2
+      },
+      {
+        "w": "apunta",
+        "start": 9.52,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 9.88,
+        "end": 9.92,
+        "scene": 2
+      },
+      {
+        "w": "las",
+        "start": 10,
+        "end": 10.08,
+        "scene": 2
+      },
+      {
+        "w": "bolsas,",
+        "start": 10.16,
+        "end": 10.72,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 10.76,
+        "end": 10.8,
+        "scene": 2
+      },
+      {
+        "w": "lapicero.",
+        "start": 10.92,
+        "end": 11.44,
+        "scene": 2
+      },
+      {
+        "w": "Dos",
+        "start": 11.92,
+        "end": 12.16,
+        "scene": 3
+      },
+      {
+        "w": "bolsas",
+        "start": 12.24,
+        "end": 12.56,
+        "scene": 3
+      },
+      {
+        "w": "se",
+        "start": 12.64,
+        "end": 12.72,
+        "scene": 3
+      },
+      {
+        "w": "parecían.",
+        "start": 12.84,
+        "end": 13.36,
+        "scene": 3
+      },
+      {
+        "w": "Y",
+        "start": 13.68,
+        "end": 13.76,
+        "scene": 3
+      },
+      {
+        "w": "se",
+        "start": 13.8,
+        "end": 13.84,
+        "scene": 3
+      },
+      {
+        "w": "cruzaron.",
+        "start": 13.92,
+        "end": 14.76,
+        "scene": 3
+      },
+      {
+        "w": "Esa",
+        "start": 15.04,
+        "end": 15.2,
+        "scene": 4
+      },
+      {
+        "w": "tarde,",
+        "start": 15.28,
+        "end": 15.76,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 15.84,
+        "end": 15.92,
+        "scene": 4
+      },
+      {
+        "w": "vecina",
+        "start": 16.04,
+        "end": 16.32,
+        "scene": 4
+      },
+      {
+        "w": "de",
+        "start": 16.36,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "los",
+        "start": 16.48,
+        "end": 16.56,
+        "scene": 4
+      },
+      {
+        "w": "buñuelos",
+        "start": 16.64,
+        "end": 17.12,
+        "scene": 4
+      },
+      {
+        "w": "recibió",
+        "start": 17.24,
+        "end": 17.6,
+        "scene": 4
+      },
+      {
+        "w": "cuajada.",
+        "start": 17.68,
+        "end": 18.24,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 18.64,
+        "end": 18.72,
+        "scene": 5
+      },
+      {
+        "w": "la",
+        "start": 18.76,
+        "end": 18.8,
+        "scene": 5
+      },
+      {
+        "w": "llamada",
+        "start": 18.88,
+        "end": 19.2,
+        "scene": 5
+      },
+      {
+        "w": "de",
+        "start": 19.24,
+        "end": 19.28,
+        "scene": 5
+      },
+      {
+        "w": "reclamo",
+        "start": 19.36,
+        "end": 19.76,
+        "scene": 5
+      },
+      {
+        "w": "llegó",
+        "start": 19.84,
+        "end": 20.08,
+        "scene": 5
+      },
+      {
+        "w": "en",
+        "start": 20.2,
+        "end": 20.32,
+        "scene": 5
+      },
+      {
+        "w": "plena",
+        "start": 20.4,
+        "end": 20.72,
+        "scene": 5
+      },
+      {
+        "w": "hora",
+        "start": 20.8,
+        "end": 20.96,
+        "scene": 5
+      },
+      {
+        "w": "pico.",
+        "start": 21.04,
+        "end": 21.84,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 21.92,
+        "end": 22,
+        "scene": 6
+      },
+      {
+        "w": "hijo",
+        "start": 22.04,
+        "end": 22.16,
+        "scene": 6
+      },
+      {
+        "w": "Mateo",
+        "start": 22.24,
+        "end": 22.64,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.68,
+        "end": 22.72,
+        "scene": 6
+      },
+      {
+        "w": "dejó",
+        "start": 22.8,
+        "end": 23,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 23.04,
+        "end": 23.12,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 23.2,
+        "end": 23.68,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 23.72,
+        "end": 23.76,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 23.84,
+        "end": 24.32,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 24.4,
+        "end": 24.48,
+        "scene": 6
+      },
+      {
+        "w": "arma",
+        "start": 24.64,
+        "end": 24.8,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 24.96,
+        "end": 25.2,
+        "scene": 6
+      },
+      {
+        "w": "pedido",
+        "start": 25.28,
+        "end": 25.68,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 25.76,
+        "end": 25.92,
+        "scene": 6
+      },
+      {
+        "w": "nombre",
+        "start": 26,
+        "end": 26.32,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 26.4,
+        "end": 26.48,
+        "scene": 6
+      },
+      {
+        "w": "dirección.",
+        "start": 26.6,
+        "end": 27.52,
+        "scene": 6
+      },
+      {
+        "w": "Ella",
+        "start": 27.56,
+        "end": 27.76,
+        "scene": 7
+      },
+      {
+        "w": "solo",
+        "start": 27.8,
+        "end": 27.92,
+        "scene": 7
+      },
+      {
+        "w": "empaca",
+        "start": 28.04,
+        "end": 28.32,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 28.36,
+        "end": 28.4,
+        "scene": 7
+      },
+      {
+        "w": "que",
+        "start": 28.48,
+        "end": 28.56,
+        "scene": 7
+      },
+      {
+        "w": "dice",
+        "start": 28.68,
+        "end": 28.8,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 28.84,
+        "end": 28.88,
+        "scene": 7
+      },
+      {
+        "w": "lista.",
+        "start": 28.96,
+        "end": 29.68,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 29.76,
+        "end": 29.84,
+        "scene": 8
+      },
+      {
+        "w": "treinta",
+        "start": 29.88,
+        "end": 30.16,
+        "scene": 8
+      },
+      {
+        "w": "y",
+        "start": 30.2,
+        "end": 30.24,
+        "scene": 8
+      },
+      {
+        "w": "uno,",
+        "start": 30.32,
+        "end": 30.8,
+        "scene": 8
+      },
+      {
+        "w": "cada",
+        "start": 30.84,
+        "end": 31.12,
+        "scene": 8
+      },
+      {
+        "w": "bolsa",
+        "start": 31.2,
+        "end": 31.52,
+        "scene": 8
+      },
+      {
+        "w": "llegó",
+        "start": 31.573,
+        "end": 31.76,
+        "scene": 8
+      },
+      {
+        "w": "a",
+        "start": 31.787,
+        "end": 31.813,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 31.84,
+        "end": 31.92,
+        "scene": 8
+      },
+      {
+        "w": "casa",
+        "start": 31.96,
+        "end": 32.16,
+        "scene": 8
+      },
+      {
+        "w": "correcta.",
+        "start": 32.24,
+        "end": 33.04,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 33.08,
+        "end": 33.52,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 33.64,
+        "end": 33.84,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 33.88,
+        "end": 33.92,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 34,
+        "end": 34.72,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 34.84,
+        "end": 34.96,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 35,
+        "end": 35.04,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 35.08,
+        "end": 35.12,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 35.2,
+        "end": 35.68,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Seis de la mañana, y el celular no deja que doña Nubia corte el queso de los buñuelos.",
+      "zona": "vitrina",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "Doña Nubia en vitrina; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            2.1,
+            3,
+            1.6
+          ],
+          "mira": [
+            2.1,
+            0.8,
+            -0.8
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            2.4,
+            1.4,
+            1.5
+          ],
+          "mira": [
+            2,
+            1,
+            -1
+          ],
+          "fov": 44
+        },
+        "foco": [
+          2,
+          1,
+          -1
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            2,
+            0,
+            -1.35
+          ],
+          "rumbo": 0.21,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Los domicilios le llegan por audio, por chat y por llamada.",
+      "zona": "mostrador",
+      "que": "Doña Nubia con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Doña Nubia, 1 libra de queso para buñuelos / Para la carrera 8 / Y media de cuajada a la 10\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.35,
+            1.5,
+            1.7
+          ],
+          "mira": [
+            -0.15,
+            1.18,
+            -1.4
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "preocupado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Domicilios",
+            "burbujas": [
+              {
+                "t": "Doña Nubia, 1 libra de queso para buñuelos"
+              },
+              {
+                "t": "Para la carrera 8"
+              },
+              {
+                "t": "Y media de cuajada a la 10"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella los apunta en las bolsas, con lapicero.",
+      "zona": "mostrador",
+      "que": "Doña Nubia en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.27,
+            1.08,
+            0.12
+          ],
+          "mira": [
+            -1.25,
+            0.79,
+            -0.55
+          ],
+          "fov": 36
+        },
+        "foco": [
+          -1.25,
+          0.8,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.08,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -1.55,
+              0.79,
+              -0.55
+            ],
+            "texto": "CRA 8 QUESO"
+          },
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -1.2,
+              0.79,
+              -0.55
+            ],
+            "texto": "CRA 10 CUAJADA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Dos bolsas se parecían. Y se cruzaron.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "El error se ve en el set: dos bolsas se parecían. y se cruzaron.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.93,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.19,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ],
+        "enMano": 0.5
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.1,
+          "expr": "neutral",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "parecían",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "cruzaron",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "parecían",
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -1.55,
+              0.79,
+              -0.55
+            ],
+            "posHasta": [
+              -1.2,
+              0.79,
+              -0.5
+            ],
+            "texto": "CRA 8 QUESO"
+          },
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -1.2,
+              0.79,
+              -0.55
+            ],
+            "posHasta": [
+              -1.55,
+              0.79,
+              -0.5
+            ],
+            "texto": "CRA 10 CUAJADA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Esa tarde, la vecina de los buñuelos recibió cuajada.",
+      "zona": "entrada",
+      "zonasExtra": [
+        "calle"
+      ],
+      "que": "Doña Nubia en entrada; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.85,
+            1.45,
+            8.2
+          ],
+          "mira": [
+            0.6,
+            1.25,
+            4.6
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            1.15,
+            1.4,
+            6.5
+          ],
+          "mira": [
+            0.3,
+            1.2,
+            4.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.6,
+          1.2,
+          4.7
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.39,
+          "expr": "sorpresa",
+          "pose": "abajo"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5
+          ],
+          "posHasta": [
+            0.35,
+            0.03,
+            4.3
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y la llamada de reclamo llegó en plena hora pico.",
+      "zona": "mostrador",
+      "que": "Doña Nubia con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¡Me llegó cuajada! / Yo pedí queso para los buñuelos\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -1.05,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.03,
+          "expr": "triste",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Vecina",
+            "burbujas": [
+              {
+                "t": "¡Me llegó cuajada!"
+              },
+              {
+                "t": "Yo pedí queso para los buñuelos"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hijo Mateo le dejó un asistente de Noveka que arma cada pedido con nombre y dirección.",
+      "zona": "mostrador",
+      "que": "Mateo le muestra el celular a Doña Nubia; el foco pasa de la pantalla a la cara de Doña Nubia.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "dirección",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "mateo",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Ella solo empaca lo que dice la lista.",
+      "zona": "vitrina",
+      "que": "Doña Nubia en vitrina; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            2,
+            1.08,
+            -1.35
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            2,
+            1.08,
+            -1.35
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            2,
+            1.15,
+            -1.35
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": -28,
+          "angHasta": 26
+        },
+        "foco": [
+          2,
+          1.18,
+          -1.35
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            2,
+            0,
+            -1.35
+          ],
+          "rumbo": 0.13,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "lista",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, cada bolsa llegó a la casa correcta.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Doña Nubia entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.61,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.61,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.01,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "correcta",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "correcta",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "mateo",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "CRA 8 QUESO"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Doña Nubia mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.68,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.51,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "nubia",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.13,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "CRA 8 QUESO"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

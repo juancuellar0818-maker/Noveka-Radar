@@ -1,0 +1,1688 @@
+{
+  "id": "discos-arley",
+  "nicho": "Tienda de discos de salsa",
+  "titulo": "Discos de salsa: el cliente que preguntó tres veces",
+  "negocio": "SALSA Y VINILO",
+  "semilla": 1203,
+  "receta": "terracota",
+  "kit": "discos",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "arley": {
+      "nombre": "Don Arley",
+      "piel": "#5C3A24",
+      "pielSombra": "#452A19",
+      "zapatos": "#2A2230",
+      "pantalon": "#2B3040",
+      "camisa": "#F2C14E",
+      "pelo": "afro",
+      "colorPelo": "#8E8780",
+      "gafas": true,
+      "edad": "mayor"
+    },
+    "tatiana": {
+      "nombre": "Tatiana",
+      "piel": "#7A4A2E",
+      "pielSombra": "#5E3721",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2F6DB5",
+      "pelo": "ondulado",
+      "colorPelo": "#1A1110",
+      "aretes": "#F2C14E",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Coleccionista",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#C2412D",
+      "pelo": "corto",
+      "colorPelo": "#17100C",
+      "acc": "gorra",
+      "accColor": "#111827",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/discos-arley.mp3",
+    "words": [
+      {
+        "w": "Feria",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.4,
+        "end": 0.48,
+        "scene": 0
+      },
+      {
+        "w": "Cali,",
+        "start": 0.52,
+        "end": 1.12,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.16,
+        "end": 1.2,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 1.24,
+        "end": 1.28,
+        "scene": 0
+      },
+      {
+        "w": "celular",
+        "start": 1.36,
+        "end": 1.76,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 1.8,
+        "end": 1.84,
+        "scene": 0
+      },
+      {
+        "w": "don",
+        "start": 1.96,
+        "end": 2.08,
+        "scene": 0
+      },
+      {
+        "w": "Arley",
+        "start": 2.16,
+        "end": 2.4,
+        "scene": 0
+      },
+      {
+        "w": "vibra",
+        "start": 2.48,
+        "end": 2.8,
+        "scene": 0
+      },
+      {
+        "w": "sin",
+        "start": 2.88,
+        "end": 3.04,
+        "scene": 0
+      },
+      {
+        "w": "que",
+        "start": 3.12,
+        "end": 3.2,
+        "scene": 0
+      },
+      {
+        "w": "él",
+        "start": 3.28,
+        "end": 3.36,
+        "scene": 0
+      },
+      {
+        "w": "lo",
+        "start": 3.44,
+        "end": 3.52,
+        "scene": 0
+      },
+      {
+        "w": "oiga.",
+        "start": 3.6,
+        "end": 4.4,
+        "scene": 0
+      },
+      {
+        "w": "La",
+        "start": 4.48,
+        "end": 4.56,
+        "scene": 1
+      },
+      {
+        "w": "salsa",
+        "start": 4.6,
+        "end": 4.88,
+        "scene": 1
+      },
+      {
+        "w": "suena",
+        "start": 4.92,
+        "end": 5.12,
+        "scene": 1
+      },
+      {
+        "w": "desde",
+        "start": 5.2,
+        "end": 5.44,
+        "scene": 1
+      },
+      {
+        "w": "las",
+        "start": 5.52,
+        "end": 5.6,
+        "scene": 1
+      },
+      {
+        "w": "diez,",
+        "start": 5.68,
+        "end": 6.24,
+        "scene": 1
+      },
+      {
+        "w": "y",
+        "start": 6.28,
+        "end": 6.32,
+        "scene": 1
+      },
+      {
+        "w": "él",
+        "start": 6.44,
+        "end": 6.56,
+        "scene": 1
+      },
+      {
+        "w": "no",
+        "start": 6.64,
+        "end": 6.88,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 7,
+        "end": 7.12,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 7.2,
+        "end": 7.28,
+        "scene": 1
+      },
+      {
+        "w": "poner",
+        "start": 7.36,
+        "end": 7.52,
+        "scene": 1
+      },
+      {
+        "w": "discos.",
+        "start": 7.6,
+        "end": 8.36,
+        "scene": 1
+      },
+      {
+        "w": "Un",
+        "start": 8.64,
+        "end": 8.72,
+        "scene": 2
+      },
+      {
+        "w": "coleccionista",
+        "start": 8.8,
+        "end": 9.36,
+        "scene": 2
+      },
+      {
+        "w": "pregunta",
+        "start": 9.44,
+        "end": 9.76,
+        "scene": 2
+      },
+      {
+        "w": "por",
+        "start": 9.84,
+        "end": 9.92,
+        "scene": 2
+      },
+      {
+        "w": "un",
+        "start": 10,
+        "end": 10.04,
+        "scene": 2
+      },
+      {
+        "w": "disco",
+        "start": 10.08,
+        "end": 10.32,
+        "scene": 2
+      },
+      {
+        "w": "viejo.",
+        "start": 10.4,
+        "end": 11.12,
+        "scene": 2
+      },
+      {
+        "w": "Tres",
+        "start": 11.2,
+        "end": 11.44,
+        "scene": 2
+      },
+      {
+        "w": "veces.",
+        "start": 11.6,
+        "end": 12.28,
+        "scene": 2
+      },
+      {
+        "w": "Y",
+        "start": 12.48,
+        "end": 12.56,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 12.6,
+        "end": 12.64,
+        "scene": 3
+      },
+      {
+        "w": "disco",
+        "start": 12.72,
+        "end": 12.88,
+        "scene": 3
+      },
+      {
+        "w": "estaba",
+        "start": 12.96,
+        "end": 13.2,
+        "scene": 3
+      },
+      {
+        "w": "ahí,",
+        "start": 13.28,
+        "end": 13.6,
+        "scene": 3
+      },
+      {
+        "w": "en",
+        "start": 13.64,
+        "end": 13.68,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 13.76,
+        "end": 13.8,
+        "scene": 3
+      },
+      {
+        "w": "repisa",
+        "start": 13.84,
+        "end": 14.16,
+        "scene": 3
+      },
+      {
+        "w": "de",
+        "start": 14.2,
+        "end": 14.24,
+        "scene": 3
+      },
+      {
+        "w": "arriba.",
+        "start": 14.32,
+        "end": 14.72,
+        "scene": 3
+      },
+      {
+        "w": "Pero",
+        "start": 15.12,
+        "end": 15.28,
+        "scene": 4
+      },
+      {
+        "w": "cuando",
+        "start": 15.32,
+        "end": 15.52,
+        "scene": 4
+      },
+      {
+        "w": "vio",
+        "start": 15.6,
+        "end": 15.68,
+        "scene": 4
+      },
+      {
+        "w": "los",
+        "start": 15.76,
+        "end": 15.84,
+        "scene": 4
+      },
+      {
+        "w": "mensajes,",
+        "start": 15.96,
+        "end": 16.56,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 16.6,
+        "end": 16.64,
+        "scene": 4
+      },
+      {
+        "w": "coleccionista",
+        "start": 16.72,
+        "end": 17.36,
+        "scene": 4
+      },
+      {
+        "w": "ya",
+        "start": 17.44,
+        "end": 17.6,
+        "scene": 4
+      },
+      {
+        "w": "lo",
+        "start": 17.64,
+        "end": 17.68,
+        "scene": 4
+      },
+      {
+        "w": "había",
+        "start": 17.76,
+        "end": 18,
+        "scene": 4
+      },
+      {
+        "w": "comprado",
+        "start": 18.08,
+        "end": 18.4,
+        "scene": 4
+      },
+      {
+        "w": "en",
+        "start": 18.44,
+        "end": 18.48,
+        "scene": 4
+      },
+      {
+        "w": "otra",
+        "start": 18.52,
+        "end": 18.72,
+        "scene": 4
+      },
+      {
+        "w": "parte.",
+        "start": 18.84,
+        "end": 19.12,
+        "scene": 4
+      },
+      {
+        "w": "Dos",
+        "start": 19.68,
+        "end": 19.92,
+        "scene": 5
+      },
+      {
+        "w": "días",
+        "start": 20,
+        "end": 20.32,
+        "scene": 5
+      },
+      {
+        "w": "sin",
+        "start": 20.36,
+        "end": 20.4,
+        "scene": 5
+      },
+      {
+        "w": "contestar.",
+        "start": 20.48,
+        "end": 21.6,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 21.64,
+        "end": 21.68,
+        "scene": 6
+      },
+      {
+        "w": "hija",
+        "start": 21.76,
+        "end": 21.92,
+        "scene": 6
+      },
+      {
+        "w": "Tatiana",
+        "start": 21.96,
+        "end": 22.4,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.48,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "armó",
+        "start": 22.64,
+        "end": 22.76,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 22.8,
+        "end": 22.88,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 22.96,
+        "end": 23.44,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 23.48,
+        "end": 23.52,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 23.56,
+        "end": 24,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 24.08,
+        "end": 24.16,
+        "scene": 6
+      },
+      {
+        "w": "responde",
+        "start": 24.28,
+        "end": 24.72,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 24.8,
+        "end": 24.88,
+        "scene": 6
+      },
+      {
+        "w": "lo",
+        "start": 24.92,
+        "end": 24.96,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 25.04,
+        "end": 25.12,
+        "scene": 6
+      },
+      {
+        "w": "hay",
+        "start": 25.2,
+        "end": 25.28,
+        "scene": 6
+      },
+      {
+        "w": "en",
+        "start": 25.32,
+        "end": 25.36,
+        "scene": 6
+      },
+      {
+        "w": "la",
+        "start": 25.4,
+        "end": 25.44,
+        "scene": 6
+      },
+      {
+        "w": "repisa.",
+        "start": 25.56,
+        "end": 26.4,
+        "scene": 6
+      },
+      {
+        "w": "Él",
+        "start": 26.44,
+        "end": 26.56,
+        "scene": 7
+      },
+      {
+        "w": "sigue",
+        "start": 26.64,
+        "end": 26.84,
+        "scene": 7
+      },
+      {
+        "w": "en",
+        "start": 26.88,
+        "end": 26.96,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 27,
+        "end": 27.04,
+        "scene": 7
+      },
+      {
+        "w": "que",
+        "start": 27.08,
+        "end": 27.12,
+        "scene": 7
+      },
+      {
+        "w": "sabe:",
+        "start": 27.2,
+        "end": 27.84,
+        "scene": 7
+      },
+      {
+        "w": "poner",
+        "start": 27.92,
+        "end": 28.16,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 28.24,
+        "end": 28.32,
+        "scene": 7
+      },
+      {
+        "w": "música.",
+        "start": 28.4,
+        "end": 28.88,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 29.28,
+        "end": 29.36,
+        "scene": 8
+      },
+      {
+        "w": "sábado,",
+        "start": 29.44,
+        "end": 30,
+        "scene": 8
+      },
+      {
+        "w": "otro",
+        "start": 30.08,
+        "end": 30.32,
+        "scene": 8
+      },
+      {
+        "w": "coleccionista",
+        "start": 30.36,
+        "end": 30.96,
+        "scene": 8
+      },
+      {
+        "w": "llegó",
+        "start": 31.013,
+        "end": 31.2,
+        "scene": 8
+      },
+      {
+        "w": "por",
+        "start": 31.28,
+        "end": 31.36,
+        "scene": 8
+      },
+      {
+        "w": "el",
+        "start": 31.4,
+        "end": 31.44,
+        "scene": 8
+      },
+      {
+        "w": "disco",
+        "start": 31.52,
+        "end": 31.68,
+        "scene": 8
+      },
+      {
+        "w": "que",
+        "start": 31.76,
+        "end": 31.84,
+        "scene": 8
+      },
+      {
+        "w": "le",
+        "start": 31.88,
+        "end": 31.92,
+        "scene": 8
+      },
+      {
+        "w": "apartaron.",
+        "start": 31.96,
+        "end": 32.88,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 32.92,
+        "end": 33.36,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 33.44,
+        "end": 33.76,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 33.8,
+        "end": 33.84,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 33.92,
+        "end": 34.48,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 34.64,
+        "end": 34.8,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 34.84,
+        "end": 34.88,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 34.92,
+        "end": 34.96,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 35.12,
+        "end": 35.52,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Don Arley en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "celebrar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "La salsa suena desde las diez, y él no para de poner discos.",
+      "zona": "equipo",
+      "que": "Don Arley en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.15,
+            1.55,
+            0.15
+          ],
+          "mira": [
+            -2.2,
+            1.05,
+            -2.3
+          ],
+          "fov": 44
+        },
+        "foco": [
+          -1.6,
+          1.15,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.83,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Un coleccionista pregunta por un disco viejo. Tres veces.",
+      "zona": "mostrador",
+      "que": "Don Arley con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¿Tiene el LP del 75? / ¿Don Arley? / ¿Sí lo tiene o no?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.16,
+          "expr": "neutral",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Coleccionista",
+            "burbujas": [
+              {
+                "t": "¿Tiene el LP del 75?"
+              },
+              {
+                "t": "¿Don Arley?"
+              },
+              {
+                "t": "¿Sí lo tiene o no?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Y el disco estaba ahí, en la repisa de arriba.",
+      "zona": "estanteria",
+      "que": "El error se ve en el set: y el disco estaba ahí, en la repisa de arriba.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.55,
+            3,
+            0.6
+          ],
+          "mira": [
+            0.55,
+            1.2,
+            -3
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.7,
+            1.55,
+            0.3
+          ],
+          "mira": [
+            0.5,
+            1.4,
+            -3.2
+          ],
+          "fov": 44
+        },
+        "foco": [
+          0.35,
+          1.3,
+          -2.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.16,
+          "expr": "neutral",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "repisa",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "arriba",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "repisa",
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "disco",
+            "pos": [
+              0.9,
+              1.98,
+              -3.2
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero cuando vio los mensajes, el coleccionista ya lo había comprado en otra parte.",
+      "zona": "mostrador",
+      "que": "Don Arley con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¿Sí lo tiene o no? / Ya lo conseguí en otra parte. Gracias.\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -1.03,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.04,
+          "expr": "triste",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Coleccionista",
+            "burbujas": [
+              {
+                "t": "¿Sí lo tiene o no?"
+              },
+              {
+                "t": "Ya lo conseguí en otra parte. Gracias."
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Dos días sin contestar.",
+      "zona": "mostrador",
+      "que": "Don Arley en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "pull-out",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -1.15,
+            1.35,
+            0.6
+          ],
+          "mira": [
+            -1.25,
+            1.05,
+            -1.1
+          ],
+          "fov": 36
+        },
+        "hasta": {
+          "pos": [
+            -0.54,
+            1.65,
+            2.4
+          ],
+          "mira": [
+            -0.95,
+            1.05,
+            -1.1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.04,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hija Tatiana le armó un asistente de Noveka que responde con lo que hay en la repisa.",
+      "zona": "mostrador",
+      "que": "Tatiana le muestra el celular a Don Arley; el foco pasa de la pantalla a la cara de Don Arley.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "repisa",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "tatiana",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Él sigue en lo que sabe: poner la música.",
+      "zona": "equipo",
+      "que": "Don Arley en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 58,
+          "angHasta": 8
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.72,
+          "expr": "feliz",
+          "pose": "celebrar",
+          "cambios": [
+            {
+              "palabra": "música",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El sábado, otro coleccionista llegó por el disco que le apartaron.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Don Arley entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "apartaron",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "apartaron",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "tatiana",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "APARTADO"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Don Arley mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.64,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.48,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "arley",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.06,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "APARTADO"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "madrugada",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "El WhatsApp no para: diez tamales para el treinta y uno, veinte más.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "madrugada",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Ella apunta en un cuaderno, con las manos untadas de masa.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "madrugada",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Y el vapor de la olla le corrió la tinta.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "manana",
+        "transicion": "humo"
+      },
+      {
+        "id": "b5",
+        "voiceover": "En la noche lo vio: prometió cuarenta tamales a dos familias.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "grua",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y solo le alcanzaba para una.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su nieta Sharon le instaló un asistente de Noveka que anota cada pedido con nombre y hora.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Y le avisa cuando la olla ya no da para más.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta y uno, cada familia recogió lo suyo.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tamales",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ]
+    }
+  },
+  "voice_text": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana.\n\nEl WhatsApp no para: diez tamales para el treinta y uno, veinte más.\n\nElla apunta en un cuaderno, con las manos untadas de masa.\n\nY el vapor de la olla le corrió la tinta.\n\nEn la noche lo vio: prometió cuarenta tamales a dos familias.\n\nY solo le alcanzaba para una.\n\nSu nieta Sharon le instaló un asistente de Noveka que anota cada pedido con nombre y hora.\n\nY le avisa cuando la olla ya no da para más.\n\nEl treinta y uno, cada familia recogió lo suyo.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "madrugada",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "El WhatsApp no para: diez tamales para el treinta y uno, veinte más.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "madrugada",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella apunta en un cuaderno, con las manos untadas de masa.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "madrugada",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Y el vapor de la olla le corrió la tinta.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "manana",
+      "transicion": "humo"
+    },
+    {
+      "id": "b5",
+      "frase": "En la noche lo vio: prometió cuarenta tamales a dos familias.",
+      "zona": "mostrador",
+      "camara": "grua",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y solo le alcanzaba para una.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieta Sharon le instaló un asistente de Noveka que anota cada pedido con nombre y hora.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Y le avisa cuando la olla ya no da para más.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, cada familia recogió lo suyo.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 115,
+    "caracteres": 579
+  }
+}

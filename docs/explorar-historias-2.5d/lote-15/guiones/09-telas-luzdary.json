@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "manana",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Una modista le escribe: apárteme cinco metros del satín rojo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Ella contesta listo, y sigue midiendo entre rollos de colores.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Al rato, otra clienta se lleva el último rollo de satín rojo.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "grua",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Esa tarde llegó la modista, con el vestido en la cabeza.",
+        "on_screen_headline": "",
+        "zona": "entrada",
+        "camara": "dolly-entrada",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y el satín ya no estaba.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su sobrino Esteban le mostró un asistente de Noveka que aparta la tela en el inventario.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Si un rollo está apartado, nadie más lo vende.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "La siguiente vez, el satín la esperó doblado y con su nombre.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Almacen",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ]
+    }
+  },
+  "voice_text": "Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya.\n\nUna modista le escribe: apárteme cinco metros del satín rojo.\n\nElla contesta listo, y sigue midiendo entre rollos de colores.\n\nAl rato, otra clienta se lleva el último rollo de satín rojo.\n\nEsa tarde llegó la modista, con el vestido en la cabeza.\n\nY el satín ya no estaba.\n\nSu sobrino Esteban le mostró un asistente de Noveka que aparta la tela en el inventario.\n\nSi un rollo está apartado, nadie más lo vende.\n\nLa siguiente vez, el satín la esperó doblado y con su nombre.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "manana",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "Una modista le escribe: apárteme cinco metros del satín rojo.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella contesta listo, y sigue midiendo entre rollos de colores.",
+      "zona": "equipo",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Al rato, otra clienta se lleva el último rollo de satín rojo.",
+      "zona": "estanteria",
+      "camara": "grua",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Esa tarde llegó la modista, con el vestido en la cabeza.",
+      "zona": "entrada",
+      "camara": "dolly-entrada",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y el satín ya no estaba.",
+      "zona": "estanteria",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su sobrino Esteban le mostró un asistente de Noveka que aparta la tela en el inventario.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Si un rollo está apartado, nadie más lo vende.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "La siguiente vez, el satín la esperó doblado y con su nombre.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 111,
+    "caracteres": 582
+  }
+}

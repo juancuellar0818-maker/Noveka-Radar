@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Treinta y dos grados, y Marleny no da abasto con los salpicones.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "dia",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "En el WhatsApp entra otro: treinta para un paseo, sin azúcar.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Lo apunta con marcador en un vaso desechable.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "dia",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Entre licuadora y licuadora, ese vaso terminó en la basura.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "match"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Pero a las tres llegó el bus del paseo.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "pull-out",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y no había ni un salpicón listo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Jhonier, el vecino, le enseñó un asistente de Noveka que guarda el pedido con la hora de entrega.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Y se lo recuerda antes de que llegue el bus.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "Al siguiente paseo, los treinta vasos esperaban en la nevera.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Treinta y dos grados, y Marleny no da abasto con los salpicones. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Jugos",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#FeriaDeCali"
+      ]
+    }
+  },
+  "voice_text": "Treinta y dos grados, y Marleny no da abasto con los salpicones.\n\nEn el WhatsApp entra otro: treinta para un paseo, sin azúcar.\n\nLo apunta con marcador en un vaso desechable.\n\nEntre licuadora y licuadora, ese vaso terminó en la basura.\n\nPero a las tres llegó el bus del paseo.\n\nY no había ni un salpicón listo.\n\nJhonier, el vecino, le enseñó un asistente de Noveka que guarda el pedido con la hora de entrega.\n\nY se lo recuerda antes de que llegue el bus.\n\nAl siguiente paseo, los treinta vasos esperaban en la nevera.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Treinta y dos grados, y Marleny no da abasto con los salpicones.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "dia",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "En el WhatsApp entra otro: treinta para un paseo, sin azúcar.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Lo apunta con marcador en un vaso desechable.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "dia",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Entre licuadora y licuadora, ese vaso terminó en la basura.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "match"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero a las tres llegó el bus del paseo.",
+      "zona": "calle",
+      "camara": "pull-out",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y no había ni un salpicón listo.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Jhonier, el vecino, le enseñó un asistente de Noveka que guarda el pedido con la hora de entrega.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Y se lo recuerda antes de que llegue el bus.",
+      "zona": "mostrador",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "Al siguiente paseo, los treinta vasos esperaban en la nevera.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 103,
+    "caracteres": 555
+  }
+}

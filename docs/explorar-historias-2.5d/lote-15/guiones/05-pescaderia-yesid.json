@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "madrugada",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Le caen por audio, uno tras otro, para la cena del treinta y uno.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "madrugada",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Los va anotando con tiza en la pizarra de la pared.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Al lavar el mesón, el agua del hielo le borró media pizarra.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "manana",
+        "transicion": "humo"
+      },
+      {
+        "id": "b5",
+        "voiceover": "En la noche, una vecina le escribió: ¿y mi pargo?",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "grua",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Ese pedido ya no estaba en ninguna parte.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su sobrina Daniela le mostró un asistente de Noveka que guarda cada pedido del WhatsApp.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Él vuelve a lo suyo: escoger el mejor pescado.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta, cada pargo salió con el nombre de su dueño.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Pescaderia",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ]
+    }
+  },
+  "voice_text": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar.\n\nLe caen por audio, uno tras otro, para la cena del treinta y uno.\n\nLos va anotando con tiza en la pizarra de la pared.\n\nAl lavar el mesón, el agua del hielo le borró media pizarra.\n\nEn la noche, una vecina le escribió: ¿y mi pargo?\n\nEse pedido ya no estaba en ninguna parte.\n\nSu sobrina Daniela le mostró un asistente de Noveka que guarda cada pedido del WhatsApp.\n\nÉl vuelve a lo suyo: escoger el mejor pescado.\n\nEl treinta, cada pargo salió con el nombre de su dueño.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "madrugada",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "Le caen por audio, uno tras otro, para la cena del treinta y uno.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "madrugada",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Los va anotando con tiza en la pizarra de la pared.",
+      "zona": "estanteria",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Al lavar el mesón, el agua del hielo le borró media pizarra.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "manana",
+      "transicion": "humo"
+    },
+    {
+      "id": "b5",
+      "frase": "En la noche, una vecina le escribió: ¿y mi pargo?",
+      "zona": "mostrador",
+      "camara": "grua",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Ese pedido ya no estaba en ninguna parte.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su sobrina Daniela le mostró un asistente de Noveka que guarda cada pedido del WhatsApp.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Él vuelve a lo suyo: escoger el mejor pescado.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta, cada pargo salió con el nombre de su dueño.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 112,
+    "caracteres": 578
+  }
+}

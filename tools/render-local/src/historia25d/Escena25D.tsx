@@ -9,6 +9,8 @@ import * as THREE from "three";
 import { EstadoSet, Haz, PALETA_HORA, SetPanaderia } from "./SetPanaderia";
 import { Personaje3D, PersonajeEnSet, RegistroVista } from "./Personaje3D";
 import { Props25D } from "./Props25D";
+import { SetLocal } from "./SetLocal";
+import { PropsLocal } from "./PropsLocal";
 import type { PropSet } from "./storyboard";
 
 export const W = 1080, H = 1920;
@@ -62,8 +64,8 @@ export const Escena25D: React.FC<{
         <Haz desde={[0, 2.3, 4.1]} hacia={[-0.7, 0.0, 1.6]} ancho={0.8} color={pal.sol} opacidad={0.12 * kHaz} />
       </>)}
       {[-1.8, 0, 1.8].map((x) => <Haz key={x} desde={[x, 2.62, -0.6]} hacia={[x, 0.9, -0.6]} ancho={0.55} color="#FFC77A" opacidad={(noche ? 0.14 : 0.07) * kHaz} />)}
-      <SetPanaderia e={set} semilla={semilla} />
-      <Props25D props={set.props} />
+      {(set as any).kit ? <SetLocal e={set as any} semilla={semilla} /> : <SetPanaderia e={set} semilla={semilla} />}
+      {(set as any).kit ? <PropsLocal props={set.props as any} t={t} falla={(set as any).falla ?? 0} /> : <Props25D props={set.props} />}
       {personajes.map((p, i) => <Personaje3D key={i} p={p} t={t} semilla={semilla + i * 7} camara={camV} registro={registro} />)}
       {set.efectos?.post !== false && <EffectComposer multisampling={0}>
         <DepthOfField target={foco as any} focalLength={0.035} bokehScale={cam.desenfoque ?? 2.2} />

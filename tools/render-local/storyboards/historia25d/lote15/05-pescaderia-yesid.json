@@ -1,0 +1,1750 @@
+{
+  "id": "pescaderia-yesid",
+  "nicho": "Pescadería",
+  "titulo": "Pescadería: el pargo del 31 que se borró",
+  "negocio": "PESCADOS DEL PACÍFICO",
+  "semilla": 1205,
+  "receta": "menta",
+  "kit": "pescaderia",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "yesid": {
+      "nombre": "Yesid",
+      "piel": "#7A4A2E",
+      "pielSombra": "#5E3721",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F4F1E8",
+      "pelo": "rapado",
+      "colorPelo": "#120B08",
+      "acc": "delantal",
+      "accColor": "#2F5D8A",
+      "edad": "adulto"
+    },
+    "daniela": {
+      "nombre": "Daniela",
+      "piel": "#5C3A24",
+      "pielSombra": "#452A19",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F2C14E",
+      "pelo": "afro",
+      "colorPelo": "#120B08",
+      "aretes": "#F2C14E",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Vecina",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#E05D7A",
+      "pelo": "ondulado",
+      "colorPelo": "#3A2216",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/pescaderia-yesid.mp3",
+    "words": [
+      {
+        "w": "Cinco",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.4,
+        "end": 0.48,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.52,
+        "end": 0.56,
+        "scene": 0
+      },
+      {
+        "w": "mañana,",
+        "start": 0.64,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.4,
+        "end": 1.44,
+        "scene": 0
+      },
+      {
+        "w": "Yesid",
+        "start": 1.52,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "ya",
+        "start": 2,
+        "end": 2.08,
+        "scene": 0
+      },
+      {
+        "w": "tiene",
+        "start": 2.12,
+        "end": 2.4,
+        "scene": 0
+      },
+      {
+        "w": "diez",
+        "start": 2.48,
+        "end": 2.72,
+        "scene": 0
+      },
+      {
+        "w": "pedidos",
+        "start": 2.8,
+        "end": 3.2,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 3.24,
+        "end": 3.28,
+        "scene": 0
+      },
+      {
+        "w": "pargo",
+        "start": 3.36,
+        "end": 3.68,
+        "scene": 0
+      },
+      {
+        "w": "sin",
+        "start": 3.76,
+        "end": 3.92,
+        "scene": 0
+      },
+      {
+        "w": "anotar.",
+        "start": 4,
+        "end": 4.88,
+        "scene": 0
+      },
+      {
+        "w": "Le",
+        "start": 4.96,
+        "end": 5.04,
+        "scene": 1
+      },
+      {
+        "w": "caen",
+        "start": 5.08,
+        "end": 5.28,
+        "scene": 1
+      },
+      {
+        "w": "por",
+        "start": 5.36,
+        "end": 5.44,
+        "scene": 1
+      },
+      {
+        "w": "audio,",
+        "start": 5.6,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "uno",
+        "start": 6.12,
+        "end": 6.24,
+        "scene": 1
+      },
+      {
+        "w": "tras",
+        "start": 6.32,
+        "end": 6.56,
+        "scene": 1
+      },
+      {
+        "w": "otro,",
+        "start": 6.64,
+        "end": 7.04,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 7.12,
+        "end": 7.2,
+        "scene": 1
+      },
+      {
+        "w": "la",
+        "start": 7.24,
+        "end": 7.28,
+        "scene": 1
+      },
+      {
+        "w": "cena",
+        "start": 7.36,
+        "end": 7.52,
+        "scene": 1
+      },
+      {
+        "w": "del",
+        "start": 7.6,
+        "end": 7.68,
+        "scene": 1
+      },
+      {
+        "w": "treinta",
+        "start": 7.76,
+        "end": 8,
+        "scene": 1
+      },
+      {
+        "w": "y",
+        "start": 8.08,
+        "end": 8.16,
+        "scene": 1
+      },
+      {
+        "w": "uno.",
+        "start": 8.24,
+        "end": 8.8,
+        "scene": 1
+      },
+      {
+        "w": "Los",
+        "start": 8.88,
+        "end": 8.96,
+        "scene": 2
+      },
+      {
+        "w": "va",
+        "start": 9.04,
+        "end": 9.12,
+        "scene": 2
+      },
+      {
+        "w": "anotando",
+        "start": 9.16,
+        "end": 9.52,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 9.6,
+        "end": 9.76,
+        "scene": 2
+      },
+      {
+        "w": "tiza",
+        "start": 9.84,
+        "end": 10.16,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 10.2,
+        "end": 10.24,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 10.32,
+        "end": 10.36,
+        "scene": 2
+      },
+      {
+        "w": "pizarra",
+        "start": 10.4,
+        "end": 10.8,
+        "scene": 2
+      },
+      {
+        "w": "de",
+        "start": 10.84,
+        "end": 10.88,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 10.96,
+        "end": 11,
+        "scene": 2
+      },
+      {
+        "w": "pared.",
+        "start": 11.04,
+        "end": 11.92,
+        "scene": 2
+      },
+      {
+        "w": "Al",
+        "start": 12,
+        "end": 12.08,
+        "scene": 3
+      },
+      {
+        "w": "lavar",
+        "start": 12.16,
+        "end": 12.32,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 12.36,
+        "end": 12.4,
+        "scene": 3
+      },
+      {
+        "w": "mesón,",
+        "start": 12.52,
+        "end": 13.04,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 13.12,
+        "end": 13.2,
+        "scene": 3
+      },
+      {
+        "w": "agua",
+        "start": 13.32,
+        "end": 13.44,
+        "scene": 3
+      },
+      {
+        "w": "del",
+        "start": 13.52,
+        "end": 13.6,
+        "scene": 3
+      },
+      {
+        "w": "hielo",
+        "start": 13.64,
+        "end": 13.84,
+        "scene": 3
+      },
+      {
+        "w": "le",
+        "start": 13.88,
+        "end": 13.92,
+        "scene": 3
+      },
+      {
+        "w": "borró",
+        "start": 14,
+        "end": 14.4,
+        "scene": 3
+      },
+      {
+        "w": "media",
+        "start": 14.56,
+        "end": 14.72,
+        "scene": 3
+      },
+      {
+        "w": "pizarra.",
+        "start": 14.8,
+        "end": 15.84,
+        "scene": 3
+      },
+      {
+        "w": "En",
+        "start": 15.92,
+        "end": 16,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 16.04,
+        "end": 16.08,
+        "scene": 4
+      },
+      {
+        "w": "noche,",
+        "start": 16.16,
+        "end": 16.56,
+        "scene": 4
+      },
+      {
+        "w": "una",
+        "start": 16.64,
+        "end": 16.72,
+        "scene": 4
+      },
+      {
+        "w": "vecina",
+        "start": 16.8,
+        "end": 17.04,
+        "scene": 4
+      },
+      {
+        "w": "le",
+        "start": 17.12,
+        "end": 17.2,
+        "scene": 4
+      },
+      {
+        "w": "escribió:",
+        "start": 17.24,
+        "end": 17.68,
+        "scene": 4
+      },
+      {
+        "w": "¿y",
+        "start": 18,
+        "end": 18.08,
+        "scene": 4
+      },
+      {
+        "w": "mi",
+        "start": 18.16,
+        "end": 18.24,
+        "scene": 4
+      },
+      {
+        "w": "pargo?",
+        "start": 18.28,
+        "end": 19.12,
+        "scene": 4
+      },
+      {
+        "w": "Ese",
+        "start": 19.16,
+        "end": 19.36,
+        "scene": 5
+      },
+      {
+        "w": "pedido",
+        "start": 19.52,
+        "end": 19.68,
+        "scene": 5
+      },
+      {
+        "w": "ya",
+        "start": 19.76,
+        "end": 19.84,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 19.92,
+        "end": 19.96,
+        "scene": 5
+      },
+      {
+        "w": "estaba",
+        "start": 20,
+        "end": 20.24,
+        "scene": 5
+      },
+      {
+        "w": "en",
+        "start": 20.32,
+        "end": 20.4,
+        "scene": 5
+      },
+      {
+        "w": "ninguna",
+        "start": 20.56,
+        "end": 20.88,
+        "scene": 5
+      },
+      {
+        "w": "parte.",
+        "start": 20.96,
+        "end": 21.92,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 22,
+        "end": 22.08,
+        "scene": 6
+      },
+      {
+        "w": "sobrina",
+        "start": 22.12,
+        "end": 22.4,
+        "scene": 6
+      },
+      {
+        "w": "Daniela",
+        "start": 22.48,
+        "end": 22.88,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.96,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 23.08,
+        "end": 23.36,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 23.4,
+        "end": 23.44,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 23.52,
+        "end": 24,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 24.04,
+        "end": 24.08,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 24.16,
+        "end": 24.64,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 24.68,
+        "end": 24.72,
+        "scene": 6
+      },
+      {
+        "w": "guarda",
+        "start": 24.8,
+        "end": 25.28,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 25.32,
+        "end": 25.6,
+        "scene": 6
+      },
+      {
+        "w": "pedido",
+        "start": 25.68,
+        "end": 26,
+        "scene": 6
+      },
+      {
+        "w": "del",
+        "start": 26.08,
+        "end": 26.16,
+        "scene": 6
+      },
+      {
+        "w": "WhatsApp.",
+        "start": 26.24,
+        "end": 27.2,
+        "scene": 6
+      },
+      {
+        "w": "Él",
+        "start": 27.28,
+        "end": 27.36,
+        "scene": 7
+      },
+      {
+        "w": "vuelve",
+        "start": 27.44,
+        "end": 27.6,
+        "scene": 7
+      },
+      {
+        "w": "a",
+        "start": 27.64,
+        "end": 27.68,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 27.72,
+        "end": 27.76,
+        "scene": 7
+      },
+      {
+        "w": "suyo:",
+        "start": 27.84,
+        "end": 28.4,
+        "scene": 7
+      },
+      {
+        "w": "escoger",
+        "start": 28.52,
+        "end": 28.96,
+        "scene": 7
+      },
+      {
+        "w": "el",
+        "start": 29.04,
+        "end": 29.2,
+        "scene": 7
+      },
+      {
+        "w": "mejor",
+        "start": 29.28,
+        "end": 29.52,
+        "scene": 7
+      },
+      {
+        "w": "pescado.",
+        "start": 29.6,
+        "end": 30.64,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 30.68,
+        "end": 30.72,
+        "scene": 8
+      },
+      {
+        "w": "treinta,",
+        "start": 30.88,
+        "end": 31.44,
+        "scene": 8
+      },
+      {
+        "w": "cada",
+        "start": 31.48,
+        "end": 31.76,
+        "scene": 8
+      },
+      {
+        "w": "pargo",
+        "start": 31.84,
+        "end": 32.16,
+        "scene": 8
+      },
+      {
+        "w": "salió",
+        "start": 32.2,
+        "end": 32.48,
+        "scene": 8
+      },
+      {
+        "w": "con",
+        "start": 32.52,
+        "end": 32.56,
+        "scene": 8
+      },
+      {
+        "w": "el",
+        "start": 32.64,
+        "end": 32.72,
+        "scene": 8
+      },
+      {
+        "w": "nombre",
+        "start": 32.84,
+        "end": 32.96,
+        "scene": 8
+      },
+      {
+        "w": "de",
+        "start": 33.04,
+        "end": 33.12,
+        "scene": 8
+      },
+      {
+        "w": "su",
+        "start": 33.2,
+        "end": 33.28,
+        "scene": 8
+      },
+      {
+        "w": "dueño.",
+        "start": 33.36,
+        "end": 34,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 34.04,
+        "end": 34.48,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 34.6,
+        "end": 34.8,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 34.84,
+        "end": 34.88,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 34.96,
+        "end": 35.68,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 35.8,
+        "end": 35.92,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 35.96,
+        "end": 36,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 36.04,
+        "end": 36.08,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 36.16,
+        "end": 36.64,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Yesid en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "bandeja"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Le caen por audio, uno tras otro, para la cena del treinta y uno.",
+      "zona": "mostrador",
+      "que": "Yesid con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Audio 0:42 / Audio 0:37 / Audio 1:05\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "preocupado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Pedidos del 31",
+            "burbujas": [
+              {
+                "t": "Audio 0:42"
+              },
+              {
+                "t": "Audio 0:37"
+              },
+              {
+                "t": "Audio 1:05"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Los va anotando con tiza en la pizarra de la pared.",
+      "zona": "estanteria",
+      "que": "La nota (pizarra) con \"Pargo 2 kg Rosa / Pargo 3 kg Mery / Pargo 1 kg Luis / Pargo 2 kg Nidia\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.3,
+        "desde": {
+          "pos": [
+            1.5,
+            1.6,
+            -0.4
+          ],
+          "mira": [
+            0.9,
+            1.4,
+            -3.3
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.25,
+            1.5,
+            -1.38
+          ],
+          "mira": [
+            -1.45,
+            1.55,
+            -3.28
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.45,
+          1.55,
+          -3.28
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.37,
+          "expr": "estresado",
+          "pose": "senalar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.45,
+              1.55,
+              -3.28
+            ],
+            "rot": 0,
+            "estilo": "pizarra",
+            "lineas": [
+              "Pargo 2 kg Rosa",
+              "Pargo 3 kg Mery",
+              "Pargo 1 kg Luis",
+              "Pargo 2 kg Nidia"
+            ],
+            "tam": 0.85,
+            "borrable": true,
+            "vertical": true
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Al lavar el mesón, el agua del hielo le borró media pizarra.",
+      "zona": "equipo",
+      "que": "El error se ve en el set: al lavar el mesón, el agua del hielo le borró media pizarra.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "enMano": 0.6,
+        "desde": {
+          "pos": [
+            0.04,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -1.25,
+            1.5,
+            -1.38
+          ],
+          "mira": [
+            -1.45,
+            1.55,
+            -3.28
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.45,
+          1.55,
+          -3.28
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.87,
+          "expr": "sorpresa",
+          "pose": "cabeza",
+          "cambios": [
+            {
+              "palabra": "hielo",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "pizarra",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "hielo",
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.45,
+              1.55,
+              -3.28
+            ],
+            "rot": 0,
+            "estilo": "pizarra",
+            "lineas": [
+              "Pargo 2 kg Rosa",
+              "Pargo 3 kg Mery",
+              "Pargo 1 kg Luis",
+              "Pargo 2 kg Nidia"
+            ],
+            "tam": 0.85,
+            "borrable": true,
+            "vertical": true
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "En la noche, una vecina le escribió: ¿y mi pargo?",
+      "zona": "mostrador",
+      "que": "Yesid con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Don Yesid, buenas noches / ¿Y mi pargo?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.96,
+            3.15,
+            1.2
+          ],
+          "mira": [
+            -1.25,
+            0.9,
+            -0.9
+          ],
+          "fov": 52
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.14,
+          "expr": "sorpresa",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Vecina Rosa",
+            "burbujas": [
+              {
+                "t": "Don Yesid, buenas noches"
+              },
+              {
+                "t": "¿Y mi pargo?"
+              }
+            ]
+          },
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.45,
+              1.55,
+              -3.28
+            ],
+            "rot": 0,
+            "estilo": "pizarra",
+            "lineas": [
+              "Pargo 2 kg Rosa",
+              "Pargo 3 kg Mery",
+              "Pargo 1 kg Luis",
+              "Pargo 2 kg Nidia"
+            ],
+            "tam": 0.85,
+            "borrable": true,
+            "vertical": true
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Ese pedido ya no estaba en ninguna parte.",
+      "zona": "mostrador",
+      "que": "Yesid en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.79,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.12,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.18,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su sobrina Daniela le mostró un asistente de Noveka que guarda cada pedido del WhatsApp.",
+      "zona": "mostrador",
+      "que": "Daniela le muestra el celular a Yesid; el foco pasa de la pantalla a la cara de Yesid.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "WhatsApp",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "daniela",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Él vuelve a lo suyo: escoger el mejor pescado.",
+      "zona": "equipo",
+      "que": "Yesid en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 58,
+          "angHasta": 8
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.77,
+          "expr": "alivio",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "pescado",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta, cada pargo salió con el nombre de su dueño.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Yesid entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "dueño",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "dueño",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "daniela",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "pescado",
+            "pos": [
+              -0.3,
+              0.8,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Yesid mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.66,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.5,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yesid",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.09,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "pescado",
+            "pos": [
+              -0.3,
+              0.8,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

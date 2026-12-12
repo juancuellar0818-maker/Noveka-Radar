@@ -1,0 +1,1697 @@
+{
+  "id": "cafe-andres",
+  "nicho": "Tostadora de café",
+  "titulo": "Café de origen: el pedido de empresa enterrado en el chat",
+  "negocio": "CAFÉ LA CUMBRE",
+  "semilla": 1211,
+  "receta": "amarillo-pueblo",
+  "kit": "cafe",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "andres": {
+      "nombre": "Andrés",
+      "piel": "#9A6440",
+      "pielSombra": "#7A4B2E",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#6B4A33",
+      "pelo": "ondulado",
+      "colorPelo": "#17100C",
+      "acc": "delantal",
+      "accColor": "#2A2D3A",
+      "edad": "adulto"
+    },
+    "paola": {
+      "nombre": "Paola",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2E9E6A",
+      "pelo": "cola",
+      "colorPelo": "#3A2216",
+      "gafas": true,
+      "edad": "adulto"
+    },
+    "cliente1": {
+      "nombre": "Cliente",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2F5D8A",
+      "pelo": "corto",
+      "colorPelo": "#17100C",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/cafe-andres.mp3",
+    "words": [
+      {
+        "w": "Siete",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.4,
+        "end": 0.44,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.48,
+        "end": 0.56,
+        "scene": 0
+      },
+      {
+        "w": "mañana,",
+        "start": 0.64,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.4,
+        "end": 1.44,
+        "scene": 0
+      },
+      {
+        "w": "Andrés",
+        "start": 1.56,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "tiene",
+        "start": 1.96,
+        "end": 2.08,
+        "scene": 0
+      },
+      {
+        "w": "un",
+        "start": 2.16,
+        "end": 2.24,
+        "scene": 0
+      },
+      {
+        "w": "pedido",
+        "start": 2.44,
+        "end": 2.64,
+        "scene": 0
+      },
+      {
+        "w": "grande",
+        "start": 2.72,
+        "end": 3.12,
+        "scene": 0
+      },
+      {
+        "w": "sin",
+        "start": 3.2,
+        "end": 3.36,
+        "scene": 0
+      },
+      {
+        "w": "leer",
+        "start": 3.44,
+        "end": 3.68,
+        "scene": 0
+      },
+      {
+        "w": "en",
+        "start": 3.72,
+        "end": 3.76,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 3.8,
+        "end": 3.84,
+        "scene": 0
+      },
+      {
+        "w": "celular.",
+        "start": 3.92,
+        "end": 4.68,
+        "scene": 0
+      },
+      {
+        "w": "Él",
+        "start": 4.96,
+        "end": 5.08,
+        "scene": 1
+      },
+      {
+        "w": "tuesta",
+        "start": 5.12,
+        "end": 5.44,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 5.48,
+        "end": 5.52,
+        "scene": 1
+      },
+      {
+        "w": "café",
+        "start": 5.6,
+        "end": 5.76,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 5.84,
+        "end": 5.92,
+        "scene": 1
+      },
+      {
+        "w": "su",
+        "start": 6,
+        "end": 6.08,
+        "scene": 1
+      },
+      {
+        "w": "finca,",
+        "start": 6.2,
+        "end": 6.64,
+        "scene": 1
+      },
+      {
+        "w": "con",
+        "start": 6.72,
+        "end": 6.8,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 6.84,
+        "end": 6.88,
+        "scene": 1
+      },
+      {
+        "w": "WhatsApp",
+        "start": 6.96,
+        "end": 7.44,
+        "scene": 1
+      },
+      {
+        "w": "lleno",
+        "start": 7.52,
+        "end": 7.84,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 7.92,
+        "end": 7.96,
+        "scene": 1
+      },
+      {
+        "w": "chats.",
+        "start": 8,
+        "end": 8.48,
+        "scene": 1
+      },
+      {
+        "w": "Ahí",
+        "start": 9.04,
+        "end": 9.227,
+        "scene": 2
+      },
+      {
+        "w": "quedó",
+        "start": 9.253,
+        "end": 9.44,
+        "scene": 2
+      },
+      {
+        "w": "enterrada",
+        "start": 9.52,
+        "end": 9.92,
+        "scene": 2
+      },
+      {
+        "w": "una",
+        "start": 9.96,
+        "end": 10,
+        "scene": 2
+      },
+      {
+        "w": "empresa",
+        "start": 10.08,
+        "end": 10.56,
+        "scene": 2
+      },
+      {
+        "w": "que",
+        "start": 10.64,
+        "end": 10.72,
+        "scene": 2
+      },
+      {
+        "w": "pedía",
+        "start": 10.8,
+        "end": 11.04,
+        "scene": 2
+      },
+      {
+        "w": "café",
+        "start": 11.16,
+        "end": 11.44,
+        "scene": 2
+      },
+      {
+        "w": "para",
+        "start": 11.56,
+        "end": 11.68,
+        "scene": 2
+      },
+      {
+        "w": "regalar.",
+        "start": 11.76,
+        "end": 12.24,
+        "scene": 2
+      },
+      {
+        "w": "Él",
+        "start": 12.8,
+        "end": 12.96,
+        "scene": 3
+      },
+      {
+        "w": "siguió",
+        "start": 13.04,
+        "end": 13.24,
+        "scene": 3
+      },
+      {
+        "w": "tostando,",
+        "start": 13.28,
+        "end": 14,
+        "scene": 3
+      },
+      {
+        "w": "sin",
+        "start": 14.08,
+        "end": 14.24,
+        "scene": 3
+      },
+      {
+        "w": "ver",
+        "start": 14.32,
+        "end": 14.4,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 14.44,
+        "end": 14.48,
+        "scene": 3
+      },
+      {
+        "w": "mensaje.",
+        "start": 14.56,
+        "end": 15.12,
+        "scene": 3
+      },
+      {
+        "w": "Pero",
+        "start": 15.52,
+        "end": 15.68,
+        "scene": 4
+      },
+      {
+        "w": "cuando",
+        "start": 15.72,
+        "end": 15.92,
+        "scene": 4
+      },
+      {
+        "w": "lo",
+        "start": 15.96,
+        "end": 16,
+        "scene": 4
+      },
+      {
+        "w": "encontró,",
+        "start": 16.04,
+        "end": 16.8,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 16.84,
+        "end": 16.88,
+        "scene": 4
+      },
+      {
+        "w": "empresa",
+        "start": 16.96,
+        "end": 17.36,
+        "scene": 4
+      },
+      {
+        "w": "ya",
+        "start": 17.44,
+        "end": 17.6,
+        "scene": 4
+      },
+      {
+        "w": "le",
+        "start": 17.68,
+        "end": 17.76,
+        "scene": 4
+      },
+      {
+        "w": "había",
+        "start": 17.8,
+        "end": 18,
+        "scene": 4
+      },
+      {
+        "w": "comprado",
+        "start": 18.08,
+        "end": 18.4,
+        "scene": 4
+      },
+      {
+        "w": "a",
+        "start": 18.48,
+        "end": 18.52,
+        "scene": 4
+      },
+      {
+        "w": "otro.",
+        "start": 18.56,
+        "end": 18.96,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 19.36,
+        "end": 19.44,
+        "scene": 5
+      },
+      {
+        "w": "las",
+        "start": 19.52,
+        "end": 19.6,
+        "scene": 5
+      },
+      {
+        "w": "bolsas",
+        "start": 19.68,
+        "end": 20.08,
+        "scene": 5
+      },
+      {
+        "w": "siguieron",
+        "start": 20.24,
+        "end": 20.72,
+        "scene": 5
+      },
+      {
+        "w": "en",
+        "start": 20.76,
+        "end": 20.8,
+        "scene": 5
+      },
+      {
+        "w": "la",
+        "start": 20.84,
+        "end": 20.88,
+        "scene": 5
+      },
+      {
+        "w": "repisa.",
+        "start": 20.96,
+        "end": 21.44,
+        "scene": 5
+      },
+      {
+        "w": "Paola,",
+        "start": 22.08,
+        "end": 22.64,
+        "scene": 6
+      },
+      {
+        "w": "su",
+        "start": 22.68,
+        "end": 22.72,
+        "scene": 6
+      },
+      {
+        "w": "socia,",
+        "start": 22.8,
+        "end": 23.52,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 23.56,
+        "end": 23.6,
+        "scene": 6
+      },
+      {
+        "w": "armó",
+        "start": 23.68,
+        "end": 23.88,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 23.92,
+        "end": 24,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 24.08,
+        "end": 24.56,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 24.6,
+        "end": 24.64,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 24.68,
+        "end": 25.12,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 25.2,
+        "end": 25.28,
+        "scene": 6
+      },
+      {
+        "w": "atiende",
+        "start": 25.4,
+        "end": 25.68,
+        "scene": 6
+      },
+      {
+        "w": "a",
+        "start": 25.707,
+        "end": 25.733,
+        "scene": 6
+      },
+      {
+        "w": "las",
+        "start": 25.76,
+        "end": 25.84,
+        "scene": 6
+      },
+      {
+        "w": "empresas",
+        "start": 25.92,
+        "end": 26.4,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 26.48,
+        "end": 26.52,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 26.56,
+        "end": 26.64,
+        "scene": 6
+      },
+      {
+        "w": "deja",
+        "start": 26.72,
+        "end": 26.88,
+        "scene": 6
+      },
+      {
+        "w": "lista",
+        "start": 26.96,
+        "end": 27.28,
+        "scene": 6
+      },
+      {
+        "w": "la",
+        "start": 27.32,
+        "end": 27.36,
+        "scene": 6
+      },
+      {
+        "w": "cotización.",
+        "start": 27.44,
+        "end": 28.16,
+        "scene": 6
+      },
+      {
+        "w": "Él",
+        "start": 28.64,
+        "end": 28.72,
+        "scene": 7
+      },
+      {
+        "w": "solo",
+        "start": 28.88,
+        "end": 29.04,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 29.12,
+        "end": 29.2,
+        "scene": 7
+      },
+      {
+        "w": "revisa",
+        "start": 29.28,
+        "end": 29.68,
+        "scene": 7
+      },
+      {
+        "w": "y",
+        "start": 29.76,
+        "end": 29.84,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 29.88,
+        "end": 29.92,
+        "scene": 7
+      },
+      {
+        "w": "aprueba.",
+        "start": 30,
+        "end": 30.4,
+        "scene": 7
+      },
+      {
+        "w": "En",
+        "start": 30.88,
+        "end": 30.96,
+        "scene": 8
+      },
+      {
+        "w": "enero,",
+        "start": 31.08,
+        "end": 31.52,
+        "scene": 8
+      },
+      {
+        "w": "el",
+        "start": 31.56,
+        "end": 31.6,
+        "scene": 8
+      },
+      {
+        "w": "siguiente",
+        "start": 31.76,
+        "end": 32.16,
+        "scene": 8
+      },
+      {
+        "w": "pedido",
+        "start": 32.24,
+        "end": 32.56,
+        "scene": 8
+      },
+      {
+        "w": "grande",
+        "start": 32.64,
+        "end": 32.96,
+        "scene": 8
+      },
+      {
+        "w": "llegó",
+        "start": 33,
+        "end": 33.28,
+        "scene": 8
+      },
+      {
+        "w": "a",
+        "start": 33.32,
+        "end": 33.36,
+        "scene": 8
+      },
+      {
+        "w": "tiempo",
+        "start": 33.44,
+        "end": 33.76,
+        "scene": 8
+      },
+      {
+        "w": "a",
+        "start": 33.8,
+        "end": 33.84,
+        "scene": 8
+      },
+      {
+        "w": "su",
+        "start": 33.88,
+        "end": 33.92,
+        "scene": 8
+      },
+      {
+        "w": "mesa.",
+        "start": 34,
+        "end": 34.4,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 34.72,
+        "end": 35.28,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 35.4,
+        "end": 35.6,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 35.64,
+        "end": 35.68,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 35.76,
+        "end": 36.32,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 36.48,
+        "end": 36.64,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 36.72,
+        "end": 36.773,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 36.827,
+        "end": 36.88,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 37,
+        "end": 37.44,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular.",
+      "zona": "equipo",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "Andrés en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.8,
+            3,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            0.9,
+            -2.3
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -0.45,
+            1.5,
+            -0.45
+          ],
+          "mira": [
+            -2.3,
+            1.05,
+            -2.2
+          ],
+          "fov": 44
+        },
+        "foco": [
+          -1.6,
+          1.15,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.74,
+          "expr": "orgullo",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Él tuesta el café de su finca, con el WhatsApp lleno de chats.",
+      "zona": "mostrador",
+      "que": "Andrés con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¿Hay café molido? / Audio 0:12 / ¿Me manda precios?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.35,
+            1.5,
+            1.7
+          ],
+          "mira": [
+            -0.15,
+            1.18,
+            -1.4
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "cansado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Chats (48)",
+            "burbujas": [
+              {
+                "t": "¿Hay café molido?"
+              },
+              {
+                "t": "Audio 0:12"
+              },
+              {
+                "t": "¿Me manda precios?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Ahí quedó enterrada una empresa que pedía café para regalar.",
+      "zona": "mostrador",
+      "que": "Andrés con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Buenos días. Queremos 120 bolsas de café para regalar a fin de año\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0,
+          "expr": "neutral",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Empresa Andina",
+            "burbujas": [
+              {
+                "t": "Buenos días. Queremos 120 bolsas de café para regalar a fin de año"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Él siguió tostando, sin ver el mensaje.",
+      "zona": "equipo",
+      "que": "Andrés en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.4,
+        "desde": {
+          "pos": [
+            0.15,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -0.3,
+            1.45,
+            -0.5
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          -2,
+          1.1,
+          -2.05
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.8,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.14,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero cuando lo encontró, la empresa ya le había comprado a otro.",
+      "zona": "mostrador",
+      "que": "Andrés con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Queremos 120 bolsas de café para regalar / Ya compramos con otro proveedor. Gracias.\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.96,
+            3.15,
+            1.2
+          ],
+          "mira": [
+            -1.25,
+            0.9,
+            -0.9
+          ],
+          "fov": 52
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.14,
+          "expr": "sorpresa",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "empresa",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "otro",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "empresa",
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Empresa Andina",
+            "burbujas": [
+              {
+                "t": "Queremos 120 bolsas de café para regalar"
+              },
+              {
+                "t": "Ya compramos con otro proveedor. Gracias."
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y las bolsas siguieron en la repisa.",
+      "zona": "estanteria",
+      "que": "Andrés en estanteria; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "pull-out",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.55,
+            1.45,
+            -0.95
+          ],
+          "mira": [
+            0.45,
+            1.35,
+            -3.1
+          ],
+          "fov": 38
+        },
+        "hasta": {
+          "pos": [
+            0.9,
+            1.6,
+            0.9
+          ],
+          "mira": [
+            0.5,
+            1.3,
+            -3.1
+          ],
+          "fov": 48
+        },
+        "foco": [
+          0.35,
+          1.3,
+          -2.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.13,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Paola, su socia, le armó un asistente de Noveka que atiende a las empresas y le deja lista la cotización.",
+      "zona": "mostrador",
+      "que": "Paola le muestra el celular a Andrés; el foco pasa de la pantalla a la cara de Andrés.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "cotización",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "paola",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Él solo la revisa y la aprueba.",
+      "zona": "mostrador",
+      "que": "Andrés en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.25,
+            1.08,
+            -1.6
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.25,
+            1.08,
+            -1.6
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.25,
+            1.15,
+            -1.6
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": -28,
+          "angHasta": 26
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.03,
+          "expr": "alivio",
+          "pose": "celular",
+          "cambios": [
+            {
+              "palabra": "aprueba",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "En enero, el siguiente pedido grande llegó a tiempo a su mesa.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Andrés entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.63,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.63,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.02,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "mesa",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "mesa",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "paola",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "LA CUMBRE"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Andrés mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.53,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.4,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "andres",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "bolsa",
+            "pos": [
+              -0.2,
+              0.79,
+              -0.6
+            ],
+            "texto": "LA CUMBRE"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

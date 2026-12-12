@@ -1,0 +1,1770 @@
+{
+  "id": "estampados-kevin",
+  "nicho": "Estampados de camisetas",
+  "titulo": "Estampados: la camiseta de la abuela salió mal",
+  "negocio": "ESTAMPA KEVIN",
+  "semilla": 1206,
+  "receta": "amarillo-pueblo",
+  "kit": "estampados",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "kevin": {
+      "nombre": "Kevin",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#111827",
+      "pelo": "ondulado",
+      "colorPelo": "#17100C",
+      "acc": "gorra",
+      "accColor": "#E8573D",
+      "edad": "joven"
+    },
+    "angela": {
+      "nombre": "Ángela",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#3D7F4E",
+      "pelo": "cola",
+      "colorPelo": "#5A3220",
+      "edad": "joven",
+      "aretes": "#E5E7EB"
+    },
+    "cliente1": {
+      "nombre": "Abuela",
+      "piel": "#9A6440",
+      "pielSombra": "#7A4B2E",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F4A261",
+      "pelo": "mono",
+      "colorPelo": "#C9C3BB",
+      "gafas": true,
+      "edad": "mayor"
+    }
+  },
+  "voz": {
+    "archivo": "voces/estampados-kevin.mp3",
+    "words": [
+      {
+        "w": "Diez",
+        "start": 0,
+        "end": 0.28,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.32,
+        "end": 0.36,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.4,
+        "end": 0.48,
+        "scene": 0
+      },
+      {
+        "w": "noche,",
+        "start": 0.56,
+        "end": 1.12,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.2,
+        "end": 1.28,
+        "scene": 0
+      },
+      {
+        "w": "Kevin",
+        "start": 1.36,
+        "end": 1.68,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 1.76,
+        "end": 1.84,
+        "scene": 0
+      },
+      {
+        "w": "ha",
+        "start": 1.92,
+        "end": 2,
+        "scene": 0
+      },
+      {
+        "w": "terminado",
+        "start": 2.16,
+        "end": 2.48,
+        "scene": 0
+      },
+      {
+        "w": "las",
+        "start": 2.56,
+        "end": 2.64,
+        "scene": 0
+      },
+      {
+        "w": "camisetas",
+        "start": 2.72,
+        "end": 3.2,
+        "scene": 0
+      },
+      {
+        "w": "del",
+        "start": 3.24,
+        "end": 3.28,
+        "scene": 0
+      },
+      {
+        "w": "treinta",
+        "start": 3.36,
+        "end": 3.6,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 3.68,
+        "end": 3.76,
+        "scene": 0
+      },
+      {
+        "w": "uno.",
+        "start": 3.88,
+        "end": 4.56,
+        "scene": 0
+      },
+      {
+        "w": "Los",
+        "start": 4.64,
+        "end": 4.72,
+        "scene": 1
+      },
+      {
+        "w": "nombres",
+        "start": 4.8,
+        "end": 5.12,
+        "scene": 1
+      },
+      {
+        "w": "le",
+        "start": 5.2,
+        "end": 5.28,
+        "scene": 1
+      },
+      {
+        "w": "llegan",
+        "start": 5.333,
+        "end": 5.52,
+        "scene": 1
+      },
+      {
+        "w": "en",
+        "start": 5.6,
+        "end": 5.68,
+        "scene": 1
+      },
+      {
+        "w": "audios",
+        "start": 5.76,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "largos,",
+        "start": 6.16,
+        "end": 6.8,
+        "scene": 1
+      },
+      {
+        "w": "con",
+        "start": 6.88,
+        "end": 6.96,
+        "scene": 1
+      },
+      {
+        "w": "ruido",
+        "start": 7.04,
+        "end": 7.28,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 7.32,
+        "end": 7.36,
+        "scene": 1
+      },
+      {
+        "w": "fondo.",
+        "start": 7.52,
+        "end": 8.4,
+        "scene": 1
+      },
+      {
+        "w": "Él",
+        "start": 8.44,
+        "end": 8.52,
+        "scene": 2
+      },
+      {
+        "w": "los",
+        "start": 8.56,
+        "end": 8.72,
+        "scene": 2
+      },
+      {
+        "w": "copia",
+        "start": 8.8,
+        "end": 8.96,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 9,
+        "end": 9.04,
+        "scene": 2
+      },
+      {
+        "w": "un",
+        "start": 9.08,
+        "end": 9.12,
+        "scene": 2
+      },
+      {
+        "w": "papel,",
+        "start": 9.16,
+        "end": 9.68,
+        "scene": 2
+      },
+      {
+        "w": "como",
+        "start": 9.76,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "le",
+        "start": 9.88,
+        "end": 9.92,
+        "scene": 2
+      },
+      {
+        "w": "van",
+        "start": 10,
+        "end": 10.08,
+        "scene": 2
+      },
+      {
+        "w": "sonando.",
+        "start": 10.16,
+        "end": 11.2,
+        "scene": 2
+      },
+      {
+        "w": "La",
+        "start": 11.24,
+        "end": 11.28,
+        "scene": 3
+      },
+      {
+        "w": "camiseta",
+        "start": 11.36,
+        "end": 11.76,
+        "scene": 3
+      },
+      {
+        "w": "de",
+        "start": 11.8,
+        "end": 11.84,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 11.92,
+        "end": 11.96,
+        "scene": 3
+      },
+      {
+        "w": "abuela",
+        "start": 12,
+        "end": 12.4,
+        "scene": 3
+      },
+      {
+        "w": "salió",
+        "start": 12.48,
+        "end": 12.72,
+        "scene": 3
+      },
+      {
+        "w": "con",
+        "start": 12.8,
+        "end": 12.88,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 12.92,
+        "end": 12.96,
+        "scene": 3
+      },
+      {
+        "w": "nombre",
+        "start": 13.04,
+        "end": 13.28,
+        "scene": 3
+      },
+      {
+        "w": "mal",
+        "start": 13.44,
+        "end": 13.6,
+        "scene": 3
+      },
+      {
+        "w": "escrito.",
+        "start": 13.68,
+        "end": 14.64,
+        "scene": 3
+      },
+      {
+        "w": "Al",
+        "start": 14.72,
+        "end": 14.8,
+        "scene": 4
+      },
+      {
+        "w": "otro",
+        "start": 14.84,
+        "end": 15.04,
+        "scene": 4
+      },
+      {
+        "w": "día,",
+        "start": 15.16,
+        "end": 15.6,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 15.64,
+        "end": 15.68,
+        "scene": 4
+      },
+      {
+        "w": "familia",
+        "start": 15.76,
+        "end": 16.08,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 16.16,
+        "end": 16.24,
+        "scene": 4
+      },
+      {
+        "w": "vio",
+        "start": 16.32,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "en",
+        "start": 16.48,
+        "end": 16.52,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 16.56,
+        "end": 16.6,
+        "scene": 4
+      },
+      {
+        "w": "entrega.",
+        "start": 16.64,
+        "end": 17.6,
+        "scene": 4
+      },
+      {
+        "w": "Esa",
+        "start": 17.64,
+        "end": 17.84,
+        "scene": 5
+      },
+      {
+        "w": "noche",
+        "start": 17.92,
+        "end": 18.24,
+        "scene": 5
+      },
+      {
+        "w": "la",
+        "start": 18.32,
+        "end": 18.4,
+        "scene": 5
+      },
+      {
+        "w": "abuela",
+        "start": 18.48,
+        "end": 18.8,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 18.96,
+        "end": 19.04,
+        "scene": 5
+      },
+      {
+        "w": "dijo",
+        "start": 19.12,
+        "end": 19.36,
+        "scene": 5
+      },
+      {
+        "w": "nada.",
+        "start": 19.44,
+        "end": 20.24,
+        "scene": 5
+      },
+      {
+        "w": "Pero",
+        "start": 20.293,
+        "end": 20.4,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 20.48,
+        "end": 20.56,
+        "scene": 5
+      },
+      {
+        "w": "se",
+        "start": 20.6,
+        "end": 20.64,
+        "scene": 5
+      },
+      {
+        "w": "la",
+        "start": 20.72,
+        "end": 20.8,
+        "scene": 5
+      },
+      {
+        "w": "puso.",
+        "start": 20.92,
+        "end": 21.76,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 21.8,
+        "end": 21.84,
+        "scene": 6
+      },
+      {
+        "w": "prima",
+        "start": 21.92,
+        "end": 22.16,
+        "scene": 6
+      },
+      {
+        "w": "Ángela",
+        "start": 22.2,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.6,
+        "end": 22.64,
+        "scene": 6
+      },
+      {
+        "w": "enseñó",
+        "start": 22.72,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 23.08,
+        "end": 23.12,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 23.2,
+        "end": 23.6,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 23.68,
+        "end": 23.76,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 23.8,
+        "end": 24.24,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 24.32,
+        "end": 24.4,
+        "scene": 6
+      },
+      {
+        "w": "pide",
+        "start": 24.44,
+        "end": 24.64,
+        "scene": 6
+      },
+      {
+        "w": "los",
+        "start": 24.72,
+        "end": 24.8,
+        "scene": 6
+      },
+      {
+        "w": "nombres",
+        "start": 24.88,
+        "end": 25.2,
+        "scene": 6
+      },
+      {
+        "w": "por",
+        "start": 25.28,
+        "end": 25.36,
+        "scene": 6
+      },
+      {
+        "w": "escrito",
+        "start": 25.48,
+        "end": 25.92,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 26,
+        "end": 26.08,
+        "scene": 6
+      },
+      {
+        "w": "los",
+        "start": 26.16,
+        "end": 26.24,
+        "scene": 6
+      },
+      {
+        "w": "confirma.",
+        "start": 26.32,
+        "end": 27.36,
+        "scene": 6
+      },
+      {
+        "w": "Kevin",
+        "start": 27.56,
+        "end": 27.76,
+        "scene": 7
+      },
+      {
+        "w": "solo",
+        "start": 27.84,
+        "end": 28,
+        "scene": 7
+      },
+      {
+        "w": "estampa",
+        "start": 28.08,
+        "end": 28.48,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 28.52,
+        "end": 28.56,
+        "scene": 7
+      },
+      {
+        "w": "que",
+        "start": 28.6,
+        "end": 28.64,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 28.72,
+        "end": 28.76,
+        "scene": 7
+      },
+      {
+        "w": "familia",
+        "start": 28.8,
+        "end": 29.12,
+        "scene": 7
+      },
+      {
+        "w": "aprobó.",
+        "start": 29.2,
+        "end": 30.08,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 30.12,
+        "end": 30.16,
+        "scene": 8
+      },
+      {
+        "w": "treinta",
+        "start": 30.24,
+        "end": 30.48,
+        "scene": 8
+      },
+      {
+        "w": "y",
+        "start": 30.56,
+        "end": 30.6,
+        "scene": 8
+      },
+      {
+        "w": "uno,",
+        "start": 30.64,
+        "end": 31.12,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 31.16,
+        "end": 31.2,
+        "scene": 8
+      },
+      {
+        "w": "abuela",
+        "start": 31.28,
+        "end": 31.6,
+        "scene": 8
+      },
+      {
+        "w": "estrenó",
+        "start": 31.68,
+        "end": 32.08,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 32.12,
+        "end": 32.16,
+        "scene": 8
+      },
+      {
+        "w": "suya.",
+        "start": 32.24,
+        "end": 32.96,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 33.04,
+        "end": 33.6,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 33.68,
+        "end": 34,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 34.04,
+        "end": 34.08,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 34.16,
+        "end": 34.88,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 35,
+        "end": 35.12,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 35.16,
+        "end": 35.2,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 35.24,
+        "end": 35.28,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 35.4,
+        "end": 35.84,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Kevin en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "cansado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Los nombres le llegan en audios largos, con ruido de fondo.",
+      "zona": "mostrador",
+      "que": "Kevin con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Audio 2:14 / Audio 1:48 / Son 12 camisetas\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "duda",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Familia Ospina",
+            "burbujas": [
+              {
+                "t": "Audio 2:14"
+              },
+              {
+                "t": "Audio 1:48"
+              },
+              {
+                "t": "Son 12 camisetas"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Él los copia en un papel, como le van sonando.",
+      "zona": "mostrador",
+      "que": "La nota (papel) con \"Abuela: Rosalva / Tío: Jhon / Mamá: Luz\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.15,
+            1.42,
+            0.29
+          ],
+          "mira": [
+            -1.2,
+            0.78,
+            -0.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.17,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "papel",
+            "lineas": [
+              "Abuela: Rosalva",
+              "Tío: Jhon",
+              "Mamá: Luz"
+            ],
+            "tam": 0.3,
+            "borrable": false,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "La camiseta de la abuela salió con el nombre mal escrito.",
+      "zona": "equipo",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "El error se ve en el set: la camiseta de la abuela salió con el nombre mal escrito.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.5,
+        "desde": {
+          "pos": [
+            0.05,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -1.15,
+            1.42,
+            0.29
+          ],
+          "mira": [
+            -1.2,
+            0.78,
+            -0.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.86,
+          "expr": "sorpresa",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "salió",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "escrito",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "salió",
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "papel",
+            "lineas": [
+              "Abuela: Rosalva",
+              "Tío: Jhon",
+              "Mamá: Luz"
+            ],
+            "tam": 0.3,
+            "borrable": false,
+            "vertical": false
+          },
+          {
+            "tipo": "objeto",
+            "clase": "camiseta",
+            "pos": [
+              -2.2,
+              1,
+              -2.3
+            ],
+            "texto": "ROSALVA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Al otro día, la familia la vio en la entrega.",
+      "zona": "entrada",
+      "zonasExtra": [
+        "calle"
+      ],
+      "que": "Kevin en entrada; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.52,
+            1.45,
+            8.2
+          ],
+          "mira": [
+            0.6,
+            1.25,
+            4.6
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            0.82,
+            1.4,
+            6.5
+          ],
+          "mira": [
+            0.3,
+            1.2,
+            4.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.6,
+          1.2,
+          4.7
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.19,
+          "expr": "preocupado",
+          "pose": "abajo"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5
+          ],
+          "posHasta": [
+            0.35,
+            0.03,
+            4.3
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "papel",
+            "lineas": [
+              "Abuela: Rosalva",
+              "Tío: Jhon",
+              "Mamá: Luz"
+            ],
+            "tam": 0.3,
+            "borrable": false,
+            "vertical": false
+          },
+          {
+            "tipo": "objeto",
+            "clase": "camiseta",
+            "pos": [
+              -0.4,
+              0.8,
+              -0.6
+            ],
+            "texto": "ROSALVA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa noche la abuela no dijo nada. Pero no se la puso.",
+      "zona": "mostrador",
+      "que": "Kevin en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.92,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.18,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.11,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su prima Ángela le enseñó un asistente de Noveka que pide los nombres por escrito y los confirma.",
+      "zona": "mostrador",
+      "que": "Ángela le muestra el celular a Kevin; el foco pasa de la pantalla a la cara de Kevin.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "confirma",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "angela",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Kevin solo estampa lo que la familia aprobó.",
+      "zona": "equipo",
+      "que": "Kevin en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 8,
+          "angHasta": 58
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.79,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "aprobó",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, la abuela estrenó la suya.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Kevin entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.36,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.36,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.14,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "suya",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "suya",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "angela",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "camiseta",
+            "pos": [
+              -0.3,
+              0.8,
+              -0.6
+            ],
+            "texto": "ROSALBA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Kevin mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.67,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.5,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "kevin",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.11,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "camiseta",
+            "pos": [
+              -0.3,
+              0.8,
+              -0.6
+            ],
+            "texto": "ROSALBA"
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

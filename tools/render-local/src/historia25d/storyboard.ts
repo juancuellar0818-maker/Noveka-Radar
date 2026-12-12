@@ -6,7 +6,8 @@ import { recetaSet } from "./receta";
 import type { PoseCamara, Grado } from "./Escena25D";
 import type { PersonajeEnSet } from "./Personaje3D";
 import type { EstadoSet, Hora, Zona } from "./SetPanaderia";
-import type { Expr, Pose, Vista } from "./personaje2d";
+import type { Expr, Look, Pose, Vista } from "./personaje2d";
+import type { PropLocal } from "./PropsLocal";
 
 type V3 = [number, number, number];
 
@@ -49,15 +50,15 @@ export type Transicion = { tipo: "continua" | "puerta" | "vitrina" | "barrido" |
 export type Beat = {
   id: string;
   frase: string;
-  zona: Zona;
-  zonasExtra?: Zona[];
+  zona: Zona | string;
+  zonasExtra?: (Zona | string)[];
   que: string;      // qué se ve
   porque: string;   // por qué (coherencia con la frase)
   hora: Hora;
   luz: string;
   camara: CamaraBeat;
   personajes: PersonajeBeat[];
-  set?: Omit<EstadoSet, "t" | "hora"> & { hornoQuemadoDesde?: string; props?: PropSet[] };
+  set?: Omit<EstadoSet, "t" | "hora"> & { hornoQuemadoDesde?: string; fallaDesde?: string; falla?: number; props?: (PropSet | PropLocal)[] };
   grado: Grado;
   /** Transición HACIA el beat siguiente. */
   transicion: Transicion;
@@ -71,6 +72,11 @@ export type Storyboard = {
   receta?: string;
   palabrasPorSegundo: number; pausaFrase: number; entrada: number; cola: number;
   beats: Beat[];
+  /** Lote de 15: kit del set genérico (SetLocal), reparto propio, voz real (ElevenLabs) y música. */
+  kit?: string;
+  reparto?: Record<string, Look>;
+  voz?: { archivo: string; words: { w: string; start: number; end: number; scene: number }[] };
+  musica?: { archivo: string; volumen: number };
 };
 
 // ───── tiempos desde el guion ─────
@@ -81,6 +87,7 @@ const limpiar = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]
 
 /** Reparte el tiempo de cada frase entre sus palabras según su largo (las cortas duran menos). */
 export function calcularTiempos(sb: Storyboard): Tiempos {
+  if (sb.voz) return tiemposDeVoz(sb);
   const palabras: PalabraT[] = [];
   const beats: Tiempos["beats"] = [];
   let t = sb.entrada;
@@ -97,6 +104,20 @@ export function calcularTiempos(sb: Storyboard): Tiempos {
     t = fin + sb.pausaFrase;
   });
   const total = t - sb.pausaFrase + sb.cola;
+  beats.forEach((b, i) => { b.b = i < beats.length - 1 ? beats[i + 1].a : total; });
+  return { palabras, beats, total };
+}
+
+/** Tiempos desde la voz real: cada palabra con su inicio y fin; el corte entre beats cae en la mitad del silencio. */
+function tiemposDeVoz(sb: Storyboard): Tiempos {
+  const off = sb.entrada;
+  const palabras: PalabraT[] = sb.voz!.words.map((w) => ({ w: w.w, a: w.start + off, b: w.end + off, beat: w.scene }));
+  const beats: Tiempos["beats"] = sb.beats.map((_, i) => {
+    const ws = palabras.filter((p) => p.beat === i);
+    return { a: 0, b: 0, fraseA: ws[0]?.a ?? 0, fraseB: ws[ws.length - 1]?.b ?? 0 };
+  });
+  beats.forEach((b, i) => { b.a = i === 0 ? 0 : (beats[i - 1].fraseB + b.fraseA) / 2; });
+  const total = beats[beats.length - 1].fraseB + sb.cola;
   beats.forEach((b, i) => { b.b = i < beats.length - 1 ? beats[i + 1].a : total; });
   return { palabras, beats, total };
 }
@@ -258,18 +279,21 @@ export function setEn(sb: Storyboard, tm: Tiempos, t: number): EstadoSet & { pro
     const tc = tiempoPalabra(tm, i, s.hornoQuemadoDesde);
     hornoQuemado = clamp01((t - tc) / 0.8) * (s.hornoQuemado ?? 1);
   }
+  let falla = s.falla ?? 0;
+  if (s.fallaDesde) falla = clamp01((t - tiempoPalabra(tm, i, s.fallaDesde)) / 1.0) * (s.falla ?? 1);
   const { a, b: fin } = tm.beats[i];
   let k = ENTRA_SALE(clamp01((t - a) / (fin - a)));
   // si el beat tiene una palabra de arranque (abrir el horno), los props se mueven desde esa palabra
-  if (s.hornoQuemadoDesde) k = ENTRA_SALE(clamp01((t - tiempoPalabra(tm, i, s.hornoQuemadoDesde)) / 0.9));
+  const desde = s.fallaDesde ?? s.hornoQuemadoDesde;
+  if (desde) k = ENTRA_SALE(clamp01((t - tiempoPalabra(tm, i, desde)) / 0.9));
   const props = (s.props ?? []).map((p) => ("posHasta" in p && p.posHasta ? { ...p, pos: lerp3(p.pos, p.posHasta, k) } : p)) as PropSet[];
-  return { ...s, t, hora: b.hora, hornoQuemado, nombre: sb.negocio, props, receta: recetaSet(sb.semilla, sb.receta) };
+  return { ...s, t, hora: b.hora, hornoQuemado, falla, kit: sb.kit, nombre: sb.negocio, props, receta: recetaSet(sb.semilla, sb.receta) } as any;
 }
 
 // ───── chequeos (para el reporte) ─────
 /** Palabras de la frase que obligan a una zona (coherencia entre lo que se dice y lo que se ve). */
 export const PALABRAS_ZONA: Record<string, Zona[]> = {
-  horno: ["horno"], bandeja: ["horno", "mostrador"], calle: ["calle"], esquina: ["calle"], puerta: ["entrada", "calle"],
+  horno: ["horno", "equipo" as Zona], olla: ["equipo" as Zona], nevera: ["vitrina", "equipo" as Zona], bandeja: ["horno", "mostrador"], calle: ["calle"], esquina: ["calle"], puerta: ["entrada", "calle"],
   vitrina: ["vitrina"], servilleta: ["mostrador"], caja: ["mostrador", "vitrina"], estanteria: ["estanteria"], trastienda: ["trastienda"],
 };
 

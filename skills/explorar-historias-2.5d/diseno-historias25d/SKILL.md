@@ -27,6 +27,15 @@ Motor: **three.js dentro de Remotion** (regla del piloto: 3D + personajes 2D/int
    - **El sujeto no tapa el objeto clave:** en el horno, el personaje va al lado de la boca (de perfil, mirándola), no entre la cámara y la boca.
    - **El letrero se lee completo** en los primeros 1,5 s del plano de calle: nombre en 2 líneas, la escena espera a que cargue la fuente (si no, cada pestaña del render usa otra y el tamaño titila).
    - Revisa siempre `contact.png` buscando: caras cortadas sin intención, objeto clave tapado, imagen lavada, puntos de color raros.
+12. **Errores vistos en el lote de 15 (2026-12-12, no repetir):**
+   - **Dicho = visto, al final del plano.** Si la frase cita un mensaje o dice dónde se apuntó algo, el plano termina con ese chat o esa nota legible (curva suave para que la cámara llegue pronto y se quede). Un truck que termina a 2 m del mostrador no deja leer un celular de 16 cm: termina a ~0,4 m con fov 30.
+   - **El chat va en un celular apoyado en el mostrador** (prop `chat`) y el personaje lo mira con pose `abajo`. Si además le pones pose `celular`, salen dos celulares.
+   - **Lo que la frase niega no se dibuja:** si dice "lo anota en la mano porque no encuentra papel", no pongas una nota de papel. Sin prop que lo cuente, el plano va a las manos.
+   - **"Media pizarra" es media:** el borrado de notas deja las últimas líneas corridas, no la pizarra en blanco. Una pizarra se encuadra completa (~1,9 m), no letra por letra.
+   - **Cámara dentro mirando a la calle = contraluz oscuro.** Para que alguien llegue desde la calle, filma desde afuera y que camine de lado (perfil), no de espaldas.
+   - **El plano de cuarta pared apunta a donde está el protagonista en ese beat** (no al preset de la zona), si no sale el mostrador vacío.
+   - **El objeto que cae se encuadra donde cae** (caneca, piso) con un plano medio, sin que la caneca tape todo.
+13. **Set genérico del lote de 15:** `SetLocal.tsx` (misma planta que la panadería) + `kits.tsx` (15 nichos: equipo, estantería, vitrina y mostrador propios) + `PropsLocal.tsx` (nota, chat con burbujas, objetos). El storyboard pide `kit`, `reparto`, `voz` (tiempos reales de ElevenLabs) y `musica`. El lote se arma con `node tools/render-local/lote15.mjs storyboards` desde `docs/explorar-historias-2.5d/lote-15/lote15.mjs`, y `node cuadros25d.mjs <json>` saca un cuadro al final de cada beat para revisar en un minuto antes de renderizar.
 
 Entrega: MP4, `storyboard.png`, contact sheet (`render/preview/tools/contact-sheet.mjs <mp4> contact.png 0.5 10`), `reporte-render.json` y `metricas.json`.
 

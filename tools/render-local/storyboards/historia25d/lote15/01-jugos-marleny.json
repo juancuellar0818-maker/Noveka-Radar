@@ -1,0 +1,1687 @@
+{
+  "id": "jugos-marleny",
+  "nicho": "Jugos y salpicón",
+  "titulo": "Jugos y salpicón: el pedido que se fue a la basura",
+  "negocio": "JUGOS MARLENY",
+  "semilla": 1201,
+  "receta": "durazno",
+  "kit": "jugos",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "marleny": {
+      "nombre": "Marleny",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#E8573D",
+      "pelo": "cola",
+      "colorPelo": "#2A1A12",
+      "acc": "delantal",
+      "accColor": "#F4F1E8",
+      "aretes": "#F2C14E",
+      "edad": "adulto"
+    },
+    "jhonier": {
+      "nombre": "Jhonier",
+      "piel": "#5C3A24",
+      "pielSombra": "#452A19",
+      "zapatos": "#EDEDED",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2E9E6A",
+      "pelo": "rapado",
+      "colorPelo": "#120B08",
+      "acc": "gorra",
+      "accColor": "#1D4ED8",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Cliente",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#7C5CA8",
+      "pelo": "ondulado",
+      "colorPelo": "#3A2216",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/jugos-marleny.mp3",
+    "words": [
+      {
+        "w": "Treinta",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 0.36,
+        "end": 0.4,
+        "scene": 0
+      },
+      {
+        "w": "dos",
+        "start": 0.48,
+        "end": 0.56,
+        "scene": 0
+      },
+      {
+        "w": "grados,",
+        "start": 0.64,
+        "end": 1.28,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.32,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "Marleny",
+        "start": 1.44,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 2,
+        "end": 2.16,
+        "scene": 0
+      },
+      {
+        "w": "da",
+        "start": 2.24,
+        "end": 2.32,
+        "scene": 0
+      },
+      {
+        "w": "abasto",
+        "start": 2.4,
+        "end": 2.72,
+        "scene": 0
+      },
+      {
+        "w": "con",
+        "start": 2.8,
+        "end": 2.88,
+        "scene": 0
+      },
+      {
+        "w": "los",
+        "start": 2.96,
+        "end": 3.04,
+        "scene": 0
+      },
+      {
+        "w": "salpicones.",
+        "start": 3.12,
+        "end": 3.84,
+        "scene": 0
+      },
+      {
+        "w": "En",
+        "start": 4.24,
+        "end": 4.32,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 4.4,
+        "end": 4.44,
+        "scene": 1
+      },
+      {
+        "w": "WhatsApp",
+        "start": 4.48,
+        "end": 4.88,
+        "scene": 1
+      },
+      {
+        "w": "entra",
+        "start": 5,
+        "end": 5.2,
+        "scene": 1
+      },
+      {
+        "w": "otro:",
+        "start": 5.28,
+        "end": 5.92,
+        "scene": 1
+      },
+      {
+        "w": "treinta",
+        "start": 6,
+        "end": 6.24,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 6.32,
+        "end": 6.48,
+        "scene": 1
+      },
+      {
+        "w": "un",
+        "start": 6.52,
+        "end": 6.56,
+        "scene": 1
+      },
+      {
+        "w": "paseo,",
+        "start": 6.64,
+        "end": 7.2,
+        "scene": 1
+      },
+      {
+        "w": "sin",
+        "start": 7.28,
+        "end": 7.36,
+        "scene": 1
+      },
+      {
+        "w": "azúcar.",
+        "start": 7.44,
+        "end": 7.92,
+        "scene": 1
+      },
+      {
+        "w": "Lo",
+        "start": 8.32,
+        "end": 8.4,
+        "scene": 2
+      },
+      {
+        "w": "apunta",
+        "start": 8.48,
+        "end": 8.72,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 8.8,
+        "end": 8.88,
+        "scene": 2
+      },
+      {
+        "w": "marcador",
+        "start": 8.96,
+        "end": 9.36,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 9.44,
+        "end": 9.6,
+        "scene": 2
+      },
+      {
+        "w": "un",
+        "start": 9.64,
+        "end": 9.68,
+        "scene": 2
+      },
+      {
+        "w": "vaso",
+        "start": 9.76,
+        "end": 10.04,
+        "scene": 2
+      },
+      {
+        "w": "desechable.",
+        "start": 10.08,
+        "end": 10.72,
+        "scene": 2
+      },
+      {
+        "w": "Entre",
+        "start": 11.12,
+        "end": 11.36,
+        "scene": 3
+      },
+      {
+        "w": "licuadora",
+        "start": 11.48,
+        "end": 11.92,
+        "scene": 3
+      },
+      {
+        "w": "y",
+        "start": 11.96,
+        "end": 12,
+        "scene": 3
+      },
+      {
+        "w": "licuadora,",
+        "start": 12.08,
+        "end": 12.8,
+        "scene": 3
+      },
+      {
+        "w": "ese",
+        "start": 12.92,
+        "end": 13.04,
+        "scene": 3
+      },
+      {
+        "w": "vaso",
+        "start": 13.16,
+        "end": 13.36,
+        "scene": 3
+      },
+      {
+        "w": "terminó",
+        "start": 13.52,
+        "end": 13.76,
+        "scene": 3
+      },
+      {
+        "w": "en",
+        "start": 13.8,
+        "end": 13.84,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 13.88,
+        "end": 13.92,
+        "scene": 3
+      },
+      {
+        "w": "basura.",
+        "start": 14,
+        "end": 14.64,
+        "scene": 3
+      },
+      {
+        "w": "Pero",
+        "start": 14.88,
+        "end": 15.04,
+        "scene": 4
+      },
+      {
+        "w": "a",
+        "start": 15.067,
+        "end": 15.093,
+        "scene": 4
+      },
+      {
+        "w": "las",
+        "start": 15.12,
+        "end": 15.28,
+        "scene": 4
+      },
+      {
+        "w": "tres",
+        "start": 15.36,
+        "end": 15.6,
+        "scene": 4
+      },
+      {
+        "w": "llegó",
+        "start": 15.76,
+        "end": 16,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 16.04,
+        "end": 16.08,
+        "scene": 4
+      },
+      {
+        "w": "bus",
+        "start": 16.24,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "del",
+        "start": 16.48,
+        "end": 16.56,
+        "scene": 4
+      },
+      {
+        "w": "paseo.",
+        "start": 16.6,
+        "end": 17.28,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 17.32,
+        "end": 17.36,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 17.44,
+        "end": 17.52,
+        "scene": 5
+      },
+      {
+        "w": "había",
+        "start": 17.6,
+        "end": 17.92,
+        "scene": 5
+      },
+      {
+        "w": "ni",
+        "start": 18,
+        "end": 18.24,
+        "scene": 5
+      },
+      {
+        "w": "un",
+        "start": 18.32,
+        "end": 18.4,
+        "scene": 5
+      },
+      {
+        "w": "salpicón",
+        "start": 18.48,
+        "end": 18.96,
+        "scene": 5
+      },
+      {
+        "w": "listo.",
+        "start": 19.12,
+        "end": 19.64,
+        "scene": 5
+      },
+      {
+        "w": "Jhonier,",
+        "start": 19.92,
+        "end": 20.4,
+        "scene": 6
+      },
+      {
+        "w": "el",
+        "start": 20.44,
+        "end": 20.48,
+        "scene": 6
+      },
+      {
+        "w": "vecino,",
+        "start": 20.56,
+        "end": 21.28,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 21.36,
+        "end": 21.44,
+        "scene": 6
+      },
+      {
+        "w": "enseñó",
+        "start": 21.56,
+        "end": 21.813,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 21.867,
+        "end": 21.92,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 22,
+        "end": 22.48,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 22.52,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 22.6,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 23.12,
+        "end": 23.2,
+        "scene": 6
+      },
+      {
+        "w": "guarda",
+        "start": 23.28,
+        "end": 23.6,
+        "scene": 6
+      },
+      {
+        "w": "el",
+        "start": 23.64,
+        "end": 23.68,
+        "scene": 6
+      },
+      {
+        "w": "pedido",
+        "start": 23.76,
+        "end": 24.08,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 24.16,
+        "end": 24.32,
+        "scene": 6
+      },
+      {
+        "w": "la",
+        "start": 24.36,
+        "end": 24.4,
+        "scene": 6
+      },
+      {
+        "w": "hora",
+        "start": 24.48,
+        "end": 24.64,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 24.68,
+        "end": 24.72,
+        "scene": 6
+      },
+      {
+        "w": "entrega.",
+        "start": 24.8,
+        "end": 25.52,
+        "scene": 6
+      },
+      {
+        "w": "Y",
+        "start": 25.56,
+        "end": 25.6,
+        "scene": 7
+      },
+      {
+        "w": "se",
+        "start": 25.64,
+        "end": 25.68,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 25.76,
+        "end": 25.8,
+        "scene": 7
+      },
+      {
+        "w": "recuerda",
+        "start": 25.84,
+        "end": 26.32,
+        "scene": 7
+      },
+      {
+        "w": "antes",
+        "start": 26.48,
+        "end": 26.8,
+        "scene": 7
+      },
+      {
+        "w": "de",
+        "start": 26.84,
+        "end": 26.88,
+        "scene": 7
+      },
+      {
+        "w": "que",
+        "start": 26.96,
+        "end": 27,
+        "scene": 7
+      },
+      {
+        "w": "llegue",
+        "start": 27.04,
+        "end": 27.227,
+        "scene": 7
+      },
+      {
+        "w": "el",
+        "start": 27.253,
+        "end": 27.28,
+        "scene": 7
+      },
+      {
+        "w": "bus.",
+        "start": 27.36,
+        "end": 27.88,
+        "scene": 7
+      },
+      {
+        "w": "Al",
+        "start": 28.16,
+        "end": 28.24,
+        "scene": 8
+      },
+      {
+        "w": "siguiente",
+        "start": 28.32,
+        "end": 28.64,
+        "scene": 8
+      },
+      {
+        "w": "paseo,",
+        "start": 28.68,
+        "end": 29.2,
+        "scene": 8
+      },
+      {
+        "w": "los",
+        "start": 29.32,
+        "end": 29.44,
+        "scene": 8
+      },
+      {
+        "w": "treinta",
+        "start": 29.52,
+        "end": 29.84,
+        "scene": 8
+      },
+      {
+        "w": "vasos",
+        "start": 29.92,
+        "end": 30.24,
+        "scene": 8
+      },
+      {
+        "w": "esperaban",
+        "start": 30.32,
+        "end": 30.8,
+        "scene": 8
+      },
+      {
+        "w": "en",
+        "start": 30.84,
+        "end": 30.88,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 30.92,
+        "end": 30.96,
+        "scene": 8
+      },
+      {
+        "w": "nevera.",
+        "start": 31.04,
+        "end": 31.56,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 31.76,
+        "end": 32.24,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 32.36,
+        "end": 32.56,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 32.6,
+        "end": 32.64,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 32.72,
+        "end": 33.28,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 33.44,
+        "end": 33.6,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 33.64,
+        "end": 33.68,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 33.72,
+        "end": 33.76,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 33.84,
+        "end": 34.32,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Treinta y dos grados, y Marleny no da abasto con los salpicones.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Marleny en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "estresado",
+          "pose": "bandeja"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "En el WhatsApp entra otro: treinta para un paseo, sin azúcar.",
+      "zona": "mostrador",
+      "que": "Marleny con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Hola Marleny, buenas / 30 salpicones para el paseo, sin azúcar / Pasamos a las 3 p. m.\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "preocupado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Paseo Jamundí",
+            "burbujas": [
+              {
+                "t": "Hola Marleny, buenas"
+              },
+              {
+                "t": "30 salpicones para el paseo, sin azúcar"
+              },
+              {
+                "t": "Pasamos a las 3 p. m."
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Lo apunta con marcador en un vaso desechable.",
+      "zona": "mostrador",
+      "que": "La nota (vaso) con \"30 salpi / sin azúc / 3 pm\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.16,
+            0.91,
+            -0.05
+          ],
+          "mira": [
+            -1.2,
+            0.86,
+            -0.55
+          ],
+          "fov": 32
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.05,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": -1,
+            "estilo": "vaso",
+            "lineas": [
+              "30 salpi",
+              "sin azúc",
+              "3 pm"
+            ],
+            "tam": 0.3,
+            "borrable": false,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Entre licuadora y licuadora, ese vaso terminó en la basura.",
+      "zona": "equipo",
+      "que": "El error se ve en el set: entre licuadora y licuadora, ese vaso terminó en la basura.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.7,
+        "desde": {
+          "pos": [
+            -0.04,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -0.25,
+            1.35,
+            -1.25
+          ],
+          "mira": [
+            -0.7,
+            0.5,
+            -2.5
+          ],
+          "fov": 42
+        },
+        "foco": [
+          -0.7,
+          0.5,
+          -2.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.91,
+          "expr": "estresado",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "vaso",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "basura",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "vaso",
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "posHasta": [
+              -0.7,
+              0.5,
+              -2.5
+            ],
+            "rot": -1,
+            "estilo": "vaso",
+            "lineas": [
+              "30 salpi",
+              "sin azúc",
+              "3 pm"
+            ],
+            "tam": 0.3,
+            "borrable": false,
+            "vertical": false
+          },
+          {
+            "tipo": "objeto",
+            "clase": "caneca",
+            "pos": [
+              -0.7,
+              0,
+              -2.5
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero a las tres llegó el bus del paseo.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Marleny en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "pull-out",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.26,
+            1.4,
+            7
+          ],
+          "mira": [
+            1,
+            1.2,
+            4.8
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0.96,
+            1.8,
+            10.5
+          ],
+          "mira": [
+            0.3,
+            1.4,
+            4.2
+          ],
+          "fov": 48
+        },
+        "foco": [
+          0.9,
+          1.2,
+          4.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.39,
+          "expr": "sorpresa",
+          "pose": "abajo"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5.3
+          ],
+          "posHasta": [
+            0.5,
+            0.06,
+            5.1
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y no había ni un salpicón listo.",
+      "zona": "mostrador",
+      "que": "Marleny en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.79,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.12,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.19,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Jhonier, el vecino, le enseñó un asistente de Noveka que guarda el pedido con la hora de entrega.",
+      "zona": "mostrador",
+      "que": "Jhonier le muestra el celular a Marleny; el foco pasa de la pantalla a la cara de Marleny.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "entrega",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "jhonier",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Y se lo recuerda antes de que llegue el bus.",
+      "zona": "mostrador",
+      "que": "Marleny en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.25,
+            1.08,
+            -1.6
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.25,
+            1.08,
+            -1.6
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.25,
+            1.15,
+            -1.6
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 26,
+          "angHasta": -28
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.28,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "bus",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "Al siguiente paseo, los treinta vasos esperaban en la nevera.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Marleny entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.59,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.59,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.01,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "nevera",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "nevera",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "jhonier",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "vasos",
+            "pos": [
+              2.1,
+              0.585,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Marleny mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.62,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.46,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "marleny",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.02,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "vasos",
+            "pos": [
+              2.1,
+              0.585,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

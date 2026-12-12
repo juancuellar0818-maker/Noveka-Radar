@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "grua",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Y el WhatsApp de don Efraín pregunta todo el día: ¿ya está mi reloj?",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Cada reloj lleva una ficha de papel amarrada con hilo.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Una se soltó y cayó detrás de la repisa.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Esa tarde, el nieto vino por el reloj de su abuelo.",
+        "on_screen_headline": "",
+        "zona": "entrada",
+        "camara": "dolly-entrada",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y don Efraín no supo decirle cuál era.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su nieta Camila le mostró un asistente de Noveka que lleva cada reloj con foto y dueño.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Y le avisa al cliente cuando ya está listo.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta, el abuelo volvió a usar su reloj de siempre.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Relojeria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ]
+    }
+  },
+  "voice_text": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno.\n\nY el WhatsApp de don Efraín pregunta todo el día: ¿ya está mi reloj?\n\nCada reloj lleva una ficha de papel amarrada con hilo.\n\nUna se soltó y cayó detrás de la repisa.\n\nEsa tarde, el nieto vino por el reloj de su abuelo.\n\nY don Efraín no supo decirle cuál era.\n\nSu nieta Camila le mostró un asistente de Noveka que lleva cada reloj con foto y dueño.\n\nY le avisa al cliente cuando ya está listo.\n\nEl treinta, el abuelo volvió a usar su reloj de siempre.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno.",
+      "zona": "estanteria",
+      "camara": "grua",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b2",
+      "frase": "Y el WhatsApp de don Efraín pregunta todo el día: ¿ya está mi reloj?",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Cada reloj lleva una ficha de papel amarrada con hilo.",
+      "zona": "equipo",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Una se soltó y cayó detrás de la repisa.",
+      "zona": "estanteria",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Esa tarde, el nieto vino por el reloj de su abuelo.",
+      "zona": "entrada",
+      "camara": "dolly-entrada",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y don Efraín no supo decirle cuál era.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieta Camila le mostró un asistente de Noveka que lleva cada reloj con foto y dueño.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Y le avisa al cliente cuando ya está listo.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta, el abuelo volvió a usar su reloj de siempre.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 113,
+    "caracteres": 564
+  }
+}

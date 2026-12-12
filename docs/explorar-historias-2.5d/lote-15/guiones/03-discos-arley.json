@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "tarde",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "La salsa suena desde las diez, y él no para de poner discos.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "truck",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Un coleccionista pregunta por un disco viejo. Tres veces.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "tarde",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Y el disco estaba ahí, en la repisa de arriba.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "grua",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Pero cuando vio los mensajes, el coleccionista ya lo había comprado en otra parte.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Dos días sin contestar.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "pull-out",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su hija Tatiana le armó un asistente de Noveka que responde con lo que hay en la repisa.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Él sigue en lo que sabe: poner la música.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El sábado, otro coleccionista llegó por el disco que le apartaron.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tienda",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#FeriaDeCali"
+      ]
+    }
+  },
+  "voice_text": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga.\n\nLa salsa suena desde las diez, y él no para de poner discos.\n\nUn coleccionista pregunta por un disco viejo. Tres veces.\n\nY el disco estaba ahí, en la repisa de arriba.\n\nPero cuando vio los mensajes, el coleccionista ya lo había comprado en otra parte.\n\nDos días sin contestar.\n\nSu hija Tatiana le armó un asistente de Noveka que responde con lo que hay en la repisa.\n\nÉl sigue en lo que sabe: poner la música.\n\nEl sábado, otro coleccionista llegó por el disco que le apartaron.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "tarde",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "La salsa suena desde las diez, y él no para de poner discos.",
+      "zona": "equipo",
+      "camara": "truck",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Un coleccionista pregunta por un disco viejo. Tres veces.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "tarde",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Y el disco estaba ahí, en la repisa de arriba.",
+      "zona": "estanteria",
+      "camara": "grua",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero cuando vio los mensajes, el coleccionista ya lo había comprado en otra parte.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Dos días sin contestar.",
+      "zona": "mostrador",
+      "camara": "pull-out",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hija Tatiana le armó un asistente de Noveka que responde con lo que hay en la repisa.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Él sigue en lo que sabe: poner la música.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El sábado, otro coleccionista llegó por el disco que le apartaron.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 111,
+    "caracteres": 582
+  }
+}

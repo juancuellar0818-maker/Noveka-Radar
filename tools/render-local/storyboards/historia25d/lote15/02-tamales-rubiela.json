@@ -1,0 +1,1751 @@
+{
+  "id": "tamales-rubiela",
+  "nicho": "Tamales para Año Nuevo",
+  "titulo": "Tamales del 31: dos familias y una sola olla",
+  "negocio": "TAMALES RUBIELA",
+  "semilla": 1202,
+  "receta": "menta",
+  "kit": "tamales",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "rubiela": {
+      "nombre": "Doña Rubiela",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#3E8E9C",
+      "pelo": "mono",
+      "colorPelo": "#5A4A42",
+      "acc": "delantal",
+      "accColor": "#F3EBDD",
+      "edad": "mayor"
+    },
+    "sharon": {
+      "nombre": "Sharon",
+      "piel": "#9A6440",
+      "pielSombra": "#7A4B2E",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#E05D7A",
+      "pelo": "trenzas",
+      "colorPelo": "#1A1110",
+      "edad": "joven",
+      "aretes": "#E5E7EB"
+    },
+    "cliente1": {
+      "nombre": "Vecino",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2F5D8A",
+      "pelo": "corto",
+      "colorPelo": "#3A2A20",
+      "bigote": true,
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/tamales-rubiela.mp3",
+    "words": [
+      {
+        "w": "Cuatro",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.4,
+        "end": 0.44,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.48,
+        "end": 0.52,
+        "scene": 0
+      },
+      {
+        "w": "mañana,",
+        "start": 0.56,
+        "end": 1.28,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.36,
+        "end": 1.44,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 1.52,
+        "end": 1.6,
+        "scene": 0
+      },
+      {
+        "w": "olla",
+        "start": 1.72,
+        "end": 1.84,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 1.88,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "doña",
+        "start": 2,
+        "end": 2.16,
+        "scene": 0
+      },
+      {
+        "w": "Rubiela",
+        "start": 2.24,
+        "end": 2.72,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 2.88,
+        "end": 2.96,
+        "scene": 0
+      },
+      {
+        "w": "ha",
+        "start": 3.04,
+        "end": 3.12,
+        "scene": 0
+      },
+      {
+        "w": "dejado",
+        "start": 3.2,
+        "end": 3.52,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 3.56,
+        "end": 3.6,
+        "scene": 0
+      },
+      {
+        "w": "hervir",
+        "start": 3.64,
+        "end": 3.92,
+        "scene": 0
+      },
+      {
+        "w": "en",
+        "start": 4,
+        "end": 4.24,
+        "scene": 0
+      },
+      {
+        "w": "toda",
+        "start": 4.32,
+        "end": 4.56,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 4.64,
+        "end": 4.68,
+        "scene": 0
+      },
+      {
+        "w": "semana.",
+        "start": 4.72,
+        "end": 5.2,
+        "scene": 0
+      },
+      {
+        "w": "El",
+        "start": 5.68,
+        "end": 5.76,
+        "scene": 1
+      },
+      {
+        "w": "WhatsApp",
+        "start": 5.84,
+        "end": 6.16,
+        "scene": 1
+      },
+      {
+        "w": "no",
+        "start": 6.24,
+        "end": 6.32,
+        "scene": 1
+      },
+      {
+        "w": "para:",
+        "start": 6.4,
+        "end": 7.12,
+        "scene": 1
+      },
+      {
+        "w": "diez",
+        "start": 7.2,
+        "end": 7.36,
+        "scene": 1
+      },
+      {
+        "w": "tamales",
+        "start": 7.44,
+        "end": 7.76,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 7.84,
+        "end": 7.92,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 7.96,
+        "end": 8,
+        "scene": 1
+      },
+      {
+        "w": "treinta",
+        "start": 8.08,
+        "end": 8.32,
+        "scene": 1
+      },
+      {
+        "w": "y",
+        "start": 8.36,
+        "end": 8.4,
+        "scene": 1
+      },
+      {
+        "w": "uno,",
+        "start": 8.48,
+        "end": 8.88,
+        "scene": 1
+      },
+      {
+        "w": "veinte",
+        "start": 8.92,
+        "end": 9.12,
+        "scene": 1
+      },
+      {
+        "w": "más.",
+        "start": 9.2,
+        "end": 9.52,
+        "scene": 1
+      },
+      {
+        "w": "Ella",
+        "start": 10.08,
+        "end": 10.32,
+        "scene": 2
+      },
+      {
+        "w": "apunta",
+        "start": 10.4,
+        "end": 10.72,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 10.76,
+        "end": 10.8,
+        "scene": 2
+      },
+      {
+        "w": "un",
+        "start": 10.84,
+        "end": 10.88,
+        "scene": 2
+      },
+      {
+        "w": "cuaderno,",
+        "start": 10.96,
+        "end": 11.52,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 11.6,
+        "end": 11.68,
+        "scene": 2
+      },
+      {
+        "w": "las",
+        "start": 11.76,
+        "end": 11.84,
+        "scene": 2
+      },
+      {
+        "w": "manos",
+        "start": 11.92,
+        "end": 12.16,
+        "scene": 2
+      },
+      {
+        "w": "untadas",
+        "start": 12.24,
+        "end": 12.72,
+        "scene": 2
+      },
+      {
+        "w": "de",
+        "start": 12.76,
+        "end": 12.8,
+        "scene": 2
+      },
+      {
+        "w": "masa.",
+        "start": 12.88,
+        "end": 13.28,
+        "scene": 2
+      },
+      {
+        "w": "Y",
+        "start": 13.76,
+        "end": 13.84,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 13.88,
+        "end": 13.92,
+        "scene": 3
+      },
+      {
+        "w": "vapor",
+        "start": 13.96,
+        "end": 14.24,
+        "scene": 3
+      },
+      {
+        "w": "de",
+        "start": 14.28,
+        "end": 14.32,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 14.4,
+        "end": 14.48,
+        "scene": 3
+      },
+      {
+        "w": "olla",
+        "start": 14.6,
+        "end": 14.72,
+        "scene": 3
+      },
+      {
+        "w": "le",
+        "start": 14.8,
+        "end": 14.88,
+        "scene": 3
+      },
+      {
+        "w": "corrió",
+        "start": 14.96,
+        "end": 15.2,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 15.24,
+        "end": 15.28,
+        "scene": 3
+      },
+      {
+        "w": "tinta.",
+        "start": 15.36,
+        "end": 15.76,
+        "scene": 3
+      },
+      {
+        "w": "En",
+        "start": 16.24,
+        "end": 16.32,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 16.4,
+        "end": 16.44,
+        "scene": 4
+      },
+      {
+        "w": "noche",
+        "start": 16.48,
+        "end": 16.72,
+        "scene": 4
+      },
+      {
+        "w": "lo",
+        "start": 16.76,
+        "end": 16.8,
+        "scene": 4
+      },
+      {
+        "w": "vio:",
+        "start": 16.88,
+        "end": 17.52,
+        "scene": 4
+      },
+      {
+        "w": "prometió",
+        "start": 17.6,
+        "end": 18,
+        "scene": 4
+      },
+      {
+        "w": "cuarenta",
+        "start": 18.08,
+        "end": 18.56,
+        "scene": 4
+      },
+      {
+        "w": "tamales",
+        "start": 18.64,
+        "end": 19.12,
+        "scene": 4
+      },
+      {
+        "w": "a",
+        "start": 19.2,
+        "end": 19.28,
+        "scene": 4
+      },
+      {
+        "w": "dos",
+        "start": 19.36,
+        "end": 19.6,
+        "scene": 4
+      },
+      {
+        "w": "familias.",
+        "start": 19.68,
+        "end": 20.32,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 20.72,
+        "end": 20.8,
+        "scene": 5
+      },
+      {
+        "w": "solo",
+        "start": 20.88,
+        "end": 21.12,
+        "scene": 5
+      },
+      {
+        "w": "le",
+        "start": 21.16,
+        "end": 21.2,
+        "scene": 5
+      },
+      {
+        "w": "alcanzaba",
+        "start": 21.24,
+        "end": 21.68,
+        "scene": 5
+      },
+      {
+        "w": "para",
+        "start": 21.76,
+        "end": 21.92,
+        "scene": 5
+      },
+      {
+        "w": "una.",
+        "start": 22,
+        "end": 22.32,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 22.96,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "nieta",
+        "start": 23.08,
+        "end": 23.36,
+        "scene": 6
+      },
+      {
+        "w": "Sharon",
+        "start": 23.44,
+        "end": 23.76,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 23.8,
+        "end": 23.84,
+        "scene": 6
+      },
+      {
+        "w": "instaló",
+        "start": 23.92,
+        "end": 24.24,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 24.28,
+        "end": 24.32,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 24.4,
+        "end": 24.88,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 24.92,
+        "end": 24.96,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 25.04,
+        "end": 25.52,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 25.56,
+        "end": 25.6,
+        "scene": 6
+      },
+      {
+        "w": "anota",
+        "start": 25.68,
+        "end": 26.08,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 26.12,
+        "end": 26.32,
+        "scene": 6
+      },
+      {
+        "w": "pedido",
+        "start": 26.4,
+        "end": 26.8,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 26.88,
+        "end": 27.04,
+        "scene": 6
+      },
+      {
+        "w": "nombre",
+        "start": 27.12,
+        "end": 27.52,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 27.6,
+        "end": 27.68,
+        "scene": 6
+      },
+      {
+        "w": "hora.",
+        "start": 27.8,
+        "end": 28,
+        "scene": 6
+      },
+      {
+        "w": "Y",
+        "start": 28.4,
+        "end": 28.48,
+        "scene": 7
+      },
+      {
+        "w": "le",
+        "start": 28.52,
+        "end": 28.56,
+        "scene": 7
+      },
+      {
+        "w": "avisa",
+        "start": 28.64,
+        "end": 28.96,
+        "scene": 7
+      },
+      {
+        "w": "cuando",
+        "start": 29.04,
+        "end": 29.2,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 29.28,
+        "end": 29.36,
+        "scene": 7
+      },
+      {
+        "w": "olla",
+        "start": 29.44,
+        "end": 29.68,
+        "scene": 7
+      },
+      {
+        "w": "ya",
+        "start": 29.76,
+        "end": 29.92,
+        "scene": 7
+      },
+      {
+        "w": "no",
+        "start": 30,
+        "end": 30.08,
+        "scene": 7
+      },
+      {
+        "w": "da",
+        "start": 30.12,
+        "end": 30.16,
+        "scene": 7
+      },
+      {
+        "w": "para",
+        "start": 30.24,
+        "end": 30.4,
+        "scene": 7
+      },
+      {
+        "w": "más.",
+        "start": 30.48,
+        "end": 30.8,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 31.36,
+        "end": 31.44,
+        "scene": 8
+      },
+      {
+        "w": "treinta",
+        "start": 31.52,
+        "end": 31.76,
+        "scene": 8
+      },
+      {
+        "w": "y",
+        "start": 31.8,
+        "end": 31.84,
+        "scene": 8
+      },
+      {
+        "w": "uno,",
+        "start": 31.92,
+        "end": 32.32,
+        "scene": 8
+      },
+      {
+        "w": "cada",
+        "start": 32.36,
+        "end": 32.56,
+        "scene": 8
+      },
+      {
+        "w": "familia",
+        "start": 32.64,
+        "end": 33.04,
+        "scene": 8
+      },
+      {
+        "w": "recogió",
+        "start": 33.12,
+        "end": 33.44,
+        "scene": 8
+      },
+      {
+        "w": "lo",
+        "start": 33.52,
+        "end": 33.6,
+        "scene": 8
+      },
+      {
+        "w": "suyo.",
+        "start": 33.64,
+        "end": 34.12,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 34.32,
+        "end": 34.8,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 34.88,
+        "end": 35.08,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 35.12,
+        "end": 35.2,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 35.28,
+        "end": 35.68,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 36,
+        "end": 36.16,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 36.2,
+        "end": 36.24,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 36.28,
+        "end": 36.32,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 36.4,
+        "end": 36.88,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Doña Rubiela en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "El WhatsApp no para: diez tamales para el treinta y uno, veinte más.",
+      "zona": "mostrador",
+      "que": "Doña Rubiela con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Doña Rubiela, 10 tamales para el 31 / Y 20 más para mi cuñada / Listo, mija\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "preocupado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Pedidos del 31",
+            "burbujas": [
+              {
+                "t": "Doña Rubiela, 10 tamales para el 31"
+              },
+              {
+                "t": "Y 20 más para mi cuñada"
+              },
+              {
+                "t": "Listo, mija",
+                "mia": true
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella apunta en un cuaderno, con las manos untadas de masa.",
+      "zona": "mostrador",
+      "que": "La nota (cuaderno) con \"Familia Peña 20 / Familia Gómez 20 / 31 dic, 7 a. m.\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.15,
+            1.42,
+            0.29
+          ],
+          "mira": [
+            -1.2,
+            0.78,
+            -0.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.25,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "cuaderno",
+            "lineas": [
+              "Familia Peña 20",
+              "Familia Gómez 20",
+              "31 dic, 7 a. m."
+            ],
+            "tam": 0.3,
+            "borrable": true,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Y el vapor de la olla le corrió la tinta.",
+      "zona": "equipo",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "El error se ve en el set: y el vapor de la olla le corrió la tinta.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.6,
+        "desde": {
+          "pos": [
+            -0.02,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -1.15,
+            1.42,
+            0.29
+          ],
+          "mira": [
+            -1.2,
+            0.78,
+            -0.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.9,
+          "expr": "sorpresa",
+          "pose": "cabeza",
+          "cambios": [
+            {
+              "palabra": "corrió",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "tinta",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "corrió",
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "cuaderno",
+            "lineas": [
+              "Familia Peña 20",
+              "Familia Gómez 20",
+              "31 dic, 7 a. m."
+            ],
+            "tam": 0.3,
+            "borrable": true,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "En la noche lo vio: prometió cuarenta tamales a dos familias.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "La nota (cuaderno) con \"Familia Peña 20 / Familia Gómez 20 / 31 dic, 7 a. m.\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.96,
+            3.15,
+            1.2
+          ],
+          "mira": [
+            -1.25,
+            0.9,
+            -0.9
+          ],
+          "fov": 52
+        },
+        "hasta": {
+          "pos": [
+            -1.15,
+            1.42,
+            0.29
+          ],
+          "mira": [
+            -1.2,
+            0.78,
+            -0.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.79,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.14,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -1.2,
+              0.792,
+              -0.55
+            ],
+            "rot": 0.2,
+            "estilo": "cuaderno",
+            "lineas": [
+              "Familia Peña 20",
+              "Familia Gómez 20",
+              "31 dic, 7 a. m."
+            ],
+            "tam": 0.3,
+            "borrable": true,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y solo le alcanzaba para una.",
+      "zona": "mostrador",
+      "que": "Doña Rubiela en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.91,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.18,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.11,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieta Sharon le instaló un asistente de Noveka que anota cada pedido con nombre y hora.",
+      "zona": "mostrador",
+      "que": "Sharon le muestra el celular a Doña Rubiela; el foco pasa de la pantalla a la cara de Doña Rubiela.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "hora",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "sharon",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Y le avisa cuando la olla ya no da para más.",
+      "zona": "equipo",
+      "que": "Doña Rubiela en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 58,
+          "angHasta": 8
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.69,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "más",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, cada familia recogió lo suyo.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Doña Rubiela entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.84,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.84,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.15,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "suyo",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "suyo",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "sharon",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "tamales",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Doña Rubiela mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.63,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.47,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "rubiela",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.04,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "tamales",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

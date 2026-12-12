@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "noche",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Los nombres le llegan en audios largos, con ruido de fondo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Él los copia en un papel, como le van sonando.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "noche",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "La camiseta de la abuela salió con el nombre mal escrito.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "humo"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Al otro día, la familia la vio en la entrega.",
+        "on_screen_headline": "",
+        "zona": "entrada",
+        "camara": "dolly-entrada",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Esa noche la abuela no dijo nada. Pero no se la puso.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su prima Ángela le enseñó un asistente de Noveka que pide los nombres por escrito y los confirma.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Kevin solo estampa lo que la familia aprobó.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta y uno, la abuela estrenó la suya.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Estampados",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ]
+    }
+  },
+  "voice_text": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno.\n\nLos nombres le llegan en audios largos, con ruido de fondo.\n\nÉl los copia en un papel, como le van sonando.\n\nLa camiseta de la abuela salió con el nombre mal escrito.\n\nAl otro día, la familia la vio en la entrega.\n\nEsa noche la abuela no dijo nada. Pero no se la puso.\n\nSu prima Ángela le enseñó un asistente de Noveka que pide los nombres por escrito y los confirma.\n\nKevin solo estampa lo que la familia aprobó.\n\nEl treinta y uno, la abuela estrenó la suya.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "noche",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "Los nombres le llegan en audios largos, con ruido de fondo.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Él los copia en un papel, como le van sonando.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "noche",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "La camiseta de la abuela salió con el nombre mal escrito.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "humo"
+    },
+    {
+      "id": "b5",
+      "frase": "Al otro día, la familia la vio en la entrega.",
+      "zona": "entrada",
+      "camara": "dolly-entrada",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa noche la abuela no dijo nada. Pero no se la puso.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su prima Ángela le enseñó un asistente de Noveka que pide los nombres por escrito y los confirma.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Kevin solo estampa lo que la familia aprobó.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, la abuela estrenó la suya.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 112,
+    "caracteres": 572
+  }
+}

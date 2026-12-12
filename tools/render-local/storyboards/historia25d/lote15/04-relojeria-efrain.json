@@ -1,0 +1,1727 @@
+{
+  "id": "relojeria-efrain",
+  "nicho": "Relojería",
+  "titulo": "Relojería: la ficha que se cayó detrás de la repisa",
+  "negocio": "RELOJERÍA EFRAÍN",
+  "semilla": 1204,
+  "receta": "amarillo-pueblo",
+  "kit": "relojeria",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "efrain": {
+      "nombre": "Don Efraín",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F4EFE6",
+      "pelo": "corto",
+      "colorPelo": "#C9C3BB",
+      "bigote": true,
+      "gafas": true,
+      "edad": "mayor",
+      "acc": "delantal",
+      "accColor": "#5B4636"
+    },
+    "camila": {
+      "nombre": "Camila",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#9C89B8",
+      "pelo": "cola",
+      "colorPelo": "#2B1B14",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Nieto",
+      "piel": "#9A6440",
+      "pielSombra": "#7A4B2E",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2E7D6B",
+      "pelo": "rapado",
+      "colorPelo": "#17100C",
+      "edad": "joven"
+    }
+  },
+  "voz": {
+    "archivo": "voces/relojeria-efrain.mp3",
+    "words": [
+      {
+        "w": "Veinte",
+        "start": 0,
+        "end": 0.4,
+        "scene": 0
+      },
+      {
+        "w": "relojes",
+        "start": 0.48,
+        "end": 0.88,
+        "scene": 0
+      },
+      {
+        "w": "en",
+        "start": 0.92,
+        "end": 0.96,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 1,
+        "end": 1.04,
+        "scene": 0
+      },
+      {
+        "w": "repisa,",
+        "start": 1.12,
+        "end": 1.84,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.88,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 2,
+        "end": 2.08,
+        "scene": 0
+      },
+      {
+        "w": "hay",
+        "start": 2.2,
+        "end": 2.32,
+        "scene": 0
+      },
+      {
+        "w": "forma",
+        "start": 2.4,
+        "end": 2.64,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 2.72,
+        "end": 2.8,
+        "scene": 0
+      },
+      {
+        "w": "saber",
+        "start": 2.88,
+        "end": 3.12,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 3.2,
+        "end": 3.28,
+        "scene": 0
+      },
+      {
+        "w": "quién",
+        "start": 3.36,
+        "end": 3.6,
+        "scene": 0
+      },
+      {
+        "w": "es",
+        "start": 3.64,
+        "end": 3.68,
+        "scene": 0
+      },
+      {
+        "w": "cada",
+        "start": 3.76,
+        "end": 4,
+        "scene": 0
+      },
+      {
+        "w": "uno.",
+        "start": 4.08,
+        "end": 4.4,
+        "scene": 0
+      },
+      {
+        "w": "Y",
+        "start": 4.8,
+        "end": 4.88,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 4.92,
+        "end": 4.96,
+        "scene": 1
+      },
+      {
+        "w": "WhatsApp",
+        "start": 5.04,
+        "end": 5.36,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 5.4,
+        "end": 5.44,
+        "scene": 1
+      },
+      {
+        "w": "don",
+        "start": 5.52,
+        "end": 5.6,
+        "scene": 1
+      },
+      {
+        "w": "Efraín",
+        "start": 5.64,
+        "end": 6.08,
+        "scene": 1
+      },
+      {
+        "w": "pregunta",
+        "start": 6.16,
+        "end": 6.48,
+        "scene": 1
+      },
+      {
+        "w": "todo",
+        "start": 6.64,
+        "end": 6.88,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 6.92,
+        "end": 6.96,
+        "scene": 1
+      },
+      {
+        "w": "día:",
+        "start": 7.04,
+        "end": 7.36,
+        "scene": 1
+      },
+      {
+        "w": "¿ya",
+        "start": 7.68,
+        "end": 7.76,
+        "scene": 1
+      },
+      {
+        "w": "está",
+        "start": 7.84,
+        "end": 7.96,
+        "scene": 1
+      },
+      {
+        "w": "mi",
+        "start": 8,
+        "end": 8.08,
+        "scene": 1
+      },
+      {
+        "w": "reloj?",
+        "start": 8.16,
+        "end": 9.12,
+        "scene": 1
+      },
+      {
+        "w": "Cada",
+        "start": 9.16,
+        "end": 9.36,
+        "scene": 2
+      },
+      {
+        "w": "reloj",
+        "start": 9.44,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "lleva",
+        "start": 9.88,
+        "end": 10.08,
+        "scene": 2
+      },
+      {
+        "w": "una",
+        "start": 10.16,
+        "end": 10.24,
+        "scene": 2
+      },
+      {
+        "w": "ficha",
+        "start": 10.32,
+        "end": 10.56,
+        "scene": 2
+      },
+      {
+        "w": "de",
+        "start": 10.6,
+        "end": 10.64,
+        "scene": 2
+      },
+      {
+        "w": "papel",
+        "start": 10.72,
+        "end": 11.04,
+        "scene": 2
+      },
+      {
+        "w": "amarrada",
+        "start": 11.12,
+        "end": 11.6,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 11.68,
+        "end": 11.84,
+        "scene": 2
+      },
+      {
+        "w": "hilo.",
+        "start": 11.92,
+        "end": 12.16,
+        "scene": 2
+      },
+      {
+        "w": "Una",
+        "start": 12.56,
+        "end": 12.72,
+        "scene": 3
+      },
+      {
+        "w": "se",
+        "start": 12.8,
+        "end": 12.88,
+        "scene": 3
+      },
+      {
+        "w": "soltó",
+        "start": 12.92,
+        "end": 13.36,
+        "scene": 3
+      },
+      {
+        "w": "y",
+        "start": 13.44,
+        "end": 13.52,
+        "scene": 3
+      },
+      {
+        "w": "cayó",
+        "start": 13.6,
+        "end": 13.88,
+        "scene": 3
+      },
+      {
+        "w": "detrás",
+        "start": 13.92,
+        "end": 14.24,
+        "scene": 3
+      },
+      {
+        "w": "de",
+        "start": 14.28,
+        "end": 14.32,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 14.36,
+        "end": 14.4,
+        "scene": 3
+      },
+      {
+        "w": "repisa.",
+        "start": 14.52,
+        "end": 14.96,
+        "scene": 3
+      },
+      {
+        "w": "Esa",
+        "start": 15.6,
+        "end": 15.76,
+        "scene": 4
+      },
+      {
+        "w": "tarde,",
+        "start": 15.92,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 16.48,
+        "end": 16.56,
+        "scene": 4
+      },
+      {
+        "w": "nieto",
+        "start": 16.64,
+        "end": 16.96,
+        "scene": 4
+      },
+      {
+        "w": "vino",
+        "start": 17,
+        "end": 17.2,
+        "scene": 4
+      },
+      {
+        "w": "por",
+        "start": 17.28,
+        "end": 17.36,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 17.4,
+        "end": 17.44,
+        "scene": 4
+      },
+      {
+        "w": "reloj",
+        "start": 17.52,
+        "end": 17.84,
+        "scene": 4
+      },
+      {
+        "w": "de",
+        "start": 17.88,
+        "end": 17.92,
+        "scene": 4
+      },
+      {
+        "w": "su",
+        "start": 18,
+        "end": 18.08,
+        "scene": 4
+      },
+      {
+        "w": "abuelo.",
+        "start": 18.16,
+        "end": 18.68,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 18.88,
+        "end": 18.96,
+        "scene": 5
+      },
+      {
+        "w": "don",
+        "start": 19.04,
+        "end": 19.12,
+        "scene": 5
+      },
+      {
+        "w": "Efraín",
+        "start": 19.16,
+        "end": 19.6,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 19.68,
+        "end": 19.76,
+        "scene": 5
+      },
+      {
+        "w": "supo",
+        "start": 19.92,
+        "end": 20.16,
+        "scene": 5
+      },
+      {
+        "w": "decirle",
+        "start": 20.28,
+        "end": 20.56,
+        "scene": 5
+      },
+      {
+        "w": "cuál",
+        "start": 20.64,
+        "end": 20.8,
+        "scene": 5
+      },
+      {
+        "w": "era.",
+        "start": 20.88,
+        "end": 21.6,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 21.64,
+        "end": 21.68,
+        "scene": 6
+      },
+      {
+        "w": "nieta",
+        "start": 21.76,
+        "end": 22,
+        "scene": 6
+      },
+      {
+        "w": "Camila",
+        "start": 22.08,
+        "end": 22.4,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.48,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 22.6,
+        "end": 22.88,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 22.96,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 23.12,
+        "end": 23.6,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 23.64,
+        "end": 23.68,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 23.72,
+        "end": 24.16,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 24.24,
+        "end": 24.32,
+        "scene": 6
+      },
+      {
+        "w": "lleva",
+        "start": 24.36,
+        "end": 24.56,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 24.72,
+        "end": 24.96,
+        "scene": 6
+      },
+      {
+        "w": "reloj",
+        "start": 25.04,
+        "end": 25.44,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 25.52,
+        "end": 25.68,
+        "scene": 6
+      },
+      {
+        "w": "foto",
+        "start": 25.84,
+        "end": 26.16,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 26.24,
+        "end": 26.32,
+        "scene": 6
+      },
+      {
+        "w": "dueño.",
+        "start": 26.44,
+        "end": 27.12,
+        "scene": 6
+      },
+      {
+        "w": "Y",
+        "start": 27.147,
+        "end": 27.173,
+        "scene": 7
+      },
+      {
+        "w": "le",
+        "start": 27.2,
+        "end": 27.28,
+        "scene": 7
+      },
+      {
+        "w": "avisa",
+        "start": 27.32,
+        "end": 27.52,
+        "scene": 7
+      },
+      {
+        "w": "al",
+        "start": 27.56,
+        "end": 27.6,
+        "scene": 7
+      },
+      {
+        "w": "cliente",
+        "start": 27.68,
+        "end": 28.08,
+        "scene": 7
+      },
+      {
+        "w": "cuando",
+        "start": 28.12,
+        "end": 28.32,
+        "scene": 7
+      },
+      {
+        "w": "ya",
+        "start": 28.36,
+        "end": 28.4,
+        "scene": 7
+      },
+      {
+        "w": "está",
+        "start": 28.48,
+        "end": 28.64,
+        "scene": 7
+      },
+      {
+        "w": "listo.",
+        "start": 28.76,
+        "end": 29.52,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 29.6,
+        "end": 29.68,
+        "scene": 8
+      },
+      {
+        "w": "treinta,",
+        "start": 29.76,
+        "end": 30.32,
+        "scene": 8
+      },
+      {
+        "w": "el",
+        "start": 30.36,
+        "end": 30.4,
+        "scene": 8
+      },
+      {
+        "w": "abuelo",
+        "start": 30.48,
+        "end": 30.8,
+        "scene": 8
+      },
+      {
+        "w": "volvió",
+        "start": 30.88,
+        "end": 31.2,
+        "scene": 8
+      },
+      {
+        "w": "a",
+        "start": 31.24,
+        "end": 31.28,
+        "scene": 8
+      },
+      {
+        "w": "usar",
+        "start": 31.36,
+        "end": 31.52,
+        "scene": 8
+      },
+      {
+        "w": "su",
+        "start": 31.6,
+        "end": 31.68,
+        "scene": 8
+      },
+      {
+        "w": "reloj",
+        "start": 31.76,
+        "end": 32,
+        "scene": 8
+      },
+      {
+        "w": "de",
+        "start": 32.08,
+        "end": 32.16,
+        "scene": 8
+      },
+      {
+        "w": "siempre.",
+        "start": 32.2,
+        "end": 32.96,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 33,
+        "end": 33.44,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 33.52,
+        "end": 33.76,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 33.8,
+        "end": 33.84,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 33.92,
+        "end": 34.64,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 34.76,
+        "end": 34.88,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 34.92,
+        "end": 34.96,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 35,
+        "end": 35.04,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 35.16,
+        "end": 35.6,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno.",
+      "zona": "estanteria",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "Don Efraín en estanteria; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.8,
+            3,
+            0.6
+          ],
+          "mira": [
+            0.55,
+            1.2,
+            -3
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.95,
+            1.55,
+            0.3
+          ],
+          "mira": [
+            0.5,
+            1.4,
+            -3.2
+          ],
+          "fov": 44
+        },
+        "foco": [
+          0.35,
+          1.3,
+          -2.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.31,
+          "expr": "orgullo",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Y el WhatsApp de don Efraín pregunta todo el día: ¿ya está mi reloj?",
+      "zona": "mostrador",
+      "que": "Don Efraín con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¿Ya está mi reloj? / Don Efraín, ¿ya está mi reloj? / ¿Para cuándo el mío?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.35,
+            1.5,
+            1.7
+          ],
+          "mira": [
+            -0.15,
+            1.18,
+            -1.4
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "cansado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Clientes",
+            "burbujas": [
+              {
+                "t": "¿Ya está mi reloj?"
+              },
+              {
+                "t": "Don Efraín, ¿ya está mi reloj?"
+              },
+              {
+                "t": "¿Para cuándo el mío?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Cada reloj lleva una ficha de papel amarrada con hilo.",
+      "zona": "equipo",
+      "que": "La nota (ficha) con \"Sr. Ruiz / Orient / pila\", legible al final del plano.",
+      "porque": "La frase dice dónde lo apunta: se ve ese papel con lo apuntado.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.3,
+        "desde": {
+          "pos": [
+            -0.85,
+            1.55,
+            -0.5
+          ],
+          "mira": [
+            -2.4,
+            1,
+            -2.5
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -2.15,
+            1.42,
+            -1.74
+          ],
+          "mira": [
+            -2.2,
+            0.99,
+            -2.3
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -2.2,
+          1,
+          -2.3
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.89,
+          "expr": "neutral",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -2.2,
+              1,
+              -2.3
+            ],
+            "rot": 0.2,
+            "estilo": "ficha",
+            "lineas": [
+              "Sr. Ruiz",
+              "Orient",
+              "pila"
+            ],
+            "tam": 0.2,
+            "borrable": false,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Una se soltó y cayó detrás de la repisa.",
+      "zona": "estanteria",
+      "que": "El error se ve en el set: una se soltó y cayó detrás de la repisa.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.87,
+            1.5,
+            0.4
+          ],
+          "mira": [
+            0.5,
+            1.35,
+            -3.1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            1.35,
+            0.87,
+            -2
+          ],
+          "mira": [
+            0.9,
+            0.02,
+            -3.25
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.9,
+          0.02,
+          -3.25
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.17,
+          "expr": "neutral",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "detrás",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "repisa",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "detrás",
+        "props": [
+          {
+            "tipo": "nota",
+            "pos": [
+              -2.2,
+              1,
+              -2.3
+            ],
+            "posHasta": [
+              0.9,
+              0.02,
+              -3.25
+            ],
+            "rot": 0.2,
+            "estilo": "ficha",
+            "lineas": [
+              "Sr. Ruiz",
+              "Orient",
+              "pila"
+            ],
+            "tam": 0.2,
+            "borrable": false,
+            "vertical": false
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Esa tarde, el nieto vino por el reloj de su abuelo.",
+      "zona": "entrada",
+      "zonasExtra": [
+        "calle"
+      ],
+      "que": "Don Efraín en entrada; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.85,
+            1.45,
+            8.2
+          ],
+          "mira": [
+            0.6,
+            1.25,
+            4.6
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            1.15,
+            1.4,
+            6.5
+          ],
+          "mira": [
+            0.3,
+            1.2,
+            4.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.6,
+          1.2,
+          4.7
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.39,
+          "expr": "feliz",
+          "pose": "abajo"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5
+          ],
+          "posHasta": [
+            0.35,
+            0.03,
+            4.3
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y don Efraín no supo decirle cuál era.",
+      "zona": "mostrador",
+      "que": "Don Efraín en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.67,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.06,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.26,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieta Camila le mostró un asistente de Noveka que lleva cada reloj con foto y dueño.",
+      "zona": "mostrador",
+      "que": "Camila le muestra el celular a Don Efraín; el foco pasa de la pantalla a la cara de Don Efraín.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "dueño",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "camila",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Y le avisa al cliente cuando ya está listo.",
+      "zona": "equipo",
+      "que": "Don Efraín en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 58,
+          "angHasta": 8
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.74,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "listo",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta, el abuelo volvió a usar su reloj de siempre.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Don Efraín entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.35,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.35,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.15,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "siempre",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "siempre",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "camila",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "reloj",
+            "pos": [
+              -0.25,
+              0.86,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Don Efraín mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.65,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.49,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "efrain",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.07,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "reloj",
+            "pos": [
+              -0.25,
+              0.86,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

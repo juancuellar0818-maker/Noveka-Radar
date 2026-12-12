@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "dolly-entrada",
+        "hora": "madrugada",
+        "transicion": "continua"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Esa semana todos le escriben para Año Nuevo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "madrugada",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Ella aparta los pedidos de palabra, sin abono ni hora.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "El sábado salió la lechona dorada, perfecta.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Pero quien la pidió no llegó ni contestó.",
+        "on_screen_headline": "",
+        "zona": "vitrina",
+        "camara": "pull-out",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Esa tarde se fueron tres clientes que sí la querían.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "grua",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Fredy, su yerno, le armó un asistente de Noveka que confirma cada pedido un día antes.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Si alguien no confirma, ella se entera a tiempo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta y uno, cada lechona salió con dueño.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Lechoneria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ]
+    }
+  },
+  "voice_text": "Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger.\n\nEsa semana todos le escriben para Año Nuevo.\n\nElla aparta los pedidos de palabra, sin abono ni hora.\n\nEl sábado salió la lechona dorada, perfecta.\n\nPero quien la pidió no llegó ni contestó.\n\nEsa tarde se fueron tres clientes que sí la querían.\n\nFredy, su yerno, le armó un asistente de Noveka que confirma cada pedido un día antes.\n\nSi alguien no confirma, ella se entera a tiempo.\n\nEl treinta y uno, cada lechona salió con dueño.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger.",
+      "zona": "equipo",
+      "camara": "dolly-entrada",
+      "hora": "madrugada",
+      "transicion": "continua"
+    },
+    {
+      "id": "b2",
+      "frase": "Esa semana todos le escriben para Año Nuevo.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "madrugada",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella aparta los pedidos de palabra, sin abono ni hora.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "El sábado salió la lechona dorada, perfecta.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero quien la pidió no llegó ni contestó.",
+      "zona": "vitrina",
+      "camara": "pull-out",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa tarde se fueron tres clientes que sí la querían.",
+      "zona": "calle",
+      "camara": "grua",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Fredy, su yerno, le armó un asistente de Noveka que confirma cada pedido un día antes.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Si alguien no confirma, ella se entera a tiempo.",
+      "zona": "mostrador",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta y uno, cada lechona salió con dueño.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 102,
+    "caracteres": 551
+  }
+}

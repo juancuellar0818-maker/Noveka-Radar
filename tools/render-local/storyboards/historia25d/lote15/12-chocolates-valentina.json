@@ -1,0 +1,1722 @@
+{
+  "id": "chocolates-valentina",
+  "nicho": "Chocolatería artesanal",
+  "titulo": "Chocolatería: veinte cajas al sol de la tarde",
+  "negocio": "CACAO VALENTINA",
+  "semilla": 1212,
+  "receta": "durazno",
+  "kit": "chocolates",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "valentina": {
+      "nombre": "Valentina",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#8A2E1E",
+      "pelo": "cola",
+      "colorPelo": "#2B1B14",
+      "acc": "delantal",
+      "accColor": "#F3EBDD",
+      "aretes": "#F2C14E",
+      "edad": "joven"
+    },
+    "juliana": {
+      "nombre": "Juliana",
+      "piel": "#7A4A2E",
+      "pielSombra": "#5E3721",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#E9B949",
+      "pelo": "afro",
+      "colorPelo": "#120B08",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Mensajero",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2E7D6B",
+      "pelo": "rapado",
+      "colorPelo": "#17100C",
+      "acc": "gorra",
+      "accColor": "#2E7D6B",
+      "edad": "joven"
+    }
+  },
+  "voz": {
+    "archivo": "voces/chocolates-valentina.mp3",
+    "words": [
+      {
+        "w": "Veinte",
+        "start": 0,
+        "end": 0.4,
+        "scene": 0
+      },
+      {
+        "w": "cajas",
+        "start": 0.48,
+        "end": 0.72,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.76,
+        "end": 0.8,
+        "scene": 0
+      },
+      {
+        "w": "bombones,",
+        "start": 0.88,
+        "end": 1.68,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.72,
+        "end": 1.76,
+        "scene": 0
+      },
+      {
+        "w": "Valentina",
+        "start": 1.84,
+        "end": 2.32,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 2.4,
+        "end": 2.56,
+        "scene": 0
+      },
+      {
+        "w": "sabe",
+        "start": 2.72,
+        "end": 2.96,
+        "scene": 0
+      },
+      {
+        "w": "que",
+        "start": 3.04,
+        "end": 3.12,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 3.2,
+        "end": 3.28,
+        "scene": 0
+      },
+      {
+        "w": "hora",
+        "start": 3.36,
+        "end": 3.44,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 3.52,
+        "end": 3.56,
+        "scene": 0
+      },
+      {
+        "w": "entrega",
+        "start": 3.6,
+        "end": 3.92,
+        "scene": 0
+      },
+      {
+        "w": "cambió.",
+        "start": 4,
+        "end": 4.96,
+        "scene": 0
+      },
+      {
+        "w": "Ella",
+        "start": 5.04,
+        "end": 5.2,
+        "scene": 1
+      },
+      {
+        "w": "hace",
+        "start": 5.28,
+        "end": 5.52,
+        "scene": 1
+      },
+      {
+        "w": "todo",
+        "start": 5.68,
+        "end": 5.92,
+        "scene": 1
+      },
+      {
+        "w": "a",
+        "start": 5.96,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "mano,",
+        "start": 6.08,
+        "end": 6.64,
+        "scene": 1
+      },
+      {
+        "w": "y",
+        "start": 6.68,
+        "end": 6.72,
+        "scene": 1
+      },
+      {
+        "w": "una",
+        "start": 6.8,
+        "end": 6.88,
+        "scene": 1
+      },
+      {
+        "w": "empresa",
+        "start": 7.08,
+        "end": 7.28,
+        "scene": 1
+      },
+      {
+        "w": "se",
+        "start": 7.36,
+        "end": 7.44,
+        "scene": 1
+      },
+      {
+        "w": "las",
+        "start": 7.52,
+        "end": 7.6,
+        "scene": 1
+      },
+      {
+        "w": "pidió",
+        "start": 7.68,
+        "end": 7.92,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 8,
+        "end": 8.08,
+        "scene": 1
+      },
+      {
+        "w": "regalar",
+        "start": 8.16,
+        "end": 8.48,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 8.56,
+        "end": 8.64,
+        "scene": 1
+      },
+      {
+        "w": "treinta.",
+        "start": 8.72,
+        "end": 9.6,
+        "scene": 1
+      },
+      {
+        "w": "El",
+        "start": 9.68,
+        "end": 9.76,
+        "scene": 2
+      },
+      {
+        "w": "cambio",
+        "start": 9.84,
+        "end": 10.08,
+        "scene": 2
+      },
+      {
+        "w": "llegó",
+        "start": 10.16,
+        "end": 10.4,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 10.44,
+        "end": 10.48,
+        "scene": 2
+      },
+      {
+        "w": "un",
+        "start": 10.52,
+        "end": 10.56,
+        "scene": 2
+      },
+      {
+        "w": "mensaje",
+        "start": 10.64,
+        "end": 11.12,
+        "scene": 2
+      },
+      {
+        "w": "que",
+        "start": 11.2,
+        "end": 11.28,
+        "scene": 2
+      },
+      {
+        "w": "ella",
+        "start": 11.4,
+        "end": 11.52,
+        "scene": 2
+      },
+      {
+        "w": "no",
+        "start": 11.68,
+        "end": 11.84,
+        "scene": 2
+      },
+      {
+        "w": "vio.",
+        "start": 12,
+        "end": 12.64,
+        "scene": 2
+      },
+      {
+        "w": "Las",
+        "start": 12.76,
+        "end": 12.88,
+        "scene": 3
+      },
+      {
+        "w": "cajas",
+        "start": 12.96,
+        "end": 13.2,
+        "scene": 3
+      },
+      {
+        "w": "esperaron",
+        "start": 13.28,
+        "end": 13.68,
+        "scene": 3
+      },
+      {
+        "w": "en",
+        "start": 13.76,
+        "end": 13.84,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 13.88,
+        "end": 13.92,
+        "scene": 3
+      },
+      {
+        "w": "vitrina,",
+        "start": 13.96,
+        "end": 14.56,
+        "scene": 3
+      },
+      {
+        "w": "al",
+        "start": 14.64,
+        "end": 14.72,
+        "scene": 3
+      },
+      {
+        "w": "sol",
+        "start": 14.88,
+        "end": 15.04,
+        "scene": 3
+      },
+      {
+        "w": "de",
+        "start": 15.08,
+        "end": 15.12,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 15.2,
+        "end": 15.28,
+        "scene": 3
+      },
+      {
+        "w": "tarde.",
+        "start": 15.36,
+        "end": 15.68,
+        "scene": 3
+      },
+      {
+        "w": "Y",
+        "start": 16.08,
+        "end": 16.16,
+        "scene": 4
+      },
+      {
+        "w": "cuando",
+        "start": 16.2,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "llegaron",
+        "start": 16.453,
+        "end": 16.8,
+        "scene": 4
+      },
+      {
+        "w": "por",
+        "start": 16.84,
+        "end": 16.88,
+        "scene": 4
+      },
+      {
+        "w": "ellas,",
+        "start": 16.96,
+        "end": 17.44,
+        "scene": 4
+      },
+      {
+        "w": "los",
+        "start": 17.52,
+        "end": 17.6,
+        "scene": 4
+      },
+      {
+        "w": "bombones",
+        "start": 17.68,
+        "end": 18.08,
+        "scene": 4
+      },
+      {
+        "w": "estaban",
+        "start": 18.16,
+        "end": 18.48,
+        "scene": 4
+      },
+      {
+        "w": "derretidos.",
+        "start": 18.56,
+        "end": 19.36,
+        "scene": 4
+      },
+      {
+        "w": "Le",
+        "start": 19.76,
+        "end": 19.92,
+        "scene": 5
+      },
+      {
+        "w": "tocó",
+        "start": 20,
+        "end": 20.16,
+        "scene": 5
+      },
+      {
+        "w": "hacer",
+        "start": 20.24,
+        "end": 20.4,
+        "scene": 5
+      },
+      {
+        "w": "todo",
+        "start": 20.64,
+        "end": 20.96,
+        "scene": 5
+      },
+      {
+        "w": "otra",
+        "start": 21.04,
+        "end": 21.36,
+        "scene": 5
+      },
+      {
+        "w": "vez.",
+        "start": 21.44,
+        "end": 21.84,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 22.4,
+        "end": 22.48,
+        "scene": 6
+      },
+      {
+        "w": "amiga",
+        "start": 22.56,
+        "end": 22.72,
+        "scene": 6
+      },
+      {
+        "w": "Juliana",
+        "start": 22.8,
+        "end": 23.28,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 23.32,
+        "end": 23.36,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 23.44,
+        "end": 23.76,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 23.8,
+        "end": 23.84,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 23.92,
+        "end": 24.32,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 24.4,
+        "end": 24.48,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 24.52,
+        "end": 24.96,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 25.04,
+        "end": 25.12,
+        "scene": 6
+      },
+      {
+        "w": "confirma",
+        "start": 25.28,
+        "end": 25.68,
+        "scene": 6
+      },
+      {
+        "w": "la",
+        "start": 25.72,
+        "end": 25.76,
+        "scene": 6
+      },
+      {
+        "w": "hora",
+        "start": 25.84,
+        "end": 26.08,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 26.16,
+        "end": 26.24,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 26.28,
+        "end": 26.32,
+        "scene": 6
+      },
+      {
+        "w": "avisa",
+        "start": 26.4,
+        "end": 26.72,
+        "scene": 6
+      },
+      {
+        "w": "si",
+        "start": 26.8,
+        "end": 26.88,
+        "scene": 6
+      },
+      {
+        "w": "cambia.",
+        "start": 26.987,
+        "end": 27.76,
+        "scene": 6
+      },
+      {
+        "w": "Ella",
+        "start": 27.84,
+        "end": 28.08,
+        "scene": 7
+      },
+      {
+        "w": "vuelve",
+        "start": 28.16,
+        "end": 28.4,
+        "scene": 7
+      },
+      {
+        "w": "a",
+        "start": 28.44,
+        "end": 28.48,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 28.52,
+        "end": 28.56,
+        "scene": 7
+      },
+      {
+        "w": "suyo:",
+        "start": 28.64,
+        "end": 29.2,
+        "scene": 7
+      },
+      {
+        "w": "el",
+        "start": 29.28,
+        "end": 29.36,
+        "scene": 7
+      },
+      {
+        "w": "chocolate.",
+        "start": 29.44,
+        "end": 30.4,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 30.48,
+        "end": 30.56,
+        "scene": 8
+      },
+      {
+        "w": "siguiente",
+        "start": 30.64,
+        "end": 30.96,
+        "scene": 8
+      },
+      {
+        "w": "pedido",
+        "start": 31.16,
+        "end": 31.36,
+        "scene": 8
+      },
+      {
+        "w": "salió",
+        "start": 31.44,
+        "end": 31.68,
+        "scene": 8
+      },
+      {
+        "w": "de",
+        "start": 31.72,
+        "end": 31.76,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 31.84,
+        "end": 31.88,
+        "scene": 8
+      },
+      {
+        "w": "nevera",
+        "start": 31.92,
+        "end": 32.24,
+        "scene": 8
+      },
+      {
+        "w": "directo",
+        "start": 32.4,
+        "end": 32.84,
+        "scene": 8
+      },
+      {
+        "w": "a",
+        "start": 32.88,
+        "end": 32.92,
+        "scene": 8
+      },
+      {
+        "w": "las",
+        "start": 32.96,
+        "end": 33.04,
+        "scene": 8
+      },
+      {
+        "w": "manos",
+        "start": 33.12,
+        "end": 33.32,
+        "scene": 8
+      },
+      {
+        "w": "del",
+        "start": 33.36,
+        "end": 33.44,
+        "scene": 8
+      },
+      {
+        "w": "cliente.",
+        "start": 33.52,
+        "end": 34.32,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 34.36,
+        "end": 34.8,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 34.92,
+        "end": 35.12,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 35.16,
+        "end": 35.2,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 35.28,
+        "end": 36,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 36.12,
+        "end": 36.24,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 36.28,
+        "end": 36.32,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 36.36,
+        "end": 36.4,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 36.56,
+        "end": 36.96,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Veinte cajas de bombones, y Valentina no sabe que la hora de entrega cambió.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Valentina en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Ella hace todo a mano, y una empresa se las pidió para regalar el treinta.",
+      "zona": "mostrador",
+      "que": "Valentina con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Valentina, 20 cajas para el 30 / Recogemos a las 10 a. m.\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "orgullo",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Empresa",
+            "burbujas": [
+              {
+                "t": "Valentina, 20 cajas para el 30"
+              },
+              {
+                "t": "Recogemos a las 10 a. m."
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "El cambio llegó en un mensaje que ella no vio.",
+      "zona": "mostrador",
+      "que": "Valentina con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Recogemos a las 10 a. m. / Cambio: pasamos a las 5 p. m.\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.21,
+          "expr": "neutral",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Empresa",
+            "burbujas": [
+              {
+                "t": "Recogemos a las 10 a. m."
+              },
+              {
+                "t": "Cambio: pasamos a las 5 p. m."
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Las cajas esperaron en la vitrina, al sol de la tarde.",
+      "zona": "vitrina",
+      "que": "El error se ve en el set: las cajas esperaron en la vitrina, al sol de la tarde.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            2.62,
+            1.4,
+            1.8
+          ],
+          "mira": [
+            2,
+            0.9,
+            -0.8
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            2.22,
+            1.15,
+            0.55
+          ],
+          "mira": [
+            2.05,
+            0.75,
+            -0.65
+          ],
+          "fov": 38
+        },
+        "foco": [
+          2.05,
+          0.75,
+          -0.65
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            2,
+            0,
+            -1.35
+          ],
+          "rumbo": 0.16,
+          "expr": "neutral",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "vitrina",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "tarde",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "vitrina",
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "cajas",
+            "pos": [
+              2.1,
+              0.585,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Y cuando llegaron por ellas, los bombones estaban derretidos.",
+      "zona": "entrada",
+      "zonasExtra": [
+        "calle"
+      ],
+      "que": "Valentina en entrada; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.52,
+            1.45,
+            8.2
+          ],
+          "mira": [
+            0.6,
+            1.25,
+            4.6
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            0.82,
+            1.4,
+            6.5
+          ],
+          "mira": [
+            0.3,
+            1.2,
+            4.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.6,
+          1.2,
+          4.7
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.19,
+          "expr": "sorpresa",
+          "pose": "cabeza"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5
+          ],
+          "posHasta": [
+            0.35,
+            0.03,
+            4.3
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "cajas",
+            "pos": [
+              2.1,
+              0.585,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Le tocó hacer todo otra vez.",
+      "zona": "equipo",
+      "que": "Valentina en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.8,
+        "desde": {
+          "pos": [
+            0.32,
+            1.55,
+            -0.2
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.15
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            -0.13,
+            1.45,
+            -0.5
+          ],
+          "mira": [
+            -2.3,
+            1,
+            -2.1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          -2,
+          1.1,
+          -2.05
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.7,
+          "expr": "cansado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su amiga Juliana le mostró un asistente de Noveka que confirma la hora y le avisa si cambia.",
+      "zona": "mostrador",
+      "que": "Juliana le muestra el celular a Valentina; el foco pasa de la pantalla a la cara de Valentina.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "cambia",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "juliana",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Ella vuelve a lo suyo: el chocolate.",
+      "zona": "equipo",
+      "que": "Valentina en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 8,
+          "angHasta": 58
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.94,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "chocolate",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El siguiente pedido salió de la nevera directo a las manos del cliente.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Valentina entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.39,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.39,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.13,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "cliente",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "cliente",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "juliana",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "cajas",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Valentina mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.54,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.41,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "valentina",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.09,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "cajas",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

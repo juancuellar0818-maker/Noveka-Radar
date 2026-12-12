@@ -1,0 +1,200 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "manana",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Una clienta le manda por audio la lista del baby shower.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Ella la anota en la mano, porque no encuentra papel.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Le cambió el pañal al bebé y se lavó las manos.",
+        "on_screen_headline": "",
+        "zona": "trastienda",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "humo"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Y la lista se fue con el agua.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "detalle",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Esa tarde llegó la clienta, y no había nada listo.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su hermana Yuli le mostró un asistente de Noveka que guarda cada lista del WhatsApp.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Leidy la arma cuando el bebé duerme.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El sábado, la canasta del baby shower salió completa.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Panalera",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness"
+      ]
+    }
+  },
+  "voice_text": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche.\n\nUna clienta le manda por audio la lista del baby shower.\n\nElla la anota en la mano, porque no encuentra papel.\n\nLe cambió el pañal al bebé y se lavó las manos.\n\nY la lista se fue con el agua.\n\nEsa tarde llegó la clienta, y no había nada listo.\n\nSu hermana Yuli le mostró un asistente de Noveka que guarda cada lista del WhatsApp.\n\nLeidy la arma cuando el bebé duerme.\n\nEl sábado, la canasta del baby shower salió completa.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "manana",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "Una clienta le manda por audio la lista del baby shower.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella la anota en la mano, porque no encuentra papel.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Le cambió el pañal al bebé y se lavó las manos.",
+      "zona": "trastienda",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "humo"
+    },
+    {
+      "id": "b5",
+      "frase": "Y la lista se fue con el agua.",
+      "zona": "equipo",
+      "camara": "detalle",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa tarde llegó la clienta, y no había nada listo.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hermana Yuli le mostró un asistente de Noveka que guarda cada lista del WhatsApp.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Leidy la arma cuando el bebé duerme.",
+      "zona": "estanteria",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El sábado, la canasta del baby shower salió completa.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 105,
+    "caracteres": 536
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "grua",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b2",
+        "voiceover": "En diciembre le llega todo por WhatsApp: fotos, medidas y afanes.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Una medida la apunta en un pedazo de cartón.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Corta el marco, lo arma y lo deja perfecto.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Pero la foto del abuelo no cabía: eran cincuenta, no treinta.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "grua",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y la entrega era al otro día.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su hija Laura le mostró un asistente de Noveka que pide las medidas y se las repite al cliente.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Él corta solo cuando el cliente dice sí.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "El treinta, la foto del abuelo quedó colgada en la sala.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Marqueteria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ]
+    }
+  },
+  "voice_text": "Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco.\n\nEn diciembre le llega todo por WhatsApp: fotos, medidas y afanes.\n\nUna medida la apunta en un pedazo de cartón.\n\nCorta el marco, lo arma y lo deja perfecto.\n\nPero la foto del abuelo no cabía: eran cincuenta, no treinta.\n\nY la entrega era al otro día.\n\nSu hija Laura le mostró un asistente de Noveka que pide las medidas y se las repite al cliente.\n\nÉl corta solo cuando el cliente dice sí.\n\nEl treinta, la foto del abuelo quedó colgada en la sala.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco.",
+      "zona": "estanteria",
+      "camara": "grua",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b2",
+      "frase": "En diciembre le llega todo por WhatsApp: fotos, medidas y afanes.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Una medida la apunta en un pedazo de cartón.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Corta el marco, lo arma y lo deja perfecto.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero la foto del abuelo no cabía: eran cincuenta, no treinta.",
+      "zona": "mostrador",
+      "camara": "grua",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y la entrega era al otro día.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hija Laura le mostró un asistente de Noveka que pide las medidas y se las repite al cliente.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Él corta solo cuando el cliente dice sí.",
+      "zona": "equipo",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "El treinta, la foto del abuelo quedó colgada en la sala.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 106,
+    "caracteres": 564
+  }
+}

@@ -1,0 +1,1659 @@
+{
+  "id": "panalera-leidy",
+  "nicho": "Pañalera y tienda de bebé",
+  "titulo": "Pañalera: la lista del baby shower se fue con el agua",
+  "negocio": "PAÑALERA LEIDY",
+  "semilla": 1213,
+  "receta": "menta",
+  "kit": "panalera",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 2.1,
+  "reparto": {
+    "leidy": {
+      "nombre": "Leidy",
+      "piel": "#9A6440",
+      "pielSombra": "#7A4B2E",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#9C89B8",
+      "pelo": "cola",
+      "colorPelo": "#17100C",
+      "aretes": "#E5E7EB",
+      "edad": "joven"
+    },
+    "yuli": {
+      "nombre": "Yuli",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F4A261",
+      "pelo": "ondulado",
+      "colorPelo": "#2A1A12",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Clienta",
+      "piel": "#5C3A24",
+      "pielSombra": "#452A19",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#3E8E9C",
+      "pelo": "trenzas",
+      "colorPelo": "#1A1110",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/panalera-leidy.mp3",
+    "words": [
+      {
+        "w": "Leidy",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 0.36,
+        "end": 0.4,
+        "scene": 0
+      },
+      {
+        "w": "tiene",
+        "start": 0.48,
+        "end": 0.72,
+        "scene": 0
+      },
+      {
+        "w": "quién",
+        "start": 0.8,
+        "end": 1.04,
+        "scene": 0
+      },
+      {
+        "w": "le",
+        "start": 1.08,
+        "end": 1.12,
+        "scene": 0
+      },
+      {
+        "w": "ayude",
+        "start": 1.2,
+        "end": 1.52,
+        "scene": 0
+      },
+      {
+        "w": "en",
+        "start": 1.56,
+        "end": 1.6,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 1.64,
+        "end": 1.68,
+        "scene": 0
+      },
+      {
+        "w": "pañalera,",
+        "start": 1.76,
+        "end": 2.48,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 2.56,
+        "end": 2.6,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 2.64,
+        "end": 2.72,
+        "scene": 0
+      },
+      {
+        "w": "bebé",
+        "start": 2.8,
+        "end": 2.96,
+        "scene": 0
+      },
+      {
+        "w": "duerme",
+        "start": 3.04,
+        "end": 3.28,
+        "scene": 0
+      },
+      {
+        "w": "en",
+        "start": 3.32,
+        "end": 3.36,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 3.4,
+        "end": 3.44,
+        "scene": 0
+      },
+      {
+        "w": "coche.",
+        "start": 3.52,
+        "end": 3.92,
+        "scene": 0
+      },
+      {
+        "w": "Una",
+        "start": 4.48,
+        "end": 4.64,
+        "scene": 1
+      },
+      {
+        "w": "clienta",
+        "start": 4.72,
+        "end": 5.12,
+        "scene": 1
+      },
+      {
+        "w": "le",
+        "start": 5.16,
+        "end": 5.2,
+        "scene": 1
+      },
+      {
+        "w": "manda",
+        "start": 5.28,
+        "end": 5.52,
+        "scene": 1
+      },
+      {
+        "w": "por",
+        "start": 5.6,
+        "end": 5.68,
+        "scene": 1
+      },
+      {
+        "w": "audio",
+        "start": 5.84,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "la",
+        "start": 6.04,
+        "end": 6.08,
+        "scene": 1
+      },
+      {
+        "w": "lista",
+        "start": 6.16,
+        "end": 6.4,
+        "scene": 1
+      },
+      {
+        "w": "del",
+        "start": 6.48,
+        "end": 6.56,
+        "scene": 1
+      },
+      {
+        "w": "baby",
+        "start": 6.64,
+        "end": 6.8,
+        "scene": 1
+      },
+      {
+        "w": "shower.",
+        "start": 6.88,
+        "end": 7.48,
+        "scene": 1
+      },
+      {
+        "w": "Ella",
+        "start": 7.68,
+        "end": 7.92,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 7.96,
+        "end": 8,
+        "scene": 2
+      },
+      {
+        "w": "anota",
+        "start": 8.08,
+        "end": 8.32,
+        "scene": 2
+      },
+      {
+        "w": "en",
+        "start": 8.36,
+        "end": 8.4,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 8.44,
+        "end": 8.48,
+        "scene": 2
+      },
+      {
+        "w": "mano,",
+        "start": 8.56,
+        "end": 8.88,
+        "scene": 2
+      },
+      {
+        "w": "porque",
+        "start": 9,
+        "end": 9.2,
+        "scene": 2
+      },
+      {
+        "w": "no",
+        "start": 9.36,
+        "end": 9.44,
+        "scene": 2
+      },
+      {
+        "w": "encuentra",
+        "start": 9.52,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "papel.",
+        "start": 9.92,
+        "end": 10.56,
+        "scene": 2
+      },
+      {
+        "w": "Le",
+        "start": 10.8,
+        "end": 10.88,
+        "scene": 3
+      },
+      {
+        "w": "cambió",
+        "start": 10.96,
+        "end": 11.2,
+        "scene": 3
+      },
+      {
+        "w": "el",
+        "start": 11.24,
+        "end": 11.28,
+        "scene": 3
+      },
+      {
+        "w": "pañal",
+        "start": 11.36,
+        "end": 11.6,
+        "scene": 3
+      },
+      {
+        "w": "al",
+        "start": 11.64,
+        "end": 11.68,
+        "scene": 3
+      },
+      {
+        "w": "bebé",
+        "start": 11.76,
+        "end": 12.08,
+        "scene": 3
+      },
+      {
+        "w": "y",
+        "start": 12.16,
+        "end": 12.24,
+        "scene": 3
+      },
+      {
+        "w": "se",
+        "start": 12.32,
+        "end": 12.4,
+        "scene": 3
+      },
+      {
+        "w": "lavó",
+        "start": 12.52,
+        "end": 12.68,
+        "scene": 3
+      },
+      {
+        "w": "las",
+        "start": 12.72,
+        "end": 12.8,
+        "scene": 3
+      },
+      {
+        "w": "manos.",
+        "start": 12.88,
+        "end": 13.48,
+        "scene": 3
+      },
+      {
+        "w": "Y",
+        "start": 13.68,
+        "end": 13.76,
+        "scene": 4
+      },
+      {
+        "w": "la",
+        "start": 13.84,
+        "end": 13.92,
+        "scene": 4
+      },
+      {
+        "w": "lista",
+        "start": 14,
+        "end": 14.32,
+        "scene": 4
+      },
+      {
+        "w": "se",
+        "start": 14.4,
+        "end": 14.48,
+        "scene": 4
+      },
+      {
+        "w": "fue",
+        "start": 14.56,
+        "end": 14.72,
+        "scene": 4
+      },
+      {
+        "w": "con",
+        "start": 14.8,
+        "end": 14.88,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 14.96,
+        "end": 15.04,
+        "scene": 4
+      },
+      {
+        "w": "agua.",
+        "start": 15.12,
+        "end": 15.44,
+        "scene": 4
+      },
+      {
+        "w": "Esa",
+        "start": 15.92,
+        "end": 16.08,
+        "scene": 5
+      },
+      {
+        "w": "tarde",
+        "start": 16.16,
+        "end": 16.48,
+        "scene": 5
+      },
+      {
+        "w": "llegó",
+        "start": 16.533,
+        "end": 16.72,
+        "scene": 5
+      },
+      {
+        "w": "la",
+        "start": 16.76,
+        "end": 16.8,
+        "scene": 5
+      },
+      {
+        "w": "clienta,",
+        "start": 16.88,
+        "end": 17.44,
+        "scene": 5
+      },
+      {
+        "w": "y",
+        "start": 17.48,
+        "end": 17.52,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 17.6,
+        "end": 17.68,
+        "scene": 5
+      },
+      {
+        "w": "había",
+        "start": 17.76,
+        "end": 18,
+        "scene": 5
+      },
+      {
+        "w": "nada",
+        "start": 18.16,
+        "end": 18.48,
+        "scene": 5
+      },
+      {
+        "w": "listo.",
+        "start": 18.64,
+        "end": 18.96,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 19.44,
+        "end": 19.52,
+        "scene": 6
+      },
+      {
+        "w": "hermana",
+        "start": 19.56,
+        "end": 19.84,
+        "scene": 6
+      },
+      {
+        "w": "Yuli",
+        "start": 19.92,
+        "end": 20.24,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 20.28,
+        "end": 20.32,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 20.4,
+        "end": 20.68,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 20.72,
+        "end": 20.8,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 20.88,
+        "end": 21.28,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 21.36,
+        "end": 21.44,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 21.48,
+        "end": 21.92,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 21.96,
+        "end": 22,
+        "scene": 6
+      },
+      {
+        "w": "guarda",
+        "start": 22.08,
+        "end": 22.4,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 22.64,
+        "end": 22.88,
+        "scene": 6
+      },
+      {
+        "w": "lista",
+        "start": 22.96,
+        "end": 23.28,
+        "scene": 6
+      },
+      {
+        "w": "del",
+        "start": 23.36,
+        "end": 23.44,
+        "scene": 6
+      },
+      {
+        "w": "WhatsApp.",
+        "start": 23.68,
+        "end": 24.16,
+        "scene": 6
+      },
+      {
+        "w": "Leidy",
+        "start": 24.4,
+        "end": 24.64,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 24.72,
+        "end": 24.8,
+        "scene": 7
+      },
+      {
+        "w": "arma",
+        "start": 24.96,
+        "end": 25.12,
+        "scene": 7
+      },
+      {
+        "w": "cuando",
+        "start": 25.2,
+        "end": 25.36,
+        "scene": 7
+      },
+      {
+        "w": "el",
+        "start": 25.4,
+        "end": 25.44,
+        "scene": 7
+      },
+      {
+        "w": "bebé",
+        "start": 25.52,
+        "end": 25.68,
+        "scene": 7
+      },
+      {
+        "w": "duerme.",
+        "start": 25.76,
+        "end": 26.16,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 26.64,
+        "end": 26.72,
+        "scene": 8
+      },
+      {
+        "w": "sábado,",
+        "start": 26.8,
+        "end": 27.36,
+        "scene": 8
+      },
+      {
+        "w": "la",
+        "start": 27.4,
+        "end": 27.44,
+        "scene": 8
+      },
+      {
+        "w": "canasta",
+        "start": 27.52,
+        "end": 27.92,
+        "scene": 8
+      },
+      {
+        "w": "del",
+        "start": 27.96,
+        "end": 28,
+        "scene": 8
+      },
+      {
+        "w": "baby",
+        "start": 28.08,
+        "end": 28.32,
+        "scene": 8
+      },
+      {
+        "w": "shower",
+        "start": 28.4,
+        "end": 28.72,
+        "scene": 8
+      },
+      {
+        "w": "salió",
+        "start": 28.76,
+        "end": 29.12,
+        "scene": 8
+      },
+      {
+        "w": "completa.",
+        "start": 29.28,
+        "end": 30.04,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 30.24,
+        "end": 30.64,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 30.72,
+        "end": 30.96,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 31,
+        "end": 31.04,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 31.12,
+        "end": 31.68,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 31.84,
+        "end": 32,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 32.08,
+        "end": 32.12,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 32.16,
+        "end": 32.24,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 32.36,
+        "end": 32.8,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Leidy en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "coche",
+            "pos": [
+              1.3,
+              0,
+              -1.6
+            ],
+            "rot": 0.4
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Una clienta le manda por audio la lista del baby shower.",
+      "zona": "mostrador",
+      "que": "Leidy con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Audio 1:32 / Es la lista del baby shower\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "preocupado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Baby shower",
+            "burbujas": [
+              {
+                "t": "Audio 1:32"
+              },
+              {
+                "t": "Es la lista del baby shower"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella la anota en la mano, porque no encuentra papel.",
+      "zona": "mostrador",
+      "que": "Leidy en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "entra-sale",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -0.75,
+            1.5,
+            1.4
+          ],
+          "mira": [
+            -1.15,
+            1,
+            -0.8
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.08,
+            1.28,
+            -0.35
+          ],
+          "mira": [
+            -1.2,
+            0.98,
+            -1.15
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -1.2,
+          0.98,
+          -1.15
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.11,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Le cambió el pañal al bebé y se lavó las manos.",
+      "zona": "trastienda",
+      "zonasExtra": [
+        "equipo"
+      ],
+      "que": "Leidy en trastienda; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.23,
+            1.5,
+            -0.6
+          ],
+          "mira": [
+            2.9,
+            1.1,
+            -3.1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            1.83,
+            1.4,
+            -1.5
+          ],
+          "mira": [
+            2.8,
+            1.05,
+            -3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          2.7,
+          1.15,
+          -2.75
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            2.7,
+            0,
+            -2.75
+          ],
+          "rumbo": -0.33,
+          "expr": "feliz",
+          "pose": "bandeja"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "coche",
+            "pos": [
+              2.6,
+              0,
+              -2.6
+            ],
+            "rot": -0.5
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.14,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Y la lista se fue con el agua.",
+      "zona": "equipo",
+      "que": "El error se ve en el set: y la lista se fue con el agua.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.3,
+        "desde": {
+          "pos": [
+            -0.55,
+            1.55,
+            -0.5
+          ],
+          "mira": [
+            -2.4,
+            1,
+            -2.5
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.5,
+            1.3,
+            -1.25
+          ],
+          "mira": [
+            -2.45,
+            0.98,
+            -2.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -2.4,
+          1,
+          -2.5
+        ],
+        "desenfoque": 2.6
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.71,
+          "expr": "sorpresa",
+          "pose": "cabeza",
+          "cambios": [
+            {
+              "palabra": "agua",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "agua",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "agua",
+        "props": []
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa tarde llegó la clienta, y no había nada listo.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Leidy en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.8,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.13,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.18,
+          "expr": "triste",
+          "pose": "hombros"
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su hermana Yuli le mostró un asistente de Noveka que guarda cada lista del WhatsApp.",
+      "zona": "mostrador",
+      "que": "Yuli le muestra el celular a Leidy; el foco pasa de la pantalla a la cara de Leidy.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "WhatsApp",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "yuli",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Leidy la arma cuando el bebé duerme.",
+      "zona": "estanteria",
+      "que": "Leidy en estanteria; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            0.35,
+            1.08,
+            -2.6
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            0.35,
+            1.08,
+            -2.6
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            0.35,
+            1.15,
+            -2.6
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 26,
+          "angHasta": -28
+        },
+        "foco": [
+          0.35,
+          1.18,
+          -2.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.38,
+          "expr": "alivio",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "duerme",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El sábado, la canasta del baby shower salió completa.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Leidy entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.64,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.64,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.02,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "completa",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "completa",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "yuli",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "canasta",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Leidy mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.55,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.42,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "leidy",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.07,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "canasta",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

@@ -1,0 +1,1660 @@
+{
+  "id": "vivero-hernando",
+  "nicho": "Vivero",
+  "titulo": "Vivero: el anturio que volvió marchito",
+  "negocio": "VIVERO DON HERNANDO",
+  "semilla": 1215,
+  "receta": "terracota",
+  "kit": "vivero",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "hernando": {
+      "nombre": "Don Hernando",
+      "piel": "#B07A52",
+      "pielSombra": "#8F5E3C",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#F4EFE6",
+      "pelo": "corto",
+      "colorPelo": "#B9B3AC",
+      "bigote": true,
+      "edad": "mayor",
+      "acc": "gorro",
+      "accColor": "#C8A15A"
+    },
+    "samuel": {
+      "nombre": "Samuel",
+      "piel": "#7A4A2E",
+      "pielSombra": "#5E3721",
+      "zapatos": "#F1F1F1",
+      "pantalon": "#3B3A4A",
+      "camisa": "#E8573D",
+      "pelo": "rapado",
+      "colorPelo": "#120B08",
+      "edad": "joven"
+    },
+    "cliente1": {
+      "nombre": "Clienta",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#7C5CA8",
+      "pelo": "ondulado",
+      "colorPelo": "#3A2216",
+      "aretes": "#E5E7EB",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/vivero-hernando.mp3",
+    "words": [
+      {
+        "w": "Don",
+        "start": 0,
+        "end": 0.24,
+        "scene": 0
+      },
+      {
+        "w": "Hernando",
+        "start": 0.32,
+        "end": 0.72,
+        "scene": 0
+      },
+      {
+        "w": "riega",
+        "start": 0.8,
+        "end": 1.12,
+        "scene": 0
+      },
+      {
+        "w": "sus",
+        "start": 1.24,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "matas",
+        "start": 1.48,
+        "end": 1.68,
+        "scene": 0
+      },
+      {
+        "w": "a",
+        "start": 1.72,
+        "end": 1.76,
+        "scene": 0
+      },
+      {
+        "w": "las",
+        "start": 1.84,
+        "end": 1.92,
+        "scene": 0
+      },
+      {
+        "w": "seis,",
+        "start": 2,
+        "end": 2.64,
+        "scene": 0
+      },
+      {
+        "w": "pero",
+        "start": 2.72,
+        "end": 2.88,
+        "scene": 0
+      },
+      {
+        "w": "no",
+        "start": 3.04,
+        "end": 3.12,
+        "scene": 0
+      },
+      {
+        "w": "alcanza",
+        "start": 3.2,
+        "end": 3.6,
+        "scene": 0
+      },
+      {
+        "w": "a",
+        "start": 3.64,
+        "end": 3.68,
+        "scene": 0
+      },
+      {
+        "w": "contestar",
+        "start": 3.76,
+        "end": 4.16,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 4.2,
+        "end": 4.24,
+        "scene": 0
+      },
+      {
+        "w": "WhatsApp.",
+        "start": 4.32,
+        "end": 5.2,
+        "scene": 0
+      },
+      {
+        "w": "Todo",
+        "start": 5.36,
+        "end": 5.52,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 5.56,
+        "end": 5.6,
+        "scene": 1
+      },
+      {
+        "w": "día",
+        "start": 5.68,
+        "end": 5.92,
+        "scene": 1
+      },
+      {
+        "w": "le",
+        "start": 5.96,
+        "end": 6,
+        "scene": 1
+      },
+      {
+        "w": "escriben:",
+        "start": 6.08,
+        "end": 6.76,
+        "scene": 1
+      },
+      {
+        "w": "¿cada",
+        "start": 6.96,
+        "end": 7.12,
+        "scene": 1
+      },
+      {
+        "w": "cuánto",
+        "start": 7.28,
+        "end": 7.6,
+        "scene": 1
+      },
+      {
+        "w": "riego",
+        "start": 7.68,
+        "end": 7.92,
+        "scene": 1
+      },
+      {
+        "w": "el",
+        "start": 7.96,
+        "end": 8,
+        "scene": 1
+      },
+      {
+        "w": "anturio?",
+        "start": 8.12,
+        "end": 8.96,
+        "scene": 1
+      },
+      {
+        "w": "Él",
+        "start": 9,
+        "end": 9.12,
+        "scene": 2
+      },
+      {
+        "w": "contesta",
+        "start": 9.24,
+        "end": 9.6,
+        "scene": 2
+      },
+      {
+        "w": "cuando",
+        "start": 9.64,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "puede,",
+        "start": 9.92,
+        "end": 10.48,
+        "scene": 2
+      },
+      {
+        "w": "con",
+        "start": 10.56,
+        "end": 10.64,
+        "scene": 2
+      },
+      {
+        "w": "las",
+        "start": 10.72,
+        "end": 10.8,
+        "scene": 2
+      },
+      {
+        "w": "manos",
+        "start": 10.88,
+        "end": 11.12,
+        "scene": 2
+      },
+      {
+        "w": "llenas",
+        "start": 11.28,
+        "end": 11.6,
+        "scene": 2
+      },
+      {
+        "w": "de",
+        "start": 11.68,
+        "end": 11.76,
+        "scene": 2
+      },
+      {
+        "w": "tierra.",
+        "start": 11.8,
+        "end": 12.16,
+        "scene": 2
+      },
+      {
+        "w": "Una",
+        "start": 12.64,
+        "end": 12.8,
+        "scene": 3
+      },
+      {
+        "w": "clienta",
+        "start": 12.88,
+        "end": 13.28,
+        "scene": 3
+      },
+      {
+        "w": "esperó",
+        "start": 13.4,
+        "end": 13.6,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 13.64,
+        "end": 13.68,
+        "scene": 3
+      },
+      {
+        "w": "respuesta",
+        "start": 13.76,
+        "end": 14.24,
+        "scene": 3
+      },
+      {
+        "w": "toda",
+        "start": 14.48,
+        "end": 14.72,
+        "scene": 3
+      },
+      {
+        "w": "la",
+        "start": 14.8,
+        "end": 14.88,
+        "scene": 3
+      },
+      {
+        "w": "semana,",
+        "start": 14.96,
+        "end": 15.68,
+        "scene": 3
+      },
+      {
+        "w": "y",
+        "start": 15.76,
+        "end": 15.84,
+        "scene": 3
+      },
+      {
+        "w": "nada.",
+        "start": 15.92,
+        "end": 16.48,
+        "scene": 3
+      },
+      {
+        "w": "Volvió",
+        "start": 16.72,
+        "end": 17.04,
+        "scene": 4
+      },
+      {
+        "w": "con",
+        "start": 17.12,
+        "end": 17.2,
+        "scene": 4
+      },
+      {
+        "w": "su",
+        "start": 17.24,
+        "end": 17.28,
+        "scene": 4
+      },
+      {
+        "w": "anturio",
+        "start": 17.36,
+        "end": 17.68,
+        "scene": 4
+      },
+      {
+        "w": "marchito",
+        "start": 17.76,
+        "end": 18.32,
+        "scene": 4
+      },
+      {
+        "w": "en",
+        "start": 18.36,
+        "end": 18.4,
+        "scene": 4
+      },
+      {
+        "w": "una",
+        "start": 18.48,
+        "end": 18.56,
+        "scene": 4
+      },
+      {
+        "w": "bolsa.",
+        "start": 18.64,
+        "end": 19.04,
+        "scene": 4
+      },
+      {
+        "w": "Y",
+        "start": 19.44,
+        "end": 19.52,
+        "scene": 5
+      },
+      {
+        "w": "no",
+        "start": 19.68,
+        "end": 19.76,
+        "scene": 5
+      },
+      {
+        "w": "volvió",
+        "start": 19.84,
+        "end": 20.107,
+        "scene": 5
+      },
+      {
+        "w": "a",
+        "start": 20.133,
+        "end": 20.16,
+        "scene": 5
+      },
+      {
+        "w": "comprarle.",
+        "start": 20.24,
+        "end": 20.96,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 21.2,
+        "end": 21.28,
+        "scene": 6
+      },
+      {
+        "w": "nieto",
+        "start": 21.36,
+        "end": 21.6,
+        "scene": 6
+      },
+      {
+        "w": "Samuel",
+        "start": 21.72,
+        "end": 22,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 22.04,
+        "end": 22.08,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 22.16,
+        "end": 22.44,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 22.48,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 22.64,
+        "end": 23.04,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 23.12,
+        "end": 23.2,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 23.24,
+        "end": 23.68,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 23.72,
+        "end": 23.76,
+        "scene": 6
+      },
+      {
+        "w": "explica",
+        "start": 23.84,
+        "end": 24.24,
+        "scene": 6
+      },
+      {
+        "w": "cómo",
+        "start": 24.4,
+        "end": 24.64,
+        "scene": 6
+      },
+      {
+        "w": "cuidar",
+        "start": 24.72,
+        "end": 25.04,
+        "scene": 6
+      },
+      {
+        "w": "cada",
+        "start": 25.28,
+        "end": 25.52,
+        "scene": 6
+      },
+      {
+        "w": "mata,",
+        "start": 25.6,
+        "end": 26.16,
+        "scene": 6
+      },
+      {
+        "w": "como",
+        "start": 26.24,
+        "end": 26.32,
+        "scene": 6
+      },
+      {
+        "w": "lo",
+        "start": 26.4,
+        "end": 26.48,
+        "scene": 6
+      },
+      {
+        "w": "diría",
+        "start": 26.56,
+        "end": 26.8,
+        "scene": 6
+      },
+      {
+        "w": "él.",
+        "start": 26.92,
+        "end": 27.28,
+        "scene": 6
+      },
+      {
+        "w": "Él",
+        "start": 27.52,
+        "end": 27.6,
+        "scene": 7
+      },
+      {
+        "w": "sigue",
+        "start": 27.68,
+        "end": 27.88,
+        "scene": 7
+      },
+      {
+        "w": "en",
+        "start": 27.92,
+        "end": 27.96,
+        "scene": 7
+      },
+      {
+        "w": "lo",
+        "start": 28,
+        "end": 28.08,
+        "scene": 7
+      },
+      {
+        "w": "suyo:",
+        "start": 28.12,
+        "end": 28.8,
+        "scene": 7
+      },
+      {
+        "w": "la",
+        "start": 28.88,
+        "end": 28.96,
+        "scene": 7
+      },
+      {
+        "w": "tierra.",
+        "start": 29.04,
+        "end": 29.44,
+        "scene": 7
+      },
+      {
+        "w": "Ahora",
+        "start": 29.92,
+        "end": 30.24,
+        "scene": 8
+      },
+      {
+        "w": "sus",
+        "start": 30.32,
+        "end": 30.48,
+        "scene": 8
+      },
+      {
+        "w": "matas",
+        "start": 30.56,
+        "end": 30.8,
+        "scene": 8
+      },
+      {
+        "w": "siguen",
+        "start": 30.88,
+        "end": 31.04,
+        "scene": 8
+      },
+      {
+        "w": "verdes",
+        "start": 31.12,
+        "end": 31.44,
+        "scene": 8
+      },
+      {
+        "w": "en",
+        "start": 31.52,
+        "end": 31.6,
+        "scene": 8
+      },
+      {
+        "w": "otras",
+        "start": 31.64,
+        "end": 31.84,
+        "scene": 8
+      },
+      {
+        "w": "casas.",
+        "start": 31.92,
+        "end": 32.32,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 32.72,
+        "end": 33.2,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 33.28,
+        "end": 33.52,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 33.56,
+        "end": 33.6,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 33.68,
+        "end": 34.24,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 34.4,
+        "end": 34.56,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 34.64,
+        "end": 34.68,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 34.72,
+        "end": 34.8,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 34.92,
+        "end": 35.28,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Don Hernando en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Todo el día le escriben: ¿cada cuánto riego el anturio?",
+      "zona": "mostrador",
+      "que": "Don Hernando con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"¿Cada cuánto riego el anturio? / ¿El helecho va al sol? / ¿Qué abono le echo?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "cansado",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Clientes vivero",
+            "burbujas": [
+              {
+                "t": "¿Cada cuánto riego el anturio?"
+              },
+              {
+                "t": "¿El helecho va al sol?"
+              },
+              {
+                "t": "¿Qué abono le echo?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Él contesta cuando puede, con las manos llenas de tierra.",
+      "zona": "equipo",
+      "que": "Don Hernando en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.3,
+        "desde": {
+          "pos": [
+            -0.58,
+            1.55,
+            -0.5
+          ],
+          "mira": [
+            -2.4,
+            1,
+            -2.5
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.5,
+            1.3,
+            -1.25
+          ],
+          "mira": [
+            -2.45,
+            0.98,
+            -2.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -2.4,
+          1,
+          -2.5
+        ],
+        "desenfoque": 2.6
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.73,
+          "expr": "neutral",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Barrido lateral motivado por el gesto de la protagonista."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "Una clienta esperó la respuesta toda la semana, y nada.",
+      "zona": "mostrador",
+      "que": "Don Hernando con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Don Hernando, ¿cada cuánto riego el anturio? / ¿Sigue ahí?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.78,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.19,
+          "expr": "neutral",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Clienta",
+            "burbujas": [
+              {
+                "t": "Don Hernando, ¿cada cuánto riego el anturio?"
+              },
+              {
+                "t": "¿Sigue ahí?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.14,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Volvió con su anturio marchito en una bolsa.",
+      "zona": "entrada",
+      "zonasExtra": [
+        "calle"
+      ],
+      "que": "El error se ve en el set: volvió con su anturio marchito en una bolsa.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.52,
+            1.45,
+            8.2
+          ],
+          "mira": [
+            0.6,
+            1.25,
+            4.6
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            0.82,
+            1.4,
+            6.5
+          ],
+          "mira": [
+            0.3,
+            1.2,
+            4.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.6,
+          1.2,
+          4.7
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.19,
+          "expr": "sorpresa",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "marchito",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "bolsa",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            2,
+            0.06,
+            5
+          ],
+          "posHasta": [
+            0.35,
+            0.03,
+            4.3
+          ],
+          "rumbo": -1.4,
+          "caminando": true,
+          "expr": "preocupado",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "marchito",
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "mata",
+            "pos": [
+              -0.9,
+              0.79,
+              -0.6
+            ],
+            "texto": "marchita"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Y no volvió a comprarle.",
+      "zona": "mostrador",
+      "que": "Don Hernando en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -1.05,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.25,
+            1.4,
+            0.75
+          ],
+          "mira": [
+            -1.23,
+            0.98,
+            -1
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.03,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "mata",
+            "pos": [
+              -0.9,
+              0.79,
+              -0.6
+            ],
+            "texto": "marchita"
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieto Samuel le mostró un asistente de Noveka que explica cómo cuidar cada mata, como lo diría él.",
+      "zona": "mostrador",
+      "que": "Samuel le muestra el celular a Don Hernando; el foco pasa de la pantalla a la cara de Don Hernando.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "diría",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "samuel",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Él sigue en lo suyo: la tierra.",
+      "zona": "estanteria",
+      "que": "Don Hernando en estanteria; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            0.35,
+            1.08,
+            -2.6
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            0.35,
+            1.08,
+            -2.6
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            0.35,
+            1.15,
+            -2.6
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 26,
+          "angHasta": -28
+        },
+        "foco": [
+          0.35,
+          1.18,
+          -2.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            0.35,
+            0,
+            -2.6
+          ],
+          "rumbo": 0.33,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "tierra",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "Ahora sus matas siguen verdes en otras casas.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Don Hernando entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.65,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.65,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0.03,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "casas",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "casas",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "samuel",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "mata",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Don Hernando mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.58,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.43,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "hernando",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.04,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "mata",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

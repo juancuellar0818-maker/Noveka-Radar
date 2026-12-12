@@ -1,0 +1,200 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-entrada",
+        "hora": "manana",
+        "transicion": "puerta"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Todo el día le escriben: ¿cada cuánto riego el anturio?",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Él contesta cuando puede, con las manos llenas de tierra.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "detalle",
+        "hora": "dia",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Una clienta esperó la respuesta toda la semana, y nada.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Volvió con su anturio marchito en una bolsa.",
+        "on_screen_headline": "",
+        "zona": "entrada",
+        "camara": "dolly-entrada",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y no volvió a comprarle.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Su nieto Samuel le mostró un asistente de Noveka que explica cómo cuidar cada mata, como lo diría él.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Él sigue en lo suyo: la tierra.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "Ahora sus matas siguen verdes en otras casas.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Vivero",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness"
+      ]
+    }
+  },
+  "voice_text": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp.\n\nTodo el día le escriben: ¿cada cuánto riego el anturio?\n\nÉl contesta cuando puede, con las manos llenas de tierra.\n\nUna clienta esperó la respuesta toda la semana, y nada.\n\nVolvió con su anturio marchito en una bolsa.\n\nY no volvió a comprarle.\n\nSu nieto Samuel le mostró un asistente de Noveka que explica cómo cuidar cada mata, como lo diría él.\n\nÉl sigue en lo suyo: la tierra.\n\nAhora sus matas siguen verdes en otras casas.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp.",
+      "zona": "calle",
+      "camara": "dolly-entrada",
+      "hora": "manana",
+      "transicion": "puerta"
+    },
+    {
+      "id": "b2",
+      "frase": "Todo el día le escriben: ¿cada cuánto riego el anturio?",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Él contesta cuando puede, con las manos llenas de tierra.",
+      "zona": "equipo",
+      "camara": "detalle",
+      "hora": "dia",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Una clienta esperó la respuesta toda la semana, y nada.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b5",
+      "frase": "Volvió con su anturio marchito en una bolsa.",
+      "zona": "entrada",
+      "camara": "dolly-entrada",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y no volvió a comprarle.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Su nieto Samuel le mostró un asistente de Noveka que explica cómo cuidar cada mata, como lo diría él.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Él sigue en lo suyo: la tierra.",
+      "zona": "estanteria",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "Ahora sus matas siguen verdes en otras casas.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 100,
+    "caracteres": 546
+  }
+}

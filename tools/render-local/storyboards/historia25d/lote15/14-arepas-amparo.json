@@ -1,0 +1,1642 @@
+{
+  "id": "arepas-amparo",
+  "nicho": "Arepas de choclo",
+  "titulo": "Arepas de choclo: cincuenta listas el día equivocado",
+  "negocio": "AREPAS DOÑA AMPARO",
+  "semilla": 1214,
+  "receta": "amarillo-pueblo",
+  "kit": "arepas",
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.5,
+  "cola": 1.6,
+  "reparto": {
+    "amparo": {
+      "nombre": "Doña Amparo",
+      "piel": "#C68E66",
+      "pielSombra": "#A7714B",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#C2412D",
+      "pelo": "mono",
+      "colorPelo": "#2B1B14",
+      "acc": "delantal",
+      "accColor": "#F3EEE2",
+      "edad": "mayor"
+    },
+    "lorena": {
+      "nombre": "Lorena",
+      "piel": "#5C3A24",
+      "pielSombra": "#452A19",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2E9E6A",
+      "pelo": "trenzas",
+      "colorPelo": "#1A1110",
+      "aretes": "#F2C14E",
+      "edad": "adulto"
+    },
+    "cliente1": {
+      "nombre": "Cliente",
+      "piel": "#D9A57E",
+      "pielSombra": "#BC8761",
+      "zapatos": "#2A2230",
+      "pantalon": "#3B3A4A",
+      "camisa": "#2F6DB5",
+      "pelo": "corto",
+      "colorPelo": "#5A3220",
+      "acc": "gorra",
+      "accColor": "#E9B949",
+      "edad": "adulto"
+    }
+  },
+  "voz": {
+    "archivo": "voces/arepas-amparo.mp3",
+    "words": [
+      {
+        "w": "Cinco",
+        "start": 0,
+        "end": 0.32,
+        "scene": 0
+      },
+      {
+        "w": "de",
+        "start": 0.4,
+        "end": 0.44,
+        "scene": 0
+      },
+      {
+        "w": "la",
+        "start": 0.48,
+        "end": 0.56,
+        "scene": 0
+      },
+      {
+        "w": "mañana,",
+        "start": 0.64,
+        "end": 1.36,
+        "scene": 0
+      },
+      {
+        "w": "y",
+        "start": 1.4,
+        "end": 1.44,
+        "scene": 0
+      },
+      {
+        "w": "doña",
+        "start": 1.52,
+        "end": 1.68,
+        "scene": 0
+      },
+      {
+        "w": "Amparo",
+        "start": 1.76,
+        "end": 2.08,
+        "scene": 0
+      },
+      {
+        "w": "hace",
+        "start": 2.12,
+        "end": 2.32,
+        "scene": 0
+      },
+      {
+        "w": "cincuenta",
+        "start": 2.4,
+        "end": 3.04,
+        "scene": 0
+      },
+      {
+        "w": "arepas",
+        "start": 3.12,
+        "end": 3.52,
+        "scene": 0
+      },
+      {
+        "w": "para",
+        "start": 3.6,
+        "end": 3.68,
+        "scene": 0
+      },
+      {
+        "w": "el",
+        "start": 3.76,
+        "end": 3.8,
+        "scene": 0
+      },
+      {
+        "w": "día",
+        "start": 3.84,
+        "end": 4,
+        "scene": 0
+      },
+      {
+        "w": "equivocado.",
+        "start": 4.12,
+        "end": 4.92,
+        "scene": 0
+      },
+      {
+        "w": "Un",
+        "start": 5.2,
+        "end": 5.28,
+        "scene": 1
+      },
+      {
+        "w": "cliente",
+        "start": 5.48,
+        "end": 5.68,
+        "scene": 1
+      },
+      {
+        "w": "se",
+        "start": 5.72,
+        "end": 5.76,
+        "scene": 1
+      },
+      {
+        "w": "las",
+        "start": 5.84,
+        "end": 5.92,
+        "scene": 1
+      },
+      {
+        "w": "pidió",
+        "start": 6,
+        "end": 6.24,
+        "scene": 1
+      },
+      {
+        "w": "para",
+        "start": 6.32,
+        "end": 6.4,
+        "scene": 1
+      },
+      {
+        "w": "un",
+        "start": 6.48,
+        "end": 6.56,
+        "scene": 1
+      },
+      {
+        "w": "paseo",
+        "start": 6.64,
+        "end": 6.88,
+        "scene": 1
+      },
+      {
+        "w": "de",
+        "start": 6.96,
+        "end": 7.04,
+        "scene": 1
+      },
+      {
+        "w": "olla,",
+        "start": 7.2,
+        "end": 7.52,
+        "scene": 1
+      },
+      {
+        "w": "en",
+        "start": 7.6,
+        "end": 7.68,
+        "scene": 1
+      },
+      {
+        "w": "un",
+        "start": 7.72,
+        "end": 7.76,
+        "scene": 1
+      },
+      {
+        "w": "audio",
+        "start": 7.84,
+        "end": 8.16,
+        "scene": 1
+      },
+      {
+        "w": "larguísimo.",
+        "start": 8.24,
+        "end": 9.52,
+        "scene": 1
+      },
+      {
+        "w": "Ella",
+        "start": 9.56,
+        "end": 9.76,
+        "scene": 2
+      },
+      {
+        "w": "lo",
+        "start": 9.8,
+        "end": 9.84,
+        "scene": 2
+      },
+      {
+        "w": "oye",
+        "start": 9.92,
+        "end": 10.08,
+        "scene": 2
+      },
+      {
+        "w": "a",
+        "start": 10.12,
+        "end": 10.16,
+        "scene": 2
+      },
+      {
+        "w": "medias,",
+        "start": 10.28,
+        "end": 10.8,
+        "scene": 2
+      },
+      {
+        "w": "entre",
+        "start": 10.92,
+        "end": 11.04,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 11.08,
+        "end": 11.12,
+        "scene": 2
+      },
+      {
+        "w": "plancha",
+        "start": 11.2,
+        "end": 11.6,
+        "scene": 2
+      },
+      {
+        "w": "y",
+        "start": 11.64,
+        "end": 11.68,
+        "scene": 2
+      },
+      {
+        "w": "la",
+        "start": 11.72,
+        "end": 11.76,
+        "scene": 2
+      },
+      {
+        "w": "caja.",
+        "start": 11.84,
+        "end": 12.56,
+        "scene": 2
+      },
+      {
+        "w": "El",
+        "start": 12.6,
+        "end": 12.64,
+        "scene": 3
+      },
+      {
+        "w": "viernes",
+        "start": 12.72,
+        "end": 13.2,
+        "scene": 3
+      },
+      {
+        "w": "las",
+        "start": 13.28,
+        "end": 13.36,
+        "scene": 3
+      },
+      {
+        "w": "tenía",
+        "start": 13.44,
+        "end": 13.68,
+        "scene": 3
+      },
+      {
+        "w": "listas,",
+        "start": 13.76,
+        "end": 14.4,
+        "scene": 3
+      },
+      {
+        "w": "calientes.",
+        "start": 14.52,
+        "end": 15.52,
+        "scene": 3
+      },
+      {
+        "w": "Pero",
+        "start": 15.573,
+        "end": 15.68,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 15.72,
+        "end": 15.76,
+        "scene": 4
+      },
+      {
+        "w": "paseo",
+        "start": 15.8,
+        "end": 16.16,
+        "scene": 4
+      },
+      {
+        "w": "era",
+        "start": 16.24,
+        "end": 16.4,
+        "scene": 4
+      },
+      {
+        "w": "el",
+        "start": 16.44,
+        "end": 16.48,
+        "scene": 4
+      },
+      {
+        "w": "sábado.",
+        "start": 16.56,
+        "end": 17.36,
+        "scene": 4
+      },
+      {
+        "w": "Esa",
+        "start": 17.4,
+        "end": 17.6,
+        "scene": 5
+      },
+      {
+        "w": "tarde",
+        "start": 17.68,
+        "end": 17.92,
+        "scene": 5
+      },
+      {
+        "w": "se",
+        "start": 17.96,
+        "end": 18,
+        "scene": 5
+      },
+      {
+        "w": "le",
+        "start": 18.08,
+        "end": 18.133,
+        "scene": 5
+      },
+      {
+        "w": "enfriaron",
+        "start": 18.187,
+        "end": 18.56,
+        "scene": 5
+      },
+      {
+        "w": "en",
+        "start": 18.64,
+        "end": 18.72,
+        "scene": 5
+      },
+      {
+        "w": "el",
+        "start": 18.76,
+        "end": 18.8,
+        "scene": 5
+      },
+      {
+        "w": "mostrador.",
+        "start": 18.84,
+        "end": 19.84,
+        "scene": 5
+      },
+      {
+        "w": "Su",
+        "start": 19.88,
+        "end": 19.92,
+        "scene": 6
+      },
+      {
+        "w": "vecina",
+        "start": 20,
+        "end": 20.24,
+        "scene": 6
+      },
+      {
+        "w": "Lorena",
+        "start": 20.32,
+        "end": 20.72,
+        "scene": 6
+      },
+      {
+        "w": "le",
+        "start": 20.76,
+        "end": 20.8,
+        "scene": 6
+      },
+      {
+        "w": "mostró",
+        "start": 20.88,
+        "end": 21.173,
+        "scene": 6
+      },
+      {
+        "w": "un",
+        "start": 21.227,
+        "end": 21.28,
+        "scene": 6
+      },
+      {
+        "w": "asistente",
+        "start": 21.32,
+        "end": 21.76,
+        "scene": 6
+      },
+      {
+        "w": "de",
+        "start": 21.84,
+        "end": 21.92,
+        "scene": 6
+      },
+      {
+        "w": "Noveka",
+        "start": 21.96,
+        "end": 22.4,
+        "scene": 6
+      },
+      {
+        "w": "que",
+        "start": 22.48,
+        "end": 22.56,
+        "scene": 6
+      },
+      {
+        "w": "lee",
+        "start": 22.68,
+        "end": 22.8,
+        "scene": 6
+      },
+      {
+        "w": "el",
+        "start": 22.84,
+        "end": 22.88,
+        "scene": 6
+      },
+      {
+        "w": "pedido",
+        "start": 22.96,
+        "end": 23.36,
+        "scene": 6
+      },
+      {
+        "w": "y",
+        "start": 23.4,
+        "end": 23.44,
+        "scene": 6
+      },
+      {
+        "w": "se",
+        "start": 23.52,
+        "end": 23.6,
+        "scene": 6
+      },
+      {
+        "w": "lo",
+        "start": 23.64,
+        "end": 23.68,
+        "scene": 6
+      },
+      {
+        "w": "confirma",
+        "start": 23.8,
+        "end": 24.08,
+        "scene": 6
+      },
+      {
+        "w": "con",
+        "start": 24.16,
+        "end": 24.24,
+        "scene": 6
+      },
+      {
+        "w": "fecha.",
+        "start": 24.32,
+        "end": 25.04,
+        "scene": 6
+      },
+      {
+        "w": "Doña",
+        "start": 25.12,
+        "end": 25.28,
+        "scene": 7
+      },
+      {
+        "w": "Amparo",
+        "start": 25.333,
+        "end": 25.68,
+        "scene": 7
+      },
+      {
+        "w": "solo",
+        "start": 25.76,
+        "end": 26,
+        "scene": 7
+      },
+      {
+        "w": "tiene",
+        "start": 26.08,
+        "end": 26.24,
+        "scene": 7
+      },
+      {
+        "w": "que",
+        "start": 26.28,
+        "end": 26.32,
+        "scene": 7
+      },
+      {
+        "w": "decir",
+        "start": 26.4,
+        "end": 26.72,
+        "scene": 7
+      },
+      {
+        "w": "listo.",
+        "start": 26.96,
+        "end": 27.84,
+        "scene": 7
+      },
+      {
+        "w": "El",
+        "start": 27.88,
+        "end": 27.92,
+        "scene": 8
+      },
+      {
+        "w": "sábado",
+        "start": 28.08,
+        "end": 28.32,
+        "scene": 8
+      },
+      {
+        "w": "del",
+        "start": 28.4,
+        "end": 28.48,
+        "scene": 8
+      },
+      {
+        "w": "paseo,",
+        "start": 28.56,
+        "end": 29.12,
+        "scene": 8
+      },
+      {
+        "w": "las",
+        "start": 29.2,
+        "end": 29.28,
+        "scene": 8
+      },
+      {
+        "w": "arepas",
+        "start": 29.36,
+        "end": 29.6,
+        "scene": 8
+      },
+      {
+        "w": "salieron",
+        "start": 29.68,
+        "end": 30,
+        "scene": 8
+      },
+      {
+        "w": "calientes.",
+        "start": 30.08,
+        "end": 31.2,
+        "scene": 8
+      },
+      {
+        "w": "Sí,",
+        "start": 31.28,
+        "end": 31.76,
+        "scene": 9
+      },
+      {
+        "w": "así",
+        "start": 31.88,
+        "end": 32.08,
+        "scene": 9
+      },
+      {
+        "w": "lo",
+        "start": 32.12,
+        "end": 32.16,
+        "scene": 9
+      },
+      {
+        "w": "armaron.",
+        "start": 32.24,
+        "end": 32.8,
+        "scene": 9
+      },
+      {
+        "w": "Link",
+        "start": 32.96,
+        "end": 33.12,
+        "scene": 9
+      },
+      {
+        "w": "en",
+        "start": 33.2,
+        "end": 33.24,
+        "scene": 9
+      },
+      {
+        "w": "la",
+        "start": 33.28,
+        "end": 33.36,
+        "scene": 9
+      },
+      {
+        "w": "bio.",
+        "start": 33.48,
+        "end": 33.84,
+        "scene": 9
+      }
+    ]
+  },
+  "musica": {
+    "archivo": "musica/ambiente.wav",
+    "volumen": 0.12
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cinco de la mañana, y doña Amparo hace cincuenta arepas para el día equivocado.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "Doña Amparo en calle; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.5,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.18,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.36,
+          "expr": "feliz",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al local."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b2",
+      "frase": "Un cliente se las pidió para un paseo de olla, en un audio larguísimo.",
+      "zona": "mostrador",
+      "que": "Doña Amparo con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Audio 3:47\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "madrugada",
+      "luz": "Madrugada azul afuera, lámparas cálidas adentro.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.05,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "expr": "duda",
+          "pose": "abajo",
+          "posHasta": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "caminando": true,
+          "rumboHasta": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Paseo de olla",
+            "burbujas": [
+              {
+                "t": "Audio 3:47"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.08,
+        "calidez": -0.05,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b3",
+      "frase": "Ella lo oye a medias, entre la plancha y la caja.",
+      "zona": "equipo",
+      "que": "Doña Amparo en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.5,
+        "desde": {
+          "pos": [
+            -0.92,
+            1.55,
+            -0.5
+          ],
+          "mira": [
+            -2.4,
+            1,
+            -2.5
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.5,
+            1.3,
+            -1.25
+          ],
+          "mira": [
+            -2.45,
+            0.98,
+            -2.55
+          ],
+          "fov": 34
+        },
+        "foco": [
+          -2.4,
+          1,
+          -2.5
+        ],
+        "desenfoque": 2.6
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.93,
+          "expr": "estresado",
+          "pose": "amasar"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.11,
+        "calidez": -0.1,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El vapor (o el agua) llena el cuadro y lo cruza hacia el siguiente plano."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "El viernes las tenía listas, calientes.",
+      "zona": "vitrina",
+      "zonasExtra": [
+        "mostrador"
+      ],
+      "que": "Doña Amparo en vitrina; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "dia",
+      "luz": "Día pleno y claro.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            2.05,
+            3,
+            1.6
+          ],
+          "mira": [
+            2.1,
+            0.8,
+            -0.8
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            2.35,
+            1.4,
+            1.5
+          ],
+          "mira": [
+            2,
+            1,
+            -1
+          ],
+          "fov": 44
+        },
+        "foco": [
+          2,
+          1,
+          -1
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            2,
+            0,
+            -1.35
+          ],
+          "rumbo": 0.18,
+          "expr": "orgullo",
+          "pose": "bandeja"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "arepas",
+            "pos": [
+              -1.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.14,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.06
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero el paseo era el sábado.",
+      "zona": "mostrador",
+      "que": "Doña Amparo con el celular apoyado en el mostrador; la cámara termina en la pantalla: \"Doña Amparo, ¿mañana sábado a las 6 sí están?\".",
+      "porque": "La frase habla del mensaje: se lee el mensaje.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.86,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.35,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -0.85,
+            1.09,
+            -0.08
+          ],
+          "mira": [
+            -0.95,
+            0.89,
+            -0.5
+          ],
+          "fov": 30
+        },
+        "foco": [
+          -0.95,
+          0.89,
+          -0.5
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.14,
+          "expr": "sorpresa",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "paseo",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "sábado",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "fallaDesde": "paseo",
+        "props": [
+          {
+            "tipo": "chat",
+            "pos": [
+              -0.95,
+              0.87,
+              -0.5
+            ],
+            "rot": [
+              -0.32,
+              -0.22,
+              0
+            ],
+            "titulo": "Paseo de olla",
+            "burbujas": [
+              {
+                "t": "Doña Amparo, ¿mañana sábado a las 6 sí están?"
+              }
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.32,
+        "calidez": -0.5,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Esa tarde se le enfriaron en el mostrador.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Doña Amparo en mostrador; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "tarde",
+      "luz": "Tarde dorada y baja; color frío y lavado por el problema.",
+      "camara": {
+        "mov": "pull-out",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -1.15,
+            1.35,
+            0.6
+          ],
+          "mira": [
+            -1.25,
+            1.05,
+            -1.1
+          ],
+          "fov": 36
+        },
+        "hasta": {
+          "pos": [
+            -0.43,
+            1.65,
+            2.4
+          ],
+          "mira": [
+            -0.95,
+            1.05,
+            -1.1
+          ],
+          "fov": 46
+        },
+        "foco": [
+          -1.25,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -1.25,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.1,
+          "expr": "triste",
+          "pose": "hombros"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "arepas",
+            "pos": [
+              -1.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.4,
+        "calidez": -0.65,
+        "brillo": -0.03,
+        "contraste": 0.09
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Su vecina Lorena le mostró un asistente de Noveka que lee el pedido y se lo confirma con fecha.",
+      "zona": "mostrador",
+      "que": "Lorena le muestra el celular a Doña Amparo; el foco pasa de la pantalla a la cara de Doña Amparo.",
+      "porque": "Noveka entra como ayuda de alguien cercano, en dos frases, sin vender.",
+      "hora": "noche",
+      "luz": "Noche: solo las lámparas del local.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.3,
+            0.75
+          ],
+          "mira": [
+            0,
+            1.02,
+            -1.2
+          ],
+          "fov": 30
+        },
+        "hasta": {
+          "pos": [
+            2.85,
+            1.5,
+            2.4
+          ],
+          "mira": [
+            -0.45,
+            1.15,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0,
+          1.02,
+          -1.2
+        ],
+        "focoHasta": [
+          -1.25,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "fecha",
+              "expr": "sorpresa"
+            }
+          ]
+        },
+        {
+          "quien": "lorena",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "mostrar-celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.3,
+        "falla": 1,
+        "props": []
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.12,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Doña Amparo solo tiene que decir listo.",
+      "zona": "equipo",
+      "que": "Doña Amparo en equipo; el gesto acompaña la frase.",
+      "porque": "La zona es la del lugar que nombra la frase; la cámara sigue la emoción.",
+      "hora": "manana",
+      "luz": "Primer sol por la fachada; color cálido tras la solución.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.75,
+            1.08,
+            -2
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.75,
+            1.15,
+            -2
+          ],
+          "radio": 2.8,
+          "alto": 1.32,
+          "angDesde": 58,
+          "angHasta": 8
+        },
+        "foco": [
+          -1.75,
+          1.18,
+          -2
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            -1.45,
+            0,
+            -1.95
+          ],
+          "rumbo": -0.7,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "listo",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": []
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por coincidencia de forma o de gesto entre los dos planos."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "El sábado del paseo, las arepas salieron calientes.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador"
+      ],
+      "que": "Desde la calle: el local lleno de luz, Doña Amparo entrega el pedido y el cliente celebra.",
+      "porque": "El cierre feliz se ve desde afuera, como lo vería un vecino.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.39,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.39,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.12,
+          "expr": "orgullo",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "calientes",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "calientes",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "lorena",
+          "pos": [
+            0.4,
+            0.06,
+            4.8
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "arepas",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.1,
+        "calidez": 0.4,
+        "brillo": 0.02,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Doña Amparo mira a cámara y señala en \"Link\".",
+      "porque": "Cuarta pared: el personaje le habla al que mira.",
+      "hora": "dia",
+      "luz": "Día pleno y claro; color cálido tras la solución.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.56,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.42,
+            1.3,
+            0.95
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 42
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "amparo",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": -0.05,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ],
+          "mirarCamara": true
+        },
+        {
+          "quien": "cliente1",
+          "pos": [
+            -0.35,
+            0,
+            0
+          ],
+          "rumbo": 1,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "falla": 0,
+        "props": [
+          {
+            "tipo": "objeto",
+            "clase": "arepas",
+            "pos": [
+              -0.3,
+              0.79,
+              -0.6
+            ]
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Corte limpio por continuidad de acción: la mirada y el movimiento siguen."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

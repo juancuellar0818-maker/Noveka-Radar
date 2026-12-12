@@ -1,0 +1,201 @@
+{
+  "script_json": {
+    "version": 2,
+    "format_type": "UI Código Problema-Solución",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "scenes": [
+      {
+        "id": "b1",
+        "voiceover": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "grua",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b2",
+        "voiceover": "Él tuesta el café de su finca, con el WhatsApp lleno de chats.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "truck",
+        "hora": "manana",
+        "transicion": "continua"
+      },
+      {
+        "id": "b3",
+        "voiceover": "Ahí quedó enterrada una empresa que pedía café para regalar.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "detalle",
+        "hora": "manana",
+        "transicion": "barrido"
+      },
+      {
+        "id": "b4",
+        "voiceover": "Él siguió tostando, sin ver el mensaje.",
+        "on_screen_headline": "",
+        "zona": "equipo",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "humo"
+      },
+      {
+        "id": "b5",
+        "voiceover": "Pero cuando lo encontró, la empresa ya le había comprado a otro.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "grua",
+        "hora": "tarde",
+        "transicion": "continua"
+      },
+      {
+        "id": "b6",
+        "voiceover": "Y las bolsas siguieron en la repisa.",
+        "on_screen_headline": "",
+        "zona": "estanteria",
+        "camara": "pull-out",
+        "hora": "noche",
+        "transicion": "match"
+      },
+      {
+        "id": "b7",
+        "voiceover": "Paola, su socia, le armó un asistente de Noveka que atiende a las empresas y le deja lista la cotización.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "rack-focus",
+        "hora": "noche",
+        "transicion": "continua"
+      },
+      {
+        "id": "b8",
+        "voiceover": "Él solo la revisa y la aprueba.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "orbita",
+        "hora": "manana",
+        "transicion": "match"
+      },
+      {
+        "id": "b9",
+        "voiceover": "En enero, el siguiente pedido grande llegó a tiempo a su mesa.",
+        "on_screen_headline": "",
+        "zona": "calle",
+        "camara": "dolly-zoom",
+        "hora": "dia",
+        "transicion": "continua"
+      },
+      {
+        "id": "b10",
+        "voiceover": "Sí, así lo armaron. Link en la bio.",
+        "on_screen_headline": "",
+        "zona": "mostrador",
+        "camara": "push-in",
+        "hora": "dia",
+        "transicion": "continua"
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tostadora",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ]
+    }
+  },
+  "voice_text": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular.\n\nÉl tuesta el café de su finca, con el WhatsApp lleno de chats.\n\nAhí quedó enterrada una empresa que pedía café para regalar.\n\nÉl siguió tostando, sin ver el mensaje.\n\nPero cuando lo encontró, la empresa ya le había comprado a otro.\n\nY las bolsas siguieron en la repisa.\n\nPaola, su socia, le armó un asistente de Noveka que atiende a las empresas y le deja lista la cotización.\n\nÉl solo la revisa y la aprueba.\n\nEn enero, el siguiente pedido grande llegó a tiempo a su mesa.\n\nSí, así lo armaron. Link en la bio.",
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular.",
+      "zona": "equipo",
+      "camara": "grua",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b2",
+      "frase": "Él tuesta el café de su finca, con el WhatsApp lleno de chats.",
+      "zona": "mostrador",
+      "camara": "truck",
+      "hora": "manana",
+      "transicion": "continua"
+    },
+    {
+      "id": "b3",
+      "frase": "Ahí quedó enterrada una empresa que pedía café para regalar.",
+      "zona": "mostrador",
+      "camara": "detalle",
+      "hora": "manana",
+      "transicion": "barrido"
+    },
+    {
+      "id": "b4",
+      "frase": "Él siguió tostando, sin ver el mensaje.",
+      "zona": "equipo",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "humo"
+    },
+    {
+      "id": "b5",
+      "frase": "Pero cuando lo encontró, la empresa ya le había comprado a otro.",
+      "zona": "mostrador",
+      "camara": "grua",
+      "hora": "tarde",
+      "transicion": "continua"
+    },
+    {
+      "id": "b6",
+      "frase": "Y las bolsas siguieron en la repisa.",
+      "zona": "estanteria",
+      "camara": "pull-out",
+      "hora": "noche",
+      "transicion": "match"
+    },
+    {
+      "id": "b7",
+      "frase": "Paola, su socia, le armó un asistente de Noveka que atiende a las empresas y le deja lista la cotización.",
+      "zona": "mostrador",
+      "camara": "rack-focus",
+      "hora": "noche",
+      "transicion": "continua"
+    },
+    {
+      "id": "b8",
+      "frase": "Él solo la revisa y la aprueba.",
+      "zona": "mostrador",
+      "camara": "orbita",
+      "hora": "manana",
+      "transicion": "match"
+    },
+    {
+      "id": "b9",
+      "frase": "En enero, el siguiente pedido grande llegó a tiempo a su mesa.",
+      "zona": "calle",
+      "camara": "dolly-zoom",
+      "hora": "dia",
+      "transicion": "continua"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "camara": "push-in",
+      "hora": "dia",
+      "transicion": "continua"
+    }
+  ],
+  "revision": {
+    "tono": "conmovedor",
+    "estructura": "historia-emprendedor",
+    "palabras": 111,
+    "caracteres": 587
+  }
+}

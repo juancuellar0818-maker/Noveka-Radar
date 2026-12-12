@@ -1,0 +1,1215 @@
+{
+  "lote": {
+    "id": "lote-25d-15",
+    "semana_inicio": "2026-12-26",
+    "objetivo": "Conectar con dueños de negocio de Cali en la Feria y antes de Año Nuevo con 15 historias 2.5D que se ven, no se explican, y llevarlos al link de la bio.",
+    "metrica_principal": "Clics al link de la bio y conversaciones que empieza el cliente (DM). Apoyo: retención a 3 s, % de salto en Instagram y compartidos.",
+    "supuestos": [
+      "Personajes y negocios de ejemplo (ficticios).",
+      "Sin cifras de resultados.",
+      "Fechas y franjas sujetas a que Juan José apruebe la programación."
+    ]
+  },
+  "briefs": [
+    {
+      "posicion": 1,
+      "nicho": "Jugos y salpicón",
+      "angulo": "El pedido grande anotado en cualquier parte se pierde en la hora pico",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Jugos y salpicón: el pedido que se fue a la basura",
+      "descripcion": "Treinta y dos grados, y Marleny no da abasto con los salpicones. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Jugos",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#FeriaDeCali"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-26T17:20:00Z",
+      "notas_retencion": "0–3 s: Treinta y dos grados, y Marleny no da abasto con los salpicones. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Entre licuadora y licuadora, ese vaso terminó en la basura.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "El pedido grande anotado en cualquier parte se pierde en la hora pico",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "12:20 (almuerzo). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación (el dueño se ve en la escena), grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "atraer",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "whatsapp para juguería",
+        "temporada": "Feria de Cali y calor de fin de año",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Marleny",
+          "escenario": "JUGOS MARLENY",
+          "dolor": "Entre licuadora y licuadora, ese vaso terminó en la basura.",
+          "giro": "Jhonier, el vecino, le enseñó un asistente de Noveka que guarda el pedido con la hora de entrega.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Jugos y salpicón",
+          "negocio": "JUGOS MARLENY",
+          "protagonista": {
+            "nombre": "Marleny",
+            "piel": "#B07A52",
+            "pielSombra": "#8F5E3C",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#E8573D",
+            "pelo": "cola",
+            "colorPelo": "#2A1A12",
+            "acc": "delantal",
+            "accColor": "#F4F1E8",
+            "aretes": "#F2C14E",
+            "edad": "adulto"
+          },
+          "reparto": [
+            "Marleny",
+            "Jhonier",
+            "Cliente"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "vitrina"
+          ],
+          "objeto_clave": "jugos",
+          "giro": "Jhonier",
+          "receta": "durazno"
+        }
+      }
+    },
+    {
+      "posicion": 2,
+      "nicho": "Tamales para Año Nuevo",
+      "angulo": "Encargos de temporada que se cruzan porque nadie lleva la cuenta",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Tamales del 31: dos familias y una sola olla",
+      "descripcion": "Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tamales",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-27T00:40:00Z",
+      "notas_retencion": "0–3 s: Cuatro de la mañana, y la olla de doña Rubiela no ha dejado de hervir en toda la semana. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Y el vapor de la olla le corrió la tinta.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Encargos de temporada que se cruzan porque nadie lleva la cuenta",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "19:40 (cena). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Aversión a la pérdida contada como historia, sin presión, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "pedidos de tamales por whatsapp",
+        "temporada": "Año Nuevo (31 de diciembre)",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Doña Rubiela",
+          "escenario": "TAMALES RUBIELA",
+          "dolor": "Y el vapor de la olla le corrió la tinta.",
+          "giro": "Su nieta Sharon le instaló un asistente de Noveka que anota cada pedido con nombre y hora.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Tamales para Año Nuevo",
+          "negocio": "TAMALES RUBIELA",
+          "protagonista": {
+            "nombre": "Doña Rubiela",
+            "piel": "#C68E66",
+            "pielSombra": "#A7714B",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#3E8E9C",
+            "pelo": "mono",
+            "colorPelo": "#5A4A42",
+            "acc": "delantal",
+            "accColor": "#F3EBDD",
+            "edad": "mayor"
+          },
+          "reparto": [
+            "Doña Rubiela",
+            "Sharon",
+            "Vecino"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "vitrina"
+          ],
+          "objeto_clave": "tamales",
+          "giro": "Sharon",
+          "receta": "menta"
+        }
+      }
+    },
+    {
+      "posicion": 3,
+      "nicho": "Tienda de discos de salsa",
+      "angulo": "El cliente que pregunta y nadie le contesta compra en otra parte",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Discos de salsa: el cliente que preguntó tres veces",
+      "descripcion": "Feria de Cali, y el celular de don Arley vibra sin que él lo oiga. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tienda",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#FeriaDeCali"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-27T02:50:00Z",
+      "notas_retencion": "0–3 s: Feria de Cali, y el celular de don Arley vibra sin que él lo oiga. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Y el disco estaba ahí, en la repisa de arriba.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "El cliente que pregunta y nadie le contesta compra en otra parte",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "21:50 (cierre). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Curiosidad por el desenlace (bucle abierto), grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "atraer",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "tienda de discos de salsa cali",
+        "temporada": "Feria de Cali (25 al 30 de diciembre)",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Don Arley",
+          "escenario": "SALSA Y VINILO",
+          "dolor": "Y el disco estaba ahí, en la repisa de arriba.",
+          "giro": "Su hija Tatiana le armó un asistente de Noveka que responde con lo que hay en la repisa.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Tienda de discos de salsa",
+          "negocio": "SALSA Y VINILO",
+          "protagonista": {
+            "nombre": "Don Arley",
+            "piel": "#5C3A24",
+            "pielSombra": "#452A19",
+            "zapatos": "#2A2230",
+            "pantalon": "#2B3040",
+            "camisa": "#F2C14E",
+            "pelo": "afro",
+            "colorPelo": "#8E8780",
+            "gafas": true,
+            "edad": "mayor"
+          },
+          "reparto": [
+            "Don Arley",
+            "Tatiana",
+            "Coleccionista"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "equipo",
+            "mostrador",
+            "estanteria",
+            "vitrina"
+          ],
+          "objeto_clave": "discos",
+          "giro": "Tatiana",
+          "receta": "terracota"
+        }
+      }
+    },
+    {
+      "posicion": 4,
+      "nicho": "Relojería",
+      "angulo": "Las reparaciones sin registro se confunden y el cliente pregunta todo el día",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Relojería: la ficha que se cayó detrás de la repisa",
+      "descripcion": "Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Relojeria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-27T17:20:00Z",
+      "notas_retencion": "0–3 s: Veinte relojes en la repisa, y no hay forma de saber de quién es cada uno. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Una se soltó y cayó detrás de la repisa.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Las reparaciones sin registro se confunden y el cliente pregunta todo el día",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "12:20 (almuerzo). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "relojeria whatsapp clientes",
+        "temporada": "Regalos y estrenos de fin de año",
+        "historia": {
+          "protagonista": "Don Efraín",
+          "escenario": "RELOJERÍA EFRAÍN",
+          "dolor": "Una se soltó y cayó detrás de la repisa.",
+          "giro": "Su nieta Camila le mostró un asistente de Noveka que lleva cada reloj con foto y dueño.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Relojería",
+          "negocio": "RELOJERÍA EFRAÍN",
+          "protagonista": {
+            "nombre": "Don Efraín",
+            "piel": "#D9A57E",
+            "pielSombra": "#BC8761",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#F4EFE6",
+            "pelo": "corto",
+            "colorPelo": "#C9C3BB",
+            "bigote": true,
+            "gafas": true,
+            "edad": "mayor",
+            "acc": "delantal",
+            "accColor": "#5B4636"
+          },
+          "reparto": [
+            "Don Efraín",
+            "Camila",
+            "Nieto"
+          ],
+          "set": [
+            "estanteria",
+            "mostrador",
+            "equipo",
+            "entrada",
+            "calle",
+            "vitrina"
+          ],
+          "objeto_clave": "relojeria",
+          "giro": "Camila",
+          "receta": "amarillo-pueblo"
+        }
+      }
+    },
+    {
+      "posicion": 5,
+      "nicho": "Pescadería",
+      "angulo": "Los encargos anotados en una pizarra se borran con el trabajo del día",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Pescadería: el pargo del 31 que se borró",
+      "descripcion": "Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Pescaderia",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-28T00:40:00Z",
+      "notas_retencion": "0–3 s: Cinco de la mañana, y Yesid ya tiene diez pedidos de pargo sin anotar. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Al lavar el mesón, el agua del hielo le borró media pizarra.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Los encargos anotados en una pizarra se borran con el trabajo del día",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "19:40 (cena). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Aversión a la pérdida contada como historia, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "pescaderia pedidos whatsapp",
+        "temporada": "Cena de Año Nuevo",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Yesid",
+          "escenario": "PESCADOS DEL PACÍFICO",
+          "dolor": "Al lavar el mesón, el agua del hielo le borró media pizarra.",
+          "giro": "Su sobrina Daniela le mostró un asistente de Noveka que guarda cada pedido del WhatsApp.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Pescadería",
+          "negocio": "PESCADOS DEL PACÍFICO",
+          "protagonista": {
+            "nombre": "Yesid",
+            "piel": "#7A4A2E",
+            "pielSombra": "#5E3721",
+            "zapatos": "#F1F1F1",
+            "pantalon": "#3B3A4A",
+            "camisa": "#F4F1E8",
+            "pelo": "rapado",
+            "colorPelo": "#120B08",
+            "acc": "delantal",
+            "accColor": "#2F5D8A",
+            "edad": "adulto"
+          },
+          "reparto": [
+            "Yesid",
+            "Daniela",
+            "Vecina"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "estanteria",
+            "equipo",
+            "vitrina"
+          ],
+          "objeto_clave": "pescaderia",
+          "giro": "Daniela",
+          "receta": "menta"
+        }
+      }
+    },
+    {
+      "posicion": 6,
+      "nicho": "Estampados de camisetas",
+      "angulo": "Los datos que llegan por audio salen mal en el producto",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Estampados: la camiseta de la abuela salió mal",
+      "descripcion": "Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Estampados",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-28T02:50:00Z",
+      "notas_retencion": "0–3 s: Diez de la noche, y Kevin no ha terminado las camisetas del treinta y uno. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"La camiseta de la abuela salió con el nombre mal escrito.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Los datos que llegan por audio salen mal en el producto",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "21:50 (cierre). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación con un detalle emotivo, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "estampados camisetas familia",
+        "temporada": "Camisetas familiares para el 31",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Kevin",
+          "escenario": "ESTAMPA KEVIN",
+          "dolor": "La camiseta de la abuela salió con el nombre mal escrito.",
+          "giro": "Su prima Ángela le enseñó un asistente de Noveka que pide los nombres por escrito y los confirma.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Estampados de camisetas",
+          "negocio": "ESTAMPA KEVIN",
+          "protagonista": {
+            "nombre": "Kevin",
+            "piel": "#B07A52",
+            "pielSombra": "#8F5E3C",
+            "zapatos": "#F1F1F1",
+            "pantalon": "#3B3A4A",
+            "camisa": "#111827",
+            "pelo": "ondulado",
+            "colorPelo": "#17100C",
+            "acc": "gorra",
+            "accColor": "#E8573D",
+            "edad": "joven"
+          },
+          "reparto": [
+            "Kevin",
+            "Ángela",
+            "Abuela"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "vitrina"
+          ],
+          "objeto_clave": "estampados",
+          "giro": "Ángela",
+          "receta": "amarillo-pueblo"
+        }
+      }
+    },
+    {
+      "posicion": 7,
+      "nicho": "Quesería",
+      "angulo": "Domicilios por audio, chat y llamada terminan cruzados",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Quesería: dos bolsas iguales y dos pedidos cruzados",
+      "descripcion": "Seis de la mañana, y el celular no deja que doña Nubia corte el queso de los buñuelos. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Queseria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-28T17:20:00Z",
+      "notas_retencion": "0–3 s: Seis de la mañana, y el celular no deja que doña Nubia corte el queso de los buñuelos. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Dos bolsas se parecían. Y se cruzaron.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Domicilios por audio, chat y llamada terminan cruzados",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "12:20 (almuerzo). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Humor suave por exageración de una escena real, grado C",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "atraer",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "domicilios queseria whatsapp",
+        "temporada": "Buñuelos de Año Nuevo",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Doña Nubia",
+          "escenario": "QUESOS DOÑA NUBIA",
+          "dolor": "Dos bolsas se parecían. Y se cruzaron.",
+          "giro": "Su hijo Mateo le dejó un asistente de Noveka que arma cada pedido con nombre y dirección.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Quesería",
+          "negocio": "QUESOS DOÑA NUBIA",
+          "protagonista": {
+            "nombre": "Doña Nubia",
+            "piel": "#B07A52",
+            "pielSombra": "#8F5E3C",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#C2412D",
+            "pelo": "corto",
+            "colorPelo": "#2B1B14",
+            "acc": "panoleta",
+            "accColor": "#F3EEE2",
+            "edad": "mayor"
+          },
+          "reparto": [
+            "Doña Nubia",
+            "Mateo",
+            "Vecina"
+          ],
+          "set": [
+            "vitrina",
+            "mostrador",
+            "entrada",
+            "calle"
+          ],
+          "objeto_clave": "quesos",
+          "giro": "Mateo",
+          "receta": "menta"
+        }
+      }
+    },
+    {
+      "posicion": 8,
+      "nicho": "Lechonería",
+      "angulo": "Pedidos de palabra sin confirmar dejan producto sin dueño y clientes sin atender",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Lechonería: la lechona que nadie recogió",
+      "descripcion": "Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Lechoneria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-29T00:40:00Z",
+      "notas_retencion": "0–3 s: Tres de la mañana, y doña Gladys mete al horno una lechona que nadie va a recoger. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Pero quien la pidió no llegó ni contestó.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Pedidos de palabra sin confirmar dejan producto sin dueño y clientes sin atender",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "19:40 (cena). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Aversión a la pérdida contada como historia, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "convertir",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "lechona pedidos año nuevo",
+        "temporada": "Año Nuevo",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Doña Gladys",
+          "escenario": "LECHONA DOÑA GLADYS",
+          "dolor": "Pero quien la pidió no llegó ni contestó.",
+          "giro": "Fredy, su yerno, le armó un asistente de Noveka que confirma cada pedido un día antes.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Lechonería",
+          "negocio": "LECHONA DOÑA GLADYS",
+          "protagonista": {
+            "nombre": "Doña Gladys",
+            "piel": "#D9A57E",
+            "pielSombra": "#BC8761",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#2E7D6B",
+            "pelo": "ondulado",
+            "colorPelo": "#6B4A33",
+            "acc": "delantal",
+            "accColor": "#F7F3EA",
+            "aretes": "#F2C14E",
+            "edad": "mayor"
+          },
+          "reparto": [
+            "Doña Gladys",
+            "Fredy",
+            "Cliente"
+          ],
+          "set": [
+            "equipo",
+            "mostrador",
+            "vitrina",
+            "calle",
+            "entrada"
+          ],
+          "objeto_clave": "lechona",
+          "giro": "Fredy",
+          "receta": "terracota"
+        }
+      }
+    },
+    {
+      "posicion": 9,
+      "nicho": "Almacén de telas",
+      "angulo": "Un apartado que solo existe en el chat se vende dos veces",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Almacén de telas: el satín apartado que se vendió",
+      "descripcion": "Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Almacen",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#AñoNuevo"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-29T02:50:00Z",
+      "notas_retencion": "0–3 s: Nueve de la mañana, y Luz Dary va a vender una tela que ya no es suya. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Al rato, otra clienta se lleva el último rollo de satín rojo.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Un apartado que solo existe en el chat se vende dos veces",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "21:50 (cierre). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Curiosidad por el desenlace, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "almacen de telas cali whatsapp",
+        "temporada": "Vestidos para el 31",
+        "fecha_limite": "2026-12-30",
+        "historia": {
+          "protagonista": "Luz Dary",
+          "escenario": "TELAS LUZ DARY",
+          "dolor": "Al rato, otra clienta se lleva el último rollo de satín rojo.",
+          "giro": "Su sobrino Esteban le mostró un asistente de Noveka que aparta la tela en el inventario.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Almacén de telas",
+          "negocio": "TELAS LUZ DARY",
+          "protagonista": {
+            "nombre": "Luz Dary",
+            "piel": "#5C3A24",
+            "pielSombra": "#452A19",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#E8A33D",
+            "pelo": "trenzas",
+            "colorPelo": "#1A1110",
+            "aretes": "#F2C14E",
+            "edad": "adulto"
+          },
+          "reparto": [
+            "Luz Dary",
+            "Esteban",
+            "Modista"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "estanteria",
+            "vitrina"
+          ],
+          "objeto_clave": "telas",
+          "giro": "Esteban",
+          "receta": "durazno"
+        }
+      }
+    },
+    {
+      "posicion": 10,
+      "nicho": "Marquetería",
+      "angulo": "Una medida mal anotada daña el trabajo y la entrega",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Marquetería: la foto del abuelo no cabía",
+      "descripcion": "Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Marqueteria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-29T17:20:00Z",
+      "notas_retencion": "0–3 s: Wilmer lleva quince años enmarcando fotos, y nunca había cortado mal un marco. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Pero la foto del abuelo no cabía: eran cincuenta, no treinta.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Una medida mal anotada daña el trabajo y la entrega",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "12:20 (almuerzo). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación con un detalle emotivo, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "marqueteria cali pedidos",
+        "temporada": "Regalos de fin de año",
+        "historia": {
+          "protagonista": "Wilmer",
+          "escenario": "MARQUETERÍA WILMER",
+          "dolor": "Pero la foto del abuelo no cabía: eran cincuenta, no treinta.",
+          "giro": "Su hija Laura le mostró un asistente de Noveka que pide las medidas y se las repite al cliente.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Marquetería",
+          "negocio": "MARQUETERÍA WILMER",
+          "protagonista": {
+            "nombre": "Wilmer",
+            "piel": "#C68E66",
+            "pielSombra": "#A7714B",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#3E8E9C",
+            "pelo": "corto",
+            "colorPelo": "#2B1B14",
+            "acc": "delantal",
+            "accColor": "#8A5634",
+            "edad": "adulto"
+          },
+          "reparto": [
+            "Wilmer",
+            "Laura",
+            "Clienta"
+          ],
+          "set": [
+            "estanteria",
+            "mostrador",
+            "equipo",
+            "calle",
+            "vitrina"
+          ],
+          "objeto_clave": "marcos",
+          "giro": "Laura",
+          "receta": "terracota"
+        }
+      }
+    },
+    {
+      "posicion": 11,
+      "nicho": "Tostadora de café",
+      "angulo": "El pedido grande se entierra entre chats sin leer",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Café de origen: el pedido de empresa enterrado en el chat",
+      "descripcion": "Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Tostadora",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-30T00:40:00Z",
+      "notas_retencion": "0–3 s: Siete de la mañana, y Andrés tiene un pedido grande sin leer en el celular. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Pero cuando lo encontró, la empresa ya le había comprado a otro.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "El pedido grande se entierra entre chats sin leer",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "19:40 (cena). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Aversión a la pérdida contada como historia, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "convertir",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "cafe de origen regalos empresas",
+        "temporada": "Regalos de empresa de fin de año",
+        "historia": {
+          "protagonista": "Andrés",
+          "escenario": "CAFÉ LA CUMBRE",
+          "dolor": "Pero cuando lo encontró, la empresa ya le había comprado a otro.",
+          "giro": "Paola, su socia, le armó un asistente de Noveka que atiende a las empresas y le deja lista la cotización.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Tostadora de café",
+          "negocio": "CAFÉ LA CUMBRE",
+          "protagonista": {
+            "nombre": "Andrés",
+            "piel": "#9A6440",
+            "pielSombra": "#7A4B2E",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#6B4A33",
+            "pelo": "ondulado",
+            "colorPelo": "#17100C",
+            "acc": "delantal",
+            "accColor": "#2A2D3A",
+            "edad": "adulto"
+          },
+          "reparto": [
+            "Andrés",
+            "Paola",
+            "Cliente"
+          ],
+          "set": [
+            "equipo",
+            "mostrador",
+            "estanteria",
+            "calle",
+            "vitrina"
+          ],
+          "objeto_clave": "cafe",
+          "giro": "Paola",
+          "receta": "amarillo-pueblo"
+        }
+      }
+    },
+    {
+      "posicion": 12,
+      "nicho": "Chocolatería artesanal",
+      "angulo": "Un cambio de hora que nadie vio arruina un pedido completo",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Chocolatería: veinte cajas al sol de la tarde",
+      "descripcion": "Veinte cajas de bombones, y Valentina no sabe que la hora de entrega cambió. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Chocolateria",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#RegalosDeNavidad"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-30T02:50:00Z",
+      "notas_retencion": "0–3 s: Veinte cajas de bombones, y Valentina no sabe que la hora de entrega cambió. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Las cajas esperaron en la vitrina, al sol de la tarde.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "Un cambio de hora que nadie vio arruina un pedido completo",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "21:50 (cierre). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Curiosidad por el desenlace, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "atraer",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "chocolates artesanales pedidos",
+        "temporada": "Regalos de fin de año",
+        "historia": {
+          "protagonista": "Valentina",
+          "escenario": "CACAO VALENTINA",
+          "dolor": "Las cajas esperaron en la vitrina, al sol de la tarde.",
+          "giro": "Su amiga Juliana le mostró un asistente de Noveka que confirma la hora y le avisa si cambia.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Chocolatería artesanal",
+          "negocio": "CACAO VALENTINA",
+          "protagonista": {
+            "nombre": "Valentina",
+            "piel": "#D9A57E",
+            "pielSombra": "#BC8761",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#8A2E1E",
+            "pelo": "cola",
+            "colorPelo": "#2B1B14",
+            "acc": "delantal",
+            "accColor": "#F3EBDD",
+            "aretes": "#F2C14E",
+            "edad": "joven"
+          },
+          "reparto": [
+            "Valentina",
+            "Juliana",
+            "Mensajero"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "vitrina",
+            "equipo"
+          ],
+          "objeto_clave": "chocolates",
+          "giro": "Juliana",
+          "receta": "durazno"
+        }
+      }
+    },
+    {
+      "posicion": 13,
+      "nicho": "Pañalera y tienda de bebé",
+      "angulo": "La lista que llega por audio se anota donde se puede y se pierde",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Pañalera: la lista del baby shower se fue con el agua",
+      "descripcion": "Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Panalera",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-30T17:20:00Z",
+      "notas_retencion": "0–3 s: Leidy no tiene quién le ayude en la pañalera, y el bebé duerme en el coche. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Y la lista se fue con el agua.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "La lista que llega por audio se anota donde se puede y se pierde",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "12:20 (almuerzo). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación (mamá que atiende sola), grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "pañalera pedidos whatsapp",
+        "temporada": "Evergreen (enero)",
+        "historia": {
+          "protagonista": "Leidy",
+          "escenario": "PAÑALERA LEIDY",
+          "dolor": "Y la lista se fue con el agua.",
+          "giro": "Su hermana Yuli le mostró un asistente de Noveka que guarda cada lista del WhatsApp.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Pañalera y tienda de bebé",
+          "negocio": "PAÑALERA LEIDY",
+          "protagonista": {
+            "nombre": "Leidy",
+            "piel": "#9A6440",
+            "pielSombra": "#7A4B2E",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#9C89B8",
+            "pelo": "cola",
+            "colorPelo": "#17100C",
+            "aretes": "#E5E7EB",
+            "edad": "joven"
+          },
+          "reparto": [
+            "Leidy",
+            "Yuli",
+            "Clienta"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "trastienda",
+            "equipo",
+            "estanteria",
+            "vitrina"
+          ],
+          "objeto_clave": "panalera",
+          "giro": "Yuli",
+          "receta": "menta"
+        }
+      }
+    },
+    {
+      "posicion": 14,
+      "nicho": "Arepas de choclo",
+      "angulo": "El audio largo se oye a medias y el pedido sale el día que no es",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Arepas de choclo: cincuenta listas el día equivocado",
+      "descripcion": "Cinco de la mañana, y doña Amparo hace cincuenta arepas para el día equivocado. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Arepas",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness",
+        "#PaseoDeOlla"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "instagram",
+      "scheduled_at": "2026-12-31T00:40:00Z",
+      "notas_retencion": "0–3 s: Cinco de la mañana, y doña Amparo hace cincuenta arepas para el día equivocado. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Pero el paseo era el sábado.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "El audio largo se oye a medias y el pedido sale el día que no es",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "19:40 (cena). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Humor suave por exageración de una escena real, grado C",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "atraer",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "arepas de choclo pedidos",
+        "temporada": "Paseo de olla del 1 de enero",
+        "historia": {
+          "protagonista": "Doña Amparo",
+          "escenario": "AREPAS DOÑA AMPARO",
+          "dolor": "Pero el paseo era el sábado.",
+          "giro": "Su vecina Lorena le mostró un asistente de Noveka que lee el pedido y se lo confirma con fecha.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Arepas de choclo",
+          "negocio": "AREPAS DOÑA AMPARO",
+          "protagonista": {
+            "nombre": "Doña Amparo",
+            "piel": "#C68E66",
+            "pielSombra": "#A7714B",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#C2412D",
+            "pelo": "mono",
+            "colorPelo": "#2B1B14",
+            "acc": "delantal",
+            "accColor": "#F3EEE2",
+            "edad": "mayor"
+          },
+          "reparto": [
+            "Doña Amparo",
+            "Lorena",
+            "Cliente"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "vitrina"
+          ],
+          "objeto_clave": "arepas",
+          "giro": "Lorena",
+          "receta": "amarillo-pueblo"
+        }
+      }
+    },
+    {
+      "posicion": 15,
+      "nicho": "Vivero",
+      "angulo": "La pregunta sin respuesta le cuesta un cliente que ya había comprado",
+      "pilar": 2,
+      "format_type": "UI Código Problema-Solución",
+      "estilo_animacion": "F2",
+      "objetivo": "clics al link de la bio",
+      "duration_seconds": 40,
+      "titulo": "Vivero: el anturio que volvió marchito",
+      "descripcion": "Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp. Historia de ejemplo con personajes ficticios: así se ve cuando el WhatsApp de un negocio trabaja solo. Link en la bio.",
+      "hashtags": [
+        "#Vivero",
+        "#Cali",
+        "#EmprendedoresDeCali",
+        "#WhatsAppBusiness"
+      ],
+      "cta": "Sí, así lo armaron. Link en la bio.",
+      "cta_keyword": null,
+      "red": "tiktok",
+      "scheduled_at": "2026-12-31T02:50:00Z",
+      "notas_retencion": "0–3 s: Don Hernando riega sus matas a las seis, pero no alcanza a contestar el WhatsApp. (nombre, lugar y hora en la primera frase, cámara entrando al local). Tensión: \"Volvió con su anturio marchito en una bolsa.\". Giro en el beat 7. Cuarta pared al final.",
+      "por_que": {
+        "nicho": "Nicho nuevo: no aparece en ningún brief programado hasta el 25 de diciembre (revisado en video_briefs el 2026-12-12).",
+        "angulo": "La pregunta sin respuesta le cuesta un cliente que ya había comprado",
+        "formato": "Historia 2.5D (personajes 2D en set 3D con cámara que entra al local), formato aprobado el 2026-12-12.",
+        "hora": "21:50 (cierre). TikTok rindió más de día en la lectura del 12 dic (n pequeño); Instagram da más comentarios. Sale en las dos redes a la misma hora.",
+        "tono": "conmovedor",
+        "palanca": "Efecto de identificación, grado B",
+        "cta": "Cierre fijo del formato 2.5D: cuarta pared y link en la bio (sin palabra).",
+        "etapa_embudo": "confiar",
+        "estructura_sugerida": "historia-emprendedor",
+        "formato_video": "historia",
+        "estilo_real": "F12",
+        "cta_tipo": "llamada",
+        "palabra_busqueda": "vivero cali cuidado de plantas",
+        "temporada": "Evergreen",
+        "historia": {
+          "protagonista": "Don Hernando",
+          "escenario": "VIVERO DON HERNANDO",
+          "dolor": "Volvió con su anturio marchito en una bolsa.",
+          "giro": "Su nieto Samuel le mostró un asistente de Noveka que explica cómo cuidar cada mata, como lo diría él.",
+          "solucion": "Asistente de WhatsApp de Noveka"
+        },
+        "historia25d": {
+          "nicho": "Vivero",
+          "negocio": "VIVERO DON HERNANDO",
+          "protagonista": {
+            "nombre": "Don Hernando",
+            "piel": "#B07A52",
+            "pielSombra": "#8F5E3C",
+            "zapatos": "#2A2230",
+            "pantalon": "#3B3A4A",
+            "camisa": "#F4EFE6",
+            "pelo": "corto",
+            "colorPelo": "#B9B3AC",
+            "bigote": true,
+            "edad": "mayor",
+            "acc": "gorro",
+            "accColor": "#C8A15A"
+          },
+          "reparto": [
+            "Don Hernando",
+            "Samuel",
+            "Clienta"
+          ],
+          "set": [
+            "calle",
+            "entrada",
+            "mostrador",
+            "equipo",
+            "estanteria",
+            "vitrina"
+          ],
+          "objeto_clave": "vivero",
+          "giro": "Samuel",
+          "receta": "terracota"
+        }
+      }
+    }
+  ]
+}

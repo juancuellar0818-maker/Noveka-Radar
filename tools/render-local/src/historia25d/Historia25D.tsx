@@ -1,7 +1,8 @@
 // Historia 2.5D completa desde un storyboard: cámara, personajes, set, color script, transiciones y subtítulos.
 // Sin voz: la narración va como subtítulos grandes palabra por palabra en zona segura.
 import React, { useEffect, useMemo, useState } from "react";
-import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { REPARTO25D } from "./personaje2d";
 import archivoBlack from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff";
 import inter800 from "@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff";
 import { Escena25D } from "./Escena25D";
@@ -64,6 +65,8 @@ const HumoDelante: React.FC<{ k: number; t: number }> = ({ k, t }) => {
 };
 
 export const Historia25D: React.FC<{ sb: Storyboard; subtitulos?: boolean }> = ({ sb, subtitulos = true }) => {
+  // reparto propio del video (lote de 15): se suma al reparto base antes de dibujar
+  if (sb.reparto) Object.assign(REPARTO25D, sb.reparto);
   const fuentesListas = useFuentes();
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -85,6 +88,9 @@ export const Historia25D: React.FC<{ sb: Storyboard; subtitulos?: boolean }> = (
       {barrido > 0.05 && <AbsoluteFill style={{ background: `linear-gradient(90deg, rgba(255,240,220,0) 0%, rgba(255,240,220,${0.25 * barrido}) 50%, rgba(255,240,220,0) 100%)` }} />}
       <HumoDelante k={Math.max(0, Math.min(1, humo))} t={t} />
       {subtitulos && <Subtitulos sb={sb} tm={tm} t={t} />}
+      {sb.voz && <Audio src={staticFile(sb.voz.archivo)} />}
+      {sb.musica && <Audio src={staticFile(sb.musica.archivo)} volume={(fr) => sb.musica!.volumen * interpolate(fr, [0, 20, Math.max(21, tm.total * FPS - 40), tm.total * FPS], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />}
+      {sb.kit && <div style={{ position: "absolute", left: 0, right: 0, top: 118, textAlign: "center", fontFamily: "'Inter Tight', Arial, sans-serif", fontWeight: 800, fontSize: 30, letterSpacing: 1, color: "rgba(255,248,236,0.82)", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}>Historia de ejemplo · personajes ficticios</div>}
     </AbsoluteFill>
   );
 };
