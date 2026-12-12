@@ -18,7 +18,7 @@ Sección nueva en `/aliados/metricas` (`src/components/MetricsHorarios.tsx`). Se
 - **Duración:** menos de 20 s, 20–29, 30–39 y 40 s o más, con % visto.
 - **Lecturas automáticas:** frases cortas solo cuando cada grupo tiene 3 o más publicaciones. Menos de 3 = "pocos datos".
 
-Comentarios con la palabra: `cta_comment_events.post_id` es otro id de Zernio que no coincide con `social_posts`, por eso `cta_comentarios` daba 0. La pantalla los vincula por red + palabra del brief + fecha posterior a publicar. La migración `20261212120000_analiticas_cta_por_palabra.sql` (propuesta, sin aplicar) hace lo mismo en la vista para que `analytics_rankings` y la skill también los vean.
+Comentarios con la palabra: `cta_comment_events.post_id` es otro id de Zernio que no coincide con `social_posts`, por eso `cta_comentarios` daba 0. La pantalla los vincula por red + palabra del brief + fecha posterior a publicar. La migración `20261212120000_analiticas_cta_por_palabra.sql` (aplicada el 2026-12-12) hace lo mismo en la vista para que `analytics_rankings` y la skill también los vean.
 
 ## Fuente de datos (elegida y alternativas)
 - **Elegida: Zernio.** Ya publica los videos y ya está conectado a n8n. Sus analíticas vienen incluidas ("bundled", sin costo extra según su página; los primeros 2 perfiles son gratis). Da por publicación: vistas, alcance, me gusta, comentarios, compartidos, guardados, clics, seguidores ganados y, en video, tiempo visto promedio, % que lo ve completo, tasa de salto (Reels) y curva de retención. Cuenta: seguidores por día (Instagram `follower-history`, TikTok `account-insights`). Es el único camino que resuelve el vínculo con el brief con el mismo id de publicación.

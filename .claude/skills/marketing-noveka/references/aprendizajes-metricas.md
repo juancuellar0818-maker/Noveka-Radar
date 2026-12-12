@@ -52,7 +52,7 @@ group by 1, 2 order by 1, 2;
 ```
 
 - Compara cada red consigo misma: TikTok saca unas 3 veces más vistas que Instagram, así que mezclarlas premia a la hora en que salió más TikTok.
-- `cta_comentarios` de la vista daba 0 hasta aplicar la migración `20261212120000` (el id del comentario no coincide); mientras tanto, cuenta por red + palabra como en la consulta.
+- `cta_comentarios` de la vista ya cuenta por red + palabra del brief (migración `20261212120000`, aplicada el 2026-12-12); antes daba 0 porque el id del comentario no coincide.
 - Menos de 3 publicaciones por hora o franja = pocos datos. Cambia una franja solo con 2 semanas de datos o una diferencia que se repita en las dos redes.
 
 ## Lectura 2026-12-12 (10 videos publicados en las dos redes, 7 al 11 dic; 7 por red con 24 h o más)
