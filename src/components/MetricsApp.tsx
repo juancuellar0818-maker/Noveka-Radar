@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BarChart3, Check, Copy, ExternalLink, Link2, Loader2, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { MetricsHorarios, type HorCta, type HorPoint, type HorPost } from "@/components/MetricsHorarios";
 
 /* Métricas de videos (Instagram y TikTok). Los datos los carga n8n desde Zernio (tablas social_*);
    los rankings salen de la función analytics_rankings, la misma que lee la skill marketing-noveka. */
@@ -105,16 +106,27 @@ export function MetricsApp() {
   const [briefs, setBriefs] = useState<BriefOpt[]>([]);
   const [accounts, setAccounts] = useState<AccountRow[]>([]);
   const [copied, setCopied] = useState(false);
+  const [horPosts, setHorPosts] = useState<HorPost[]>([]);
+  const [series, setSeries] = useState<HorPoint[]>([]);
+  const [ctas, setCtas] = useState<HorCta[]>([]);
 
   const load = useCallback(async () => {
     const sb = getSupabaseClient();
     if (!sb) return;
     setState("loading");
-    const [r, p, b, a] = await Promise.all([
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const [r, p, b, a, h, s, c] = await Promise.all([
       sb.rpc("analytics_rankings", { p_days: days, p_min_age_hours: 48 }),
       sb.from("social_post_latest").select("post_id,platform,url,caption,published_at,views,likes,saves,shares,brief_id,titulo,captured_at").order("published_at", { ascending: false, nullsFirst: false }).limit(60),
       sb.from("video_briefs").select("id,titulo,red").in("estado", ["listo", "programado", "publicado"]).order("updated_at", { ascending: false }).limit(80),
       sb.from("social_account_metrics").select("platform,day,followers").not("followers", "is", null).order("day", { ascending: false }).limit(40),
+      sb
+        .from("social_post_latest")
+        .select("post_id,platform,published_at,views,likes,comments,shares,saves,avg_watch_seconds,duration_seconds,completion_rate,skip_rate,brief_id,titulo,caption,cta_comentarios,cta_keyword")
+        .gte("published_at", since)
+        .limit(1000),
+      sb.from("social_post_metrics").select("post_id,captured_at,views").gte("captured_at", since).order("captured_at", { ascending: true }).limit(10000),
+      sb.from("cta_comment_events").select("platform,keyword,created_at").gte("created_at", since).limit(5000),
     ]);
     const err = r.error || p.error;
     if (err) {
@@ -126,6 +138,10 @@ export function MetricsApp() {
     setPosts((p.data || []) as PostRow[]);
     setBriefs((b.data || []) as BriefOpt[]);
     setAccounts((a.data || []) as AccountRow[]);
+    // El análisis de horarios es opcional: si falla, el resto de la pantalla sigue.
+    setHorPosts(h.error ? [] : ((h.data || []) as HorPost[]));
+    setSeries(s.error ? [] : ((s.data || []) as HorPoint[]));
+    setCtas(c.error ? [] : ((c.data || []) as HorCta[]));
     setState("ready");
   }, [days]);
 
@@ -280,6 +296,8 @@ export function MetricsApp() {
                   Veredicto: {rank.reglas_veredicto}. Interacción: {rank.interaccion}. Son reglas de trabajo, no verdades: con pocos videos, mandan los datos nuevos.
                 </p>
               </section>
+
+              <MetricsHorarios posts={horPosts} series={series} ctas={ctas} days={days} />
 
               <section className="grid md:grid-cols-2 gap-3" aria-label="Mejores y peores videos">
                 <PostList title="Mejores videos" items={rank.mejores} />

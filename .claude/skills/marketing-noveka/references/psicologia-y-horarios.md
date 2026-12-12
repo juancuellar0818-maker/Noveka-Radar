@@ -67,4 +67,5 @@ Reglas de programación:
 5. **Ningún nicho se repite en la misma semana** (lunes a domingo, hora Bogotá). Revisa los `video_briefs` con `scheduled_at` de esa semana antes de elegir.
 6. Sube 15–30 minutos **antes** del pico, no en el pico (consejo de practicantes, sin estudio).
 7. En `por_que.hora` di la franja, el público y la razón; en `scheduled_at`, la hora en UTC.
-8. **Los datos propios mandan.** Cuando la cuenta tenga 2 lotes publicados, revisa TikTok Analytics (Seguidores → horas de actividad) e Instagram Insights (momentos más activos) y ajusta las franjas. Anota el cambio aquí con fecha.
+8. **Primeros datos propios (2026-12-12, 10 videos, pocos datos):** en TikTok, subir entre 12 y 3:30 p. m. rindió más que a las 8 p. m.; Instagram no cambió con la hora y trae más comentarios con la palabra por vista. Mientras se confirma: prueba TikTok en almuerzo o tarde y deja la noche para Instagram. Detalle en `aprendizajes-metricas.md`.
+9. **Los datos propios mandan.** Cuando la cuenta tenga 2 lotes publicados, revisa TikTok Analytics (Seguidores → horas de actividad) e Instagram Insights (momentos más activos) y ajusta las franjas. Anota el cambio aquí con fecha.
