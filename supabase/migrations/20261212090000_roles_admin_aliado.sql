@@ -1,5 +1,5 @@
 -- Roles en /aliados: admin (solo Juan José) y aliado (equipo con acceso limitado).
--- Estado: PROPUESTA. No aplicar sin aprobación de Juan José.
+-- Estado: APLICADA el 2026-12-12 con aprobación de Juan José. Colaboradores activados después.
 --
 -- Qué hace:
 --  1. Crea public.is_noveka_admin(): perfil activo con el correo de Juan José.

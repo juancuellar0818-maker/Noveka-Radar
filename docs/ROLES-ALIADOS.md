@@ -19,4 +19,4 @@
    `update public.profiles set is_active = true where lower(email) = 'correo@ejemplo.com';`
 4. Queda como aliado automáticamente. Para quitarle el acceso: `is_active = false`.
 
-Importante: activar colaboradores solo después de aplicar la migración de roles; antes de eso un perfil activo ve todo.
+Migración aplicada el 2026-12-12. Si se crea una tabla nueva de una herramienta solo de admin, su RLS debe usar `is_noveka_admin()`, no `is_noveka_team()`.
