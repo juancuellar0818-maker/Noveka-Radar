@@ -8,6 +8,8 @@ import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import { EstadoSet, Haz, PALETA_HORA, SetPanaderia } from "./SetPanaderia";
 import { Personaje3D, PersonajeEnSet, RegistroVista } from "./Personaje3D";
+import { Props25D } from "./Props25D";
+import type { PropSet } from "./storyboard";
 
 export const W = 1080, H = 1920;
 
@@ -29,7 +31,7 @@ const Camara: React.FC<{ c: PoseCamara }> = ({ c }) => {
 };
 
 export const Escena25D: React.FC<{
-  t: number; semilla: number; cam: PoseCamara; set: EstadoSet; personajes: PersonajeEnSet[]; grado?: Grado; registro?: (r: RegistroVista) => void;
+  t: number; semilla: number; cam: PoseCamara; set: EstadoSet & { props?: PropSet[] }; personajes: PersonajeEnSet[]; grado?: Grado; registro?: (r: RegistroVista) => void;
 }> = ({ t, semilla, cam, set, personajes, grado, registro }) => {
   const pal = PALETA_HORA[set.hora];
   const camV = useMemo(() => new THREE.Vector3(), []);
@@ -38,9 +40,9 @@ export const Escena25D: React.FC<{
   const g = grado ?? { sat: 0, calidez: 0, brillo: 0, contraste: 0 };
   // La calidez del color script tiñe la luz de relleno (frío ↔ cálido) en vez de un filtro plano.
   const relleno = new THREE.Color(pal.amb).lerp(new THREE.Color(g.calidez >= 0 ? "#FFC58A" : "#7FA2E0"), Math.min(1, Math.abs(g.calidez)) * 0.6);
-  const noche = set.hora === "noche";
+  const noche = set.hora === "noche" || set.hora === "madrugada";
   return (
-    <ThreeCanvas width={W} height={H} shadows gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }} camera={{ fov: cam.fov, position: cam.pos }}>
+    <ThreeCanvas width={W} height={H} shadows={set.efectos?.sombras !== false} gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }} camera={{ fov: cam.fov, position: cam.pos }}>
       <Camara c={cam} />
       <color attach="background" args={[pal.cielo[1]]} />
       <fog attach="fog" args={[pal.niebla, 7, 26]} />
@@ -56,15 +58,17 @@ export const Escena25D: React.FC<{
       </>)}
       {[-1.8, 0, 1.8].map((x) => <Haz key={x} desde={[x, 2.62, -0.6]} hacia={[x, 0.9, -0.6]} ancho={0.55} color="#FFC77A" opacidad={noche ? 0.14 : 0.07} />)}
       <SetPanaderia e={set} semilla={semilla} />
+      <Props25D props={set.props} />
       {personajes.map((p, i) => <Personaje3D key={i} p={p} t={t} semilla={semilla + i * 7} camara={camV} registro={registro} />)}
-      <EffectComposer multisampling={0}>
+      {set.efectos?.post !== false && <EffectComposer multisampling={0}>
         <DepthOfField target={foco as any} focalLength={0.035} bokehScale={cam.desenfoque ?? 2.2} />
         <Bloom luminanceThreshold={0.82} luminanceSmoothing={0.25} intensity={0.55} mipmapBlur radius={0.6} />
         <HueSaturation saturation={g.sat} hue={0} />
-        <BrightnessContrast brightness={g.brillo} contrast={g.contraste} />
         <Vignette eskil={false} offset={0.28} darkness={0.55} />
         <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.22} />
-      </EffectComposer>
+        {/* Brillo/contraste al final: antes del grano dejaba valores negativos y la mezcla "soft light" los volvía blancos. */}
+        <BrightnessContrast brightness={g.brillo} contrast={g.contraste} />
+      </EffectComposer>}
     </ThreeCanvas>
   );
 };

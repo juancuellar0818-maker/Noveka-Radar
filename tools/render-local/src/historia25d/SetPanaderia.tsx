@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mulberry32 } from "../comun3d";
 import { texBaldosa, texCielo, texHaz, texLadrillo, texLetrero, texMadera, texPared, texRadial, texToldo } from "./texturas";
 
-export type Hora = "manana" | "dia" | "tarde" | "noche";
+export type Hora = "madrugada" | "manana" | "dia" | "tarde" | "noche";
 
 /** Zonas del set con un punto de interés (para el storyboard y la cámara). */
 export const ZONAS = {
@@ -22,6 +22,7 @@ export const ZONAS = {
 export type Zona = keyof typeof ZONAS;
 
 export const PALETA_HORA: Record<Hora, { cielo: [string, string]; niebla: string; sol: string; solI: number; amb: string; ambI: number; lamparaI: number }> = {
+  madrugada: { cielo: ["#1B2550", "#6A6FA8"], niebla: "#3A3D66", sol: "#9DB4FF", solI: 0.45, amb: "#7380C0", ambI: 0.35, lamparaI: 4.2 },
   manana: { cielo: ["#8EC5E8", "#F7D9B5"], niebla: "#E9D3BA", sol: "#FFE2B8", solI: 2.2, amb: "#BFD6EA", ambI: 0.55, lamparaI: 2.2 },
   dia: { cielo: ["#6FB4E6", "#E9F2F7"], niebla: "#DCC9B6", sol: "#FFF1D6", solI: 2.6, amb: "#C9DDEE", ambI: 0.65, lamparaI: 1.6 },
   tarde: { cielo: ["#5C6FA8", "#F2A66B"], niebla: "#C99A7A", sol: "#FFB36B", solI: 2.3, amb: "#A6A7C9", ambI: 0.45, lamparaI: 3 },
@@ -84,6 +85,29 @@ export const Particulas: React.FC<{ t: number; n: number; caja: [number, number,
   return <points geometry={geo} material={m} />;
 };
 
+
+/** Humo visible (mezcla normal, no aditiva): bocanadas que nacen en `desde`, suben, crecen y se desvanecen.
+ *  Cada bocanada tiene su propio ciclo calculado con t (no hay bucle visible: fase y vida distintas). */
+export const Humo: React.FC<{ t: number; desde: [number, number, number]; fuerza: number; semilla: number; color?: string; n?: number }> = ({ t, desde, fuerza, semilla, color = "#5E5754", n = 34 }) => {
+  const base = useMemo(() => { const r = mulberry32(semilla); return Array.from({ length: n }, () => [r(), r(), r(), 2.4 + r() * 1.6]); }, [n, semilla]);
+  const mats = useMemo(() => base.map(() => new THREE.SpriteMaterial({ map: texRadial("humo", "rgba(255,255,255,1)"), color, transparent: true, depthWrite: false, opacity: 0 })), [base, color]);
+  if (fuerza <= 0.01) return null;
+  return (
+    <group position={desde}>
+      {base.map(([a, b, c, vida], i) => {
+        const fase = ((t + a * vida) % vida) / vida; // 0..1 de la vida de esta bocanada
+        const y = fase * 2.4 * (0.8 + b * 0.4);
+        const x = Math.sin(t * 0.7 + i) * 0.15 * fase + (c - 0.5) * 0.3 * fase;
+        const z = 0.15 + fase * 0.6;
+        const s = 0.35 + fase * 1.6;
+        mats[i].opacity = fuerza * 0.85 * Math.sin(Math.PI * Math.min(1, fase * 1.15)) ;
+        mats[i].rotation = a * 6 + t * 0.3;
+        return <sprite key={i} position={[x, y, z]} scale={[s, s, s]} material={mats[i]} />;
+      })}
+    </group>
+  );
+};
+
 export type EstadoSet = {
   t: number;
   hora: Hora;
@@ -95,11 +119,13 @@ export type EstadoSet = {
   fila?: number;
   /** Letrero de la fachada. */
   nombre?: string;
+  /** Interruptores para medir el costo de cada efecto. */
+  efectos?: { particulas?: boolean; sombras?: boolean; humo?: boolean; post?: boolean };
 };
 
 export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, semilla }) => {
   const pal = PALETA_HORA[e.hora];
-  const noche = e.hora === "noche";
+  const noche = e.hora === "noche" || e.hora === "madrugada";
   const M = useMemo(() => ({
     piso: mat({ map: texBaldosa("#C9774E", "#F1E2C8", semilla, [8, 9]), roughness: 0.6 }),
     pared: mat({ map: texPared("#F4C98E", semilla + 1, [3, 1.4], { color: "#3E8E9C", alto: 0.34 }) }),
@@ -110,7 +136,7 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
     maderaClara: mat({ map: texMadera("#C98B55", semilla + 6, [2, 1]), roughness: 0.7 }),
     ladrillo: mat({ map: texLadrillo(semilla + 7, [1.5, 1.2]) }),
     metal: mat({ color: "#2D3A46", roughness: 0.35, metalness: 0.6 }),
-    vidrio: new THREE.MeshPhysicalMaterial({ color: "#DFF2F7", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }),
+    vidrio: new THREE.MeshPhysicalMaterial({ color: "#DFF2F7", roughness: 0.05, metalness: 0, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }),
     marcoVerde: mat({ color: "#2E7D6B", roughness: 0.5 }),
     acera: mat({ map: texBaldosa("#BDB3A6", "#CFC6B8", semilla + 8, [10, 4]) }),
     asfalto: mat({ color: "#4A4E57", roughness: 0.95 }),
@@ -212,7 +238,7 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
       <mesh position={[4.1, 1.7, 0.2]} rotation={[0, -Math.PI / 2, 0]} material={M.paredLado} receiveShadow><planeGeometry args={[7.6, 3.4]} /></mesh>
 
       {/* mostrador (madera) con caja registradora y tablero de precios */}
-      <group position={[-0.9, 0, -0.6]} scale={[1, 0.92, 1]}>
+      <group position={[-0.9, 0, -0.6]} scale={[1, 0.75, 1]}>
         <Caja pos={[0, 0.5, 0]} tam={[3.4, 1.0, 0.7]} m={M.madera} />
         <Caja pos={[0, 1.02, 0]} tam={[3.5, 0.05, 0.78]} m={M.maderaClara} />
         <Caja pos={[-1.1, 1.18, 0]} tam={[0.42, 0.26, 0.34]} m={M.metal} />
@@ -223,7 +249,7 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
       </group>
 
       {/* vitrina de vidrio (marco verde), 1,05 m de alto */}
-      <group scale={[1, 0.86, 1]}>
+      <group scale={[1, 0.72, 1]}>
         <Caja pos={[2.1, 0.2, -0.6]} tam={[2.2, 0.4, 0.75]} m={M.marcoVerde} />
         <Caja pos={[2.1, 0.43, -0.6]} tam={[2.1, 0.04, 0.68]} m={M.tela} />
         <Caja pos={[2.1, 0.8, -0.6]} tam={[2.1, 0.03, 0.66]} m={M.vidrio} sombra={false} />
@@ -241,7 +267,7 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
         <mesh position={[0, 0.95, 0.66]} material={M.bocaHorno}><circleGeometry args={[0.34, 24, 0, Math.PI]} /></mesh>
         <Caja pos={[0, 0.94, 0.68]} tam={[0.75, 0.04, 0.06]} m={M.metal} />
         <pointLight position={[0, 1.0, 1.0]} color="#FF8A3A" intensity={3.2 * llama * (1 - (e.hornoQuemado ?? 0) * 0.3)} distance={4.5} decay={2} />
-        {(e.hornoQuemado ?? 0) > 0.05 && <Particulas t={t} n={90} caja={[-0.35, 1.1, 0.5, 0.35, 3.3, 1.2]} color="#5B5450" tam={0.22} sube={0.5} semilla={semilla + 12} opacidad={0.35 * (e.hornoQuemado ?? 0)} />}
+        {e.efectos?.humo !== false && <Humo t={t} desde={[0, 1.0, 0.6]} fuerza={e.hornoQuemado ?? 0} semilla={semilla + 12} />}
       </group>
 
       {/* estantería de canastos */}
@@ -269,8 +295,10 @@ export const SetPanaderia: React.FC<{ e: EstadoSet; semilla: number }> = ({ e, s
       ))}
 
       {/* polvo/harina flotando en la luz */}
+      {e.efectos?.particulas !== false && (<>
       <Particulas t={t} n={260} caja={[-3.5, 0.2, -3.2, 3.5, 3.2, 3.5]} color={noche ? "#FFD9A0" : "#FFF4E0"} tam={0.03} sube={0.04} semilla={semilla + 3} opacidad={0.55} />
       <Particulas t={t} n={120} caja={[-3.6, 0.9, -2.4, -1.8, 2.6, -1.2]} color="#FFE6C4" tam={0.05} sube={0.12} semilla={semilla + 4} opacidad={0.35} />
+      </>)}
     </group>
   );
 };

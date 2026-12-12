@@ -22,7 +22,7 @@ export type RegistroVista = { quien: string; vista: Vista; grados: number };
 
 export const Personaje3D: React.FC<{ p: PersonajeEnSet; t: number; semilla: number; camara: THREE.Vector3; registro?: (r: RegistroVista) => void }> = ({ p, t, semilla, camara, registro }) => {
   const look: Look = REPARTO25D[p.quien] ?? REPARTO25D.yolanda;
-  const alto = p.alto ?? 1.9; // cabeza grande: 1,9 m de dibujo deja la cara sobre un mostrador de 1 m
+  const alto = p.alto ?? 1.6; // cabeza grande (36 % del alto): con 1,6 m la cabeza mide ~0,58 m y cabe en un plano medio vertical
   const { canvas, tex, mat, depth } = useMemo(() => {
     const c = document.createElement("canvas"); c.width = CW; c.height = CH;
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;

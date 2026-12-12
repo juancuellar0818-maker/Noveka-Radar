@@ -1,0 +1,1049 @@
+{
+  "id": "panaderia-yolanda",
+  "nicho": "panaderia",
+  "titulo": "Yolanda y la servilleta perdida",
+  "negocio": "PANADERÍA YOLY",
+  "semilla": 311,
+  "palabrasPorSegundo": 2.5,
+  "pausaFrase": 0.25,
+  "entrada": 0.3,
+  "cola": 1.2,
+  "beats": [
+    {
+      "id": "b1",
+      "frase": "Cinco de la mañana. Yolanda ya huele a pandebono.",
+      "zona": "calle",
+      "zonasExtra": [
+        "entrada"
+      ],
+      "que": "La panadería encendida en la calle oscura; la cámara avanza hasta la puerta y se ve a Yolanda amasando al fondo.",
+      "porque": "Presenta el lugar y a la protagonista antes de que amanezca: la hora y el olor del pan se ven, no se explican.",
+      "hora": "madrugada",
+      "luz": "Calle azul de madrugada, interior cálido de lámparas; contraste frío/cálido que invita a entrar.",
+      "camara": {
+        "mov": "dolly-entrada",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.4,
+            1.7,
+            12.8
+          ],
+          "mira": [
+            0.1,
+            2.3,
+            4
+          ],
+          "fov": 50
+        },
+        "hasta": {
+          "pos": [
+            0.0,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1.0
+          ],
+          "fov": 46
+        },
+        "foco": [
+          0,
+          2.0,
+          4
+        ],
+        "focoHasta": [
+          -0.3,
+          1.23,
+          -1.4
+        ],
+        "focoEn": [
+          0.45,
+          0.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.3,
+          "expr": "feliz",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "huele",
+              "expr": "orgullo"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.6
+      },
+      "grado": {
+        "sat": 0.05,
+        "calidez": 0.2,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "puerta",
+        "desc": "La cámara cruza la puerta sin corte: de la calle al mostrador."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b2",
+      "frase": "Pero el celular no para: audios, pedidos, «¿me guarda seis?»",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "entrada",
+        "vitrina"
+      ],
+      "que": "Entramos y la seguimos de lado mientras camina hacia la caja con el celular en la mano; Brayan acomoda pan en la vitrina.",
+      "porque": "La frase es el celular que no para: se ve el celular en su mano y su cara cambiando mientras camina.",
+      "hora": "manana",
+      "luz": "Primer sol por la vitrina de la fachada, haces de luz con polvo de harina.",
+      "camara": {
+        "mov": "truck",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0.0,
+            1.5,
+            5.6
+          ],
+          "mira": [
+            -0.2,
+            1.18,
+            -1.0
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            -1.3,
+            1.5,
+            1.5
+          ],
+          "mira": [
+            -1.6,
+            1.18,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "foco": [
+          -0.9,
+          1.23,
+          -1.4
+        ],
+        "focoHasta": [
+          -1.6,
+          1.23,
+          -1.4
+        ],
+        "focoEn": [
+          0.2,
+          0.8
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -0.3,
+            0,
+            -1.4
+          ],
+          "posHasta": [
+            -1.6,
+            0,
+            -1.4
+          ],
+          "rumbo": -0.6,
+          "rumboHasta": -0.2,
+          "expr": "neutral",
+          "pose": "abajo",
+          "caminando": true,
+          "cambios": [
+            {
+              "palabra": "celular",
+              "pose": "celular",
+              "expr": "preocupado"
+            },
+            {
+              "palabra": "seis",
+              "mira": 0.5,
+              "expr": "estresado"
+            }
+          ]
+        },
+        {
+          "quien": "brayan",
+          "pos": [
+            2.0,
+            0,
+            -1.45
+          ],
+          "rumbo": 0.3,
+          "expr": "neutral",
+          "pose": "bandeja"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "props": [
+          {
+            "tipo": "servilleta",
+            "pos": [
+              -1.7,
+              0.79,
+              -0.55
+            ],
+            "rot": 0.3
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.05,
+        "calidez": 0,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "El movimiento sigue y se cierra hacia sus manos."
+      },
+      "subtitulo": "abajo"
+    },
+    {
+      "id": "b3",
+      "frase": "Contesta uno, anota otro en una servilleta…",
+      "zona": "mostrador",
+      "que": "Plano detalle: la servilleta llena de pedidos en el mostrador y sus manos moviéndose; la cámara tiembla un poco.",
+      "porque": "La servilleta es el objeto que va a fallar: la mostramos de cerca para que luego se reconozca.",
+      "hora": "manana",
+      "luz": "Luz de lámpara dura sobre el mostrador; el resto cae en sombra.",
+      "camara": {
+        "mov": "detalle",
+        "curva": "suave",
+        "enMano": 0.35,
+        "desde": {
+          "pos": [
+            -1.3,
+            1.5,
+            1.5
+          ],
+          "mira": [
+            -1.6,
+            1.18,
+            -1.4
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            -1.72,
+            1.08,
+            0.12
+          ],
+          "mira": [
+            -1.7,
+            0.79,
+            -0.55
+          ],
+          "fov": 36
+        },
+        "foco": [
+          -1.7,
+          0.8,
+          -0.55
+        ],
+        "desenfoque": 3
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -1.6,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.2,
+          "expr": "estresado",
+          "pose": "celular",
+          "cambios": [
+            {
+              "palabra": "anota",
+              "pose": "amasar"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.7,
+        "props": [
+          {
+            "tipo": "servilleta",
+            "pos": [
+              -1.7,
+              0.79,
+              -0.55
+            ],
+            "rot": 0.3
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.12,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.08
+      },
+      "transicion": {
+        "tipo": "barrido",
+        "desc": "Whip pan hacia el horno: el olor a quemado le voltea la cabeza."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b4",
+      "frase": "…y al abrir el horno, la bandeja salió negra.",
+      "zona": "horno",
+      "que": "Yolanda abre el horno, saca la bandeja con el pan negro, sale humo y se lleva las manos a la cabeza.",
+      "porque": "La frase dice horno y bandeja: la cámara está en el horno y la bandeja quemada sale hacia la cámara.",
+      "hora": "manana",
+      "luz": "La boca del horno ilumina de naranja; el resto se enfría y se desatura.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "enMano": 0.8,
+        "desde": {
+          "pos": [
+            2.4,
+            1.5,
+            -1.3
+          ],
+          "mira": [
+            -2.2,
+            0.95,
+            -2.0
+          ],
+          "fov": 42
+        },
+        "hasta": {
+          "pos": [
+            1.3,
+            1.4,
+            -1.35
+          ],
+          "mira": [
+            -2.1,
+            0.92,
+            -1.9
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -2.2,
+          1.03,
+          -1.9
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -2.0,
+            0,
+            -1.75
+          ],
+          "rumbo": -0.35,
+          "expr": "neutral",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "abrir",
+              "expr": "sorpresa",
+              "pose": "bandeja"
+            },
+            {
+              "palabra": "negra",
+              "expr": "estresado",
+              "pose": "cabeza"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0.4,
+        "hornoQuemado": 1,
+        "hornoQuemadoDesde": "abrir",
+        "props": [
+          {
+            "tipo": "bandeja",
+            "pos": [
+              -2.75,
+              0.97,
+              -2.15
+            ],
+            "posHasta": [
+              -2.3,
+              1.0,
+              -1.75
+            ],
+            "quemado": 1,
+            "rot": 0.4
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.3,
+        "calidez": -0.45,
+        "brillo": -0.02,
+        "contraste": 0.12
+      },
+      "transicion": {
+        "tipo": "humo",
+        "desc": "El humo del horno llena el cuadro y al abrirse ya es de noche."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b5",
+      "frase": "De noche encontró la servilleta: los pandebonos de doña Marta, para el cumple de la nieta.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "La cámara baja desde el techo (grúa) y revela a Yolanda sola en el mostrador, la vitrina vacía y la servilleta delante.",
+      "porque": "La grúa revela el olvido: primero el local vacío, después la servilleta con el pedido que no salió.",
+      "hora": "noche",
+      "luz": "Noche fría, una sola lámpara encendida; azul en las paredes.",
+      "camara": {
+        "mov": "grua",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.9,
+            3.15,
+            1.2
+          ],
+          "mira": [
+            -1.1,
+            0.9,
+            -0.9
+          ],
+          "fov": 52
+        },
+        "hasta": {
+          "pos": [
+            -0.7,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.1,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "foco": [
+          -1.1,
+          1.13,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -1.1,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.15,
+          "expr": "cansado",
+          "pose": "abajo",
+          "mira": 0.1,
+          "cambios": [
+            {
+              "palabra": "servilleta",
+              "expr": "sorpresa"
+            },
+            {
+              "palabra": "Marta",
+              "expr": "triste",
+              "pose": "hombros"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0,
+        "props": [
+          {
+            "tipo": "servilleta",
+            "pos": [
+              -1.05,
+              0.79,
+              -0.5
+            ],
+            "rot": -0.2
+          },
+          {
+            "tipo": "bandeja",
+            "pos": [
+              -0.15,
+              0.8,
+              -0.6
+            ],
+            "quemado": 1,
+            "rot": -0.3
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.35,
+        "calidez": -0.6,
+        "brillo": -0.03,
+        "contraste": 0.1
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "La grúa termina y empieza un acercamiento lento."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b6",
+      "frase": "Le quedó mal a la vecina de toda la vida.",
+      "zona": "mostrador",
+      "que": "Acercamiento lento a su cara, con la servilleta abajo en el cuadro: hombros caídos, una lágrima.",
+      "porque": "El punto más bajo: la tensión se marca con un push-in lento, sin cortar.",
+      "hora": "noche",
+      "luz": "La más fría y oscura del video.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            -0.7,
+            1.55,
+            1.6
+          ],
+          "mira": [
+            -1.1,
+            1.08,
+            -1.2
+          ],
+          "fov": 44
+        },
+        "hasta": {
+          "pos": [
+            -1.0,
+            1.42,
+            0.45
+          ],
+          "mira": [
+            -1.08,
+            0.98,
+            -1.0
+          ],
+          "fov": 38
+        },
+        "foco": [
+          -1.1,
+          1.18,
+          -1.4
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -1.1,
+            0,
+            -1.4
+          ],
+          "rumbo": 0.1,
+          "expr": "triste",
+          "pose": "hombros",
+          "mira": 0.1
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0,
+        "props": [
+          {
+            "tipo": "servilleta",
+            "pos": [
+              -1.05,
+              0.79,
+              -0.5
+            ],
+            "rot": -0.2
+          }
+        ]
+      },
+      "grado": {
+        "sat": -0.42,
+        "calidez": -0.7,
+        "brillo": -0.04,
+        "contraste": 0.08
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Match cut por objeto: la servilleta de papel (centro abajo) se vuelve el celular de Brayan en el mismo lugar del cuadro."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b7",
+      "frase": "Brayan le mostró un asistente de Noveka que contesta el WhatsApp y anota cada pedido.",
+      "zona": "mostrador",
+      "que": "Abre en el celular de Brayan (en su mano, pantalla encendida); el foco pasa del celular a la cara de Yolanda mientras la cámara se abre.",
+      "porque": "El giro llega por el celular: rack focus del celular a la cara para ver cómo lo entiende.",
+      "hora": "noche",
+      "luz": "La pantalla tiñe de azul suave; la lámpara empieza a sentirse cálida.",
+      "camara": {
+        "mov": "rack-focus",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.9,
+            1.35,
+            0.9
+          ],
+          "mira": [
+            0.3,
+            1.05,
+            -1.15
+          ],
+          "fov": 32
+        },
+        "hasta": {
+          "pos": [
+            2.3,
+            1.4,
+            1.6
+          ],
+          "mira": [
+            -0.5,
+            1.15,
+            -1.4
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.3,
+          1.05,
+          -1.15
+        ],
+        "focoHasta": [
+          -1.3,
+          1.23,
+          -1.6
+        ],
+        "focoEn": [
+          0.35,
+          0.6
+        ],
+        "desenfoque": 3.5
+      },
+      "personajes": [
+        {
+          "quien": "brayan",
+          "pos": [
+            0.3,
+            0,
+            -1.15
+          ],
+          "rumbo": -0.7,
+          "expr": "orgullo",
+          "pose": "celular"
+        },
+        {
+          "quien": "yolanda",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0.8,
+          "expr": "triste",
+          "pose": "hombros",
+          "cambios": [
+            {
+              "palabra": "asistente",
+              "expr": "duda",
+              "pose": "abajo"
+            },
+            {
+              "palabra": "anota",
+              "expr": "sorpresa"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0
+      },
+      "grado": {
+        "sat": -0.15,
+        "calidez": -0.15,
+        "brillo": 0,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "La cámara sigue abriéndose y empieza a girar alrededor de Yolanda."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b8",
+      "frase": "Ella vuelve a lo suyo: hornear.",
+      "zona": "mostrador",
+      "que": "La cámara gira alrededor de Yolanda mientras vuelve a amasar y sonríe (se ve el cambio de vista 3/4 → frente → 3/4).",
+      "porque": "Vuelve a lo suyo: la órbita la pone en el centro de su mundo otra vez, con las manos en la masa.",
+      "hora": "noche",
+      "luz": "Lámparas cálidas, la noche ya no se siente fría.",
+      "camara": {
+        "mov": "orbita",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.3,
+            1.08,
+            -1.6
+          ],
+          "fov": 40
+        },
+        "hasta": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "mira": [
+            -1.3,
+            1.08,
+            -1.6
+          ],
+          "fov": 38
+        },
+        "orbita": {
+          "centro": [
+            -1.3,
+            1.15,
+            -1.6
+          ],
+          "radio": 2.2,
+          "alto": 1.32,
+          "angDesde": -28,
+          "angHasta": 26
+        },
+        "foco": [
+          -1.3,
+          1.18,
+          -1.6
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            -1.3,
+            0,
+            -1.6
+          ],
+          "rumbo": 0,
+          "expr": "alivio",
+          "pose": "amasar",
+          "cambios": [
+            {
+              "palabra": "hornear",
+              "expr": "feliz"
+            }
+          ]
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 0
+      },
+      "grado": {
+        "sat": 0,
+        "calidez": 0.25,
+        "brillo": 0.01,
+        "contraste": 0.04
+      },
+      "transicion": {
+        "tipo": "match",
+        "desc": "Corte por forma: la masa redonda en sus manos → el pan dorado de la vitrina a la mañana siguiente."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b9",
+      "frase": "Al otro día, la caja de doña Marta fue la primera en salir.",
+      "zona": "calle",
+      "zonasExtra": [
+        "vitrina",
+        "mostrador",
+        "entrada"
+      ],
+      "que": "Dolly zoom desde la calle a través de la vitrina de la fachada: Yolanda entrega la caja de doña Marta mientras el local se abre detrás; vecinos haciendo fila en la puerta.",
+      "porque": "El clímax: el dolly zoom deja a Yolanda del mismo tamaño mientras todo crece alrededor; la caja está en sus manos cuando la frase la nombra.",
+      "hora": "dia",
+      "luz": "Sol de la mañana cálido y saturado entrando por la vitrina.",
+      "camara": {
+        "mov": "dolly-zoom",
+        "curva": "entra-sale",
+        "desde": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 16
+        },
+        "hasta": {
+          "pos": [
+            1.6,
+            1.25,
+            6.6
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "dollyZoom": {
+          "sujeto": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "en": [
+            0.0,
+            0.92
+          ]
+        },
+        "foco": [
+          0.1,
+          1.23,
+          -1.3
+        ],
+        "desenfoque": 2.4
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0,
+          "expr": "feliz",
+          "pose": "bandeja",
+          "cambios": [
+            {
+              "palabra": "primera",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "dona_marta",
+          "pos": [
+            -0.35,
+            0,
+            0.0
+          ],
+          "rumbo": 1.0,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "primera",
+              "pose": "celebrar"
+            }
+          ]
+        },
+        {
+          "quien": "jhon",
+          "pos": [
+            0.3,
+            0.06,
+            4.7
+          ],
+          "rumbo": 0.6,
+          "expr": "feliz",
+          "pose": "brazos-cruzados"
+        },
+        {
+          "quien": "lucia",
+          "pos": [
+            -0.3,
+            0.06,
+            5.3
+          ],
+          "rumbo": 0.3,
+          "expr": "neutral",
+          "pose": "celular"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "props": [
+          {
+            "tipo": "caja",
+            "pos": [
+              0.1,
+              0.865,
+              -0.62
+            ],
+            "rot": 0.05
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.15,
+        "calidez": 0.55,
+        "brillo": 0.03,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "El dolly zoom termina cerca de ella y sigue el acercamiento."
+      },
+      "subtitulo": "arriba"
+    },
+    {
+      "id": "b10",
+      "frase": "Sí, así lo armaron. Link en la bio.",
+      "zona": "mostrador",
+      "zonasExtra": [
+        "vitrina"
+      ],
+      "que": "Yolanda se voltea a la cámara (cuarta pared), sonríe y señala; la vitrina llena detrás.",
+      "porque": "Ruptura de la cuarta pared después del clímax: ella nos habla a nosotros.",
+      "hora": "dia",
+      "luz": "La más cálida del video.",
+      "camara": {
+        "mov": "push-in",
+        "curva": "suave",
+        "desde": {
+          "pos": [
+            0.6,
+            1.2,
+            1.32
+          ],
+          "mira": [
+            0.1,
+            1.18,
+            -1.3
+          ],
+          "fov": 46
+        },
+        "hasta": {
+          "pos": [
+            0.35,
+            1.3,
+            0.4
+          ],
+          "mira": [
+            0.1,
+            1.22,
+            -1.3
+          ],
+          "fov": 40
+        },
+        "foco": [
+          0.1,
+          1.2,
+          -1.3
+        ]
+      },
+      "personajes": [
+        {
+          "quien": "yolanda",
+          "pos": [
+            0.1,
+            0,
+            -1.3
+          ],
+          "rumbo": 0,
+          "mirarCamara": true,
+          "expr": "feliz",
+          "pose": "abajo",
+          "cambios": [
+            {
+              "palabra": "Link",
+              "pose": "senalar",
+              "expr": "orgullo"
+            }
+          ]
+        },
+        {
+          "quien": "dona_marta",
+          "pos": [
+            -0.35,
+            0,
+            0.0
+          ],
+          "rumbo": 1.0,
+          "expr": "feliz",
+          "pose": "abajo"
+        }
+      ],
+      "set": {
+        "vitrinaLlena": 1,
+        "props": [
+          {
+            "tipo": "caja",
+            "pos": [
+              0.1,
+              0.865,
+              -0.62
+            ],
+            "rot": 0.05
+          }
+        ]
+      },
+      "grado": {
+        "sat": 0.18,
+        "calidez": 0.6,
+        "brillo": 0.04,
+        "contraste": 0.05
+      },
+      "transicion": {
+        "tipo": "continua",
+        "desc": "Final."
+      },
+      "subtitulo": "abajo"
+    }
+  ]
+}

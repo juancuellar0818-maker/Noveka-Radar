@@ -37,6 +37,9 @@ export const REPARTO25D: Record<string, Look> = {
   brayan: { nombre: "Brayan", piel: "#B07A52", pielSombra: "#8F5E3C", camisa: "#2F6DB5", pantalon: "#2A2D3A", zapatos: "#F1F1F1", pelo: "rapado", colorPelo: "#17100C", acc: "gorra", accColor: "#C2412D", edad: "joven" },
   // Cliente mayor, mestiza, piel clara cálida.
   dona_marta: { nombre: "Doña Marta", piel: "#D9A57E", pielSombra: "#BC8761", camisa: "#7C5CA8", pantalon: "#4A4453", zapatos: "#3A2E2A", pelo: "mono", colorPelo: "#B9B3AC", gafas: true, edad: "mayor" },
+  // Vecinos de la fila (extras).
+  jhon: { nombre: "Jhon", piel: "#5C3A24", pielSombra: "#452A19", camisa: "#2E9E6A", pantalon: "#2B3040", zapatos: "#EDEDED", pelo: "afro", colorPelo: "#120B08", edad: "joven" },
+  lucia: { nombre: "Lucía", piel: "#C68E66", pielSombra: "#A7714B", camisa: "#E05D7A", pantalon: "#3B4A6B", zapatos: "#3A2E2A", pelo: "ondulado", colorPelo: "#3A2216", aretes: "#E5E7EB", edad: "adulto" },
   // Panadero moreno con bigote.
   don_ever: { nombre: "Don Éver", piel: "#9A6440", pielSombra: "#7A4B2E", camisa: "#F4EFE6", pantalon: "#3A3F4B", zapatos: "#2B2B2B", pelo: "corto", colorPelo: "#2B1B14", acc: "gorro", accColor: "#F7F3EA", bigote: true, edad: "adulto" },
 };
