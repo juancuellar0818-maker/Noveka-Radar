@@ -1,5 +1,5 @@
 -- Comentarios con la palabra del CTA en las métricas (corrige un vínculo roto)
--- Estado: PROPUESTA. No aplicar sin aprobación de Juan José.
+-- Estado: APLICADA el 2026-12-12 con el "sí" de Juan José.
 --
 -- Problema (visto el 2026-12-12): cta_comment_events.post_id guarda el id del webhook de comentarios de
 -- Zernio, que no es ni el id nativo de la red ni el zernio_post_id que trae la sincronización de métricas.
