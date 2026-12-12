@@ -105,12 +105,14 @@ const LONG_PRESS_MS = 480;
 interface FloatingIslandProps {
   pathname: string;
   owner: boolean;
+  /** Herramientas que puede ver este usuario (las demás no se muestran). */
+  allowed: readonly IslandToolId[];
   /** Identificador estable del usuario (id de Supabase). */
   userKey: string | null;
   onOrderChange?: (order: IslandToolId[]) => void;
 }
 
-export function FloatingIsland({ pathname, owner, userKey, onOrderChange }: FloatingIslandProps) {
+export function FloatingIsland({ pathname, owner, allowed, userKey, onOrderChange }: FloatingIslandProps) {
   const tools = useMemo<Record<IslandToolId, ToolDef>>(
     () => ({
       radar: { id: "radar", label: "Radar B2B", Icon: Radar, href: "/aliados", badge: "Activo", tone: "green" },
@@ -127,7 +129,8 @@ export function FloatingIsland({ pathname, owner, userKey, onOrderChange }: Floa
     [owner]
   );
 
-  const [order, setOrder] = useState<IslandToolId[]>(DEFAULT_ISLAND_ORDER);
+  const [fullOrder, setOrder] = useState<IslandToolId[]>(DEFAULT_ISLAND_ORDER);
+  const order = useMemo(() => fullOrder.filter((id) => allowed.includes(id)), [fullOrder, allowed]);
   const [editing, setEditing] = useState(false);
   const [selected, setSelected] = useState<IslandToolId | null>(null);
   const [dragId, setDragId] = useState<IslandToolId | null>(null);
@@ -146,8 +149,8 @@ export function FloatingIsland({ pathname, owner, userKey, onOrderChange }: Floa
     loadedFor.current = userKey;
     const restored = readIslandOrder(userKey);
     setOrder(restored);
-    onOrderChange?.(restored);
-  }, [userKey, onOrderChange]);
+    onOrderChange?.(restored.filter((id) => allowed.includes(id)));
+  }, [userKey, onOrderChange, allowed]);
 
   const commit = useCallback(
     (next: IslandToolId[]) => {

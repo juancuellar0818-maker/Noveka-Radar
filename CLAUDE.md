@@ -59,6 +59,7 @@ Pendientes conocidos (revisión del commit b529cf7):
 - `docs/CONTEXTO.md`: arquitectura, webhooks n8n y tablas.
 - `docs/ESTRATEGIA-MARKETING.md`: metas 30/60/90, embudo, pilares, nichos, horarios, métricas y revisión de honestidad de la landing.
 - `docs/ANALITICAS-VIDEOS.md`: métricas de IG y TikTok por video (Zernio → Supabase → `/aliados/metricas`), cómo se vinculan a los briefs y cómo las lee la skill de marketing.
+- `docs/ROLES-ALIADOS.md`: roles admin (solo Juan José) y aliado (Radar + chats), RLS y cómo activar colaboradores.
 - `docs/PLANTILLAS.md`: herramienta Plantillas web (5 estilos, rutas, cómo clonar y agregar estilos).
 - `docs/referencias/ANALISIS-VIDEOS.md`: análisis de los 4 TikToks de referencia.
 - `docs/referencias/ANALISIS-VIDEOS-YOUTUBE.md`: 5 videos de YouTube sobre contenido con Claude (2026-12-08) y qué se tomó.
