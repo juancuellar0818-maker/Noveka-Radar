@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { AppointmentInsert } from "@/types/database";
+import { getUtm } from "@/lib/utm";
 import { useToast } from "./ToastProvider";
 
 interface AppointmentModalProps {
@@ -158,6 +159,7 @@ export function AppointmentModal({
         notes: notes.trim() || null,
         internal_notes: null,
         source: "web_publica",
+        utm: getUtm(),
         status: "pendiente",
       };
 

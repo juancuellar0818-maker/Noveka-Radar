@@ -211,6 +211,8 @@ export interface Appointment {
   notes: string | null;
   internal_notes: string | null;
   source: AppointmentSource;
+  /** UTM de la primera visita (utm_source, utm_medium, utm_campaign). */
+  utm?: Record<string, string> | null;
   status: AppointmentStatus;
   synced_to_calendar?: boolean;
   calendar_event_id?: string | null;
@@ -230,6 +232,7 @@ export interface AppointmentInsert {
   notes?: string | null;
   internal_notes?: string | null;
   source?: AppointmentSource;
+  utm?: Record<string, string> | null;
   status?: AppointmentStatus;
 }
 

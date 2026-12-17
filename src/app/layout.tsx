@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import UtmCapture from "@/components/UtmCapture";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -38,6 +40,8 @@ export default function RootLayout({
     <html lang="es" className="dark">
       <body className={`${inter.variable} font-sans antialiased`}>
         <ToastProvider>{children}</ToastProvider>
+        <UtmCapture />
+        <Analytics />
       </body>
     </html>
   );
