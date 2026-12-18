@@ -31,6 +31,16 @@ Fuentes que debes leer antes de planear (no improvises lo que ya está decidido)
 
 **Formato 4, datos curiosos:** la definición completa (veracidad, carriles, series, estructura, CTA, metadatos en `metricas.datos_curiosos`) está en `docs/referencias/FORMATO-DATOS-CURIOSOS.md` y manda sobre esta skill si algo choca. Briefs siempre en `borrador`.
 
+Cómo planearlos (detalle en `references/datos-curiosos.md`):
+1. **Investiga temas** en cada lote (sección 1 de la referencia): preguntas reales de Colombia con fuente y fecha, descartando los temas prohibidos aunque sean tendencia.
+2. **Elige del banco** (sección 2) o agrega temas nuevos, respetando la **rotación de 14 días** (sección 3, con la consulta SQL): mismo tema nunca, misma serie nunca dos días seguidos, CTA y tipo de gancho sin repetir seguidos.
+3. **Verifica cada dato** con 2 fuentes antes de escribir el brief y llena la ficha en `metricas.datos_curiosos.verificacion`. Sin ficha completa no hay brief.
+4. **Programa** con la sección 4: desde el 2026-12-18 el dato curioso es un **tercer video** del día (los otros dos cupos no se tocan), 3 por semana, máximo 1 por día, rotando 9:00 a. m., 3:30 p. m. y 9:45 p. m., sin pisar experimentos. Informa los caracteres de voz que gastará cada video (Juan José recarga créditos cuando se acaban).
+5. **Mide** con los campos y el UTM de la sección 5 (`utm_campaign = dc-<carril>-<serie><capítulo>`). Métrica que decide: seguidores por 1.000 vistas (TikTok por video), con retención a 3 s y compartidos + guardados de apoyo. Las vistas de TikTok no deciden.
+6. **Cada lunes**, la tabla de la sección 6: qué series escalar, mantener, pausar o probar, con n y confianza. Con menos de 4 videos por serie solo vale "mantener".
+
+Diferencias con los otros formatos: sin `cta_keyword` (el CTA es suave: seguir, guardar, pregunta o puente), `format_type = "UI Código Problema-Solución"` como relleno y `por_que.formato_video = "datos_curiosos"`, sin nicho de negocio (el campo `nicho` lleva la serie y el subtema, por ejemplo "Dato del día · animales").
+
 Reglas del formato `historia`:
 - Cuántas historias van lo decide el `formato` del lote (ver Entrada): `mixto` = 3 o 4 de 10; `historia` = todas; `publicidad` = ninguna. Nunca dos historias seguidas del mismo nicho.
 - Cada brief de historia trae en `por_que.historia`: `protagonista` (rol de la librería: panadero, panadera, mecanico, odontologa, cocinera, mesero, ferretero, vendedora, vendedor, gamer, cajero, chef, barbero, tendero, emprendedora, emprendedor, mama; o uno nuevo descrito), `escenario`, `dolor` (la dificultad concreta del día a día, con hora y lugar), `giro` (el momento en que todo se complica) y `solucion` (qué pieza de Noveka lo resuelve: asistente de WhatsApp, agenda, recordatorios, CRM, web). Sin resultados con cifras.
