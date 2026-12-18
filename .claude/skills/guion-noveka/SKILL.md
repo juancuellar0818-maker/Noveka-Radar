@@ -18,6 +18,7 @@ Lee antes:
 - `.claude/skills/marketing-noveka/references/psicologia-y-horarios.md`: qué recursos psicológicos tienen evidencia y cuáles son mito.
 - `docs/referencias/INVESTIGACION-VIDEO-2026-12.md`: qué premia cada red (con fuentes) y el diagnóstico del lote de 10 historias.
 - `docs/COMENTARIOS-CTA.md`: qué pasa de verdad cuando alguien comenta la palabra. El CTA no promete más que eso.
+- `docs/referencias/FORMATO-DATOS-CURIOSOS.md`: **formato 4, datos curiosos** (desde 2026-12-18, en prueba). Si el brief trae `por_que.formato_video = "datos_curiosos"`, ese documento manda: dato con 2 fuentes verificadas en la web, beats gancho 0–2 s → contexto → escalada → revelación → remate/bucle, 15–30 s, CTA suave sin palabra, ficha de fuentes en `revision.verificacion`.
 
 ## Proceso (en este orden)
 

@@ -13,6 +13,7 @@ Lee antes:
 - `templates/NovekaVideo.v2.template.tsx`: plantilla **probada** (typecheck y render con audio). Es el punto de partida.
 - `templates/NovekaVideo.template.tsx`: plantilla v1 (chat/checklist/card/split/kanban/journey). Solo como fuente de componentes para F1–F6 cuando el brief lo pida.
 - `render/preview/tools/` (ver "Herramientas").
+- `docs/referencias/FORMATO-DATOS-CURIOSOS.md`: **formato 4, datos curiosos** (desde 2026-12-18, en prueba). Más luminoso y juguetón que el anuncio, dentro de la paleta Noveka, logo discreto, rótulo "Fuente: …" en la revelación. El Anuncio Pro v1 no se toca.
 
 ## Flujo "voz primero"
 
