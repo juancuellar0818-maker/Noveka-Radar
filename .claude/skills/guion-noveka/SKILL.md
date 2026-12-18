@@ -339,3 +339,14 @@ Cuando el brief es `formato_video = "anuncio"`, el guion se escribe **para un st
 - **No inventes cifras ni resultados:** se dice lo que el asistente hace, no lo que consigue.
 
 Además del revisor de siempre, el chequeo real lo hace `tools/render-local/anuncio.mjs`: rechaza el storyboard si algún plano no ilustra su frase.
+
+## Formato 4: datos curiosos (desde 2026-12-18, en prueba)
+
+Cuando el brief trae `por_que.formato_video = "datos_curiosos"`, sigue `references/datos-curiosos.md` (proceso, plantillas por serie con beats y tiempos, gancho, coherencia, pantalla y subtítulos). Lo esencial:
+- **El dato manda:** 2 fuentes independientes verificadas en la web con cita textual; el guion no dice más que las citas. Sin ficha completa no hay guion.
+- **Beats:** `hook` (duda concreta abierta antes de 2 s, pregunta en pantalla) → `contexto` → `escalada` → `revelacion` (después de la mitad, con "Fuente: …") → `remate` (de `references/caja-remates.md`, sin repetir en 10 guiones, con bucle a la imagen inicial). 15–30 s, 55–80 palabras (45–50 si dura menos de 20 s).
+- **Cada línea amarrada a una imagen** (`revision.coherencia`: ancla literal, qué se ve y por qué).
+- **Texto de pantalla:** una palabra clave o un número (máximo 6 palabras). Subtítulos palabra por palabra del `voiceover` limpio.
+- **CTA suave, uno solo y sin palabra** (`cta_keyword: ""`); puente a Noveka solo en carril afín.
+- **Chequeo automático obligatorio:** `node .claude/skills/guion-noveka/scripts/revisar-dato.mjs guion.json` debe decir `"aprobado": true`. Rechaza: menos de 2 fuentes o sin cita, número que no está en las citas (en cifras o en letras), absolutos sin respaldo, temas prohibidos (salud, política, religión, tragedias), sin "Fuente:", mito no declarado, gancho sin duda o con clickbait, falta de coherencia, beats o bucle, más de un CTA o CTA con trampa, remate repetido. Pruebas del revisor: `node .claude/skills/guion-noveka/scripts/pruebas-dato/probar.mjs` (30 casos).
+- **Piloto sin voz de ElevenLabs** (decisión de Juan José, 2026-12-18): el guion se escribe igual, con `voiceover` completo, y el video se arma con texto cinético y subtítulos sobre tiempos estimados.

@@ -1,0 +1,64 @@
+﻿{
+  "_nota": "ARCHIVO DE PRUEBA del revisor. Las fuentes son de ejemplo (example.org / example.com) y el dato es inventado para probar el chequeo: NO es un dato publicable.",
+  "script_json": {
+    "title": "¿Cuántas horas duerme el animal de prueba?",
+    "niche": "Mito o verdad · animales",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Mito o verdad de prueba",
+    "estimated_duration_sec": 22,
+    "hook_3s": {
+      "spoken": "\"Este animal duerme veinte horas.\" ¿Mito o verdad?",
+      "on_screen_text": "¿Mito o verdad?",
+      "visual_concept": "El animal de prueba dormido; la frase escrita con dos botones."
+    },
+    "ab_test_hooks": [
+      "¿Cuánto duerme de verdad este animal?",
+      "Veinte horas durmiendo. ¿Será cierto?",
+      "¿Este animal duerme más que tú?"
+    ],
+    "scenes": [
+      { "scene_number": 1, "start_sec": 0, "end_sec": 3, "role": "hook", "voiceover": "\"Este animal duerme veinte horas.\" ¿Mito o verdad?", "on_screen_headline": "¿Mito o verdad?", "highlight_keyword": "Mito", "visual_direction": "Animal dormido con la frase y dos botones MITO / VERDAD desde el cuadro 0.", "sound_fx_cue": "pop", "ui_or_media_elements": ["botones mito verdad"] },
+      { "scene_number": 2, "start_sec": 3, "end_sec": 7, "role": "contexto", "voiceover": "Lo dicen en los videos de animales porque casi nunca lo ves despierto.", "on_screen_headline": "Casi nunca despierto", "highlight_keyword": "despierto", "visual_direction": "Collage de videos donde el animal aparece quieto.", "sound_fx_cue": "whoosh", "ui_or_media_elements": [] },
+      { "scene_number": 3, "start_sec": 7, "end_sec": 11.5, "role": "escalada", "voiceover": "Piénsalo un segundo. Si durmiera tanto, ¿a qué hora come?", "on_screen_headline": "¿A qué hora come?", "highlight_keyword": "come", "visual_direction": "Reloj de 24 horas que gira; el plato vacío al lado.", "sound_fx_cue": "tick", "ui_or_media_elements": ["reloj"] },
+      { "scene_number": 4, "start_sec": 11.5, "end_sec": 18, "role": "revelacion", "voiceover": "Mito a medias. Según las fuentes, duerme unas quince horas al día, no veinte, y el resto busca comida.", "on_screen_headline": "15 horas", "highlight_keyword": "15", "visual_direction": "Sello MITO; el reloj se llena hasta 15 horas. Rótulo: Fuente: Instituto de prueba.", "sound_fx_cue": "impacto", "ui_or_media_elements": ["sello", "reloj"] },
+      { "scene_number": 5, "start_sec": 18, "end_sec": 22, "role": "remate", "voiceover": "Así que la próxima vez que alguien lo diga, ya tienes la respuesta. Sígueme para más datos.", "on_screen_headline": "MITO", "highlight_keyword": "MITO", "visual_direction": "Vuelve la frase del gancho con el sello MITO encima.", "sound_fx_cue": "click", "ui_or_media_elements": [] }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Mito o verdad #1: ¿duerme veinte horas? Fuentes: Instituto de prueba y Museo de prueba.",
+      "cta_keyword": "",
+      "hashtags": ["#mitooverdad", "#datoscuriosos", "#animales"]
+    }
+  },
+  "revision": {
+    "formato": "datos_curiosos",
+    "serie": "mito_o_verdad",
+    "subtema": "animales",
+    "carril": "amplio",
+    "tipo_gancho": "afirmacion_a_juzgar",
+    "cta_tipo": "seguir",
+    "remate_id": "R08",
+    "bucle": "La frase del gancho vuelve con el sello MITO encima, igual que en el cuadro 0",
+    "verificacion": [
+      {
+        "dato": "Duerme unas quince horas al día, no veinte",
+        "numeros": ["15"],
+        "es_mito": true,
+        "fuentes": [
+          { "titulo": "Estudio de prueba", "editor": "Instituto de prueba", "url": "https://example.org/estudio", "consultado": "2026-12-18", "cita": "duerme unas 15 horas al día; la cifra de 20 horas no se sostiene" },
+          { "titulo": "Ficha de prueba", "editor": "Museo de prueba", "url": "https://example.com/ficha", "consultado": "2026-12-18", "cita": "el animal duerme cerca de quince horas por día" }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Instituto de prueba",
+        "confianza": "alta"
+      }
+    ],
+    "numeros_contexto": [],
+    "coherencia": [
+      { "escena": 1, "ancla": "veinte horas", "se_ve": "La frase escrita y el animal dormido", "porque": "La voz dice la frase del mito y la pantalla la muestra con los botones" },
+      { "escena": 2, "ancla": "despierto", "se_ve": "Collage del animal quieto", "porque": "Explica por qué la gente cree que siempre duerme" },
+      { "escena": 3, "ancla": "a qué hora come", "se_ve": "Reloj de 24 horas y plato vacío", "porque": "La pregunta por la comida se ve con el reloj y el plato" },
+      { "escena": 4, "ancla": "quince horas", "se_ve": "Reloj que se llena hasta 15 horas", "porque": "El número dicho se ve como la parte llena del reloj" },
+      { "escena": 5, "ancla": "la respuesta", "se_ve": "Frase del gancho con sello MITO", "porque": "Cierra el bucle con la misma imagen del inicio, ya resuelta" }
+    ]
+  }
+}
