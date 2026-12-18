@@ -1,0 +1,103 @@
+{
+  "id": "gatos-vision",
+  "_nota": "Piloto (borrador). Sin voz: tiempos a ritmo de lectura. No se publica hasta que Juan José lo apruebe.",
+  "serie": "mito_o_verdad",
+  "subtema": "",
+  "carril": "amplio",
+  "semilla": 71,
+  "tema_modulo": "gatos-vision",
+  "fuente_rotulo": "Fuente: MSD Vet Manual y PetMD",
+  "ficha": {
+    "tema": "¿Los gatos ven en la oscuridad total? Mito: ven con mucha menos luz que nosotros, pero necesitan algo de luz.",
+    "estructuras": [
+      { "id": "gato", "nombre": "gato", "sinonimos": ["gatos"], "que_es": "El animal completo, sentado en un cuarto de noche.", "como_funciona": "Sus ojos reflejan la poca luz que entra por la ventana; por eso brillan.", "dibujo": "Silueta vectorial sentada, pelaje gris azulado oscuro, luz de luna en el borde derecho, cola que se enrosca una sola vez.",
+        "fuentes": [
+          { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "No, cats cannot see in total darkness.", "consultado": "2026-12-18" },
+          { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD (revisado por Barri J. Morrison, DVM)", "cita": "Cats are not night-blind, but they also don't see in complete darkness.", "consultado": "2026-12-18" } ] },
+      { "id": "brillo-ojos", "nombre": "brillo de los ojos", "sinonimos": ["ojos", "brillan"], "que_es": "El brillo de los ojos del gato de noche (eyeshine).", "como_funciona": "Es luz que el tapetum lucidum devuelve hacia afuera; sin luz que entre, no hay brillo.", "dibujo": "Halo verde claro difuso alrededor del iris, que se apaga cuando se va la luz de la ventana.",
+        "fuentes": [
+          { "url": "https://en.wikipedia.org/wiki/Tapetum_lucidum", "medio": "Wikipedia (rev. 1388342530)", "cita": "Eyeshine is a visible effect of the tapetum lucidum.", "consultado": "2026-12-18" },
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual (K. N. Gelatt, VMD)", "cita": "lends a characteristic blue or greenish glint to their eyes at night", "consultado": "2026-12-18" } ] },
+      { "id": "pupila", "nombre": "pupila", "sinonimos": ["pupilas"], "que_es": "La abertura del iris por donde entra la luz; en el gato es vertical.", "como_funciona": "Con poca luz se agranda hasta casi un círculo para dejar entrar más luz; con mucha luz se cierra en rendija.", "dibujo": "Iris verde amarillento con fibras radiales; la pupila pasa de rendija vertical a óvalo casi circular.",
+        "fuentes": [
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "When the environment is dark, the pupil enlarges to let in more light.", "consultado": "2026-12-18" },
+          { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "A cat's pupils can open to a near-full circle in the dark.", "consultado": "2026-12-18" },
+          { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "Cats have vertical pupils rather than round ones.", "consultado": "2026-12-18" } ] },
+      { "id": "cornea", "nombre": "córnea", "sinonimos": [], "que_es": "La cúpula transparente al frente del ojo.", "como_funciona": "Deja entrar la luz y la desvía hacia adentro junto con el cristalino.", "dibujo": "Arco azul claro translúcido que sobresale al frente del ojo en corte.",
+        "fuentes": [
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "The cornea is a clear dome on the front surface of the eye that lets light in.", "consultado": "2026-12-18" },
+          { "url": "https://en.wikipedia.org/wiki/Cornea", "medio": "Wikipedia (rev. 1390742228)", "cita": "the cornea refracts light, accounting for approximately two-thirds of the eye's total optical power", "consultado": "2026-12-18" } ] },
+      { "id": "cristalino", "nombre": "cristalino", "sinonimos": [], "que_es": "El lente transparente detrás del iris.", "como_funciona": "Enfoca la luz sobre la retina.", "dibujo": "Óvalo vertical transparente detrás del iris; los rayos se juntan al pasar por él.",
+        "fuentes": [
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "The lens, which sits behind the iris, changes its shape to focus light onto the retina.", "consultado": "2026-12-18" },
+          { "url": "https://en.wikipedia.org/wiki/Lens_(vertebrate_anatomy)", "medio": "Wikipedia (rev. 1387455141)", "cita": "the lens refracts light, focusing it onto the retina", "consultado": "2026-12-18" } ] },
+      { "id": "retina", "nombre": "retina", "sinonimos": [], "que_es": "La capa del fondo del ojo con las células que captan la luz.", "como_funciona": "Sus fotorreceptores (bastones y conos) convierten la luz en señal.", "dibujo": "Arco rosado en la pared del fondo del ojo en corte; de cerca, una capa de bastones y conos.",
+        "fuentes": [
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "The 2 main types of photoreceptors are cones and rods.", "consultado": "2026-12-18" },
+          { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "Cats have significantly more rod cells in their retinas than humans do.", "consultado": "2026-12-18" } ] },
+      { "id": "bastones", "nombre": "bastones", "sinonimos": [], "que_es": "Fotorreceptores alargados de la retina, buenos para la luz débil.", "como_funciona": "Captan la poca luz; el gato tiene muchos más que nosotros.", "dibujo": "Cilindros delgados azules en fila, mucho más numerosos que los conos; se encienden al recibir un fotón.",
+        "fuentes": [
+          { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "Cats also have many rod cells, which are good at collecting dim light.", "consultado": "2026-12-18" },
+          { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "Cats have more rod photoreceptors than humans, but fewer cones.", "consultado": "2026-12-18" } ] },
+      { "id": "conos", "nombre": "conos", "sinonimos": [], "que_es": "Fotorreceptores del color y el detalle.", "como_funciona": "Trabajan con más luz; el gato tiene menos que nosotros.", "dibujo": "Formas cónicas naranja, pocas, intercaladas entre los bastones (1 de cada 6 en el dibujo, proporción ilustrativa).",
+        "fuentes": [
+          { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "Cats have more rod photoreceptors than humans, but fewer cones.", "consultado": "2026-12-18" },
+          { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "whilst cats only have two (types of cones)", "consultado": "2026-12-18" } ] },
+      { "id": "tapetum", "nombre": "tapetum lucidum", "sinonimos": ["tapetum"], "que_es": "Capa reflectora justo detrás de la retina.", "como_funciona": "La luz que los bastones no alcanzaron a captar rebota en ella y vuelve a pasar por la retina: los bastones tienen otra oportunidad.", "dibujo": "Banda turquesa brillante debajo de los bastones; destello donde rebota cada fotón.",
+        "fuentes": [
+          { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "providing rods with a second chance at absorbing light", "consultado": "2026-12-18" },
+          { "url": "https://en.wikipedia.org/wiki/Tapetum_lucidum", "medio": "Wikipedia (rev. 1388342530)", "cita": "It reflects visible light back through the retina, increasing the light available to the photoreceptors", "consultado": "2026-12-18" } ] }
+    ],
+    "mecanismo": [
+      { "id": "m1", "paso": "Con poca luz, la pupila se agranda casi hasta un círculo y entra más luz.", "fuentes": [
+        { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "When the environment is dark, the pupil enlarges to let in more light.", "consultado": "2026-12-18" },
+        { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "A cat's pupils can open to a near-full circle in the dark.", "consultado": "2026-12-18" } ] },
+      { "id": "m2", "paso": "La luz cruza la córnea y el cristalino la enfoca sobre la retina.", "fuentes": [
+        { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "changes its shape to focus light onto the retina", "consultado": "2026-12-18" },
+        { "url": "https://en.wikipedia.org/wiki/Lens_(vertebrate_anatomy)", "medio": "Wikipedia", "cita": "Along with the cornea, aqueous, and vitreous humours, the lens refracts light, focusing it onto the retina.", "consultado": "2026-12-18" } ] },
+      { "id": "m3", "paso": "Los bastones, muy numerosos en el gato, captan la luz débil.", "fuentes": [
+        { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "many rod cells, which are good at collecting dim light", "consultado": "2026-12-18" },
+        { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "Cats have more rod photoreceptors than humans, but fewer cones.", "consultado": "2026-12-18" } ] },
+      { "id": "m4", "paso": "La luz que pasa sin ser captada rebota en el tapetum lucidum y vuelve a cruzar los bastones.", "fuentes": [
+        { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "providing rods with a second chance at absorbing light", "consultado": "2026-12-18" },
+        { "url": "https://en.wikipedia.org/wiki/Tapetum_lucidum", "medio": "Wikipedia", "cita": "It reflects visible light back through the retina", "consultado": "2026-12-18" } ] },
+      { "id": "m5", "paso": "Sin nada de luz no hay qué captar ni qué reflejar: en oscuridad total el gato no ve (se guía por otros sentidos).", "fuentes": [
+        { "url": "https://woodgreen.org.uk/pet-advice/cat/can-cats-see-in-the-dark-cat-vision-explained/", "medio": "Woodgreen Pets Charity", "cita": "No, cats cannot see in total darkness.", "consultado": "2026-12-18" },
+        { "url": "https://www.petmd.com/cat/general-health/cat-vision", "medio": "PetMD", "cita": "they also don't see in complete darkness", "consultado": "2026-12-18" } ] },
+      { "id": "m6", "paso": "El brillo de los ojos de noche es luz devuelta por el tapetum; sin luz, no brillan.", "fuentes": [
+        { "url": "https://en.wikipedia.org/wiki/Tapetum_lucidum", "medio": "Wikipedia", "cita": "Eyeshine is a visible effect of the tapetum lucidum.", "consultado": "2026-12-18" },
+        { "url": "https://www.msdvetmanual.com/cat-owners/eye-disorders-of-cats/eye-structure-and-function-in-cats", "medio": "MSD Veterinary Manual", "cita": "a characteristic blue or greenish glint to their eyes at night", "consultado": "2026-12-18" } ] }
+    ],
+    "movimiento": "La cámara entra del gato al ojo; la pupila se abre; el ojo se abre en corte y los rayos de luz cruzan córnea y cristalino hasta la retina; zoom a los bastones que se encienden con cada fotón; los fotones rebotan en el tapetum y encienden los bastones otra vez; los rayos se apagan; en el remate la ventana se oscurece y el brillo de los ojos se va con ella.",
+    "colores": [
+      { "nombre": "luz de luna", "uso": "rayos y fotones", "valor": "#CFE3FF (blanco azulado, ilustrativo: la luz de noche no tiene un color único)" },
+      { "nombre": "brillo de ojos", "uso": "halo del iris", "valor": "#A6F27E (verdoso, según 'blue or greenish glint' de MSD)" }
+    ],
+    "escala": "El ojo en corte no está a escala con el cuarto; la capa de la retina es un acercamiento ilustrativo (la proporción bastones/conos del dibujo no es una cifra).",
+    "cifras": [],
+    "referencias_dibujo": "Ninguna imagen copiada ni calcada: todo se dibujó desde las descripciones de las fuentes."
+  },
+  "planos": [
+    { "rol": "hook", "frase": "¿Los gatos ven sin luz?", "ancla": "gatos", "visual": "tema", "escena": "gato-noche", "titulo": "¿Los gatos ven sin luz?", "cursiva": "sin luz",
+      "muestra": "Un gato sentado en un cuarto de noche; sus ojos brillan con la luz de la ventana y la cámara se acerca a ellos", "estructuras": ["gato", "brillo-ojos"], "pasos": ["m6"], "tecnica": "escena", "etiquetas": [],
+      "porque": "El protagonista y la pregunta desde el primer cuadro; el brillo de los ojos es justo lo que hace creer el mito" },
+    { "rol": "contexto", "frase": "De noche, sus pupilas se abren casi por completo", "ancla": "pupilas", "visual": "tema", "escena": "pupila",
+      "muestra": "Primer plano del ojo: la pupila vertical pasa de rendija a casi un círculo y entran más rayos de luz", "estructuras": ["pupila"], "pasos": ["m1"], "tecnica": "proceso", "etiquetas": ["pupila"],
+      "porque": "Se ve el cambio real de la pupila y cuánta más luz deja entrar" },
+    { "rol": "contexto", "frase": "La córnea y el cristalino enfocan la luz en la retina", "ancla": "córnea", "visual": "tema", "escena": "corte-ojo",
+      "muestra": "El ojo se abre en corte transversal y tres rayos cruzan la córnea, se juntan en el cristalino y llegan a la retina", "estructuras": ["cornea", "cristalino", "retina", "tapetum"], "pasos": ["m2"], "tecnica": "corte", "etiquetas": ["córnea", "cristalino", "retina"],
+      "porque": "El recorrido de la luz dentro del ojo, parte por parte, en el orden en que se dice" },
+    { "rol": "escalada", "frase": "Su retina tiene muchos bastones y pocos conos", "ancla": "bastones", "visual": "tema", "escena": "retina",
+      "muestra": "Zoom de escala del fondo del ojo a la capa de fotorreceptores: muchos bastones azules que se encienden con cada fotón y pocos conos naranja", "estructuras": ["retina", "bastones", "conos", "tapetum"], "pasos": ["m3"], "tecnica": "zoom-escala", "etiquetas": ["bastones", "conos"],
+      "porque": "La razón principal de la visión nocturna se ve en la retina misma" },
+    { "rol": "escalada", "frase": "Detrás, el tapetum lucidum devuelve la luz a los bastones", "ancla": "tapetum", "visual": "tema", "escena": "tapetum",
+      "muestra": "Los fotones bajan, rebotan en la capa turquesa del tapetum y vuelven a subir encendiendo los bastones por segunda vez", "estructuras": ["tapetum", "bastones"], "pasos": ["m4"], "tecnica": "rayos", "etiquetas": ["tapetum lucidum"],
+      "porque": "El rebote de la luz es el truco del gato y se ve pasar dos veces por el mismo bastón" },
+    { "rol": "revelacion", "frase": "Pero sin nada de luz, el tapetum no tiene qué devolver", "ancla": "tapetum", "visual": "tema", "escena": "sin-luz", "sello": "mito", "sello_t": 1.6,
+      "muestra": "El mismo ojo en corte: los rayos se apagan, la retina y el tapetum quedan sin brillo, y cae el sello MITO", "estructuras": ["tapetum", "retina", "cornea", "cristalino"], "pasos": ["m5"], "tecnica": "con-y-sin", "etiquetas": [],
+      "porque": "Se ve el mecanismo de antes quedándose sin materia prima: así se entiende por qué es mito" },
+    { "rol": "remate", "frase": "Ven con poca luz, no sin luz: ni sus ojos brillan", "ancla": "luz", "visual": "tema", "escena": "remate-gato", "cta": "Síguenos para el próximo mito",
+      "muestra": "Vuelve el gato del gancho: la ventana se oscurece y el brillo de sus ojos se apaga con ella", "estructuras": ["gato", "brillo-ojos"], "pasos": ["m6"], "tecnica": "escena", "etiquetas": [],
+      "porque": "Cierra con el tema y conecta con el primer cuadro (bucle): sin luz, ni siquiera brillan sus ojos" }
+  ]
+}

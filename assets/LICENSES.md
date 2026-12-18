@@ -21,3 +21,11 @@ Regla: solo assets CC0 o propios, sin costo. Cada asset nuevo se registra aquí 
 - Origen: https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-x64.zip (sha256 7545c1e6…8005, verificado).
 - Licencia: GPL v2 o posterior. Se usa como herramienta de render; lo que produce (imágenes, escenas creadas por nuestros scripts) es nuestro.
 - Ubicación: `tools/render-local/blender/` (portable, fuera de git).
+
+## Datos curiosos: referencias para entender (sin imágenes copiadas), 2026-12-18
+
+Las ilustraciones de `tools/render-local/src/dato/temas/` (gato, ojo en corte, retina, tapetum; hoja, célula, cloroplasto, tilacoides) son dibujos vectoriales propios, hechos con código desde cero. No se descargó, copió ni calcó ninguna imagen. Estas fuentes solo se leyeron para entender la anatomía y el mecanismo; las citas exactas están en la `ficha` de cada storyboard (`tools/render-local/storyboards/datos/*.json`).
+
+- Visión del gato: Woodgreen Pets Charity, PetMD (revisado por veterinario, feb. 2026), MSD Veterinary Manual (versión para dueños), Wikipedia (Tapetum lucidum, Lens, Cornea, Cat senses; texto CC BY-SA, solo consultado).
+- Hojas verdes: John Innes Centre (blog, 2019), The Open University – OpenLearn, WebExhibits "Causes of Color", CUNY City Tech OpenLab, OpenStax Biology 2e 8.1 (CC BY 4.0, solo consultado), NASA Science (luz visible).
+- Música y efectos: sintetizados en local por `tools/render-local` (propios).

@@ -5,6 +5,7 @@ import { Plano3D, Plano3DProps } from "./planos/Plano3D";
 import { AnuncioPro3D } from "./pro/AnuncioPro3D";
 import { AnuncioPro } from "./anuncio/AnuncioPro";
 import { Storyboard, FILA, CABECERA, ANCHO } from "./anuncio/Storyboard";
+import { DatoCurioso } from "./dato/DatoCurioso";
 
 const planoDefecto: Plano3DProps = { tipo: "gancho", cuadros: 90, semilla: 1, icono: "chat", luz1: "#3B82F6", luz2: "#F59E0B", camara: "dolly" };
 
@@ -46,6 +47,17 @@ const Root: React.FC = () => (
     <Composition
       id="AnuncioPro"
       component={AnuncioPro as any}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={30}
+      defaultProps={{} as any}
+      calculateMetadata={({ props }: any) => ({ durationInFrames: props.plan?.cuadros ?? 30 })}
+    />
+    {/* Datos curiosos (formato 4): props = { plan, audio } desde dato.mjs */}
+    <Composition
+      id="DatoCurioso"
+      component={DatoCurioso as any}
       width={1080}
       height={1920}
       fps={30}

@@ -205,6 +205,59 @@ escenas.forEach((e, i) => {
   if (String(c.porque ?? "").length < 20) rechazos.push(`${n}: falta explicar por qué la imagen ilustra la frase (20 caracteres o más).`);
 });
 
+// ---------- 8b. ficha visual: el tema real es el protagonista (Juan José, 2026-12-18) ----------
+// Antes del guion: qué estructuras reales se dibujan, cómo funcionan, qué se mueve, colores y escala,
+// y 2 fuentes independientes por estructura y por paso. Cada escena muestra el tema, no infografía.
+const ficha = rev.ficha_visual;
+const fuentesVis = (fs = []) => {
+  const b = (Array.isArray(fs) ? fs : []).filter((f) => /^https?:\/\//.test(f?.url ?? "") && String(f?.cita ?? "").length >= 8 && fechaOk(f?.consultado));
+  return b.length >= 2 && new Set(b.map((f) => dominio(f.url))).size >= 2;
+};
+if (!ficha) rechazos.push("Falta la ficha visual (revision.ficha_visual): estructuras reales, cómo funcionan, qué se mueve, colores y escala, con 2 fuentes por parte. Se hace antes del guion.");
+else {
+  if (ficha.mostrable === false) rechazos.push("La ficha dice que el tema no se puede mostrar con una imagen real: cambia el enfoque o el tema.");
+  const est = Array.isArray(ficha.estructuras) ? ficha.estructuras : [];
+  if (!est.length) rechazos.push("La ficha visual no tiene estructuras reales que dibujar.");
+  for (const e of est) {
+    const n = `Ficha visual, "${e.nombre ?? e.id ?? "?"}"`;
+    if (!e.id || !e.nombre) rechazos.push(`${n}: falta id o nombre en español.`);
+    if (String(e.como_funciona ?? "").length < 15) rechazos.push(`${n}: falta cómo funciona.`);
+    if (String(e.dibujo ?? "").length < 10) rechazos.push(`${n}: falta cómo se dibuja (forma, color, proporción, escala).`);
+    if (!fuentesVis(e.fuentes)) rechazos.push(`${n}: necesita 2 fuentes de dominios distintos con cita y fecha.`);
+  }
+  const mec = Array.isArray(ficha.mecanismo) ? ficha.mecanismo : [];
+  if (!mec.length) rechazos.push("La ficha visual no explica el mecanismo paso a paso.");
+  for (const m of mec) if (!fuentesVis(m.fuentes)) rechazos.push(`Ficha visual, paso "${m.id ?? "?"}": necesita 2 fuentes independientes.`);
+  if (String(ficha.movimiento ?? "").length < 20) rechazos.push("La ficha visual no dice qué se mueve y qué cambia a lo largo del video.");
+  const ids = new Set(est.map((e) => e.id));
+  const nombresDe = (id) => { const e = est.find((x) => x.id === id); return e ? [e.nombre, ...(e.sinonimos ?? [])].map(sinTildes) : []; };
+  const dur = { tema: 0, grafica: 0, texto: 0 };
+  let total = 0;
+  escenas.forEach((e, i) => {
+    const c = coh.find((x) => Number(x.escena) === Number(e.scene_number ?? i + 1)) ?? {};
+    const n = `Escena ${e.scene_number ?? i + 1}`;
+    const d = Math.max(0, Number(e.end_sec ?? 0) - Number(e.start_sec ?? 0));
+    total += d;
+    const tipo = ["tema", "grafica", "texto"].includes(c.contenido) ? c.contenido : null;
+    if (!tipo) { rechazos.push(`${n}: coherencia.contenido debe ser tema, grafica o texto.`); return; }
+    dur[tipo] += d;
+    if (tipo === "texto" && !(i === 0 && d < 1.5)) rechazos.push(`${n}: es solo texto sobre fondo; solo se permite en un gancho de menos de 1,5 s.`);
+    if (tipo === "tema") {
+      const es = Array.isArray(c.estructuras) ? c.estructuras : [];
+      if (!es.length) rechazos.push(`${n}: no dice qué estructuras reales de la ficha se ven (coherencia.estructuras).`);
+      for (const id of es) if (!ids.has(id)) rechazos.push(`${n}: muestra "${id}", que no está en la ficha visual con fuentes.`);
+      if (es.length && !es.flatMap(nombresDe).some((x) => x && sinTildes(e.voiceover).includes(x))) rechazos.push(`${n}: la voz no nombra nada de lo que se ve (una frase por cosa que se mueve o cambia).`);
+    }
+    if (c.metafora && String(c.metafora_justificacion ?? "").length < 30) rechazos.push(`${n}: usa una metáfora sin justificar por qué no se puede mostrar lo real.`);
+  });
+  if (total > 0) {
+    if (dur.tema / total < 0.7) rechazos.push(`El tema real se ve solo ${Math.round((dur.tema / total) * 100)} % del tiempo (mínimo 70 %).`);
+    if (dur.grafica / total > 0.15) rechazos.push(`Gráficas o iconos ocupan ${Math.round((dur.grafica / total) * 100)} % del tiempo (máximo 15 %).`);
+  }
+  const ultima = coh.find((x) => Number(x.escena) === Number(escenas.at(-1)?.scene_number ?? escenas.length));
+  if (ultima && ultima.contenido !== "tema") rechazos.push("El cierre no muestra el tema: el remate también es visual.");
+}
+
 // ---------- 9. gancho ----------
 const gancho = `${guion.hook_3s?.spoken ?? ""} ${guion.hook_3s?.on_screen_text ?? ""}`;
 const gT = sinTildes(gancho);
@@ -243,6 +296,15 @@ const TRAMPA = [/\b[Cc]omenta\s+[A-ZÁÉÍÓÚÑ]{3,}\b/, /\betiqueta\b/, /\bcom
 const trampa = TRAMPA.filter((r) => r.test(voz) || r.test(sinTildes(voz)));
 if (trampa.length) rechazos.push("CTA con trampa (palabra en mayúsculas, etiquetar, 'comenta 1', like o 'para que llegue a más gente'). Este formato no pide palabra.");
 if (/\bnoveka\b/.test(sinTildes(frases(voz)[0] ?? ""))) rechazos.push("Noveka aparece en el gancho.");
+// Un dato curioso no es un anuncio disfrazado (Juan José, 2026-12-18): nada de problema → solución de servicio.
+const VENTA = [
+  /\ba mano\b[^.]*\b(contra|frente a|versus|vs)\b/, /\bcon (un |una |el |la |tu )?(bot|chatbot|asistente|ia|inteligencia artificial|respuestas \w+|automatizacion)\b[^.]*\b(minutos|segundos|horas)\b/,
+  /\brespuestas (guardadas|automaticas|rapidas|programadas)\b/, /\b(ahorra|ahorras|ahorrar|ahorrarias)\b[^.]*\b(horas|minutos|tiempo|plata|dinero)\b/,
+  /\bdeja de (perder|responder|contestar)\b/, /\btu negocio (necesita|deberia|merece)\b/, /\bautomatiza(r|lo|la|ndo)?\b/,
+  /\b(te ayudamos|lo hacemos por ti|nosotros (lo|te)|contactanos|escribenos)\b/, /\b(antes|despues) de (usar|tener|implementar)\b/,
+];
+const venta = VENTA.filter((r) => r.test(sinTildes(voz)));
+if (venta.length) rechazos.push("Suena a anuncio (problema → solución de servicio, ahorro de tiempo, 'a mano contra…'). Un dato curioso se sostiene solo: cuenta algo sorprendente y verificable, sin vender.");
 const caja = fs.existsSync(archivoCaja) ? [...fs.readFileSync(archivoCaja, "utf8").matchAll(/\b(R\d{2})\b/g)].map((m) => m[1]) : [];
 if (!rev.remate_id || !caja.includes(rev.remate_id)) rechazos.push(`revision.remate_id "${rev.remate_id ?? ""}" no está en la caja de remates.`);
 const usados = fs.existsSync(archivoUsados) ? leerJson(archivoUsados) : [];

@@ -18,6 +18,15 @@ const copia = () => structuredClone(base);
 const escena = (g, rol) => g.script_json.scenes.find((e) => e.role === rol);
 const casos = [
   ["bueno: aprueba", (g) => g, null],
+  ["sin ficha visual", (g) => { delete g.revision.ficha_visual; }, "Falta la ficha visual"],
+  ["estructura con una sola fuente", (g) => { g.revision.ficha_visual.estructuras[0].fuentes = [g.revision.ficha_visual.estructuras[0].fuentes[0]]; }, "necesita 2 fuentes"],
+  ["infografía en vez del tema", (g) => { g.revision.coherencia[2].contenido = "grafica"; g.revision.coherencia[3].contenido = "grafica"; }, "Gráficas o iconos ocupan"],
+  ["plano de solo texto", (g) => { g.revision.coherencia[1].contenido = "texto"; }, "es solo texto sobre fondo"],
+  ["dibuja algo fuera de la ficha", (g) => { g.revision.coherencia[1].estructuras = ["reloj"]; }, "no está en la ficha visual"],
+  ["la voz no nombra lo que se ve", (g) => { g.revision.coherencia[2].estructuras = ["animal"]; escena(g, "escalada").voiceover = "Piénsalo un segundo. Si durmiera tanto, ¿cuándo sale?"; }, "la voz no nombra nada"],
+  ["cierre sin tema", (g) => { g.revision.coherencia[4].contenido = "texto"; }, "El cierre no muestra el tema"],
+  ["anuncio disfrazado: a mano contra", (g) => { escena(g, "contexto").voiceover = "Responder a mano toma una hora, contra nada con un bot."; }, "Suena a anuncio"],
+  ["anuncio disfrazado: ahorro", (g) => { escena(g, "escalada").voiceover = "Piénsalo. Con respuestas guardadas ahorras tiempo, ¿a qué hora come?"; }, "Suena a anuncio"],
   ["una sola fuente", (g) => { g.revision.verificacion[0].fuentes.pop(); }, "fuente(s) completa(s)"],
   ["fuente sin cita", (g) => { g.revision.verificacion[0].fuentes[1].cita = ""; }, "fuente(s) completa(s)"],
   ["fuente sin fecha", (g) => { g.revision.verificacion[0].fuentes[1].consultado = "ayer"; }, "fuente(s) completa(s)"],

@@ -139,3 +139,31 @@ Para cada escena, en `revision.coherencia`:
 - Voz divertida, ágil y cercana; mismas reglas del perfil de voz y de las correcciones. Frases de 6 a 14 palabras, números en letras en la voz.
 - Un solo CTA, suave, de la rotación del formato (seguir, guardar, pregunta, puente solo en afín). Sin palabra en mayúsculas, sin "etiqueta", sin "compártelo para que llegue a más gente".
 - `caption_and_hashtags.cta_keyword`: vacío (`""`). La regla de la analítica "todo video lleva palabra" no aplica a este formato (decisión de Juan José del 18 dic).
+
+## Ficha visual obligatoria (desde 2026-12-18, manda sobre lo anterior)
+
+Juan José rechazó un piloto hecho con iconos, barras y sellos ("no aparece un gato, ni un ojo"). Regla central: **el tema es el protagonista visual**. Lo que se ve es el tema real, ilustrado y animado, con su mecanismo explicado. Antes de escribir una sola frase, el Guionista arma la ficha visual en `revision.ficha_visual`:
+
+- `estructuras[]`: cada parte real que se dibuja (`id`, `nombre` en español correcto, `sinonimos`, `que_es`, `como_funciona`, `dibujo` con forma, color, proporción y escala), cada una con **2 fuentes de dominios distintos** (url, cita textual y fecha de consulta).
+- `mecanismo[]`: los pasos de lo que pasa (qué le pasa a la luz, al agua o a la energía en cada punto), cada uno con 2 fuentes.
+- `movimiento`: qué se mueve y qué cambia a lo largo del video.
+- `colores` y `escala`: colores correctos (por ejemplo, la luz por longitud de onda) y qué no está a escala.
+- `cifras[]`: solo si el dato mismo es una cifra, con sus fuentes. Cualquier número en pantalla o en la voz debe estar aquí.
+- `mostrable`: si el tema no tiene una imagen real y clara que lo explique, se pone `false` y se cambia el tema o el enfoque.
+
+Luego el guion se escribe desde la ficha: **una frase por beat visual**, y cada frase nombra algo que se ve moverse o transformarse en ese momento. En `revision.coherencia[]` cada escena lleva además `contenido` (`tema`, `grafica` o `texto`) y `estructuras` (ids de la ficha).
+
+`revisar-dato.mjs` rechaza el guion en estos casos:
+- falta la ficha;
+- una estructura o un paso tiene menos de 2 fuentes independientes;
+- el tema real se ve menos del 70 % del tiempo;
+- las gráficas o iconos pasan del 15 %;
+- hay una escena de solo texto, salvo un gancho de menos de 1,5 s;
+- una escena muestra algo que no está en la ficha;
+- la voz no nombra lo que se ve;
+- el cierre no muestra el tema;
+- hay una metáfora sin justificar.
+
+Las metáforas solo se usan si es imposible mostrar lo real, y van justificadas.
+
+Ejemplos reales: `tools/render-local/storyboards/datos/gatos-vision.json` y `hojas-verdes.json` (ficha y storyboard en el mismo archivo).

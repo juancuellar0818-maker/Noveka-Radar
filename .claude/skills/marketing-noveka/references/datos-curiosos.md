@@ -167,3 +167,13 @@ El agente entrega esta tabla, con n y confianza en cada fila, y la agrega a `.cl
 | Mito o verdad · afín | 2 | … | … | … | … | Seguir (pocos datos) | baja |
 
 Decisiones posibles: **escalar** (más cupos), **mantener**, **pausar**, **probar** (un cambio, una variable). Cada una con su porqué en una línea. Con n < 4 por serie, la única decisión válida es "mantener y seguir midiendo".
+
+## Temas que se puedan mostrar (desde 2026-12-18)
+
+Los datos curiosos se ven: el tema real, ilustrado y animado, ocupa al menos el 70 % del video (ver la ficha visual en `guion-noveka/references/datos-curiosos.md`). Al elegir temas:
+
+- Solo entran al banco temas con una imagen real y clara que explique el mecanismo: un animal y su órgano, una planta y su célula, un objeto y cómo funciona, un lugar y su proceso. En cada tema del banco se anota `imagen_real`, una línea con qué se va a ver.
+- Si un tema solo se puede contar con gráficas o texto (una estadística sin objeto que mostrar, una opinión, una lista), se descarta o se cambia el enfoque hacia algo que se pueda dibujar.
+- Las cifras solo aparecen si el dato mismo es una cifra.
+
+**Medición de los pilotos (hipótesis, no conclusión).** En `metricas.datos_curiosos` se marca `estilo_visual`: `ilustracion_real` o `infografia`. En la revisión semanal se comparan la retención a los 3 s y el tiempo visto promedio de los dos grupos. Con menos de 5 videos por grupo, el resultado se reporta como señal, no como regla.

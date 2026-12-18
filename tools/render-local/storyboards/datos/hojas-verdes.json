@@ -1,0 +1,106 @@
+{
+  "id": "hojas-verdes",
+  "_nota": "Piloto (borrador). Sin voz: tiempos a ritmo de lectura. No se publica hasta que Juan José lo apruebe.",
+  "serie": "por_que_pasa",
+  "subtema": "",
+  "carril": "amplio",
+  "semilla": 113,
+  "tema_modulo": "hojas-verdes",
+  "fuente_rotulo": "Fuente: John Innes Centre y The Open University",
+  "ficha": {
+    "tema": "¿Por qué las hojas son verdes? La clorofila absorbe sobre todo la luz azul y la roja; la verde casi no la absorbe y se refleja, y esa es la que llega a nuestros ojos.",
+    "estructuras": [
+      { "id": "hoja", "nombre": "hoja", "sinonimos": ["hojas"], "que_es": "La hoja de una planta, donde ocurre la fotosíntesis.", "como_funciona": "Recibe la luz del sol; sus células tienen cloroplastos que la aprovechan.", "dibujo": "Hoja lanceolada con nervadura central y nervios laterales, verde de #1F7A35 a #8CE99A, peciolo corto.",
+        "fuentes": [
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre (28 ago 2019)", "cita": "The unused green light is reflected from the leaf and we see that light.", "consultado": "2026-12-18" },
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "most of the green light is reflected and so can be detected by our eyes", "consultado": "2026-12-18" } ] },
+      { "id": "luz-blanca", "nombre": "luz blanca", "sinonimos": ["luz del sol", "sol"], "que_es": "La luz del sol, que se ve blanca.", "como_funciona": "Lleva mezclados todos los colores del arcoíris.", "dibujo": "Haz blanco grueso que sale del sol.",
+        "fuentes": [
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Sunlight (white light) comprises all the colours of the rainbow.", "consultado": "2026-12-18" },
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "is made up of the rainbow of colours, stretching from purple through to red", "consultado": "2026-12-18" } ] },
+      { "id": "colores", "nombre": "colores", "sinonimos": ["todos los colores"], "que_es": "Los colores que forman la luz visible, del violeta al rojo.", "como_funciona": "Cada color es una longitud de onda: violeta la más corta (~380 nm), rojo la más larga (~700 nm).", "dibujo": "El haz blanco se abre en siete rayos con el color de su longitud de onda (420, 460, 495, 535, 575, 610 y 660 nm, convertidos con nmAColor).",
+        "fuentes": [
+          { "url": "https://science.nasa.gov/ems/09_visiblelight/", "medio": "NASA Science (act. 4 ago 2023)", "cita": "Violet has the shortest wavelength, at around 380 nanometers, and red has the longest wavelength, at around 700 nanometers.", "consultado": "2026-12-18" },
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "Visible light has wavelengths from 380 nanometres for purple, through to 730 nanometres for red.", "consultado": "2026-12-18" } ] },
+      { "id": "celula", "nombre": "célula", "sinonimos": ["células"], "que_es": "Las células del interior de la hoja (mesófilo).", "como_funciona": "Guardan los cloroplastos, donde se capta la luz.", "dibujo": "Células alargadas con pared verde clara, en filas; cloroplastos pegados a la pared.",
+        "fuentes": [
+          { "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "medio": "OpenStax Biology 2e (2018)", "cita": "For plants, chloroplast-containing cells exist mostly in the mesophyll.", "consultado": "2026-12-18" },
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "That process takes place in specific compartments within cells called chloroplasts.", "consultado": "2026-12-18" } ] },
+      { "id": "cloroplasto", "nombre": "cloroplastos", "sinonimos": ["cloroplasto"], "que_es": "Compartimentos verdes dentro de las células.", "como_funciona": "Tienen la clorofila que capta la energía de la luz.", "dibujo": "Óvalos verdes con doble membrana; en corte, pilas de discos adentro.",
+        "fuentes": [
+          { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits, Causes of Color", "cita": "Chlorophyll is found in the chloroplasts of plants.", "consultado": "2026-12-18" },
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Chloroplasts contain molecules of chlorophyll, a green pigment that captures energy from sunlight.", "consultado": "2026-12-18" } ] },
+      { "id": "tilacoides", "nombre": "tilacoides", "sinonimos": [], "que_es": "Discos de membrana apilados dentro del cloroplasto (cada pila es un grana).", "como_funciona": "En su membrana está la clorofila.", "dibujo": "Discos verdes redondeados en pilas de siete, unidos por láminas delgadas.",
+        "fuentes": [
+          { "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "medio": "OpenStax Biology 2e", "cita": "Within the chloroplast are stacked, disc-shaped structures called thylakoids.", "consultado": "2026-12-18" },
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "Chloroplasts contain many discs called thylakoids, which are packed with chlorophyll.", "consultado": "2026-12-18" } ] },
+      { "id": "clorofila", "nombre": "clorofila", "sinonimos": [], "que_es": "El pigmento verde que capta la luz.", "como_funciona": "Absorbe sobre todo la luz azul y la roja; la verde casi no.", "dibujo": "El verde brillante de los discos; se enciende al absorber.",
+        "fuentes": [
+          { "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "medio": "OpenStax Biology 2e", "cita": "Embedded in the thylakoid membrane is chlorophyll, a pigment", "consultado": "2026-12-18" },
+          { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits", "cita": "chlorophyll absorbs light in the red (long wavelength) and the blue (short wavelength) regions", "consultado": "2026-12-18" } ] },
+      { "id": "luz-azul", "nombre": "luz azul", "sinonimos": ["azul"], "que_es": "La parte azul de la luz (longitud de onda corta, ~460 nm).", "como_funciona": "La clorofila la absorbe.", "dibujo": "Rayo y fotones color nmAColor(460) que se apagan con un destello al entrar en los discos.",
+        "fuentes": [
+          { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits", "cita": "a wavelength of 460 nm", "consultado": "2026-12-18" },
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Chlorophyll absorbs much of the blue and red light that falls on it", "consultado": "2026-12-18" } ] },
+      { "id": "luz-roja", "nombre": "luz roja", "sinonimos": ["roja", "rojo"], "que_es": "La parte roja de la luz (longitud de onda larga, cerca del extremo de ~700 nm).", "como_funciona": "La clorofila la absorbe.", "dibujo": "Rayo y fotones color nmAColor(660) que se apagan con un destello al entrar en los discos.",
+        "fuentes": [
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Chlorophyll absorbs much of the blue and red light that falls on it", "consultado": "2026-12-18" },
+          { "url": "https://openlab.citytech.cuny.edu/bio1101coursehub/?p=3639", "medio": "OpenLab at City Tech (CUNY)", "cita": "absorb light best at wavelengths in the violet-blue range and red range", "consultado": "2026-12-18" } ] },
+      { "id": "luz-verde", "nombre": "luz verde", "sinonimos": ["verde"], "que_es": "La parte verde de la luz (entre 500 y 600 nm).", "como_funciona": "La clorofila casi no la absorbe: se refleja y llega a nuestros ojos.", "dibujo": "Rayo color nmAColor(535) que llega a la hoja, rebota y viaja hasta el ojo.",
+        "fuentes": [
+          { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits", "cita": "Green light is not absorbed but reflected, making the plant appear green.", "consultado": "2026-12-18" },
+          { "url": "https://openlab.citytech.cuny.edu/bio1101coursehub/?p=3639", "medio": "OpenLab at City Tech (CUNY)", "cita": "Wavelengths that are not absorbed are reflected. This is why we see leaves as green.", "consultado": "2026-12-18" } ] },
+      { "id": "ojo", "nombre": "ojo", "sinonimos": ["ojos"], "que_es": "El ojo de quien mira la hoja.", "como_funciona": "Recibe la luz verde que devuelve la hoja; por eso la vemos verde.", "dibujo": "Ojo humano de frente, iris café; se ilumina de verde cuando llega el rayo.",
+        "fuentes": [
+          { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "most of the green light is reflected and so can be detected by our eyes", "consultado": "2026-12-18" },
+          { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "The unused green light is reflected from the leaf and we see that light.", "consultado": "2026-12-18" } ] }
+    ],
+    "mecanismo": [
+      { "id": "h1", "paso": "La luz del sol se ve blanca, pero lleva todos los colores.", "fuentes": [
+        { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Sunlight (white light) comprises all the colours of the rainbow.", "consultado": "2026-12-18" },
+        { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "is made up of the rainbow of colours", "consultado": "2026-12-18" } ] },
+      { "id": "h2", "paso": "En las células de la hoja hay cloroplastos, y dentro de ellos pilas de tilacoides con clorofila en su membrana.", "fuentes": [
+        { "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "medio": "OpenStax Biology 2e", "cita": "Within the chloroplast are stacked, disc-shaped structures called thylakoids.", "consultado": "2026-12-18" },
+        { "url": "https://jic.ac.uk/blog/why-are-plants-green/", "medio": "John Innes Centre", "cita": "Chloroplasts contain many discs called thylakoids, which are packed with chlorophyll.", "consultado": "2026-12-18" } ] },
+      { "id": "h3", "paso": "La clorofila absorbe sobre todo la luz azul y la roja.", "fuentes": [
+        { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits", "cita": "chlorophyll absorbs light in the red (long wavelength) and the blue (short wavelength) regions", "consultado": "2026-12-18" },
+        { "url": "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "medio": "The Open University, OpenLearn", "cita": "Chlorophyll absorbs much of the blue and red light that falls on it", "consultado": "2026-12-18" } ] },
+      { "id": "h4", "paso": "La luz verde casi no se absorbe: se refleja y llega a nuestros ojos, por eso vemos la hoja verde.", "fuentes": [
+        { "url": "https://www.webexhibits.org/causesofcolor/7A.html", "medio": "Webexhibits", "cita": "Green light is not absorbed but reflected, making the plant appear green.", "consultado": "2026-12-18" },
+        { "url": "https://openlab.citytech.cuny.edu/bio1101coursehub/?p=3639", "medio": "OpenLab at City Tech (CUNY)", "cita": "Wavelengths that are not absorbed are reflected. This is why we see leaves as green.", "consultado": "2026-12-18" } ] }
+    ],
+    "movimiento": "La hoja al sol; un haz blanco sale del sol y se abre en sus colores antes de llegar a la hoja; zoom de escala de la hoja a sus células y sus cloroplastos; un cloroplasto se abre en corte y sus tilacoides se apilan; llegan rayos azules y rojos que se apagan en los discos (absorción) mientras los discos se encienden; un rayo verde rebota en la hoja y llega a un ojo; al final la hoja entera devuelve rayos verdes hacia quien mira.",
+    "colores": [
+      { "nombre": "azul", "nm": 460, "uso": "luz absorbida", "fuente": "Webexhibits (460 nm como ejemplo de azul)" },
+      { "nombre": "verde", "nm": 535, "uso": "luz reflejada", "fuente": "Webexhibits: zona de 500 a 600 nm que la clorofila casi no absorbe" },
+      { "nombre": "rojo", "nm": 660, "uso": "luz absorbida", "fuente": "NASA: el rojo es el extremo largo, cerca de 700 nm" }
+    ],
+    "matiz": "Parte de la luz verde también atraviesa la hoja o se dispersa dentro de ella; el video dice 'rebota', como las fuentes ('reflected').",
+    "escala": "Hoja, célula, cloroplasto y tilacoides no están a escala entre sí: el zoom de escala lo deja claro al cambiar de nivel.",
+    "cifras": [],
+    "referencias_dibujo": "Ninguna imagen copiada ni calcada: todo se dibujó desde las descripciones de las fuentes."
+  },
+  "planos": [
+    { "rol": "hook", "frase": "¿Por qué las hojas son verdes?", "ancla": "hojas", "visual": "tema", "escena": "hoja-sol", "titulo": "¿Por qué las hojas son verdes?", "cursiva": "verdes",
+      "muestra": "Una hoja a pleno sol, con rayos de luz que llegan a ella y la cámara acercándose", "estructuras": ["hoja", "luz-blanca"], "pasos": [], "tecnica": "escena", "etiquetas": [],
+      "porque": "El protagonista (la hoja) y la pregunta en el primer cuadro" },
+    { "rol": "contexto", "frase": "La luz del sol trae todos los colores mezclados", "ancla": "colores", "visual": "tema", "escena": "luz-blanca",
+      "muestra": "Un haz blanco sale del sol y se abre en siete rayos de colores (violeta a rojo) que caen sobre la hoja", "estructuras": ["luz-blanca", "colores", "hoja"], "pasos": ["h1"], "tecnica": "rayos", "etiquetas": ["luz blanca", "colores"],
+      "porque": "Se ve que la luz blanca no es un solo color antes de llegar a la hoja" },
+    { "rol": "contexto", "frase": "Entra a la hoja, a células llenas de cloroplastos", "ancla": "cloroplastos", "visual": "tema", "escena": "zoom-celula",
+      "muestra": "Zoom de escala de la hoja a su tejido: células alargadas con cloroplastos verdes pegados a la pared", "estructuras": ["hoja", "celula", "cloroplasto"], "pasos": ["h2"], "tecnica": "zoom-escala", "etiquetas": ["célula", "cloroplastos"],
+      "porque": "La cámara se mete en la hoja hasta donde ocurre lo que se explica" },
+    { "rol": "escalada", "frase": "Adentro hay pilas de tilacoides cargados de clorofila", "ancla": "tilacoides", "visual": "tema", "escena": "cloroplasto",
+      "muestra": "Un cloroplasto se abre en corte y sus discos (tilacoides) se apilan uno a uno; los discos verdes llevan la clorofila", "estructuras": ["cloroplasto", "tilacoides", "clorofila"], "pasos": ["h2"], "tecnica": "corte", "etiquetas": ["tilacoides", "clorofila"],
+      "porque": "Muestra dónde está exactamente la clorofila antes de ver qué hace" },
+    { "rol": "escalada", "frase": "La clorofila absorbe sobre todo la luz azul y la roja", "ancla": "clorofila", "visual": "tema", "escena": "absorbe",
+      "muestra": "Rayos y fotones azules y rojos entran en las pilas de tilacoides y se apagan con un destello mientras los discos se encienden", "estructuras": ["clorofila", "tilacoides", "luz-azul", "luz-roja"], "pasos": ["h3"], "tecnica": "rayos", "etiquetas": ["luz azul", "luz roja"],
+      "porque": "La absorción se ve: la luz entra y desaparece en los discos" },
+    { "rol": "revelacion", "frase": "El verde casi no lo absorbe: rebota y llega a tus ojos", "ancla": "verde", "visual": "tema", "escena": "rebota",
+      "muestra": "Sobre la superficie de la hoja, el azul y el rojo se apagan; el rayo verde rebota y viaja hasta un ojo, que se ilumina de verde", "estructuras": ["luz-verde", "luz-azul", "luz-roja", "celula", "ojo"], "pasos": ["h3", "h4"], "tecnica": "rayos", "etiquetas": ["luz verde"],
+      "porque": "La respuesta completa en una imagen: lo que la hoja no usa es lo que vemos" },
+    { "rol": "remate", "frase": "Por eso la ves verde: es la luz que la hoja devuelve", "ancla": "hoja", "visual": "tema", "escena": "remate-hoja", "cta": "Síguenos para el próximo porqué",
+      "muestra": "La hoja completa al sol; de ella salen rayos verdes hacia quien mira y la hoja se ilumina", "estructuras": ["hoja", "luz-verde"], "pasos": ["h4"], "tecnica": "escena", "etiquetas": [],
+      "porque": "Vuelve a la hoja del gancho (bucle) con la respuesta dibujada encima" }
+  ]
+}

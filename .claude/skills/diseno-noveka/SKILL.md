@@ -132,6 +132,18 @@ La plantilla de historia ahora tiene profundidad real:
 - **Corte limpio** entre escenas (sin doble exposición) y el rótulo "Historia de ejemplo" una sola vez, 2,5 s.
 - **CTA sin caja de comentario falsa:** solo "Comenta PALABRA" y `ctaSub`.
 
+## Datos curiosos (F16, desde 2026-12-18, en prueba)
+
+Formato de atracción (seguir, guardar, ir a la web), no vende. Guía completa: `references/datos-curiosos.md`. Se arma aparte del Anuncio Pro, que no cambia: composición `tools/render-local/src/dato/` y armador `tools/render-local/dato.mjs`.
+
+- **Storyboard obligatorio** (`storyboards/datos/<id>.json`): por plano, rol, frase, ancla, pieza, porqué y datos. Si la imagen no ilustra la frase, o una cifra se ve y no se dice, no se renderiza nada.
+- **Lenguaje de datos:** número de rodillo, lado a lado, barras, línea, pictograma, mapa esquemático ("no a escala"), icono con etiquetas, veredicto MITO/VERDAD, texto cinético y remate. Todo en 2D elegante. El 3D solo si aporta, y en este formato aún no hace falta.
+- **Identidad:** base y azules Noveka más un color por serie (ámbar, coral, lila, menta, cielo), cabecera discreta "noveka · serie", rótulo "Fuente: …" en revelación y remate. Cuadro 0 con texto y movimiento.
+- **Movimiento:** cada animación ocupa su plano, sin bucles. Las transiciones salen de la relación entre planos y no se repiten.
+- **Cero reciclaje:** ADN contra los últimos 10 datos curiosos (más de 20 % fuerza otra semilla) y similitud por cuadros contra los últimos 10 videos de la cuenta (por debajo de 20 %).
+- **Sonido propio:** música y efectos generados por fórmula, a -14 LUFS. El piloto va sin voz; con voz se pasa `--voz=` y los tiempos salen de ElevenLabs.
+- **QA:** la entrega pide `listo: true` en `metricas.json` y revisar `hoja.png` y `storyboard.png` antes de subir.
+
 ## Catálogo de escenas (lo que da la variedad)
 
 La plantilla v2 trae `ui` (celular + tarjeta lateral + ranuras), `toon` (ilustración) y `cta`. La variedad sale de **cómo combinas** estas piezas y de cambiar el contenido:
