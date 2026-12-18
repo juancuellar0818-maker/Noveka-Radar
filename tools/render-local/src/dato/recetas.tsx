@@ -52,7 +52,7 @@ export const Rayo: React.FC<{ pts: P[]; k: number; color: string; ancho?: number
 };
 
 /** Fotones que salen uno tras otro y viajan UNA vez por el camino (sin bucle). hasta < 1: se detienen (se absorben). */
-export const Fotones: React.FC<{ pts: P[]; t: number; t0: number; n: number; gap: number; viaje: number; color: string; r?: number; hasta?: number; destello?: boolean }> = ({ pts, t, t0, n, gap, viaje, color, r = 8, hasta = 1, destello = false }) => (
+export const Fotones: React.FC<{ pts: P[]; t: number; t0: number; n: number; gap: number; viaje: number; color: string; r?: number; hasta?: number; destello?: boolean; estela?: number }> = ({ pts, t, t0, n, gap, viaje, color, r = 8, hasta = 1, destello = false, estela = 0 }) => (
   <g>
     {Array.from({ length: n }, (_, i) => {
       const s = t0 + i * gap; const k = (t - s) / viaje;
@@ -64,7 +64,10 @@ export const Fotones: React.FC<{ pts: P[]; t: number; t0: number; n: number; gap
         return <circle key={i} cx={p.x} cy={p.y} r={r * (1 + e * 3)} fill="none" stroke={color} strokeWidth={3 * (1 - e)} opacity={1 - e} />;
       }
       const p = puntoEn(pts, k);
-      return <circle key={i} cx={p.x} cy={p.y} r={r} fill="#FFFFFF" style={{ filter: `drop-shadow(0 0 ${r * 1.6}px ${color})` }} />;
+      return <g key={i}>
+        {Array.from({ length: estela }, (_, e) => { const q = puntoEn(pts, Math.max(0, k - (e + 1) * 0.022)); return <circle key={e} cx={q.x} cy={q.y} r={r * (1 - (e + 1) / (estela + 1.5))} fill={color} opacity={0.5 * (1 - e / estela)} />; })}
+        <circle cx={p.x} cy={p.y} r={r} fill="#FFFFFF" style={{ filter: `drop-shadow(0 0 ${r * 1.6}px ${color})` }} />
+      </g>;
     })}
   </g>
 );

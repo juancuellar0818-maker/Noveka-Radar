@@ -51,7 +51,7 @@ const Gato: React.FC<{ hx: number; hy: number; luz: number; brillo: number; pupi
           <ellipse cx={x} cy={y} rx={40} ry={30} fill={`url(#${id}-iris)`} opacity={0.25 + 0.75 * Math.max(brillo, luz * 0.6)} />
           <ellipse cx={x} cy={y} rx={mezclar(5, 27, pupila)} ry={28} fill="#020305" />
           <ellipse cx={x} cy={y} rx={mezclar(5, 27, pupila) * 0.8} ry={22} fill={BRILLO_OJO} opacity={0.7 * brillo} />
-          <circle cx={x - 12} cy={y - 10} r={6} fill="#FFFFFF" opacity={0.25 + 0.6 * luz} />
+          <circle cx={x - 12} cy={y - 10} r={6} fill="#FFFFFF" opacity={0.6 * luz} />
         </g>
       ))}
       <path d={`M${hx - 14} ${hy + 44} L${hx + 14} ${hy + 44} L${hx} ${hy + 60} Z`} fill="#C98A9A" opacity={0.5 + 0.4 * luz} />
@@ -70,7 +70,7 @@ const GatoNoche: React.FC<{ c: C }> = ({ c }) => {
   const k = ease("cubic-inout", c.u);
   return (
     <Svg>
-      <g transform={zoomG(k, { x: 540, y: 900, s: 1 }, { x: 500, y: 880, s: 1.32 }, 900)}>
+      <g transform={zoomG(k, { x: 520, y: 930, s: 1.22 - 0.03 * Math.sin(Math.min(1, c.u * 6) * Math.PI) }, { x: 500, y: 880, s: 1.6 }, 900)}>
         <Cuarto luz={0.55} id="gn" />
         <Gato hx={470} hy={900} luz={0.55} brillo={0.55 + 0.45 * k} pupila={0.85} cola={k} id="gn" />
       </g>
@@ -114,7 +114,7 @@ const Pupila: React.FC<{ c: C }> = ({ c }) => {
 };
 
 // Ojo en corte transversal (vista lateral, la luz entra por la izquierda). Se reutiliza dentro de este video.
-const OjoCorte: React.FC<{ corte: number; luz: number; brilloRetina: number; id: string }> = ({ corte, luz, brilloRetina, id }) => {
+const OjoCorte: React.FC<{ corte: number; luz: number; brilloRetina: number; id: string; gris?: number }> = ({ corte, luz, brilloRetina, id, gris = 0 }) => {
   const arco = (r: number, a0: number, a1: number) => `M${560 + r * Math.cos(a0)} ${820 + r * Math.sin(a0)} A${r} ${r} 0 0 1 ${560 + r * Math.cos(a1)} ${820 + r * Math.sin(a1)}`;
   const g = (d: number) => (d * Math.PI) / 180;
   return (
@@ -124,12 +124,14 @@ const OjoCorte: React.FC<{ corte: number; luz: number; brilloRetina: number; id:
         <radialGradient id={`${id}-vitreo`} cx="0.45" cy="0.5"><stop offset="0" stopColor="#16263D" /><stop offset="1" stopColor="#0B1422" /></radialGradient>
         <clipPath id={`${id}-corte`}><rect x={0} y={480} width={1080} height={700 * corte} /></clipPath>
       </defs>
-      <circle cx={560} cy={820} r={330} fill="none" stroke="#334155" strokeWidth={4} strokeDasharray="10 14" opacity={1 - corte} />
+      <circle cx={560} cy={820} r={324} fill={`url(#${id}-vitreo)`} stroke="#CBD5E1" strokeWidth={8} opacity={1 - corte} /><ellipse cx={420} cy={700} rx={60} ry={28} fill="#FFFFFF" opacity={0.18 * (1 - corte)} transform="rotate(-35 420 700)" />
       <g clipPath={`url(#${id}-corte)`}>
         <circle cx={560} cy={820} r={322} fill={`url(#${id}-vitreo)`} />
         <path d={arco(322, g(-145), g(145))} fill="none" stroke="#CBD5E1" strokeWidth={18} />
-        <path d={arco(300, g(-72), g(72))} fill="none" stroke={RETINA} strokeWidth={16} opacity={0.55 + 0.45 * brilloRetina} style={{ filter: `drop-shadow(0 0 ${14 * brilloRetina}px ${RETINA})` }} />
-        <path d={arco(313, g(-70), g(-8))} fill="none" stroke={TAPETUM} strokeWidth={9} opacity={0.35 + 0.65 * luz} />
+        <path d={arco(300, g(-72), g(72))} fill="none" stroke={RETINA} strokeWidth={16} opacity={(0.55 + 0.45 * brilloRetina) * (1 - gris)} style={{ filter: `drop-shadow(0 0 ${14 * brilloRetina}px ${RETINA})` }} />
+        <path d={arco(300, g(-72), g(72))} fill="none" stroke="#3B4658" strokeWidth={16} opacity={gris} />
+        <path d={arco(313, g(-70), g(-8))} fill="none" stroke={TAPETUM} strokeWidth={9} opacity={(0.35 + 0.65 * luz) * (1 - gris)} />
+        <path d={arco(313, g(-70), g(-8))} fill="none" stroke="#2B3A4A" strokeWidth={9} opacity={gris} />
         <path d="M298 636 Q170 820 298 1004" fill="rgba(158,197,255,0.12)" stroke="#9EC5FF" strokeWidth={10} />
         <line x1={322} y1={668} x2={322} y2={768} stroke="#86B24F" strokeWidth={22} strokeLinecap="round" />
         <line x1={322} y1={872} x2={322} y2={972} stroke="#86B24F" strokeWidth={22} strokeLinecap="round" />
@@ -142,21 +144,27 @@ const rayosOjo = (dy: number): P[] => [[100, 820 + dy], [236, 820 + dy * 0.92], 
 
 // 3. Corte del ojo: la luz entra por la córnea y la pupila, el cristalino la enfoca en la retina.
 const CorteOjo: React.FC<{ c: C }> = ({ c }) => {
-  const corte = ease("cubic-inout", clamp(c.t / (c.dur * 0.3)));
-  const kr = (i: number) => tramo(c.t, c.dur * 0.24 + i * c.dur * 0.16, c.dur * 0.4, "cubic-inout");
+  const corte = ease("cubic-inout", clamp(0.18 + (c.t / (c.dur * 0.3)) * 0.82));
+  const kr = (i: number) => tramo(c.t, c.dur * 0.2 + i * c.dur * 0.05, c.dur * 0.5, "cubic-inout");
   const llega = clamp((c.t - c.dur * 0.62) / (c.dur * 0.35));
   const a = c.plan.paleta.acento2;
+  // Las etiquetas viven fuera del grupo con zoom: sus puntos se pasan a pantalla con la misma cámara.
+  const kz = ease("cubic-inout", c.u), zs = Math.exp(mezclar(Math.log(1.08), Math.log(1.32), kz)), zx = mezclar(520, 640, kz), zy = mezclar(830, 820, kz);
+  const pant = (x: number, y: number) => ({ x: 540 + zs * (x - zx), y: 820 + zs * (y - zy) });
+  const pCor = pant(244, 746), pCri = pant(385, 800), pRet = pant(820, 670);
   return (
     <Svg>
-      <g transform={zoomG(ease("cubic-inout", c.u), { x: 520, y: 830, s: 1.08 }, { x: 640, y: 820, s: 1.32 })}>
+      <g transform={zoomG(kz, { x: 520, y: 830, s: 1.08 }, { x: 640, y: 820, s: 1.32 })}>
         <OjoCorte corte={corte} luz={0.3} brilloRetina={llega} id="co" />
         <LineaCorte k={corte} x0={220} x1={900} y0={480} y1={1180} color={a} />
         {[-70, 0, 70].map((dy, i) => <Rayo key={i} pts={rayosOjo(dy)} k={kr(i)} color={LUNA} ancho={7} />)}
         <Destello x={858} y={820} t={c.t} t0={c.dur * 0.72} color={RETINA} r={46} />
       </g>
-      <Etiqueta x={236} y={700} lx={240} ly={560} texto="córnea" k={tramo(c.t, c.dur * 0.3, 0.7)} color={a} ancla="centro" />
-      <Etiqueta x={392} y={720} lx={470} ly={470} texto="cristalino" k={tramo(c.t, c.dur * 0.45, 0.7)} color={a} ancla="centro" />
-      <Etiqueta x={880} y={700} lx={790} ly={560} texto="retina" k={tramo(c.t, c.dur * 0.66, 0.7)} color={a} ancla="centro" />
+      <g opacity={clamp((c.dur - c.t) / 0.45)}>
+        <Etiqueta x={pCor.x} y={pCor.y} lx={pCor.x - 20} ly={pCor.y - 190} texto="córnea" k={tramo(c.t, c.dur * 0.3, 0.7)} color={a} ancla="centro" />
+        <Etiqueta x={pCri.x} y={pCri.y} lx={pCri.x + 80} ly={pCri.y - 330} texto="cristalino" k={tramo(c.t, c.dur * 0.45, 0.7)} color={a} ancla="centro" />
+        <Etiqueta x={pRet.x} y={pRet.y} lx={pRet.x - 40} ly={pRet.y - 120} texto="retina" k={tramo(c.t, c.dur * 0.66, 0.7)} color={a} ancla="centro" />
+      </g>
     </Svg>
   );
 };
@@ -199,7 +207,7 @@ const Retina: React.FC<{ c: C }> = ({ c }) => {
       <g opacity={1 - capa} transform={zoomG(kz, { x: 560, y: 820, s: 1 }, { x: 858, y: 820, s: 6 })}><OjoCorte corte={1} luz={0.3} brilloRetina={0.6} id="re" /></g>
       <g opacity={capa} transform={zoomG(c.u, { x: 540, y: 830, s: 1.12 }, { x: 540, y: 830, s: 1.0 })}>
         <Fotorreceptores encendido={encendido} tapetum={0.2} />
-        {COLUMNAS.map((col, i) => (col.cono ? null : <Fotones key={i} pts={[[col.x, 330], [col.x, 900]]} t={c.t} t0={llegada(i)} n={1} gap={1} viaje={0.6} color={LUNA} r={7} hasta={1} destello />))}
+        {COLUMNAS.map((col, i) => (col.cono ? null : <Fotones key={i} pts={[[col.x, 330], [col.x, 900]]} t={c.t} t0={llegada(i)} n={1} gap={1} viaje={0.6} color={LUNA} r={7} hasta={1} destello estela={6} />))}
       </g>
       <Etiqueta x={COLUMNAS[8].x} y={960} lx={300} ly={1230} texto="bastones" k={tramo(c.t, c.dur * 0.5, 0.7)} color={a} ancla="centro" />
       <Etiqueta x={COLUMNAS[15].x} y={930} lx={760} ly={1230} texto="conos" k={tramo(c.t, c.dur * 0.68, 0.7)} color={CONO} ancla="centro" />
@@ -229,7 +237,7 @@ const Tapetum: React.FC<{ c: C }> = ({ c }) => {
           const x = COLUMNAS[ci].x;
           const pts: P[] = [[x - 40, 330], [x, 1112], [x + 40, 330]];
           return <g key={j}>
-            <Fotones pts={pts} t={c.t} t0={bajada(j)} n={1} gap={1} viaje={1.6} color={LUNA} r={8} hasta={0.92} destello />
+            <Fotones pts={pts} t={c.t} t0={bajada(j)} n={1} gap={1} viaje={1.6} color={LUNA} r={8} hasta={0.92} destello estela={6} />
             <Destello x={x} y={1112} t={c.t} t0={bajada(j) + 0.8} color={TAPETUM} r={40} />
           </g>;
         })}
@@ -241,13 +249,13 @@ const Tapetum: React.FC<{ c: C }> = ({ c }) => {
 
 // 6. Sin nada de luz: los rayos se apagan, la retina y el tapetum no tienen qué devolver.
 const SinLuz: React.FC<{ c: C }> = ({ c }) => {
-  const apaga = clamp((c.u - 0.04) / 0.92);
+  const apaga = clamp((c.u - 0.02) / 0.3);
   return (
     <Svg>
       <rect width={1080} height={1920} fill="#0B1322" />
       <g transform={zoomG(c.u, { x: 640, y: 820, s: 1.3 }, { x: 560, y: 840, s: 0.95 })} opacity={1 - apaga * 0.3}>
-        <OjoCorte corte={1} luz={0.9 * (1 - apaga)} brilloRetina={1 - apaga} id="sl" />
-        {[-70, 0, 70].map((dy, i) => <Rayo key={i} pts={rayosOjo(dy)} k={1} cabeza={false} color={LUNA} ancho={7} desvanece={clamp(apaga * 1.15 - i * 0.07)} />)}
+        <OjoCorte corte={1} luz={0.9 * (1 - apaga)} brilloRetina={1 - apaga} gris={apaga} id="sl" />
+        {[-70, 0, 70].map((dy, i) => <Rayo key={i} pts={rayosOjo(dy)} k={1} cabeza={false} color={LUNA} ancho={7} desvanece={clamp(apaga * 1.3 - i * 0.05)} />)}
       </g>
     </Svg>
   );

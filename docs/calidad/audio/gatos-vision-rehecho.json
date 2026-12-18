@@ -1,0 +1,30 @@
+{
+  "id": "gatos-vision",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\calidad\\rehecho\\gatos-vision\\gatos-vision-v2.mp4",
+  "lufs": -14.1,
+  "lra": 3.4,
+  "pico_dbtp": -1.5,
+  "duracion_s": 29.12,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.969,
+    "perdida_al_sumar_db": 0.1
+  },
+  "sfx_total": 10,
+  "sfx_por_segundo": 0.34,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -120,
+    "max_abs": 120
+  },
+  "cortes_en_pulso": {
+    "bpm": 90,
+    "pct_a_70ms": 33,
+    "desfase_mediano_ms": 167
+  },
+  "tempo_detectado_bpm": 89.1,
+  "musica": "musica/curioso/andreas-theme",
+  "atribucion": "Andreas Theme Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "segundos_mezcla": 5.5
+}

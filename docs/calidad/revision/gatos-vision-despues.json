@@ -1,0 +1,16 @@
+{
+  "id": "gatos-vision",
+  "promedio_antes": 3.0,
+  "promedio_despues": 3.0,
+  "puntajes": {
+    "profundidad_capas": { "antes": 2, "despues": 2 },
+    "luz_color": { "antes": 3, "despues": 3 },
+    "calidad_movimiento": { "antes": 3, "despues": 3 },
+    "tipografia_legibilidad": { "antes": 3, "despues": 3 },
+    "composicion_encuadre": { "antes": 3, "despues": 3 },
+    "coherencia_dicho_visto": { "antes": 4, "despues": 4 },
+    "riqueza_detalle": { "antes": 2, "despues": 2 },
+    "consistencia_marca": { "antes": 3, "despues": 3 },
+    "gancho_cierre": { "antes": 4, "despues": 4 }
+  }
+}

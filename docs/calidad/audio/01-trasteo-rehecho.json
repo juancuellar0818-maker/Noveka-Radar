@@ -1,0 +1,42 @@
+{
+  "id": "01-trasteo",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\calidad\\rehecho\\01-trasteo\\01-trasteo-v2.mp4",
+  "lufs": -14.1,
+  "lra": 1.9,
+  "pico_dbtp": -1.2,
+  "duracion_s": 21.8,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.998,
+    "perdida_al_sumar_db": 0
+  },
+  "voz_sobre_musica_lu": 20.1,
+  "ducking_db": 5.8,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 21.4,
+    "250-500 Hz": 27.7,
+    "500-1000 Hz": 21.6,
+    "1000-2000 Hz": 23.8,
+    "2000-4000 Hz": 25,
+    "4000-8000 Hz": 16.5
+  },
+  "voz_lufs_pre": -19.8,
+  "voz_huecos_s": [],
+  "sfx_total": 8,
+  "sfx_por_segundo": 0.37,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -120,
+    "max_abs": 120
+  },
+  "cortes_en_pulso": {
+    "bpm": 118,
+    "pct_a_70ms": 33,
+    "desfase_mediano_ms": 206
+  },
+  "tempo_detectado_bpm": 117.5,
+  "musica": "musica/energetico/fantasia-fantasia",
+  "atribucion": "Fantasia Fantasia Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "segundos_mezcla": 4.2
+}
