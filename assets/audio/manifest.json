@@ -77,7 +77,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Paradise Found Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11.5
     },
     {
       "id": "musica/energetico/voxel-revolution",
@@ -97,7 +98,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Voxel Revolution Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -12.2
     },
     {
       "id": "musica/energetico/loopster",
@@ -117,7 +119,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Loopster Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -18.6
     },
     {
       "id": "musica/energetico/fantasia-fantasia",
@@ -137,7 +140,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Fantasia Fantasia Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -10.7
     },
     {
       "id": "musica/curioso/galactic-rap",
@@ -157,7 +161,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Galactic Rap Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -17.9
     },
     {
       "id": "musica/curioso/envision",
@@ -177,7 +182,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Envision Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -14.4
     },
     {
       "id": "musica/curioso/derp-nugget",
@@ -197,7 +203,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Derp Nugget Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -12.3
     },
     {
       "id": "musica/curioso/andreas-theme",
@@ -217,7 +224,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Andreas Theme Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11.3
     },
     {
       "id": "musica/calido/morning",
@@ -237,7 +245,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Morning Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -18
     },
     {
       "id": "musica/calido/pleasant-porridge",
@@ -257,7 +266,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Pleasant Porridge Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -18.6
     },
     {
       "id": "musica/calido/del-rio-bravo",
@@ -277,7 +287,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Del Rio Bravo Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -12.5
     },
     {
       "id": "musica/calido/late-night-radio",
@@ -297,7 +308,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Late Night Radio Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -13.2
     },
     {
       "id": "musica/tecnologico/brain-dance",
@@ -317,7 +329,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Brain Dance Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -16.3
     },
     {
       "id": "musica/tecnologico/newer-wave",
@@ -337,7 +350,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Newer Wave Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11.9
     },
     {
       "id": "musica/tecnologico/screen-saver",
@@ -357,7 +371,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Screen Saver Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -17.6
     },
     {
       "id": "musica/emotivo/reawakening",
@@ -377,7 +392,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Reawakening Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -35.1
     },
     {
       "id": "musica/emotivo/dream-culture",
@@ -397,7 +413,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Dream Culture Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -17.2
     },
     {
       "id": "musica/emotivo/danse-morialta",
@@ -417,7 +434,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Danse Morialta Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -13.4
     },
     {
       "id": "musica/divertido/goblin-tinker-soldier-spy",
@@ -437,7 +455,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Goblin Tinker Soldier Spy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.6
     },
     {
       "id": "musica/divertido/android-sock-hop",
@@ -457,7 +476,8 @@
       "fuente_licencia": "https://incompetech.com/music/royalty-free/faq.html",
       "atribucion": "Android Sock Hop Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -9.3
     },
     {
       "id": "musica/energetico/mi-gente",
@@ -478,7 +498,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.9,
+      "bpm_medido": 55
     },
     {
       "id": "musica/energetico/reggaetton",
@@ -499,7 +521,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -14.6,
+      "bpm_medido": 184.6
     },
     {
       "id": "musica/calido/esperanza",
@@ -520,7 +544,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -16.9,
+      "bpm_medido": 172.3
     },
     {
       "id": "musica/emotivo/spanish-heart",
@@ -541,7 +567,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.1,
+      "bpm_medido": 89.1
     },
     {
       "id": "musica/curioso/curiosity",
@@ -562,7 +590,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11.2,
+      "bpm_medido": 80.7
     },
     {
       "id": "musica/tecnologico/digital-clouds",
@@ -583,7 +613,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -13.1,
+      "bpm_medido": 129.2
     },
     {
       "id": "musica/tecnologico/hazy-after-hours",
@@ -604,7 +636,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -8.4,
+      "bpm_medido": 123
     },
     {
       "id": "musica/curioso/villa-penthouse",
@@ -625,7 +659,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.8,
+      "bpm_medido": 143.6
     },
     {
       "id": "musica/emotivo/tears-of-joy",
@@ -646,7 +682,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11,
+      "bpm_medido": 123
     },
     {
       "id": "musica/divertido/owies-ukulele",
@@ -667,7 +705,9 @@
       "fuente_licencia": "https://mixkit.co/license/#musicFree",
       "notas": "Permite redes sociales y anuncios online. No se puede remezclar como pista solo-música, ni registrar en Content ID, ni usar en TV/radio, CD/DVD o videojuegos.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -19,
+      "bpm_medido": 76
     }
   ],
   "sfx": [
@@ -1491,7 +1531,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -22.8
     },
     {
       "id": "mixkit/small-crowd-laugh-and-applause",
@@ -1510,7 +1551,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -23
     },
     {
       "id": "mixkit/happy-child-laughing",
@@ -1529,7 +1571,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -20.6
     },
     {
       "id": "mixkit/funny-giggling",
@@ -1548,7 +1591,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -18.2
     },
     {
       "id": "mixkit/small-group-cheer-and-applause",
@@ -1567,7 +1611,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -11.3
     },
     {
       "id": "mixkit/conference-audience-clapping-strongly",
@@ -1586,7 +1631,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -19.5
     },
     {
       "id": "mixkit/air-woosh",
@@ -1605,7 +1651,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -18
     },
     {
       "id": "mixkit/cinematic-whoosh-fast-transition",
@@ -1624,7 +1671,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -13
     },
     {
       "id": "mixkit/fast-whoosh-transition",
@@ -1643,7 +1691,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.4
     },
     {
       "id": "mixkit/magic-sparkle-whoosh",
@@ -1662,7 +1711,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -15.2
     },
     {
       "id": "mixkit/fast-small-sweep-transition",
@@ -1681,7 +1731,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -14.6
     },
     {
       "id": "mixkit/movie-trailer-epic-impact",
@@ -1700,7 +1751,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -13.9
     },
     {
       "id": "mixkit/restaurant-crowd-talking-ambience",
@@ -1719,7 +1771,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -21.6
     },
     {
       "id": "mixkit/typing-on-a-laptop-keyboard",
@@ -1738,7 +1791,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -20.4
     },
     {
       "id": "mixkit/camera-shutter-click",
@@ -1757,7 +1811,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -70
     },
     {
       "id": "mixkit/message-pop-alert",
@@ -1776,7 +1831,8 @@
       "fuente_licencia": "https://mixkit.co/license/#sfxFree",
       "notas": "Uso comercial en redes permitido. No redistribuir el efecto suelto ni registrarlo en Content ID.",
       "verificado": "2026-12-18",
-      "estado": "pendiente"
+      "estado": "listo",
+      "lufs": -24.7
     }
   ]
 }
