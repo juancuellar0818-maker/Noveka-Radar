@@ -69,7 +69,22 @@ Una serie se reconoce por su nombre en pantalla (mismo rótulo, misma posición 
 | **Mito o verdad** | Una frase que todos repiten, juzgada con evidencia | La frase → "¿mito o verdad?" → pista → veredicto con sello → qué dice la evidencia | Afín y amplio |
 | **Por qué pasa** | Explica algo cotidiano que nadie se pregunta | Lo cotidiano → la pregunta → la causa real → remate | Afín sobre todo |
 | **Comparación visual** | Dos cosas lado a lado y la diferencia sorprende | A vs B en pantalla → apuesta del espectador → revelación → remate | Amplio sobre todo |
+| **Dato del día** (pedida por Juan José, 2026-12-18) | Una curiosidad corta de cualquier tema, con su explicación | El dato en una frase → por qué es así (su información) → detalle que sorprende → remate. Subtema en pantalla debajo del nombre de la serie | Amplio sobre todo |
 | **3 datos de…** | Tres datos cortos de un mismo tema | Tema → dato 1 → dato 2 → "y el tercero es el mejor" → dato 3 | Más adelante (ver nota) |
+
+**Subtemas de "Dato del día"** (rótulo pequeño bajo el nombre de la serie, para que cada público reconozca el suyo):
+
+| Subtema | Qué entra | Cuidado |
+| :-- | :-- | :-- |
+| Animales | Comportamiento, cuerpo, récords biológicos | Los récords cambian: fecha y fuente en pantalla. Nada de maltrato ni animales en peligro como chiste |
+| Civilizaciones antiguas | Egipto, Roma, mayas, incas, muiscas, Grecia, China: inventos, vida diaria, comida, oficios | Mucha leyenda circula como dato (pirámides, "hombres primitivos"): si es mito, se dice que es mito. Sin teorías conspirativas |
+| Tradiciones | Origen de costumbres de Colombia y del mundo: comida, fiestas, juegos, frases | **Solo el lado cultural e histórico.** Nada que juzgue o explique creencias religiosas (regla de temas prohibidos); si una tradición es religiosa, se cuenta qué se hace y desde cuándo, sin opinar |
+| Cualquier cosa | Ciencia cotidiana, cuerpo de los objetos, idioma, inventos, comida, cultura de internet | Mismas reglas de veracidad; nada de salud ni consejos médicos |
+| Negocios y consumo | Igual que el carril AFÍN, cuando el día toca afín | Puede llevar el puente a Noveka |
+
+"Su información": cada Dato del día trae la explicación de por qué es así, no solo el dato suelto. Esa explicación también se verifica con las 2 fuentes y va completa en la descripción del post, con las fuentes.
+
+"Dato del día" se diferencia de "Número del día" en que no necesita una cifra: el protagonista puede ser un hecho, un origen o un porqué. Para no saturar, ninguna serie sale dos días seguidos (lo regula el calendario del paso 2).
 
 Notas:
 - **"¿Sabías que…?" no se usa como nombre** de serie ni como gancho: la skill del guionista lo tiene prohibido porque abre en abstracto y suena a plantilla. La misma promesa la cumple "Por qué pasa", que abre con una duda concreta.
