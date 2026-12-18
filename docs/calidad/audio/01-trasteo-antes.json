@@ -1,0 +1,41 @@
+{
+  "id": "01-trasteo",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\anuncio\\e1-01-trasteo\\01-trasteo.mp4",
+  "lufs": -14.5,
+  "lra": 2.1,
+  "pico_dbtp": -1.3,
+  "duracion_s": 21.72,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.968,
+    "perdida_al_sumar_db": 0
+  },
+  "voz_sobre_musica_lu": 13.9,
+  "ducking_db": 10.4,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 13.6,
+    "250-500 Hz": 17.3,
+    "500-1000 Hz": 21.3,
+    "1000-2000 Hz": 42.1,
+    "2000-4000 Hz": 43.7,
+    "4000-8000 Hz": 40.5
+  },
+  "voz_lufs_pre": -24,
+  "voz_huecos_s": [],
+  "sfx_total": 4,
+  "sfx_por_segundo": 0.18,
+  "sfx_capas_max": 1,
+  "sfx_vs_corte_ms": {
+    "mediana": -100,
+    "max_abs": 100
+  },
+  "cortes_en_pulso": {
+    "bpm": 90,
+    "pct_a_70ms": 33,
+    "desfase_mediano_ms": 133
+  },
+  "tempo_detectado_bpm": 89.1,
+  "formato": "anuncio",
+  "musica": "tension"
+}

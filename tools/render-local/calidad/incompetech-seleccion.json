@@ -1,0 +1,202 @@
+[
+ {
+  "animo": "energetico",
+  "titulo": "Paradise Found",
+  "bpm": 105,
+  "duracion": "03:07",
+  "feel": "Bright, Grooving, Bouncy",
+  "instrumentos": "Steel Drum, Synths, Percussion",
+  "isrc": "USUAN2300000",
+  "filename": "Paradise_Found.mp3"
+ },
+ {
+  "animo": "energetico",
+  "titulo": "Voxel Revolution",
+  "bpm": 122,
+  "duracion": "02:10",
+  "feel": "Grooving, Bright, Bouncy",
+  "instrumentos": "Synths, Percussion",
+  "isrc": "USUAN2000025",
+  "filename": "Voxel Revolution.mp3"
+ },
+ {
+  "animo": "energetico",
+  "titulo": "Loopster",
+  "bpm": 108,
+  "duracion": "03:02",
+  "feel": "Bright, Grooving, Driving",
+  "instrumentos": "Bass, Electric Piano, Drums",
+  "isrc": "USUAN1800007",
+  "filename": "Loopster.mp3"
+ },
+ {
+  "animo": "energetico",
+  "titulo": "Fantasia Fantasia",
+  "bpm": 118,
+  "duracion": "02:32",
+  "feel": "Bright, Grooving, Driving",
+  "instrumentos": "Synths, Drums, Guitar",
+  "isrc": "USUAN1800006",
+  "filename": "Fantasia Fantasia.mp3"
+ },
+ {
+  "animo": "curioso",
+  "titulo": "Galactic Rap",
+  "bpm": 120,
+  "duracion": "02:22",
+  "feel": "Grooving, Mysterious, Relaxed",
+  "instrumentos": "Synths, Percussion",
+  "isrc": "USUAN2300009",
+  "filename": "Galactic Rap.mp3"
+ },
+ {
+  "animo": "curioso",
+  "titulo": "Envision",
+  "bpm": 99,
+  "duracion": "01:25",
+  "feel": "Calming, Grooving, Mysterious",
+  "instrumentos": "Synths, Guitar",
+  "isrc": "USUAN1900000",
+  "filename": "Envision.mp3"
+ },
+ {
+  "animo": "curioso",
+  "titulo": "Derp Nugget",
+  "bpm": 100,
+  "duracion": "02:49",
+  "feel": "Grooving, Bouncy, Mysterious",
+  "instrumentos": "Synths, Bass, Santur, Drums",
+  "isrc": "USUAN1800013",
+  "filename": "Derp Nugget.mp3"
+ },
+ {
+  "animo": "curioso",
+  "titulo": "Andreas Theme",
+  "bpm": 90,
+  "duracion": "03:37",
+  "feel": "Grooving, Mysterious, Calming",
+  "instrumentos": "Electric Piano, Drums, Bass, Gemshorn, Ocarina, Synth, Percussion",
+  "isrc": "USUAN1700080",
+  "filename": "Andreas Theme.mp3"
+ },
+ {
+  "animo": "calido",
+  "titulo": "Morning",
+  "bpm": 60,
+  "duracion": "02:33",
+  "feel": "Bright, Calming, Relaxed",
+  "instrumentos": "Classical Guitar, Harp, Flutes",
+  "isrc": "USUAN2300003",
+  "filename": "Morning.mp3"
+ },
+ {
+  "animo": "calido",
+  "titulo": "Pleasant Porridge",
+  "bpm": 119,
+  "duracion": "02:51",
+  "feel": "Calming, Grooving, Relaxed",
+  "instrumentos": "Electric Piano, Guitar, Bass, Drums",
+  "isrc": "USUAN2100004",
+  "filename": "Pleasant Porridge.mp3"
+ },
+ {
+  "animo": "calido",
+  "titulo": "Del Rio Bravo",
+  "bpm": 120,
+  "duracion": "03:24",
+  "feel": "Calming, Grooving, Bright",
+  "instrumentos": "Accordion, Marimba, Bass, Percussion",
+  "isrc": "USUAN1900031",
+  "filename": "Del Rio Bravo.mp3"
+ },
+ {
+  "animo": "calido",
+  "titulo": "Late Night Radio",
+  "bpm": 72,
+  "duracion": "04:24",
+  "feel": "Calming, Relaxed",
+  "instrumentos": "Electric Piano, Bass, Drums, Synth",
+  "isrc": "USUAN2100003",
+  "filename": "Late Night Radio.mp3"
+ },
+ {
+  "animo": "tecnologico",
+  "titulo": "Brain Dance",
+  "bpm": 124,
+  "duracion": "03:35",
+  "feel": "Grooving, Driving",
+  "instrumentos": "Synths, Percussion",
+  "isrc": "USUAN2300006",
+  "filename": "Brain Dance.mp3"
+ },
+ {
+  "animo": "tecnologico",
+  "titulo": "Newer Wave",
+  "bpm": 110,
+  "duracion": "02:55",
+  "feel": "Grooving, Bright, Uplifting",
+  "instrumentos": "Synths, Drums",
+  "isrc": "USUAN2000024",
+  "filename": "Newer Wave.mp3"
+ },
+ {
+  "animo": "tecnologico",
+  "titulo": "Screen Saver",
+  "bpm": 120,
+  "duracion": "03:02",
+  "feel": "Calming, Grooving, Relaxed",
+  "instrumentos": "Synths",
+  "isrc": "USUAN1900046",
+  "filename": "Screen Saver.mp3"
+ },
+ {
+  "animo": "emotivo",
+  "titulo": "Reawakening",
+  "bpm": 56,
+  "duracion": "03:34",
+  "feel": "Calming, Relaxed, Uplifting",
+  "instrumentos": "Piano, Cello",
+  "isrc": "USUAN1400017",
+  "filename": "Reawakening.mp3"
+ },
+ {
+  "animo": "emotivo",
+  "titulo": "Dream Culture",
+  "bpm": 70,
+  "duracion": "03:34",
+  "feel": "Calming, Relaxed, Uplifting",
+  "instrumentos": "Piano, Percussion",
+  "isrc": "USUAN1300046",
+  "filename": "Dream Culture.mp3"
+ },
+ {
+  "animo": "emotivo",
+  "titulo": "Danse Morialta",
+  "bpm": 70,
+  "duracion": "03:56",
+  "feel": "Calming, Relaxed, Somber, Uplifting",
+  "instrumentos": "Piano",
+  "isrc": "USUAN1200026",
+  "filename": "Danse Morialta.mp3"
+ },
+ {
+  "animo": "divertido",
+  "titulo": "Goblin Tinker Soldier Spy",
+  "bpm": 101,
+  "duracion": "02:16",
+  "feel": "Grooving, Bouncy, Humorous",
+  "instrumentos": "Tuba, Percussion, Bass, Melodica, Drums, Marimba",
+  "isrc": "USUAN2300001",
+  "filename": "Goblin_Tinker_Soldier_Spy.mp3"
+ },
+ {
+  "animo": "divertido",
+  "titulo": "Android Sock Hop",
+  "bpm": 98,
+  "duracion": "04:45",
+  "feel": "Bouncy, Grooving, Humorous",
+  "instrumentos": "Drums, Bass, Organ, Synth, Guitar",
+  "isrc": "USUAN1700060",
+  "filename": "Android Sock Hop.mp3"
+ }
+]

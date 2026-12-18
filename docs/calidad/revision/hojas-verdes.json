@@ -1,0 +1,32 @@
+{
+  "id": "hojas-verdes",
+  "formato": "datos_curiosos",
+  "puntajes": {
+    "profundidad": 2,
+    "luz_color": 3,
+    "movimiento": 3,
+    "tipografia": 3,
+    "composicion": 3,
+    "coherencia": 4,
+    "detalle": 2,
+    "marca": 3,
+    "gancho_cierre": 3
+  },
+  "promedio": 2.89,
+  "mejoras": [
+    { "titulo": "Gancho con sol arriba a la izquierda, barrido de luz, luz de borde, balanceo de la hoja y título en blanco pleno desde el cuadro 0 (plano 1, 0-2,55 s)", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 0.5 },
+    { "titulo": "Absorción visible: membrana del cloroplasto, destello y encendido de disco por fotón, sincronía con azul y roja (plano 5, 14,3-19,15 s)", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 1 },
+    { "titulo": "Cierre con rayos verdes que salen hacia la cámara y tarjeta de remate quieta con CTA centrado desde 28,5 s (plano 7, 24,4-29,95 s)", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 1 },
+    { "titulo": "Subtítulos por idea, resaltado solo en la palabra ancla, sin hueco a 19 s y sello noveka protegido con vidrio", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 0 },
+    { "titulo": "Profundidad y textura 2D en el viaje microscópico: capas con desenfoque y paralaje, grano, variación de células, quitar línea suelta (planos 3, 4 y 6)", "impacto": "medio", "esfuerzo": "medio", "costo_render_pct": 3 }
+  ],
+  "planos": [
+    { "plano": 1, "decision": "2D mejorado", "tecnica": "Sol coherente, barrido de luz, luz de borde, sombra de contacto, balanceo con anticipación, título blanco desde el cuadro 0", "costo_render_pct": 0.5, "prioridad": "alta" },
+    { "plano": 2, "decision": "2D mejorado", "tecnica": "Hoja completa en cuadro, dispersión más ancha con grano, colores desde 4,5 s", "costo_render_pct": 0.5, "prioridad": "media" },
+    { "plano": 3, "decision": "2D mejorado", "tecnica": "Rejilla de células en 3 capas con escala, desenfoque y paralaje; variación de forma; grano; etiqueta célula más visible", "costo_render_pct": 2.5, "prioridad": "media" },
+    { "plano": 4, "decision": "3D", "tecnica": "three.js (--gl=angle --concurrency=1): cloroplasto con volumen que gira y se abre en corte revelando las pilas de tilacoides; alternativa 2D si supera el tope (+1 %)", "costo_render_pct": 8, "prioridad": "media" },
+    { "plano": 5, "decision": "2D mejorado", "tecnica": "Membrana visible, destello y encendido por fotón, rayo que se apaga tras el impacto", "costo_render_pct": 1, "prioridad": "alta" },
+    { "plano": 6, "decision": "dejar igual", "tecnica": "Ajustes mínimos: quitar línea horizontal suelta, azul y rojo se apagan con destello", "costo_render_pct": 0.5, "prioridad": "baja" },
+    { "plano": 7, "decision": "2D mejorado", "tecnica": "Rayo blanco que entra, rayos verdes que salen hacia la cámara, tarjeta de remate quieta con CTA centrado, tallo sin chocar con la fuente", "costo_render_pct": 1, "prioridad": "alta" }
+  ]
+}

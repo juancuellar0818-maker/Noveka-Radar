@@ -78,6 +78,7 @@ Un solo objeto JSON, sin texto alrededor:
 | Tiempos | Caen en frames enteros a 30 fps: usa múltiplos de 0,1 s (mejor 0,5 s) |
 | `scene_number` | 1, 2, 3… en orden |
 | Campos por escena | `role`, `voiceover`, `on_screen_headline`, `highlight_keyword`, `visual_direction`, `sound_fx_cue` no vacíos; `ui_or_media_elements` es un arreglo |
+| `sound_fx_cue` | Uno de: transición/barrido, texto (pop o tick), cifra (contador), revelación (riser + impacto), interfaz (notificación o click), cierre (remate). Desde 2026-12-18 suenan de verdad: el Diseñador los convierte con el mapa automático de efectos (`tools/render-local/lib/mapa-sfx.mjs`). Máx. 1 por escena; en historias, solo donde ayude a la emoción |
 | `highlight_keyword` | Aparece **literalmente** dentro de `on_screen_headline` |
 | `ab_test_hooks` | Exactamente **3** ganchos alternativos, distintos entre sí |
 | `caption_and_hashtags` | `post_copy`, `cta_keyword`, `hashtags` (arreglo) |

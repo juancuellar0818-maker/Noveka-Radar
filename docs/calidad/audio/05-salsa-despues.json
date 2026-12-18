@@ -1,0 +1,42 @@
+{
+  "id": "05-salsa",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\calidad\\ab\\05-salsa-B.mp4",
+  "lufs": -14.1,
+  "lra": 2.7,
+  "pico_dbtp": -1.4,
+  "duracion_s": 27.24,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.996,
+    "perdida_al_sumar_db": 0
+  },
+  "voz_sobre_musica_lu": 19.4,
+  "ducking_db": 7.7,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 18,
+    "250-500 Hz": 22,
+    "500-1000 Hz": 30.5,
+    "1000-2000 Hz": 42.8,
+    "2000-4000 Hz": 42,
+    "4000-8000 Hz": 34
+  },
+  "voz_lufs_pre": -19.1,
+  "voz_huecos_s": [],
+  "sfx_total": 9,
+  "sfx_por_segundo": 0.33,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -120,
+    "max_abs": 120
+  },
+  "cortes_en_pulso": {
+    "bpm": 100,
+    "pct_a_70ms": 0,
+    "desfase_mediano_ms": 160
+  },
+  "tempo_detectado_bpm": 99.4,
+  "formato": "anuncio",
+  "musica": "pulso",
+  "segundos_mezcla": 5
+}

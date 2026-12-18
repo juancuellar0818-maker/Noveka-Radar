@@ -165,6 +165,7 @@ Después, un JSON:
         "etapa_embudo": "atraer | confiar | convertir",
         "estructura_sugerida": "explicativo | problema-solucion | error-comun | dato-curioso | historia-pov | contraste | historia-emprendedor",
         "formato_video": "explicativo | historia",
+        "animo_musica": "energetico | curioso | calido | tecnologico | emotivo | divertido (el Diseñador elige la pista de assets/audio con rotación; nunca una canción con copyright)",
         "estilo_real": "solo si es F7–F12 (la columna estilo_animacion solo acepta F1–F6)",
         "variante_historia": "solo historias: A | B | C | D | E | F",
         "cta_tipo": "recurso | demo | pregunta | enviar | llamada",

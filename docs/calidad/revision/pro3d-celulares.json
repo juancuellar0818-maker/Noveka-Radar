@@ -1,0 +1,37 @@
+{
+  "id": "pro3d-celulares",
+  "formato": "anuncio-pro-3d",
+  "puntajes": {
+    "profundidad": 2,
+    "luz_color": 2,
+    "movimiento": 3,
+    "tipografia": 3,
+    "composicion": 3,
+    "coherencia": 2,
+    "detalle": 2,
+    "marca": 2,
+    "gancho_cierre": 3
+  },
+  "promedio": 2.4,
+  "mejoras": [
+    {"titulo": "Contenido real en la pantalla del celular (notificación, chat, visto, traspaso, lista de stock) en planos 0, 3, 6, 13 y 16", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 5},
+    {"titulo": "Un solo protagonista 3D (el celular); en 1,6-2,9 s gira y su carcasa cambia a azul con barrido de luz", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": -3},
+    {"titulo": "Giro 13,28-17,8 s como un solo plano 3D continuo con dolly-in y mensajes sincronizados con foto, color y disponibilidad", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 2},
+    {"titulo": "Luz y marca: blanco sin quemar, luz de borde zafiro, sombra de contacto, fondo degradado con grano en lugar de estrellas", "impacto": "medio-alto", "esfuerzo": "bajo", "costo_render_pct": 12},
+    {"titulo": "Limpiar transiciones y bordes: destello gris 9,5 s, choque 12,5-13 s, secundarios cortados, texto fantasma en cortes", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 0}
+  ],
+  "planos": [
+    {"plano": "G1 (0-1) 0,0-2,88 s", "decision": "3D", "tecnica": "Celular con notificación; giro 180 y cambio de carcasa a azul con barrido de luz", "costo_render_pct": 2, "prioridad": "alta"},
+    {"plano": "G2 (2) 2,88-4,72 s", "decision": "2D mejorado", "tecnica": "Mostrador desenfocado en primer plano, celular vibrando con contador de mensajes, paralaje", "costo_render_pct": -3, "prioridad": "media"},
+    {"plano": "G3 (3) 4,72-6,0 s", "decision": "3D", "tecnica": "Celular con chat escribiendo sin respuesta, push-in lento", "costo_render_pct": 1, "prioridad": "media"},
+    {"plano": "G4 (4-5) 6,0-9,66 s", "decision": "2D mejorado", "tecnica": "Vitrina en capas con paralaje y barrido de luz, caja que se abre con easing con peso", "costo_render_pct": -5, "prioridad": "alta"},
+    {"plano": "G5a (6) 9,66-11,44 s", "decision": "3D", "tecnica": "Celular con mensaje en visto sin respuesta; quitar destello gris", "costo_render_pct": 1, "prioridad": "media"},
+    {"plano": "G5b (7) 11,44-13,28 s", "decision": "2D mejorado", "tecnica": "Fachada o puerta 2D con dolly-out y luz fría; quitar choque de objetos", "costo_render_pct": -3, "prioridad": "media"},
+    {"plano": "G6 (8-11) 13,28-17,8 s", "decision": "3D", "tecnica": "Un plano continuo, dolly-in a pantalla, mensajes sincronizados con la voz, etiqueta Ejemplo", "costo_render_pct": 2, "prioridad": "alta"},
+    {"plano": "G7a (12) 17,8-19,64 s", "decision": "2D mejorado", "tecnica": "Tarjeta de producto con color y precio de ejemplo, palabras inventadas tachadas, sombra suave", "costo_render_pct": -2, "prioridad": "media"},
+    {"plano": "G7b (13) 19,64-21,49 s", "decision": "3D", "tecnica": "Celular con aviso de traspaso a asesor, sin secundarios", "costo_render_pct": 1, "prioridad": "media"},
+    {"plano": "G8 (14-15) 21,49-24,52 s", "decision": "2D mejorado", "tecnica": "Seis fichas Liquid Glass en retícula, la de respuestas encendida, easing con anticipación", "costo_render_pct": -3, "prioridad": "baja"},
+    {"plano": "G9 (16) 24,52-26,83 s", "decision": "3D", "tecnica": "Texto CTA igual; pantalla con lista de stock y comentario STOCK entrando", "costo_render_pct": 1, "prioridad": "media"}
+  ],
+  "tope_render_extra_pct": 20
+}

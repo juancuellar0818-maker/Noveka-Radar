@@ -1,0 +1,33 @@
+{
+  "id": "01-trasteo",
+  "formato": "anuncio",
+  "puntajes": {
+    "profundidad": 3,
+    "luz_color": 3,
+    "movimiento": 2,
+    "tipografia": 3,
+    "composicion": 2,
+    "coherencia": 3,
+    "detalle": 2,
+    "marca": 3,
+    "gancho_cierre": 2
+  },
+  "promedio": 2.56,
+  "mejoras": [
+    { "titulo": "Gancho con burbuja de chat sin leer y push-in con barrido de luz (plano 1, 0-4,12 s)", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 2 },
+    { "titulo": "Payoff 'tu precio' como fila Precio vacia con cursor, continuando la ficha (plano 6, 16,48-18 s)", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 1 },
+    { "titulo": "Limpiar artefactos (4,0 s, 18,0 s, caja detras de TRASTEO), CTA sin repetir TRASTEO, textos chicos a 36 px", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 0 },
+    { "titulo": "Recomponer diagrama de pasos: centrado, iconos correctos, ruta y edificio que crecen con la voz (plano 4)", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 2 },
+    { "titulo": "Llaves 3D con metal PBR, sombra de contacto, glifo corregido y giro real en el cierre (planos 1 y 7)", "impacto": "medio", "esfuerzo": "medio", "costo_render_pct": 6 }
+  ],
+  "planos": [
+    { "plano": 1, "decision": "3D", "tecnica": "push-in + barrido de luz sobre metal PBR, burbuja 2D de chat sin leer encima", "costo_render_pct": 3, "prioridad": 1 },
+    { "plano": 2, "decision": "2D mejorado", "tecnica": "aguja con desenfoque de movimiento, degradado noche-amanecer, textos separados y mas grandes", "costo_render_pct": 1, "prioridad": 3 },
+    { "plano": 3, "decision": "2D mejorado", "tecnica": "tarjeta Tu empresa con burbuja sin leer, paralaje entre tarjetas, sombra de contacto", "costo_render_pct": 2, "prioridad": 3 },
+    { "plano": 4, "decision": "2D mejorado", "tecnica": "recomposicion centrada, iconos casa/pin/edificio/calendario, ruta y edificio animados con la voz", "costo_render_pct": 2, "prioridad": 2 },
+    { "plano": 5, "decision": "dejar igual", "tecnica": "quitar cinta borrosa detras de la ficha, diferenciar barrios de ejemplo", "costo_render_pct": 0, "prioridad": 4 },
+    { "plano": 6, "decision": "2D mejorado", "tecnica": "fila Precio vacia con cursor y resplandor, 'tu precio.' en serif L centrado", "costo_render_pct": 1, "prioridad": 1 },
+    { "plano": 7, "decision": "3D", "tecnica": "giro real con rebote al entrar TRASTEO, reflejo de metal, sin caja detras del texto ni TRASTEO duplicado", "costo_render_pct": 4, "prioridad": 2 }
+  ],
+  "tope_render_extra_pct": 15
+}

@@ -1,0 +1,41 @@
+{
+  "id": "pro3d-celulares",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\pro3d\\pro3d-celulares\\pro3d-celulares.mp4",
+  "lufs": -14.2,
+  "lra": 1.5,
+  "pico_dbtp": -1.3,
+  "duracion_s": 26.77,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.854,
+    "perdida_al_sumar_db": 0.3
+  },
+  "voz_sobre_musica_lu": 6.7,
+  "ducking_db": 10.8,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 7.7,
+    "250-500 Hz": 10,
+    "500-1000 Hz": 14.9,
+    "1000-2000 Hz": 38.8,
+    "2000-4000 Hz": 38.7,
+    "4000-8000 Hz": 38
+  },
+  "voz_lufs_pre": -23.5,
+  "voz_huecos_s": [],
+  "sfx_total": 11,
+  "sfx_por_segundo": 0.41,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -67,
+    "max_abs": 653
+  },
+  "cortes_en_pulso": {
+    "bpm": 90,
+    "pct_a_70ms": 31,
+    "desfase_mediano_ms": 177
+  },
+  "tempo_detectado_bpm": 89.1,
+  "formato": "anuncio-pro-3d",
+  "musica": "tension"
+}

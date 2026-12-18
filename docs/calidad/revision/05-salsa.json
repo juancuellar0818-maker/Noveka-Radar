@@ -1,0 +1,33 @@
+{
+  "id": "05-salsa",
+  "formato": "anuncio",
+  "puntajes": {
+    "profundidad": 3,
+    "luz_color": 3,
+    "movimiento": 2,
+    "tipografia": 3,
+    "composicion": 2,
+    "coherencia": 3,
+    "detalle": 3,
+    "marca": 3,
+    "gancho_cierre": 3
+  },
+  "promedio": 2.78,
+  "mejoras": [
+    { "titulo": "Rehacer las maracas (legibles, separadas) con sacudida, partículas y giro real en planos 1 y 8; quitar artefacto detrás de la A del CTA", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 8 },
+    { "titulo": "Quitar el vacío 8,0–12,0 s: frase centrada a escala L con barrido de luz y tarjetas desde 10,56 s, más grandes y encendidas por palabra", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 3 },
+    { "titulo": "Reloj del plano 2: fecha en una línea fuera del círculo, aguja con desenfoque 25→26 y letrero 'Cerrado por vacaciones' que llena el quieto", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 2 },
+    { "titulo": "Plano 7: piezas de igual altura, pieza 4 con volumen correcto y encuadre sin cortar la pieza 1", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 2 },
+    { "titulo": "Chat del plano 5 a 1,3x con 'escribiendo…', resaltado de 'desde cero' y deriva para quitar el quieto", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 2 }
+  ],
+  "planos": [
+    { "plano": 1, "decision": "3D", "tecnica": "Modelo nuevo de maracas, sacudida con anticipación y follow-through, partículas de semilla, sombra de contacto, horizonte en degradado", "costo_render_pct": 5, "prioridad": "alta" },
+    { "plano": 2, "decision": "2D mejorado", "tecnica": "Fecha en una línea fuera del círculo, aguja con desenfoque de movimiento, letrero de vacaciones con peso, deriva de cámara", "costo_render_pct": 2, "prioridad": "alta" },
+    { "plano": 3, "decision": "2D mejorado", "tecnica": "Frase centrada escala L, barrido de luz en 'ya empezó', grano fino y halo", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": 4, "decision": "2D mejorado", "tecnica": "Entrada desde ícono de asistente en 10,56 s, tarjetas al 80 % del ancho, encendido por palabra, sombra suave, ícono arreglado", "costo_render_pct": 3, "prioridad": "alta" },
+    { "plano": 5, "decision": "2D mejorado", "tecnica": "Chat 1,3x, 'escribiendo…', resaltado de palabra, deriva lenta, quitar franja diagonal", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": 6, "decision": "dejar igual", "tecnica": "Solo opacidad del subtítulo en 18,5 s y sello más grande", "costo_render_pct": 1, "prioridad": "baja" },
+    { "plano": 7, "decision": "2D mejorado", "tecnica": "Piezas de igual altura, pieza 4 con volumen correcto, barrido de luz en 'seis', encuadre más abierto", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": 8, "decision": "3D", "tecnica": "Mismo modelo nuevo con giro real a ángulo distinto, sacudida en 'SALSA', sin artefacto detrás de la A, piso coherente", "costo_render_pct": 3, "prioridad": "alta" }
+  ]
+}

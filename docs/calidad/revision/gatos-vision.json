@@ -1,0 +1,32 @@
+{
+  "id": "gatos-vision",
+  "formato": "datos_curiosos",
+  "puntajes": {
+    "profundidad": 2,
+    "luz_color": 3,
+    "movimiento": 3,
+    "tipografia": 3,
+    "composicion": 3,
+    "coherencia": 4,
+    "detalle": 2,
+    "marca": 3,
+    "gancho_cierre": 4
+  },
+  "promedio": 3.0,
+  "mejoras": [
+    { "titulo": "Corregir etiquetas de córnea y cristalino, tres rayos desde el inicio del plano 3 y apagar retina y tapetum en el plano 6", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 0 },
+    { "titulo": "Eliminar cuadros vacíos y borrosos en transiciones (6,0 s, 11,0 s, 14,5 s) con corte de coincidencia y blur corto", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 1 },
+    { "titulo": "Gancho más fuerte (gato grande, título visible en cuadro 0) y resaltado de la palabra ancla en subtítulos", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 2 },
+    { "titulo": "Fotones con estela, rebote visible en el tapetum y segundo encendido del bastón", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 4 },
+    { "titulo": "Profundidad y textura 2D: grano, viñeta, paralaje, sombra de contacto, fondo unificado, retina curva, subtítulo Liquid Glass", "impacto": "medio", "esfuerzo": "medio", "costo_render_pct": 8 }
+  ],
+  "planos": [
+    { "plano": 1, "decision": "2D mejorado", "tecnica": "gato más grande, empuje con anticipación, bloom en ojos, polvo en haz, paralaje, sombra de contacto", "costo_render_pct": 4, "prioridad": "alta" },
+    { "plano": 2, "decision": "2D mejorado", "tecnica": "fondo unificado, barrido de luz en córnea, grano, rayos con estela, morphing del iris al corte", "costo_render_pct": 3, "prioridad": "media" },
+    { "plano": 3, "decision": "3D", "tecnica": "globo ocular three.js que gira de frente a perfil y se abre en corte; rayos 3D; etiquetas 2D corregidas", "costo_render_pct": 10, "prioridad": "media" },
+    { "plano": 4, "decision": "2D mejorado", "tecnica": "zoom de escala continuo en 2D, retina curva sin tarjeta, fotones con estela", "costo_render_pct": 3, "prioridad": "media" },
+    { "plano": 5, "decision": "2D mejorado", "tecnica": "fotón héroe con estela, destello de rebote, segundo encendido, bloom controlado", "costo_render_pct": 4, "prioridad": "alta" },
+    { "plano": 6, "decision": "2D mejorado", "tecnica": "rayos apagados a 21,4 s, retina y tapetum sin brillo antes del sello, placa fija del modelo 3D", "costo_render_pct": 1, "prioridad": "alta" },
+    { "plano": 7, "decision": "dejar igual", "tecnica": "solo quitar brillos especulares y oscurecer la ventana del todo al final", "costo_render_pct": 0, "prioridad": "baja" }
+  ]
+}

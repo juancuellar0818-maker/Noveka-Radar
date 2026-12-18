@@ -1,0 +1,30 @@
+{
+  "id": "gatos-vision",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\calidad\\ab\\gatos-vision-B.mp4",
+  "lufs": -13.8,
+  "lra": 1.6,
+  "pico_dbtp": -1.6,
+  "duracion_s": 29.16,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.804,
+    "perdida_al_sumar_db": 0.5
+  },
+  "sfx_total": 10,
+  "sfx_por_segundo": 0.34,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -120,
+    "max_abs": 120
+  },
+  "cortes_en_pulso": {
+    "bpm": 90,
+    "pct_a_70ms": 33,
+    "desfase_mediano_ms": 167
+  },
+  "tempo_detectado_bpm": 89.1,
+  "formato": "dato",
+  "musica": "tension",
+  "segundos_mezcla": 3.9
+}

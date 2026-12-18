@@ -1,0 +1,35 @@
+{
+  "id": "tamales-rubiela",
+  "formato": "historia-emprendedor-2.5d",
+  "puntajes": {
+    "profundidad": 3,
+    "luz_color": 3,
+    "movimiento": 3,
+    "tipografia": 4,
+    "composicion": 3,
+    "coherencia": 2,
+    "detalle": 2,
+    "marca": 3,
+    "gancho_cierre": 2
+  },
+  "promedio": 2.8,
+  "mejoras": [
+    { "titulo": "Gancho con la olla hirviendo y Rubiela cansada en el cuadro 0 (b1, 0-3 s), dolly hacia atrás a la fachada", "impacto": "alto", "esfuerzo": "bajo-medio", "costo_render_pct": 4 },
+    { "titulo": "Notificación legible del aviso de la olla en lugar del led verde (b8, 29,0 s)", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 2 },
+    { "titulo": "Mostrar a las familias recogiendo los tamales en la calle (b9, 31,6-34,7 s)", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 3 },
+    { "titulo": "Tamal 3D en hoja de plátano con amarre en lugar de la caja verde (b5, b8, b9)", "impacto": "medio-alto", "esfuerzo": "medio", "costo_render_pct": 4 },
+    { "titulo": "Cierre con gesto de señalar, luz de borde y tarjeta Liquid Glass 'Link en la bio' (b10, 37,0 s)", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 3 }
+  ],
+  "planos": [
+    { "plano": "b1 0,0-5,94 calle a local", "decision": "3D", "tecnica": "Abrir en la olla con vapor y luz de fogón, dolly hacia atrás a la fachada, expresión estresado", "costo_render_pct": 4, "prioridad": "alta" },
+    { "plano": "b2 5,94-10,3 WhatsApp", "decision": "2D mejorado", "tecnica": "Chat más grande, barrido de luz en '20 más', easing con peso", "costo_render_pct": 1, "prioridad": "baja" },
+    { "plano": "b3 10,3-14,02 cuaderno", "decision": "2D mejorado", "tecnica": "Mano con masa entrando a cuadro sobre el papel", "costo_render_pct": 1, "prioridad": "media" },
+    { "plano": "b4 14,02-16,5 vapor corre la tinta", "decision": "dejar igual", "tecnica": "Se conserva push-in y transición de humo", "costo_render_pct": 0, "prioridad": "baja" },
+    { "plano": "b5 16,5-21,02 lo vio en la noche", "decision": "2D mejorado", "tecnica": "Reencuadre sin franja negra inferior, luz de lámpara sobre el papel, tamal nuevo", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": "b6 21,02-23,14 solo alcanzaba para una", "decision": "dejar igual", "tecnica": "Lágrima y push-in ya funcionan", "costo_render_pct": 0, "prioridad": "baja" },
+    { "plano": "b7 23,14-28,7 Sharon y el asistente", "decision": "2D mejorado", "tecnica": "Encuadre sin cortar a Rubiela, logo Noveka y fila de pedido en la tableta, quitar cartel verde tras el texto", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": "b8 28,7-31,58 aviso de la olla", "decision": "2D mejorado", "tecnica": "Inserto de notificación legible a 29,0 s sobre la órbita; tamal iluminado por el fogón", "costo_render_pct": 2, "prioridad": "alta" },
+    { "plano": "b9 31,58-34,72 familias recogen", "decision": "3D", "tecnica": "Exterior de día, cliente1 recibe la bolsa; tamal 3D en primer plano con zoom de escala del dolly-zoom", "costo_render_pct": 3, "prioridad": "alta" },
+    { "plano": "b10 34,72-38,98 CTA cuarta pared", "decision": "2D mejorado", "tecnica": "Pose senalar, luz de borde cálida, tarjeta Liquid Glass 'Link en la bio' desde 37,0 s, subtítulo fuera del delantal", "costo_render_pct": 3, "prioridad": "media" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "arepas-amparo",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\historia25d\\arepas-amparo\\arepas-amparo.mp4",
+  "lufs": -23.2,
+  "lra": 2.5,
+  "pico_dbtp": -6,
+  "duracion_s": 36.01,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.717,
+    "perdida_al_sumar_db": 0.5
+  },
+  "voz_sobre_musica_lu": 5.4,
+  "ducking_db": -2,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 1.1,
+    "250-500 Hz": 8.3,
+    "500-1000 Hz": 18.8,
+    "1000-2000 Hz": 44.2,
+    "2000-4000 Hz": 44.9,
+    "4000-8000 Hz": 40.5
+  },
+  "voz_lufs_pre": -23.9,
+  "voz_huecos_s": [],
+  "tempo_detectado_bpm": 69.8,
+  "formato": "historia",
+  "musica": "ambiente"
+}

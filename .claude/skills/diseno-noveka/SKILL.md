@@ -131,6 +131,8 @@ La plantilla de historia ahora tiene profundidad real:
 - **Gestos nuevos:** `cansado` (párpados a media asta, ojeras) y `duda` (una ceja arriba, boca de lado). Respira y parpadea siempre.
 - **Corte limpio** entre escenas (sin doble exposición) y el rótulo "Historia de ejemplo" una sola vez, 2,5 s.
 - **CTA sin caja de comentario falsa:** solo "Comenta PALABRA" y `ctaSub`.
+- **Audio (corrección 2026-12-18):** el lote de 15 salió a -23 LUFS porque la música iba dentro de Remotion y nunca pasaba por la mezcla final. Ahora la historia se renderiza solo con imagen y el audio sale de `mezclarV2` (voz + efectos "lejos" + música cálida/emotiva de la biblioteca, distinta en cada video).
+- **Gancho:** cuadro 0 con el problema visible (la olla hirviendo, las arepas frías) y subtítulo desde 0,0 s; el celular muestra el mensaje legible, nunca un led.
 
 ## Datos curiosos (F16, desde 2026-12-18, en prueba)
 
@@ -141,7 +143,8 @@ Formato de atracción (seguir, guardar, ir a la web), no vende. Guía completa: 
 - **Identidad:** base y azules Noveka más un color por serie (ámbar, coral, lila, menta, cielo), cabecera discreta "noveka · serie", rótulo "Fuente: …" en revelación y remate. Cuadro 0 con texto y movimiento.
 - **Movimiento:** cada animación ocupa su plano, sin bucles. Las transiciones salen de la relación entre planos y no se repiten.
 - **Cero reciclaje:** ADN contra los últimos 10 datos curiosos (más de 20 % fuerza otra semilla) y similitud por cuadros contra los últimos 10 videos de la cuenta (por debajo de 20 %).
-- **Sonido propio:** música y efectos generados por fórmula, a -14 LUFS. El piloto va sin voz; con voz se pasa `--voz=` y los tiempos salen de ElevenLabs.
+- **Sonido:** mezcla v2 (`references/audio.md`): sin voz, la música lleva el peso y los cortes caen sobre el pulso; efectos con variantes (ticks en texto, contador en cifras, riser + impacto en la revelación, remate). Con voz se pasa `--voz=` y los tiempos salen de ElevenLabs.
+- **Veracidad visual (corrección 2026-12-18):** cada etiqueta toca la parte que nombra y el estado visual cambia cuando la frase lo dice (en gatos-vision "córnea" apuntaba al iris y la retina seguía brillando "sin nada de luz"). Revisar los cuadros clave contra el storyboard antes de entregar.
 - **QA:** la entrega pide `listo: true` en `metricas.json` y revisar `hoja.png` y `storyboard.png` antes de subir.
 
 ## Catálogo de escenas (lo que da la variedad)
@@ -197,8 +200,11 @@ Si el guion pide algo que ninguna escena hace (por ejemplo un corte transversal 
 
 ## Sonido, música y portada
 
-- El archivo solo lleva **la voz**. Los `sound_fx_cue` del guion se resuelven con movimiento visible (pop, tachado, check), porque el render no tiene archivos de efectos.
-- La música de fondo se agrega **al publicar**, desde la biblioteca de sonidos de TikTok/Instagram, a volumen bajo bajo la voz. Nunca se mete música con derechos en el MP4. Anótalo en el reporte como sugerencia (energía: tranquila, media o alta). Si la cuenta de TikTok es de empresa, solo sirve la **Biblioteca de Música Comercial**.
+**Receta obligatoria desde 2026-12-18: `references/audio.md`** (y la visual en `references/calidad-visual.md`). Resumen:
+- Todo video, de cualquier formato, termina en `lib/mezcla-v2.mjs`: voz pulida + efectos del mapa automático (`lib/mapa-sfx.mjs`) + música de la biblioteca `assets/audio/` con ducking 6–10 dB, 18–22 LU bajo la voz, recorte de 1–4 kHz, fundidos y remate; máster a -14 LUFS y pico ≤ -1 dBTP. La composición de Remotion ya no lleva música ni efectos.
+- Solo audio del `assets/audio/manifest.json` con uso comercial en redes; `validarAudio()` hace fallar la mezcla si no, y la música no se repite en dos videos seguidos (`siguienteMusica()`, registro en `assets/audio/uso.json`). Si la pista pide crédito (Incompetech), va en el texto del post.
+- Sonidos en tendencia: nunca dentro del MP4. Versión sin música + borrador de TikTok vía Zernio y el sonido se agrega en la app.
+- Antes la regla era "la música se agrega al publicar"; quedó reemplazada porque los videos ya salen con música propia mezclada.
 - **Original y limpio:** se sube el MP4 de Remotion directo a cada red, nunca descargado de otra (las marcas de agua de otras apps bajan el alcance en Instagram y TikTok).
 - **Variante B del gancho (gratis):** para probar un `ab_test_hook` sin gastar voz, cambia solo el texto en pantalla y el primer plano de la escena 0 (la voz queda igual) y exporta un segundo MP4. Se publica como **Trial Reel** de Instagram (lo ven solo no seguidores). Anota cuál es A y cuál B en el reporte.
 - **Portada:** exporta un still del cuadro con el titular más claro (normalmente el final del gancho) como `portada.png` y repórtalo en la salida.
@@ -276,6 +282,9 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 
 ## Checklist de calidad (todo debe ser sí)
 
+- [ ] Pasa los 9 chequeos de `references/calidad-visual.md` (cuadro 0, huecos, etiquetas, objeto reconocible, pantallas legibles, cierre, resaltado, artefactos, nicho del plan).
+- [ ] Audio medido con `calidad/medir-audio.py`: -14 ± 0,5 LUFS, pico ≤ -1 dBTP, voz/música 18–22 LU, ducking 6–10 dB, mono ≤ 1,5 dB, y `validarAudio()` sin errores.
+
 - [ ] La voz se generó **antes** del código y `VOZ` viene de `voz.json` (no de tiempos inventados).
 - [ ] Se reportaron los caracteres gastados y no se regeneró voz sin necesidad.
 - [ ] `registerRoot` + `Composition id="NovekaVideo"`, 1080×1920, 30 fps; solo `react` y `remotion`.
@@ -283,7 +292,7 @@ Igual que antes (`docs/FLUJO-LOTE.md`), con estas particularidades de la v2:
 - [ ] Algo cambia en pantalla cada 2–4 s.
 - [ ] La mezcla sigue la estructura del guion y la puesta en escena (cámara, fondo, personaje) es distinta a la de los otros videos del lote.
 - [ ] Máximo 1 de cada 2 escenas con cámara en movimiento; `bokeh` no en todas.
-- [ ] Hay `portada.png` y sugerencia de música; el MP4 no trae música con derechos.
+- [ ] Hay `portada.png`; la música es de la biblioteca con licencia y quedó registrada en `assets/audio/uso.json` (con su crédito si lo pide).
 - [ ] Mezcla de escenas y nicho distintos a los otros videos del lote.
 - [ ] Todo dato de ejemplo dice "ejemplo" en pantalla; cero cifras, clientes o logos inventados.
 - [ ] Dentro de safe zones y sin texto cortado en los stills.

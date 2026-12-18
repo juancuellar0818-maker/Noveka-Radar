@@ -1,0 +1,36 @@
+{
+  "id": "arepas-amparo",
+  "formato": "historia25d",
+  "puntajes": {
+    "profundidad": 4,
+    "luz_color": 3,
+    "movimiento": 3,
+    "tipografia": 3,
+    "composicion": 2,
+    "coherencia": 3,
+    "detalle": 3,
+    "marca": 3,
+    "gancho_cierre": 2
+  },
+  "promedio": 2.89,
+  "mejoras": [
+    { "titulo": "Vapor caliente-frio-caliente sobre las arepas (b4, b6, b9) y transicion de humo calida y corta", "impacto": "alto", "esfuerzo": "bajo", "costo_render_pct": 3 },
+    { "titulo": "Gancho desde el cuadro 0: plano medio amasando, subtitulo desde 0,0 s, expresion de duda en 'dia equivocado'", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 1 },
+    { "titulo": "Celular legible (audio 2:47, pedido con fecha) y chulo 'Listo' en b8; quitar velo blanco en b7", "impacto": "alto", "esfuerzo": "medio", "costo_render_pct": 2 },
+    { "titulo": "Reencuadrar b3 (plancha y caja, perfil escuchando) y b6 (vacio negro), limitar push-in de b5", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 1 },
+    { "titulo": "Cierre con gesto senalar, tarjeta Liquid Glass 'Link en la bio' y bandeja humeante como remate", "impacto": "medio", "esfuerzo": "bajo", "costo_render_pct": 2 }
+  ],
+  "planos": [
+    { "plano": "b1 calle-local 0,00-5,56", "decision": "2D mejorado", "tecnica": "Arranque en plano medio con torre de arepas, subtitulo desde cuadro 0, expresion de duda", "costo_render_pct": 2, "prioridad": "alta" },
+    { "plano": "b2 mostrador 5,56-10,04", "decision": "2D mejorado", "tecnica": "Textura canvas legible en el celular con onda de audio larga", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": "b3 equipo 10,04-13,08", "decision": "2D mejorado", "tecnica": "Reencuadre perfil entre plancha y caja, globo de audio cortado, vapor calido como transicion", "costo_render_pct": 5, "prioridad": "alta" },
+    { "plano": "b4 vitrina 13,08-16,05", "decision": "3D", "tecnica": "Arepa de choclo protagonista con volumen, dorado y granos (mapa normal), vapor a contraluz", "costo_render_pct": 12, "prioridad": "alta" },
+    { "plano": "b5 mostrador 16,05-17,88", "decision": "dejar igual", "tecnica": "Limitar el final del push-in para no tapar los ojos con el subtitulo", "costo_render_pct": 0, "prioridad": "baja" },
+    { "plano": "b6 mostrador 17,88-20,36", "decision": "2D mejorado", "tecnica": "Llenar vacio negro inferior, hilo de vapor que se apaga, desaturacion", "costo_render_pct": 5, "prioridad": "media" },
+    { "plano": "b7 mostrador 20,36-25,58", "decision": "2D mejorado", "tecnica": "Chat legible con fecha, quitar velo blanco, luz de borde en Lorena", "costo_render_pct": 3, "prioridad": "alta" },
+    { "plano": "b8 equipo 25,58-28,36", "decision": "2D mejorado", "tecnica": "Chulo 'Listo' con pulso azul Noveka sincronizado con la palabra", "costo_render_pct": 2, "prioridad": "media" },
+    { "plano": "b9 calle 28,36-31,74", "decision": "3D", "tecnica": "Misma arepa protagonista en bandeja humeante en primer plano con dolly-zoom de escala; senal del paseo al fondo", "costo_render_pct": 12, "prioridad": "alta" },
+    { "plano": "b10 mostrador 31,74-35,94", "decision": "2D mejorado", "tecnica": "Gesto senalar, tarjeta Liquid Glass 'Link en la bio' en zona segura, subtitulo fuera del delantal", "costo_render_pct": 5, "prioridad": "media" }
+  ],
+  "tope_render_extra_pct": 10
+}

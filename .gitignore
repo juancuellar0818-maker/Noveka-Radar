@@ -14,3 +14,10 @@ next-env.d.ts
 render/remotion/node_modules
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+# Audio descargado de terceros: la licencia (Mixkit) no permite redistribuir los archivos sueltos.
+# En el repo solo van el manifest, el registro de uso y los audios propios.
+assets/audio/musica/*/
+!assets/audio/musica/propia/
+assets/audio/musica/propia/*.wav
+assets/audio/sfx/descargas/

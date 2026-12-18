@@ -1,0 +1,25 @@
+{
+  "id": "hojas-verdes",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\calidad\\ab\\hojas-verdes-B.mp4",
+  "lufs": -13.8,
+  "lra": 3.6,
+  "pico_dbtp": -2.8,
+  "duracion_s": 29.95,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.562,
+    "perdida_al_sumar_db": 1.1
+  },
+  "sfx_total": 8,
+  "sfx_por_segundo": 0.27,
+  "sfx_capas_max": 2,
+  "sfx_vs_corte_ms": {
+    "mediana": -120,
+    "max_abs": 120
+  },
+  "tempo_detectado_bpm": 69.8,
+  "formato": "dato",
+  "musica": "ambiente",
+  "segundos_mezcla": 3.8
+}

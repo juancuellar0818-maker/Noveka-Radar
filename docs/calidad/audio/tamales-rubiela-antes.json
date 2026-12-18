@@ -1,0 +1,29 @@
+{
+  "id": "tamales-rubiela",
+  "video": "C:\\Users\\Usuario\\Documents\\Noveka Radar\\tools\\render-local\\out\\historia25d\\tamales-rubiela\\tamales-rubiela.mp4",
+  "lufs": -23.7,
+  "lra": 3.1,
+  "pico_dbtp": -5.7,
+  "duracion_s": 39.06,
+  "clipping_muestras": 0,
+  "silencios": [],
+  "mono": {
+    "correlacion_lr": 0.695,
+    "perdida_al_sumar_db": 0.6
+  },
+  "voz_sobre_musica_lu": 5.1,
+  "ducking_db": 0.8,
+  "bandas_voz_sobre_musica_db": {
+    "125-250 Hz": 1.2,
+    "250-500 Hz": 7.8,
+    "500-1000 Hz": 19.4,
+    "1000-2000 Hz": 41.6,
+    "2000-4000 Hz": 43.2,
+    "4000-8000 Hz": 36.4
+  },
+  "voz_lufs_pre": -24.3,
+  "voz_huecos_s": [],
+  "tempo_detectado_bpm": 69.8,
+  "formato": "historia",
+  "musica": "ambiente"
+}
