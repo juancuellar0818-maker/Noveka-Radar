@@ -38,22 +38,22 @@
   {
     "video": "gatos-vision",
     "formato": "dato",
-    "fecha": "2026-12-19T04:01:54.304Z",
+    "fecha": "2026-12-19T14:46:16.204Z",
     "musica": "musica/curioso/envision",
     "atribucion": "Envision Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
     "sfx": [
-      "propio/tick-2",
+      "propio/tick-1",
       "propio/corte-seco",
-      "propio/riser-2",
-      "propio/impacto-1",
-      "mixkit/movie-trailer-epic-impact",
-      "propio/remate-2"
+      "propio/riser-1",
+      "propio/sello",
+      "propio/impacto-3",
+      "propio/contador-final"
     ]
   },
   {
     "video": "hojas-verdes",
     "formato": "dato",
-    "fecha": "2026-12-19T13:10:51.906Z",
+    "fecha": "2026-12-19T14:52:10.577Z",
     "musica": "musica/curioso/derp-nugget",
     "atribucion": "Derp Nugget Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
     "sfx": [

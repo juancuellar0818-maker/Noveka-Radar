@@ -2,7 +2,79 @@
 
 Rama `mejoras/calidad-visual-audio`. No se fusionó a main. Briefs en borrador. Sin APIs ni créditos de pago. El trasteo (anuncio) no se tocó en este paso.
 
-## Resultado en una línea
+## Segunda tanda: meta 4,2 (vueltas 5 a 7)
+
+### Resultado
+
+| Vuelta | Plantas (p1 / p2) | Gato (p1 / p2) |
+|---|---|---|
+| 5 | **4,22 / 4,22** | 4,11 / 3,94 |
+| 6 | 4,39 / 3,90 | 4,17 / 3,90 |
+| 7 | 4,00 / 3,94 | **4,10 / 4,06** |
+
+- **Plantas** llegó a 4,2 en las dos pasadas de la vuelta 5.
+- **El gato** quedó en 4,1 en la vuelta 7. Es su mejor resultado estable, pero no llega a 4,2.
+
+### Lo más importante: el ruido del juez
+
+Desde la vuelta 5, los jueces son más estrictos o más generosos según la pasada, y un mismo archivo cambia hasta 0,5 puntos:
+- la vuelta 5 de plantas sacó 4,22 y 4,22 en su ronda, y 4,28 y 3,80 en la siguiente;
+- la vuelta 6 de plantas sacó 4,39 y 3,90 en su ronda, y 3,90 y 3,83 en la siguiente.
+
+Lo que sí es estable es la comparación dentro de cada ronda, con los videos mezclados. En las tres rondas, los dos jueces prefirieron la versión nueva sobre la anterior, salvo plantas en la vuelta 5, que empató con la 4. Por eso entrego la última versión, aunque su número absoluto sea menor que el de la vuelta 5.
+
+En la vuelta 5 cambié una cosa de la rúbrica: añadí una definición del 4,5 ("muy por encima del promedio de redes, con detalles menores"). Eso subió los puntajes de todos los videos, también de los de control, así que las vueltas 5 a 7 no se comparan directamente con las 1 a 4.
+
+### Qué cambió
+
+- **Vuelta 5:**
+  - gato: la entrada a los bastones empieza más cerca, con transición "a través", y el detector de saltos baja de 20 a 8 cuadros; bastones y conos con material orgánico (mate, translúcido, con brillo suave); más órbita en "sin luz"; cierre en movimiento;
+  - plantas: gancho con más recorrido, cámara viva en el rebote, cierre que se acerca a la hoja, células con más relieve.
+- **Vuelta 6:**
+  - ojos apagados de verdad en el cierre del gato (en la vuelta 5 seguían brillando, y un juez lo marcó);
+  - textura en la retina y en la cara del corte;
+  - la entrada a los bastones termina antes del corte, y el detector baja a 1 cuadro, el inicio de una transición;
+  - subtítulos que no terminan en "la", "a los" o "sin";
+  - velo detrás del logo.
+- **Vuelta 7:**
+  - el subtítulo entra con el corte, sin huecos sin texto;
+  - cierres que no se quedan quietos;
+  - la fuente va en una píldora y separada del subtítulo;
+  - velo más fuerte detrás del logo;
+  - sombras de contacto en la escena de la clorofila;
+  - etiquetas de luz azul y roja lejos del logo.
+- **Render final (7b):** "sobre todo", "casi", "como" y "más" ya no quedan al final de una página de subtítulos. Corrige el "todo la luz" que marcó un juez. Este ajuste no pasó por otra revisión ciega.
+
+### QA del render final (7b)
+
+- **Gato:**
+  - 0 cuadros vacíos y 0 planos quietos;
+  - subtítulos en zona segura;
+  - etiquetas 15/15;
+  - similitud 2;
+  - 1 cuadro marcado por el detector de saltos (11,47 s), el inicio de la transición a la retina; por eso `listo` queda en falso.
+- **Plantas:** `listo` verdadero, con etiquetas 31/31 y similitud 2.
+- **Audio:** los dos a −14 LUFS, con picos de −1,4 y −1,3 dBTP, y cortes en el pulso al 100 % según librosa. La nota de la rejilla del manifiesto sigue igual que abajo.
+- **Render:** 108 s el gato y 63 s plantas (6 a 7 min y 4 min con mezcla y QA).
+
+### Lo que no se logró en esta tanda
+
+1. **El gato no pasa de 4,1.** Los jueces repiten tres cosas:
+   - la etiqueta "tapetum lucidum" se lee sobre un bastón y no sobre una capa reflectante (la capa se ve desde arriba, debajo del campo de bastones);
+   - el corte del ojo todavía se ve simple;
+   - el plano de 2,2 s, el paso del gato a la pupila, se lee como un barrido verde.
+
+   Para subir haría falta:
+   - un plano lateral del tapetum en corte, con la capa claramente debajo de los bastones;
+   - un corte del ojo con más capas, lo que exigiría agregar coroides y humor vítreo a la ficha con sus 2 fuentes;
+   - un corte directo del gato al iris enfocado.
+2. **El ojo humano del video de plantas** todavía se lee como una esfera para un juez.
+3. **Hay una página de subtítulos que se parte en dos líneas** ("sobre todo la luz azul y la / roja").
+4. **La meta de 4,2 depende del juez.** Con este ruido (±0,3 a 0,5), solo se puede dar como alcanzada si aparece estable en varias rondas.
+
+## Primera tanda: meta 4,0 (vueltas 1 a 4)
+
+### Resultado en una línea
 
 - **Plantas (hojas-verdes):** cumple la meta en las dos pasadas de la vuelta 4: **4,06 y 4,00**. Profundidad y detalle en 4, ningún criterio por debajo de 3,5.
 - **Gato (gatos-vision):** queda a un pelo: **3,94 y 4,00** (media de las dos 3,97). Profundidad y detalle en 4 en ambas. El único criterio que lo frena es movimiento (3,5), por el salto de cámara del segundo 13.
@@ -146,5 +218,7 @@ Carpeta `tools/render-local/out/calidad/v3/entrega/`:
 2. **El detector de saltos sigue marcando el gato**, así que su `listo` queda en falso aunque el resto del QA pasa.
 3. **Las dos mediciones de cortes en el pulso no coinciden** (ver Audio).
 4. **No hay voz.** Si quieres voz, habría que probar un TTS local gratuito (por ejemplo Piper en español) y decidir si suena natural.
+
+Los entregables de `out/calidad/v3/entrega/` ya son del render final (7b).
 
 STOP: no se aplicó nada al resto del catálogo. Espero tu revisión.

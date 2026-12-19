@@ -96,10 +96,10 @@ const MundoHoja: React.FC<{ cam: Cam; t: number; sol?: number; brillo?: number; 
 const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>{children}</svg>;
 
 // 1. Gancho: la hoja a contraluz del sol; la cámara se acerca y orbita un poco.
-const CAM_H0: Cam = { pos: [1.35, -0.85, 6.2], look: [0.05, 0.5, 0], fov: 34, foco: [0, 0.1, 0.2], bokeh: 2.4 };
+const CAM_H0: Cam = { pos: [2.0, -1.35, 7.4], look: [0.05, 0.5, 0], fov: 34, foco: [0, 0.1, 0.2], bokeh: 2.4 };
 const CAM_H1: Cam = { pos: [0.4, -0.3, 4.1], look: [-0.05, 0.15, 0], fov: 34, foco: [0, 0.15, 0.2], bokeh: 2.6 };
 // Arranca ya en movimiento (curva que sale rápido) para que el cuadro 0 no se vea quieto.
-const HojaSol: React.FC<{ c: C }> = ({ c }) => <MundoHoja cam={entreCamaras(CAM_H0, CAM_H1, Math.pow(c.u, 0.45))} t={c.t} />;
+const HojaSol: React.FC<{ c: C }> = ({ c }) => <MundoHoja cam={entreCamaras(CAM_H0, CAM_H1, 0.5 * c.u + 0.5 * Math.pow(c.u, 0.6))} t={c.t} />;
 
 // 2. Luz blanca: un haz sale del sol y se abre en siete colores (420 a 660 nm) que caen sobre la hoja.
 const PARTE: V3 = [-0.42, 1.55, -0.7];
@@ -131,7 +131,7 @@ const Tejido: React.FC<{ resalta: number; t: number }> = ({ resalta, t }) => (
   <group>
     {CELDAS.map((c, i) => (
       <group key={i} position={[c.x, 0, c.z]}>
-        <mesh castShadow receiveShadow><capsuleGeometry args={[c.r, c.h - 2 * c.r, 10, 28]} /><meshPhysicalMaterial color="#B9F2A6" roughness={0.25} transmission={0.55} thickness={0.2} ior={1.35} clearcoat={0.6} transparent opacity={0.62} bumpMap={tPared()} bumpScale={0.25} attenuationColor="#4FAF5A" attenuationDistance={0.6} /></mesh>
+        <mesh castShadow receiveShadow><capsuleGeometry args={[c.r, c.h - 2 * c.r, 10, 28]} /><meshPhysicalMaterial color="#B9F2A6" roughness={0.25} transmission={0.55} thickness={0.2} ior={1.35} clearcoat={0.6} transparent opacity={0.62} bumpMap={tPared()} bumpScale={0.6} attenuationColor="#4FAF5A" attenuationDistance={0.6} /></mesh>
         {c.cl.map((q, k) => (
           <mesh key={k} position={[Math.cos(q.a) * c.r * 0.82, q.y * (c.h / 2 - c.r * 0.3), Math.sin(q.a) * c.r * 0.82]} rotation={[0, -q.a, 0.3 * Math.sin(k + t * 0.6)]} scale={[0.022, 0.04, 0.014]}>
             <sphereGeometry args={[1, 24, 16]} /><meshPhysicalMaterial color="#1E8C34" roughness={0.4} clearcoat={0.5} bumpMap={tMembrana()} bumpScale={1.2} emissive={new THREE.Color("#3BD35A")} emissiveIntensity={0.25 + 0.9 * resalta} />
@@ -242,14 +242,14 @@ const Absorbe: React.FC<{ c: C }> = ({ c }) => {
   const enc = (i: number) => { const j = LLEGADAS.indexOf(i); if (j < 0) return 0; const e = c.t - llega(j) - 0.55; return e < 0 ? 0 : Math.max(0, 1 - e / 0.9); };
   const pA = proyectar(cam, caminos[2][1]), pR = proyectar(cam, caminos[3][1]), pM = proyectar(cam, [MOLS[17].x, 0.05, MOLS[17].z]);
   return <>
-    <Escena cam={cam} luz={LUZ_CLORO} fondo={["#0E2B1F", "#05070B"]} bloom={0.65}>
+    <Escena cam={cam} luz={LUZ_CLORO} fondo={["#0E2B1F", "#05070B"]} bloom={0.65} sombra={{ y: -1.2, escala: 6, opacidad: 0.55 }}>
       <Membrana enc={enc} />
       {caminos.map((pts, j) => { const k = cl((c.t - llega(j)) / 0.55); return <React.Fragment key={j}><Rayo3D pts={pts} k={k} k0={Math.max(0, k - 0.35)} color={colorDe(j)} ancho={0.006} intensidad={2.2} halo={4} /><Foton3D pts={pts} k={k} color={colorDe(j)} r={0.016} estela={0.2} intensidad={2.4} /><Destello3D p={pts[1]} t={c.t} t0={llega(j) + 0.55} color={colorDe(j)} r={0.16} /></React.Fragment>; })}
       <Particulas n={50} semilla={29} caja={[[-1, 0.1, -0.6], [1, 1, 0.9]]} t={c.t} color="#C8F5B0" tam={0.008} opacidad={0.4} />
     </Escena>
     <Svg>
-      <Etiqueta x={pA.x} y={pA.y} lx={pA.x - 90} ly={pA.y - 330} texto="luz azul" k={cl((c.t - 0.9) / 0.6)} color={AZUL} ancla="centro" />
-      <Etiqueta x={pR.x} y={pR.y} lx={pR.x + 90} ly={pR.y - 420} texto="luz roja" k={cl((c.t - 1.2) / 0.6)} color={ROJO} ancla="centro" />
+      <Etiqueta x={pA.x} y={pA.y} lx={pA.x - 90} ly={Math.max(600, pA.y - 330)} texto="luz azul" k={cl((c.t - 0.9) / 0.6)} color={AZUL} ancla="centro" />
+      <Etiqueta x={pR.x} y={pR.y} lx={pR.x + 90} ly={Math.max(600, pR.y - 420)} texto="luz roja" k={cl((c.t - 1.2) / 0.6)} color={ROJO} ancla="centro" />
       <Etiqueta x={pM.x} y={pM.y} lx={pM.x + 40} ly={pM.y + 300} texto="clorofila" k={cl((c.t - 1.8) / 0.6)} color="#8CE99A" ancla="centro" />
     </Svg>
   </>;
@@ -275,7 +275,7 @@ const OjoHumano: React.FC<{ recibe: number; pos: V3; rot: V3; esc: number }> = (
 // 6. Rebota: sobre la hoja, el azul y el rojo se apagan; el verde rebota y llega a un ojo que se ilumina.
 const OJO_POS: V3 = [0.36, -0.28, 2.0];
 const Rebota: React.FC<{ c: C }> = ({ c }) => {
-  const cam = entreCamaras({ pos: [0.2, 0.1, 4.6], look: [0.15, -0.15, 0.5], fov: 40, foco: [0.1, 0, 0.4], bokeh: 1.6 }, { pos: [0.7, -0.15, 5.3], look: [0.35, -0.35, 0.8], fov: 40, foco: [0.4, -0.3, 0.9], bokeh: 1.6 }, c.u);
+  const cam = entreCamaras({ pos: [0.2, 0.1, 4.6], look: [0.15, -0.15, 0.5], fov: 40, foco: [0.1, 0, 0.4], bokeh: 1.6 }, { pos: [-0.45, 0.35, 5.6], look: [0.3, -0.35, 0.8], fov: 40, foco: [0.4, -0.3, 0.9], bokeh: 1.6 }, c.u);
   const H0 = enHoja(-0.1, 0.55, 0.02), de: V3 = [-1.6, 2.4, 0.4];
   const kIn = salida(c.t / 0.9), kOut = suave((c.t - 1.1) / 1.4);
   const recibe = cl((c.t - 2.4) / 0.6);
@@ -298,7 +298,7 @@ const Rebota: React.FC<{ c: C }> = ({ c }) => {
 
 // 7. Remate: la hoja entera devuelve luz verde hacia quien mira y se ilumina.
 const RemateHoja: React.FC<{ c: C }> = ({ c }) => {
-  const cam = entreCamaras({ pos: [0.5, -0.4, 5.6], look: [0, 0.1, 0], fov: 34, foco: [0, 0.1, 0.2], bokeh: 2.2 }, { pos: [-0.2, -0.3, 4.6], look: [0, 0.15, 0], fov: 34, foco: [0, 0.15, 0.2], bokeh: 2.4 }, c.u);
+  const cam = entreCamaras({ pos: [0.5, -0.4, 5.6], look: [0, 0.1, 0], fov: 34, foco: [0, 0.1, 0.2], bokeh: 2.2 }, { pos: [-0.35, -0.1, 3.5], look: [0, 0.2, 0], fov: 34, foco: [0, 0.2, 0.15], bokeh: 2.8 }, 0.6 * c.u + 0.4 * suave(c.u));
   const kV = suave((c.t - 0.4) / 1.6);
   const salidas = Array.from({ length: 9 }, (_, i) => { const a = enHoja(((i % 3) - 1) * 0.45, 0.25 + Math.floor(i / 3) * 0.25, 0.03); return [a, [a[0] * 1.6 + 0.1, a[1] * 1.3 - 0.2, 3.2]] as V3[]; });
   return <MundoHoja cam={cam} t={c.t} brillo={0.7} luzVerde={0.3 * kV}>

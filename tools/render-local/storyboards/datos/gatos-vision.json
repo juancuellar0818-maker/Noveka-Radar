@@ -463,7 +463,7 @@
       "ancla": "bastones",
       "visual": "tema",
       "escena": "retina",
-      "transicion": "corte-seco",
+      "transicion": "atraves",
       "muestra": "Zoom de escala del fondo del ojo a la capa de fotorreceptores: muchos bastones azules que se encienden con cada fotón y pocos conos naranja",
       "estructuras": [
         "retina",

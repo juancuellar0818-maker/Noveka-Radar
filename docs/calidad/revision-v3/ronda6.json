@@ -1,0 +1,13 @@
+{"ronda":6,"material":"tools/render-local/out/calidad/v3/ciega6 (V=hojas antes, R=gatos vuelta 5, S=gatos antes, G=gatos vuelta 6, H=hojas vuelta 6, K=hojas vuelta 5)",
+"nota_rubrica":"Mismo anclaje que la vuelta 5 (con 4,5 definido). La pasada 2 fue un juez más estricto: puntuó la vuelta 5 de plantas en 3,8 (en la vuelta 5 había sacado 4,22 en ambas pasadas).",
+"puntajes":{
+ "gatos-antes (S)":{"p1":2.67,"p2":2.6},
+ "gatos-vuelta5 (R)":{"p1":4.0,"p2":3.8},
+ "gatos-vuelta6 (G)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4.5,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4.5,"gancho_cierre":4,"promedio":4.17},"p2":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":3.5,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":4,"promedio":3.9}},
+ "hojas-antes (V)":{"p1":2.89,"p2":2.7},
+ "hojas-vuelta5 (K)":{"p1":4.28,"p2":3.8},
+ "hojas-vuelta6 (H)":{"p1":{"profundidad":4.5,"luz_color":4.5,"movimiento":4,"tipografia":4.5,"composicion":4,"coherencia":4.5,"detalle":4.5,"marca":4.5,"gancho_cierre":4.5,"promedio":4.39},"p2":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":3.5,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":3.9}}},
+"evidencia_clave":{
+ "gatos-vuelta6":["p1/p2: frases bien cortadas y ancla correcta ('se abren casi por completo', 'a los bastones')","p1/p2: corte del ojo con zonas planas gris y rosa (clave-10_2)","p1/p2: a los 2 s no hay texto y el plano verde es borroso","p1: los últimos 2 s caen casi a 0 de movimiento","p2: haz de luz cruza el chip 'Mito o verdad' (clave-18_1)"],
+ "hojas-vuelta6":["p1/p2: cada término se ve al nombrarlo; frases completas","p1: 4,5 en profundidad, luz, detalle, tipografía y gancho","p2: faltan sombras de contacto y oclusión en hoja y moléculas; rayos rozan el chip (hoja 18 s); la fuente cae sobre la hoja (clave-27_0)","p1/p2: hueco sin texto a los 2 s"]},
+"reconciliacion":"Ningún criterio difiere más de 1 punto entre pasadas; la diferencia de promedio (0,3 a 0,5) viene de un juez más estricto en todos los criterios, también con los videos de control."}

@@ -1,0 +1,13 @@
+{"ronda":5,"material":"tools/render-local/out/calidad/v3/ciega5 (V=gatos vuelta 5, S=gatos antes, L=hojas vuelta 5, P=hojas antes, K=gatos vuelta 4, N=hojas vuelta 4)",
+"nota_rubrica":"Desde esta vuelta el anclaje incluye una definición explícita del 4,5 ('muy por encima del promedio de redes, con detalles menores'). Los puntajes de la vuelta 4 re-evaluada aquí subieron (gato 4,06/4,06, plantas 4,22/4,17), así que la comparación válida es dentro de la misma vuelta.",
+"puntajes":{
+ "gatos-antes (S)":{"p1":2.72,"p2":2.61},
+ "gatos-vuelta4 (K)":{"p1":4.06,"p2":4.06},
+ "gatos-vuelta5 (V)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4.5,"gancho_cierre":4,"promedio":4.11},"p2":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":3.5,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":3.94}},
+ "hojas-antes (P)":{"p1":2.83,"p2":2.67},
+ "hojas-vuelta4 (N)":{"p1":4.22,"p2":4.17},
+ "hojas-vuelta5 (L)":{"p1":{"profundidad":4.5,"luz_color":4.5,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4.5,"gancho_cierre":4,"promedio":4.22},"p2":{"profundidad":4.5,"luz_color":4.5,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4.5,"detalle":4.5,"marca":4,"gancho_cierre":4,"promedio":4.22}}},
+"evidencia_clave":{
+ "gatos-vuelta5":["p2: dice 'ni sus ojos brillan' y los ojos siguen verdes y brillantes (hoja 28 s): el cierre con luz mínima dejó brillo en los ojos","p1/p2: corte del ojo rosa y gris plano (clave-10_2)","p1/p2: plano de 2 s verde borroso sin lectura","p2: subtítulos que terminan en 'en la', 'a los', 'no sin'","p1: salto del segundo 13 baja de 13x a 11x"],
+ "hojas-vuelta5":["p1/p2: varias capas con DOF, sol a contraluz, especular en la punta (clave-0_0)","p2: el rayo verde entra al ojo justo en 'llega a tus ojos' (hoja 22-24 s)","p1/p2: rayos que invaden el logo y la píldora del CTA en el cierre (clave-27_0)","p1/p2: título fantasma a los 2 s y sol que toca la franja del logo en 4-6 s"]},
+"reconciliacion":"Ningún criterio difiere más de 1 punto entre pasadas."}

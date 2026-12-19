@@ -66,9 +66,9 @@ const Ojo: React.FC<OjoP & { escala?: number }> = ({ capas = 1, rx, luzOjo, cort
     <group scale={escala}>
       {/* esclera (por fuera) */}
       <mesh geometry={gEsclera} visible={capas > 0.03}><meshPhysicalMaterial map={tEsc} color="#D8D1C4" roughness={0.55} clearcoat={0.5} clearcoatRoughness={0.35} side={THREE.DoubleSide} transparent opacity={Math.max(0.0, capas)} clippingPlanes={cp} /></mesh>
-      {corte !== null && corte < 0.06 && <mesh geometry={gCara} position={[corte - 0.002, 0, 0]} rotation={[0, -Math.PI / 2, 0]}><meshPhysicalMaterial map={tEsc} color="#E7DED0" roughness={0.7} side={THREE.DoubleSide} transparent opacity={capas * cl(1 - corte / 0.06)} /></mesh>}
+      {corte !== null && corte < 0.06 && <mesh geometry={gCara} position={[corte - 0.002, 0, 0]} rotation={[0, -Math.PI / 2, 0]}><meshPhysicalMaterial map={tEsc} color="#E7DED0" roughness={0.7} bumpMap={ruido} bumpScale={1.6} roughnessMap={tRuido9()} side={THREE.DoubleSide} transparent opacity={capas * cl(1 - corte / 0.06)} /></mesh>}
       {/* retina: capa fina rosada, algo translúcida, sobre el tapetum */}
-      <mesh geometry={gRetina} visible={capas > 0.03}><meshPhysicalMaterial color={new THREE.Color(RETINA).lerp(new THREE.Color("#3A3F4C"), sombra)} roughness={0.6} transparent opacity={0.85 * capas} emissive={new THREE.Color(RETINA)} emissiveIntensity={0.35 * (1 - sombra)} bumpMap={ruido} bumpScale={0.5} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      <mesh geometry={gRetina} visible={capas > 0.03}><meshPhysicalMaterial color={new THREE.Color(RETINA).lerp(new THREE.Color("#3A3F4C"), sombra)} roughness={0.6} map={tRuido9()} roughnessMap={tRuido9()} bumpMap={ruido} bumpScale={1.4} sheen={0.6} sheenColor={new THREE.Color("#FFD0DE")} transparent opacity={0.85 * capas} emissive={new THREE.Color(RETINA)} emissiveIntensity={0.35 * (1 - sombra)} bumpMap={ruido} bumpScale={0.5} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
       {/* tapetum lucidum: banda turquesa con brillo metálico detrás de la retina */}
       <mesh geometry={gTap}><meshPhysicalMaterial color={new THREE.Color(TAPETUM).lerp(new THREE.Color("#22303C"), sombra)} metalness={0.85 * (1 - sombra)} roughness={0.16 + 0.45 * sombra} iridescence={0.7 * (1 - sombra)} iridescenceIOR={1.6} envMapIntensity={2.2} emissive={new THREE.Color(TAPETUM)} emissiveMap={tRuido3()} emissiveIntensity={0.5 * (1 - sombra)} bumpMap={ruido} bumpScale={0.8} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
       {/* iris con textura y pupila vertical */}
@@ -178,7 +178,7 @@ const Cuarto: React.FC<{ luz: number; t: number }> = ({ luz, t }) => {
 
 const CAM_GATO: Cam[] = [
   { pos: [0.45, 1.0, 5.4], look: [0.05, 1.45, 0.2], fov: 30, foco: [0, 1.45, 0.5], bokeh: 1.6 },
-  { pos: [-0.21, 1.47, 1.15], look: [-0.21, 1.46, 0.55], fov: 26, foco: [-0.21, 1.46, 0.6], bokeh: 2.2 },
+  { pos: [-0.21, 1.47, 1.15], look: [-0.21, 1.46, 0.55], fov: 26, foco: [-0.21, 1.46, 0.6], bokeh: 1.2 },
 ];
 const LUZ_NOCHE = { llave: [-2.5, 2.5, 3] as V3, colorLlave: "#7FA6E8", intLlave: 0.45, rim: [-1.2, 2.6, -2.2] as V3, colorRim: "#CFE3FF", intRim: 40, ambiente: "#0E1830", intAmb: 0.35 };
 
@@ -197,7 +197,7 @@ const CAM_MACRO: Cam = { pos: [0, 0.02, 2.5], look: [0, 0.02, 0.4], fov: 26, bok
 const Pupila: React.FC<{ c: C }> = ({ c }) => {
   const kp = suave((c.u - 0.1) / 0.8);
   const rx = lerp(0.03, 0.26, kp);
-  const cam = entreCamaras({ ...CAM_MACRO, pos: [0.05, 0.03, 2.0], fov: 24, bokeh: 1.2 }, { ...CAM_MACRO, pos: [0, 0.02, 2.7] }, c.u);
+  const cam = entreCamaras({ ...CAM_MACRO, pos: [0.05, 0.03, 2.0], fov: 24, bokeh: 0.8, foco: [0, 0.02, 0.9] }, { ...CAM_MACRO, pos: [0, 0.02, 2.7] }, c.u);
   const piel = useMemo(() => {
     const s = new THREE.Shape(); s.moveTo(-3, -3); s.lineTo(3, -3); s.lineTo(3, 3); s.lineTo(-3, 3); s.closePath();
     const h = new THREE.Path(); h.moveTo(-0.66, 0); h.bezierCurveTo(-0.4, 0.5, 0.4, 0.52, 0.7, 0.02); h.bezierCurveTo(0.4, -0.5, -0.4, -0.5, -0.66, 0); s.holes.push(h);
@@ -235,9 +235,9 @@ const Parche: React.FC<{ t: number; fotonT: (i: number) => number; rebote: boole
   return (
     <group position={PARCHE_POS} quaternion={q} scale={PS}>
       {rods.map((r, i) => r.cono
-        ? <mesh key={i} position={[r.x, r.h * 0.4, r.z]} castShadow><coneGeometry args={[0.016, r.h * 0.82, 32]} /><meshPhysicalMaterial color={CONO} roughness={0.4} clearcoat={0.5} emissive={new THREE.Color(CONO)} emissiveIntensity={0.4} /></mesh>
+        ? <mesh key={i} position={[r.x, r.h * 0.4, r.z]} castShadow><coneGeometry args={[0.016, r.h * 0.82, 32]} /><meshPhysicalMaterial color={CONO} roughness={0.6} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={1.0} sheen={0.7} sheenColor={new THREE.Color("#FFE0B8")} clearcoat={0.08} emissive={new THREE.Color(CONO)} emissiveIntensity={0.4} /></mesh>
         : <group key={i} position={[r.x, r.h / 2, r.z]}>
-            <mesh castShadow><capsuleGeometry args={[0.0075, r.h - 0.015, 8, 20]} /><meshPhysicalMaterial color={BASTON} roughness={0.42} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={0.6} sheen={0.5} sheenColor={new THREE.Color("#CFE0FF")} clearcoat={0.4} transmission={0.2} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.1} /></mesh>
+            <mesh castShadow><capsuleGeometry args={[0.0075, r.h - 0.015, 8, 20]} /><meshPhysicalMaterial color={BASTON} roughness={0.62} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={1.1} sheen={0.9} sheenRoughness={0.45} sheenColor={new THREE.Color("#D9E6FF")} clearcoat={0.08} thickness={0.04} attenuationColor="#7A86C8" attenuationDistance={0.05} transmission={0.2} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.1} /></mesh>
             <mesh scale={[1, 1, 1]}><capsuleGeometry args={[0.0095, r.h - 0.012, 6, 12]} /><meshBasicMaterial color={new THREE.Color(BASTON).lerp(new THREE.Color("#FFFFFF"), 0.2).multiplyScalar(1.15 * fotonT(i))} transparent opacity={Math.min(0.5, fotonT(i) * 0.5)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
           </group>)}
     </group>
@@ -265,8 +265,8 @@ const CampoRetina: React.FC<{ apagado?: number }> = ({ apagado = 0 }) => {
   const refB = React.useRef<THREE.InstancedMesh>(null), refC = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => { bast.forEach((m, i) => refB.current?.setMatrixAt(i, m)); conos.forEach((m, i) => refC.current?.setMatrixAt(i, m)); if (refB.current) refB.current.instanceMatrix.needsUpdate = true; if (refC.current) refC.current.instanceMatrix.needsUpdate = true; }, [bast, conos]);
   return <>
-    <instancedMesh ref={refB} args={[undefined, undefined, bast.length]}><capsuleGeometry args={[0.0075 * PS, 0.035 * PS, 6, 12]} /><meshPhysicalMaterial color={new THREE.Color(BASTON).lerp(new THREE.Color("#3A3F4C"), apagado)} roughness={0.42} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={0.6} sheen={0.5} sheenColor={new THREE.Color("#CFE0FF")} clearcoat={0.4} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.12 * (1 - apagado)} /></instancedMesh>
-    <instancedMesh ref={refC} args={[undefined, undefined, conos.length]}><coneGeometry args={[0.016 * PS, 0.04 * PS, 28]} /><meshPhysicalMaterial color={CONO} roughness={0.4} emissive={new THREE.Color(CONO)} emissiveIntensity={0.3 * (1 - apagado)} /></instancedMesh>
+    <instancedMesh ref={refB} args={[undefined, undefined, bast.length]}><capsuleGeometry args={[0.0075 * PS, 0.035 * PS, 6, 12]} /><meshPhysicalMaterial color={new THREE.Color(BASTON).lerp(new THREE.Color("#3A3F4C"), apagado)} roughness={0.62} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={1.1} sheen={0.9} sheenRoughness={0.45} sheenColor={new THREE.Color("#D9E6FF")} clearcoat={0.08} thickness={0.04} attenuationColor="#7A86C8" attenuationDistance={0.05} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.12 * (1 - apagado)} /></instancedMesh>
+    <instancedMesh ref={refC} args={[undefined, undefined, conos.length]}><coneGeometry args={[0.016 * PS, 0.04 * PS, 28]} /><meshPhysicalMaterial color={CONO} roughness={0.6} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={1.0} sheen={0.7} sheenColor={new THREE.Color("#FFE0B8")} emissive={new THREE.Color(CONO)} emissiveIntensity={0.3 * (1 - apagado)} /></instancedMesh>
   </>;
 };
 const ARR: V3 = [0, 1, 0];
@@ -312,7 +312,7 @@ const CAM_RETINA: Cam = { pos: loc(0.2, 0.82, 0.5), look: loc(0, 0.03, 0), fov: 
 const Retina: React.FC<{ c: C }> = ({ c }) => {
   // Arranque suave y llegada larga: el tramo final (entrar al campo de bastones) es el que más cambia la imagen.
   // El giro de la cámara se hace lejos (primera mitad) y el acercamiento después: así ningún tramo cambia la imagen de golpe.
-  const z0 = zoomLog(CAM_ANCHA, CAM_RETINA, c.u, (k) => 0.35 * k + 0.65 * suave(k), (k) => suave(cl(k * 1.7)));
+  const z0 = zoomLog(CAM_ANCHA, CAM_RETINA, c.u, (k) => 0.3 + 0.56 * (0.55 * k + 0.45 * suave(k)), (k) => suave(cl(0.45 + k * 1.2)));
   const cam = { ...z0, bokeh: (z0.bokeh ?? 3) + 9 * Math.sin(Math.PI * suave(c.u)) };
   const act = (i: number) => suave((c.t - 2.0 - (i % 13) * 0.08) / 1.4) * (1 - 0.5 * cl((c.t - 3.2 - (i % 13) * 0.05) / 0.6));
   const a = c.plan.paleta.acento2;
@@ -348,7 +348,7 @@ const Tapetum: React.FC<{ c: C }> = ({ c }) => {
 // 6. Sin nada de luz: los rayos se apagan; retina y tapetum quedan sin brillo antes del sello.
 const SinLuz: React.FC<{ c: C }> = ({ c }) => {
   const ap = suave((c.u - 0.02) / 0.3);
-  const cam = entreCamaras({ pos: orbita(90, 8.0, 0, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, { pos: orbita(62, 11.8, 0.28, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, c.u);
+  const cam = entreCamaras({ pos: orbita(104, 7.4, -0.1, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, { pos: orbita(50, 11.8, 0.32, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, c.u);
   const oscuro = 1 - 0.55 * ap;
   return <>
     <MundoOjo corte={0} apagado={ap} rx={0.28} luzOjo={0.1 * (1 - ap)} t={c.t} cam={cam} hijos={<>{RAYOS_Y.map((y, i) => <Rayo3D key={i} pts={caminoRayo(y)} k={1} k0={cl(ap * 1.25 - i * 0.05)} color={LUNA} ancho={0.012} intensidad={2.6 * (1 - ap)} />)}</>} />
@@ -358,9 +358,9 @@ const SinLuz: React.FC<{ c: C }> = ({ c }) => {
 
 // 7. Remate: el cuarto, la ventana se oscurece y el brillo de los ojos se apaga con ella (es luz devuelta).
 const RemateGato: React.FC<{ c: C }> = ({ c }) => {
-  const luz = lerp(0.8, 0.0, suave((c.u - 0.05) / 0.75));
-  const cam = entreCamaras({ pos: [0.04, 1.6, 2.1], look: [0.02, 1.58, 0.4], fov: 26, foco: [0.2, 1.6, 0.5], bokeh: 5 }, { pos: [0.3, 1.45, 3.4], look: [0, 1.4, 0.3], fov: 30, foco: [0, 1.58, 0.45], bokeh: 4 }, c.u * 0.85); // termina todavía en movimiento: no hay cuadro final quieto
-  return <Escena cam={cam} luz={{ ...LUZ_NOCHE, intRim: 22 * luz, intLlave: 0.6 * luz }} fondo={["#0A1020", "#05070B"]} bloom={0.55} sombra={{ y: 0.002, escala: 6, opacidad: 0.8 }} niebla={["#070B14", 6, 16]}>
+  const luz = lerp(0.8, 0.0, suave((c.u - 0.05) / 0.7));
+  const cam = entreCamaras({ pos: [0.04, 1.6, 2.1], look: [0.02, 1.58, 0.4], fov: 26, foco: [0.2, 1.6, 0.5], bokeh: 5 }, { pos: [-0.5, 1.42, 3.6], look: [-0.05, 1.45, 0.3], fov: 30, foco: [0, 1.58, 0.45], bokeh: 4 }, 0.6 * c.u + 0.4 * suave(c.u)); // termina todavía en movimiento: no hay cuadro final quieto
+  return <Escena cam={cam} luz={{ ...LUZ_NOCHE, intRim: 22 * luz + 4, intLlave: 0.6 * luz, intAmb: 0.35 * Math.max(0.2, luz / 0.8) }} fondo={["#0A1020", "#05070B"]} bloom={0.55} sombra={{ y: 0.002, escala: 6, opacidad: 0.8 }} niebla={["#070B14", 6, 16]}>
     <Cuarto luz={luz} t={c.t} />
     <Gato luzOjo={luz / 0.8} rx={lerp(0.17, 0.26, suave(c.u))} t={c.t} />
   </Escena>;

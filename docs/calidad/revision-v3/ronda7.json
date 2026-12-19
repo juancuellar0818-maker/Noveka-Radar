@@ -1,0 +1,13 @@
+{"ronda":7,"material":"tools/render-local/out/calidad/v3/ciega7 (G=hojas antes, J=gatos vuelta 7, X=gatos vuelta 6, W=hojas vuelta 7, P=gatos antes, L=hojas vuelta 6)",
+"nota_rubrica":"Mismo anclaje que las vueltas 5 y 6. Los dos jueces de esta vuelta fueron más estrictos que los de la vuelta 6: la vuelta 6 de plantas bajó de 4,39 / 3,90 a 3,90 / 3,83 con el mismo archivo.",
+"puntajes":{
+ "gatos-antes (P)":{"p1":2.7,"p2":2.28},
+ "gatos-vuelta6 (X)":{"p1":4.0,"p2":3.89},
+ "gatos-vuelta7 (J)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4.5,"promedio":4.1},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4.5,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":4.06}},
+ "hojas-antes (G)":{"p1":2.8,"p2":2.28},
+ "hojas-vuelta6 (L)":{"p1":3.9,"p2":3.83},
+ "hojas-vuelta7 (W)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":4.0},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":3.94}}},
+"evidencia_clave":{
+ "gatos-vuelta7":["p2: subtítulo desde los 2,2 s y fuente en píldora legible (clave-26_3); retina con textura orgánica (clave-10_2)","p1: cierra con sello MITO y ojos que se apagan con 'ni sus ojos brillan' (hoja 22-28 s)","p1: 'tapetum lucidum' señala un bastón y no se ve una capa reflectante (clave-18_1)","p1/p2: el plano de 2,2 s sigue poco legible; el corte del ojo todavía simple"],
+ "hojas-vuelta7":["p1/p2: cada concepto se ve cuando se dice; fuente con píldora legible","p2: el subtítulo parte 'sobre todo' y se lee 'todo la luz' (clave-18_6)","p1: el ojo sigue leyéndose como esfera (hoja 20 s); el sol queda detrás de 'verdes?' (clave-0_0)"]},
+"reconciliacion":"Ningún criterio difiere más de 1 punto entre pasadas."}

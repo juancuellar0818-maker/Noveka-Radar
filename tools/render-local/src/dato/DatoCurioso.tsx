@@ -422,7 +422,7 @@ const Tema: React.FC<{ c: C }> = ({ c }) => {
     <>
       {E ? <E c={c} /> : null}
       {p.titulo && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,11,0.85) 0%, rgba(5,7,11,0.55) 26%, transparent 36%)" }} />}
-      {p.titulo && <div style={{ position: "absolute", inset: 0, opacity: clamp((c.dur - c.t) / 0.3) }}><TextoGrande c={c} texto={p.titulo} cursiva={p.cursiva} caja={{ x: CAJA.x, y: 340, w: CAJA.w, h: 250, cx: CAJA.cx, cy: 465 }} max={plan.tipografia.escala.M * 1.1} min={56} maxLineas={3} t0={p.i === 0 ? -1.6 : 0} /></div>}
+      {p.titulo && <div style={{ position: "absolute", inset: 0, opacity: clamp((c.dur - 0.2 - c.t) / 0.3) }}><TextoGrande c={c} texto={p.titulo} cursiva={p.cursiva} caja={{ x: CAJA.x, y: 340, w: CAJA.w, h: 250, cx: CAJA.cx, cy: 465 }} max={plan.tipografia.escala.M * 1.1} min={56} maxLineas={3} t0={p.i === 0 ? -1.6 : 0} /></div>}
       {p.sello && <Sello c={c} v={p.sello} />}
       {p.cta && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,11,0.8) 0%, rgba(5,7,11,0.4) 18%, transparent 26%)", opacity: clamp((c.t - Math.min(1.2, c.dur * 0.4)) / 0.5) }} />}
       {p.cta && (() => {
@@ -521,9 +521,18 @@ const Subtitulos: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const paginas: any[][] = []; let cur: any[] = [], n = 0;
   ws.forEach((w: any) => { if (n + w.w.length > 26 && cur.length) { paginas.push(cur); cur = []; n = 0; } cur.push(w); n += w.w.length + 1; });
   if (cur.length) paginas.push(cur);
-  const pg = paginas.find((g, i) => t >= g[0].start - 0.08 && (i === paginas.length - 1 || t < paginas[i + 1][0].start - 0.08));
+  // Ninguna página termina en una palabra de enlace ("la", "a los", "sin"): esa palabra pasa a la página siguiente.
+  const ENLACE = new Set(["el", "la", "los", "las", "un", "una", "de", "del", "a", "al", "en", "y", "o", "que", "se", "su", "sus", "sin", "con", "por", "para", "no", "ni", "lo", "le", "es", "muy", "tan", "sobre", "casi", "como", "más", "mas"]);
+  for (let i = 0; i < paginas.length - 1; i++) {
+    let mov = 0;
+    while (paginas[i].length > 1 && mov < 2 && ENLACE.has(norm(paginas[i][paginas[i].length - 1].w))) { paginas[i + 1].unshift(paginas[i].pop()); mov++; }
+  }
+  // La primera página de cada plano entra con el corte (sin huecos sin texto); las demás, justo antes de su primera palabra.
+  const entra = (i: number) => i === 0 ? Math.min(paginas[0][0].start - 0.08, Math.max(p.ini ?? 0, paginas[0][0].start - 0.6)) : paginas[i][0].start - 0.08;
+  const iPg = paginas.findIndex((g, i) => t >= entra(i) && (i === paginas.length - 1 || t < entra(i + 1)));
+  const pg = iPg >= 0 ? paginas[iPg] : undefined;
   if (!pg) return null;
-  const kIn = tramo(t, pg[0].start - 0.08, 0.2);
+  const kIn = tramo(t, entra(iPg), 0.2);
   // Cada página lleva un ancla: la del plano si está en la página; si no, la palabra con más contenido (la más larga, sin artículos ni nexos).
   const VACIAS = new Set(["porque", "cuando", "aunque", "tiene", "tienen", "hacia", "desde", "entre", "sobre", "donde", "también", "pero", "para", "como", "esta", "este", "todos", "todo", "casi"]);
   const anclaPg = pg.some((w: any) => p.ancla && norm(w.w) === norm(p.ancla)) ? norm(p.ancla) : [...pg].map((w: any) => norm(w.w)).filter((x) => x.length >= 4 && !VACIAS.has(x)).sort((a, b) => b.length - a.length)[0];
@@ -546,6 +555,9 @@ const Subtitulos: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
 const Cabecera: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const k = clamp(0.5 + t / 0.6);
   return (
+    <>
+    {/* Velo suave detrás de la cabecera: la luz de la escena no se come el logo ni el chip de la serie. */}
+    {(getInputProps() as any)?.qaEtiquetas !== "punto" && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 520, background: "linear-gradient(180deg, rgba(5,7,11,0.78) 0%, rgba(5,7,11,0.5) 55%, rgba(5,7,11,0) 100%)", pointerEvents: "none" }} />}
     <div style={{ position: "absolute", left: SEGURA.x0, top: 262, display: "flex", alignItems: "center", gap: 18, opacity: k }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: UI, fontWeight: 800, fontSize: 30, color: hexA("#F8FAFC", 0.82), letterSpacing: -0.3, padding: "8px 18px 8px 14px", borderRadius: 40, background: "rgba(11,15,23,0.82)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(20px)" }}>
         <div style={{ width: 14, height: 14, borderRadius: 14, background: "#3B82F6", boxShadow: "0 0 12px #3B82F6" }} />noveka
@@ -554,13 +566,14 @@ const Cabecera: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
         {plan.nombreSerie}{plan.subtema && plan.serie === "dato_del_dia" ? ` · ${plan.subtema.replace("_", " ")}` : ""}
       </div>
     </div>
+    </>
   );
 };
 const RotuloFuente: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const p = plan.planos.find((q: any) => t >= q.ini && t < q.fin) ?? plan.planos.at(-1);
   if (!plan.fuente || !["revelacion", "remate"].includes(p.rol)) return null;
   const k = tramo(t - p.ini, 0.3, 0.4);
-  return <div style={{ position: "absolute", left: SEGURA.x0, width: SEGURA.x1 - SEGURA.x0, top: SUBS.y0 - 56, fontFamily: UI, fontWeight: 600, fontSize: 26, color: TEXTO.medio, opacity: k }}>{plan.fuente}</div>;
+  return <div style={{ position: "absolute", left: SEGURA.x0, width: SEGURA.x1 - SEGURA.x0, top: SUBS.y0 - 104, opacity: k }}><span style={{ display: "inline-block", padding: "6px 14px", borderRadius: 20, background: "rgba(5,7,11,0.6)", border: "1px solid rgba(248,250,252,0.12)", fontFamily: UI, fontWeight: 600, fontSize: 26, color: TEXTO.medio }}>{plan.fuente}</span></div>;
 };
 
 export const DatoCurioso: React.FC<{ plan: any; audio?: string }> = ({ plan, audio }) => {
