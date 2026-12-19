@@ -4,7 +4,7 @@
 // color, siempre sobre la base oscura y los azules de Noveka. Logo discreto arriba a la izquierda.
 // El primer cuadro ya tiene texto y movimiento (nunca negro).
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, continueRender, delayRender, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, getInputProps, Sequence, staticFile, useCurrentFrame } from "remotion";
 import archivoBlack from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff";
 import sora from "@fontsource/sora/files/sora-latin-800-normal.woff";
 import spaceGrotesk from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff";
@@ -90,7 +90,7 @@ const TextoGrande: React.FC<{ c: C; texto: string; cursiva?: string; caja: Caja;
                 const kw = e === "subida" ? tramo(t, t0 + (li * 4 + wi) * 0.07, 0.5, "back-suave") : 1;
                 j++;
                 const tj = t0 + 0.15 + (j / Math.max(1, N)) * Math.max(0.6, c.dur * 0.8 - t0);
-                const luz = lectura ? 0.5 + 0.5 * clamp((t - tj) / 0.25) : 1;
+                const luz = lectura && c.p.i !== 0 ? 0.5 + 0.5 * clamp((t - tj) / 0.25) : 1; // el título del gancho se lee completo desde el cuadro 0
                 return (
                   <span key={wi} style={{ display: "inline-block", marginRight: tam * 0.24, fontFamily: pw.it ? tip.serif : tip.sans, fontStyle: pw.it ? "italic" : "normal",
                     fontSize: pw.it ? tam * 1.1 : tam, color: pw.it ? colorCursiva ?? plan.paleta.acento2 : TEXTO.alto, letterSpacing: pw.it ? 0 : -tam * 0.02,
@@ -410,7 +410,7 @@ const Sello: React.FC<{ c: C; v: "mito" | "verdad" | "depende" }> = ({ c, v }) =
   const t0 = c.p.sello_t ?? 0.2;
   const k = ease("resorte", clamp((c.t - t0) / 0.5));
   return (
-    <div style={{ position: "absolute", right: 1080 - SEGURA.x1 + 10, top: 300, transform: `rotate(${mezclar(-10, -5, c.u)}deg) scale(${mezclar(1.8, 1, k)})`, transformOrigin: "100% 0", opacity: clamp((c.t - t0) / 0.1), padding: "12px 30px", border: `7px solid ${color}`, borderRadius: 22, background: "rgba(5,7,11,0.55)", boxShadow: `0 0 40px ${hexA(color, 0.5)}` }}>
+    <div style={{ position: "absolute", right: 1080 - SEGURA.x1 + 10, top: 345, transform: `rotate(${mezclar(-10, -5, c.u)}deg) scale(${mezclar(1.8, 1, k)})`, transformOrigin: "100% 0", opacity: clamp((c.t - t0) / 0.1), padding: "12px 30px", border: `7px solid ${color}`, borderRadius: 22, background: "rgba(5,7,11,0.55)", boxShadow: `0 0 40px ${hexA(color, 0.5)}` }}>
       <div style={{ fontFamily: c.plan.tipografia.sans, fontSize: 112, lineHeight: 1, color, letterSpacing: 2 }}>{palabra}</div>
     </div>
   );
@@ -422,10 +422,18 @@ const Tema: React.FC<{ c: C }> = ({ c }) => {
     <>
       {E ? <E c={c} /> : null}
       {p.titulo && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,11,0.85) 0%, rgba(5,7,11,0.55) 26%, transparent 36%)" }} />}
-      {p.titulo && <TextoGrande c={c} texto={p.titulo} cursiva={p.cursiva} caja={{ x: CAJA.x, y: 270, w: CAJA.w, h: 260, cx: CAJA.cx, cy: 400 }} max={plan.tipografia.escala.M * 1.1} min={56} maxLineas={3} t0={0} />}
+      {p.titulo && <div style={{ position: "absolute", inset: 0, opacity: clamp((c.dur - c.t) / 0.3) }}><TextoGrande c={c} texto={p.titulo} cursiva={p.cursiva} caja={{ x: CAJA.x, y: 340, w: CAJA.w, h: 250, cx: CAJA.cx, cy: 465 }} max={plan.tipografia.escala.M * 1.1} min={56} maxLineas={3} t0={p.i === 0 ? -1.6 : 0} /></div>}
       {p.sello && <Sello c={c} v={p.sello} />}
       {p.cta && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,11,0.8) 0%, rgba(5,7,11,0.4) 18%, transparent 26%)", opacity: clamp((c.t - Math.min(1.2, c.dur * 0.4)) / 0.5) }} />}
-      {p.cta && <Apoyo c={c} texto={p.cta} y={300} t0={Math.min(1.2, c.dur * 0.4)} tam={44} color={plan.paleta.acento} alinear="center" />}
+      {p.cta && (() => {
+        // CTA de crecimiento en una píldora opaca: se lee sobre cualquier ilustración (rayos, brillos) sin taparla.
+        const k = ease("bezier-noveka", clamp((c.t - Math.min(1.2, c.dur * 0.4)) / 0.45));
+        return (
+          <div style={{ position: "absolute", top: 350, left: 0, width: 1080, display: "flex", justifyContent: "center", opacity: k, transform: `translateY(${(1 - k) * 14}px)` }}>
+            <div style={{ maxWidth: 900, whiteSpace: "nowrap", padding: "14px 28px", borderRadius: 999, background: "rgba(5,7,11,0.9)", border: `1px solid ${hexA(plan.paleta.acento, 0.55)}`, color: TEXTO.alto, fontFamily: plan.tipografia.sans, fontWeight: 700, fontSize: p.cta.length > 34 ? 32 : 36, lineHeight: 1.2, textAlign: "center", boxShadow: `0 0 28px ${hexA(plan.paleta.acento, 0.25)}` }}>{p.cta}</div>
+          </div>
+        );
+      })()}
     </>
   );
 };
@@ -459,6 +467,13 @@ const Plano: React.FC<{ c: C; entrada?: { tipo: string; k: number } }> = ({ c, e
     if (entrada.tipo === "corte-movimiento") estilo = { transform: `translateX(${(1 - k) * 140}px)` };
     if (entrada.tipo === "match-color") capa = <AbsoluteFill style={{ background: c.plan.paleta.acento2, opacity: (1 - k) * 0.7, mixBlendMode: "screen" }} />;
   }
+  // Escenas 3D: la cámara vive dentro de three.js (dolly, órbita, zoom macro); aquí no se agrega deriva 2D.
+  if (c.p.e3d) return (
+    <AbsoluteFill style={{ overflow: "hidden", background: c.plan.paleta.fondo[0], ...estilo }}>
+      {V ? <V c={c} /> : null}
+      {capa}
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: c.plan.paleta.fondo[0] }}>
       <Fondo c={c} />
@@ -486,6 +501,9 @@ const Transicion: React.FC<{ tipo: string; k: number; A: React.ReactNode; B: Rea
       const mv = (q: number) => (vert ? `translateY(${q}px)` : `translateX(${q}px)`);
       return <>{capa(A, { transform: mv(-d * L), filter: `blur(${blur}px)` })}{capa(B, { transform: mv((1 - d) * L), filter: `blur(${blur}px)` })}</>;
     }
+    // Pasar a través sin desenfoque: A crece hacia la cámara y se desvanece; B llega desde un poco más lejos.
+    case "atraves": return <>{capa(B, { transform: `scale(${0.9 + 0.1 * e})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: clamp(k * 1.6) })}{capa(A, { transform: `scale(${1 + 0.5 * ease("expo-out", k)})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: 1 - clamp(k * 1.9) })}</>;
+    case "fundido": return <>{capa(A, {})}{capa(B, { opacity: e })}</>;
     case "enfoque": return k < 0.5 ? capa(A, { filter: `blur(${k * 2 * 26}px)` }) : capa(B, { filter: `blur(${(1 - k) * 2 * 26}px)` });
     case "cinta": { const pos = -0.3 + e * 1.6; return <>{capa(A, {})}{capa(B, { clipPath: `polygon(0 0, ${pos * 100 + 20}% 0, ${pos * 100 - 20}% 100%, 0 100%)` })}<AbsoluteFill style={{ clipPath: `polygon(${pos * 100 + 20}% 0, ${pos * 100 + 26}% 0, ${pos * 100 - 14}% 100%, ${pos * 100 - 20}% 100%)`, background: color, boxShadow: `0 0 40px ${color}` }} /></>; }
     case "empuje": { const d = ease("quint-inout", k); return <>{capa(A, { transform: `translateX(${-d * W * 0.35}px) scale(${1 - d * 0.08})`, filter: `brightness(${1 - d * 0.5})` })}{capa(B, { transform: `translateX(${(1 - d) * W}px)`, boxShadow: "-40px 0 80px rgba(0,0,0,0.6)" })}</>; }
@@ -494,6 +512,7 @@ const Transicion: React.FC<{ tipo: string; k: number; A: React.ReactNode; B: Rea
   }
 };
 
+const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]/g, "");
 // ── Subtítulos palabra por palabra (banda fija en zona segura) ──
 const Subtitulos: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const p = plan.planos.find((q: any) => t >= q.ini && t < q.fin) ?? plan.planos.at(-1);
@@ -505,13 +524,18 @@ const Subtitulos: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const pg = paginas.find((g, i) => t >= g[0].start - 0.08 && (i === paginas.length - 1 || t < paginas[i + 1][0].start - 0.08));
   if (!pg) return null;
   const kIn = tramo(t, pg[0].start - 0.08, 0.2);
+  // Cada página lleva un ancla: la del plano si está en la página; si no, la palabra con más contenido (la más larga, sin artículos ni nexos).
+  const VACIAS = new Set(["porque", "cuando", "aunque", "tiene", "tienen", "hacia", "desde", "entre", "sobre", "donde", "también", "pero", "para", "como", "esta", "este", "todos", "todo", "casi"]);
+  const anclaPg = pg.some((w: any) => p.ancla && norm(w.w) === norm(p.ancla)) ? norm(p.ancla) : [...pg].map((w: any) => norm(w.w)).filter((x) => x.length >= 4 && !VACIAS.has(x)).sort((a, b) => b.length - a.length)[0];
   return (
     <div style={{ position: "absolute", left: SUBS.x0, width: SUBS.x1 - SUBS.x0, top: SUBS.y0, height: SUBS.y1 - SUBS.y0, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ textAlign: "center", padding: "14px 26px", borderRadius: 26, background: "rgba(5,7,11,0.45)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.1)", transform: `translateY(${(1 - kIn) * 12}px)` }}>
         {pg.map((w, i) => {
           const activo = t >= w.start - 0.03 && t < (pg[i + 1]?.start ?? w.end + 0.25);
           const dicho = t >= w.start - 0.03;
-          return <span key={i} style={{ display: "inline-block", margin: "0 9px", fontFamily: UI, fontWeight: 800, fontSize: 52, lineHeight: 1.25, color: activo ? plan.paleta.acento2 : dicho ? TEXTO.alto : "rgba(248,250,252,0.86)", textShadow: "0 3px 14px rgba(0,0,0,0.6)" }}>{w.w}</span>;
+          // Solo la palabra ancla del plano lleva acento y subrayado; la que suena se marca con brillo blanco (sin subrayado, para no confundirla con el ancla).
+          const ancla = !!anclaPg && norm(w.w) === anclaPg;
+          return <span key={i} style={{ display: "inline-block", margin: "0 9px", fontFamily: UI, fontWeight: 800, fontSize: ancla ? 58 : 52, lineHeight: 1.25, color: ancla ? plan.paleta.acento2 : activo ? "#FFFFFF" : dicho ? TEXTO.alto : "rgba(248,250,252,0.62)", textShadow: activo ? "0 0 16px rgba(255,255,255,0.45), 0 3px 14px rgba(0,0,0,0.6)" : "0 3px 14px rgba(0,0,0,0.6)", borderBottom: ancla && dicho ? `4px solid ${hexA(plan.paleta.acento2, 0.9)}` : "4px solid transparent" }}>{w.w}</span>;
         })}
       </div>
     </div>
@@ -522,11 +546,11 @@ const Subtitulos: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
 const Cabecera: React.FC<{ plan: any; t: number }> = ({ plan, t }) => {
   const k = clamp(0.5 + t / 0.6);
   return (
-    <div style={{ position: "absolute", left: SEGURA.x0, top: SEGURA.y0 + 16, display: "flex", alignItems: "center", gap: 18, opacity: k }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: UI, fontWeight: 800, fontSize: 30, color: hexA("#F8FAFC", 0.6), letterSpacing: -0.3 }}>
+    <div style={{ position: "absolute", left: SEGURA.x0, top: 262, display: "flex", alignItems: "center", gap: 18, opacity: k }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: UI, fontWeight: 800, fontSize: 30, color: hexA("#F8FAFC", 0.82), letterSpacing: -0.3, padding: "8px 18px 8px 14px", borderRadius: 40, background: "rgba(11,15,23,0.82)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(20px)" }}>
         <div style={{ width: 14, height: 14, borderRadius: 14, background: "#3B82F6", boxShadow: "0 0 12px #3B82F6" }} />noveka
       </div>
-      <div style={{ padding: "8px 18px", borderRadius: 40, border: `1px solid ${hexA(plan.paleta.acento2, 0.5)}`, background: hexA(plan.paleta.acento2, 0.12), fontFamily: UI, fontWeight: 700, fontSize: 26, color: plan.paleta.acento2 }}>
+      <div style={{ padding: "8px 18px", borderRadius: 40, border: `1px solid ${hexA(plan.paleta.acento2, 0.5)}`, background: "rgba(11,15,23,0.82)", backdropFilter: "blur(20px)", fontFamily: UI, fontWeight: 700, fontSize: 26, color: plan.paleta.acento2 }}>
         {plan.nombreSerie}{plan.subtema && plan.serie === "dato_del_dia" ? ` · ${plan.subtema.replace("_", " ")}` : ""}
       </div>
     </div>
@@ -567,6 +591,7 @@ export const DatoCurioso: React.FC<{ plan: any; audio?: string }> = ({ plan, aud
       <Subtitulos plan={plan} t={t} />
       <RotuloFuente plan={plan} t={t} />
       <Cabecera plan={plan} t={t} />
+      {(getInputProps() as any)?.qaEtiquetas === "punto" && <svg width={1080} height={40} style={{ position: "absolute", left: 0, top: 0 }}>{Object.values((getInputProps() as any).qaCodigos ?? {}).map((v: any, i: number) => <rect key={i} x={10 + i * 24} y={8} width={16} height={16} fill={`rgb(255,0,${v})`} shapeRendering="crispEdges" />)}</svg>}
       {audio && <Audio src={staticFile(audio)} />}
       {fx(0, "tick.wav", 0.3, "inicio")}
       {planos.slice(1).map((q: any) => (sfxTrans[q.transicion] ? fx(q.ini - 0.1, sfxTrans[q.transicion], 0.4, `t${q.i}`) : null))}

@@ -1,0 +1,12 @@
+{"ronda":2,"material":"tools/render-local/out/calidad/v3/ciega2 (S=gatos 5.2, N=gatos antes, C=hojas vuelta 1, Z=hojas vuelta 2, T=hojas antes, J=gatos vuelta 2, V=gatos vuelta 1)",
+"puntajes":{
+ "gatos-antes (N)":{"p1":2.67,"p2":2.56},"gatos-5.2 (S)":{"p1":2.72,"p2":2.72},
+ "gatos-vuelta1 (V)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":3,"composicion":3,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.61},"p2":{"profundidad":3.5,"luz_color":3.5,"movimiento":3,"tipografia":3.5,"composicion":3.5,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":4,"promedio":3.61}},
+ "gatos-vuelta2 (J)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":4,"promedio":3.94},"p2":{"profundidad":3.5,"luz_color":3.5,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":4,"promedio":3.78}},
+ "hojas-antes (T)":{"p1":2.94,"p2":2.72},
+ "hojas-vuelta1 (C)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":3.5,"composicion":3,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.72},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":3.5,"composicion":3.5,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.72}},
+ "hojas-vuelta2 (Z)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.89},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.83}}},
+"evidencia_clave":{
+ "gatos-vuelta2":["p1/p2: chips a ~290 px y subtítulos a ~1425 px, dentro de zonas seguras; un ancla por línea (clave-26_3)","p1/p2: gato plástico liso, sin pelaje en el cuerpo; bastones y conos de acabado plástico simple","p1/p2: cian de 14-18 s saturado y plano","p1/p2: pico de 9 en s13 (zoom a la retina) y último segundo quieto (0,01)","p2: corte del ojo a 10 s más plano"],
+ "hojas-vuelta2":["p1/p2: chips y subtítulos en zona segura, etiquetas sin choques (clave-10_5)","p1/p2: plano verde del suelo a 16-18 s liso y cloroplastos como manchas suaves","p1/p2: cuadro 0 con poco movimiento (0,54)","p1: el ancla falta en algunos subtítulos (clave-18_6, clave-27_0)","p2: cámara casi quieta entre 20 y 25 s y en el último segundo"]},
+"reconciliacion":"Ninguna diferencia entre pasadas supera 1 punto; no hace falta reconciliar."}

@@ -34,5 +34,33 @@
       "mixkit/air-woosh",
       "propio/remate-2"
     ]
+  },
+  {
+    "video": "gatos-vision",
+    "formato": "dato",
+    "fecha": "2026-12-19T04:01:54.304Z",
+    "musica": "musica/curioso/envision",
+    "atribucion": "Envision Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sfx": [
+      "propio/tick-2",
+      "propio/corte-seco",
+      "propio/riser-2",
+      "propio/impacto-1",
+      "mixkit/movie-trailer-epic-impact",
+      "propio/remate-2"
+    ]
+  },
+  {
+    "video": "hojas-verdes",
+    "formato": "dato",
+    "fecha": "2026-12-19T13:10:51.906Z",
+    "musica": "musica/curioso/derp-nugget",
+    "atribucion": "Derp Nugget Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sfx": [
+      "propio/tick-2",
+      "propio/riser-4",
+      "propio/impacto-1",
+      "propio/contador-final"
+    ]
   }
 ]

@@ -1,0 +1,12 @@
+{"ronda":4,"material":"tools/render-local/out/calidad/v3/ciega4 (F=gatos vuelta 3, Q=hojas vuelta 3, H=gatos antes, D=hojas antes, N=hojas vuelta 4, L=gatos vuelta 4)",
+"puntajes":{
+ "gatos-antes (H)":{"p1":2.61,"p2":2.83},
+ "gatos-vuelta3 (F)":{"p1":3.89,"p2":3.78},
+ "gatos-vuelta4 (L)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":3.94},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":4.5,"promedio":4.0}},
+ "hojas-antes (D)":{"p1":2.83,"p2":2.89},
+ "hojas-vuelta3 (Q)":{"p1":3.89,"p2":3.78},
+ "hojas-vuelta4 (N)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":4.06},"p2":{"profundidad":4,"luz_color":4,"movimiento":3.5,"tipografia":4,"composicion":4,"coherencia":4.5,"detalle":4,"marca":4,"gancho_cierre":4,"promedio":4.0}}},
+"evidencia_clave":{
+ "gatos-vuelta4":["p1/p2: título completo y legible con 'sin luz' en naranja desde el cuadro 0 (clave-0_0); 'conos' legible (hoja 14 s)","p1/p2: pelaje con microfibra, luz de ventana con borde en el pelaje (clave-0_0)","p1/p2: salto fuerte en el segundo 13 (paso de retina a bastones, 58 picos)","p2: final casi quieto; p1: baja la energía en 20-23 s","p1/p2: bastones algo plásticos"],
+ "hojas-vuelta4":["p1/p2: título legible en el cuadro 0; ancla subrayada; etiquetas sin solaparse (clave-18_6)","p1/p2: ojo con iris y párpado recibe la luz verde (hoja 20-24 s)","p1/p2: esferas tipo PBR, células translúcidas con microdetalle","p1: gancho de 0-2 s algo lento (0,42 en el segundo 1); p2: poco movimiento en 20-25 s"]},
+"reconciliacion":"Ningún criterio difiere más de 1 punto entre pasadas; no hace falta reconciliar."}

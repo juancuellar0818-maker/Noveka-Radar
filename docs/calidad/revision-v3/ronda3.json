@@ -1,0 +1,12 @@
+{"ronda":3,"material":"tools/render-local/out/calidad/v3/ciega3 (H=hojas antes, F=gatos vuelta 3, V=hojas vuelta 2, D=hojas vuelta 3, J=gatos vuelta 2, Q=gatos antes)",
+"puntajes":{
+ "gatos-antes (Q)":{"p1":2.61,"p2":2.22},
+ "gatos-vuelta2 (J)":{"p1":3.67,"p2":3.56},
+ "gatos-vuelta3 (F)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":3.5,"coherencia":3.5,"detalle":4,"marca":3.5,"gancho_cierre":4,"promedio":3.83},"p2":{"profundidad":3.5,"luz_color":3.5,"movimiento":3.5,"tipografia":3.5,"composicion":3.5,"coherencia":3.5,"detalle":3.5,"marca":4,"gancho_cierre":4,"promedio":3.61}},
+ "hojas-antes (H)":{"p1":2.83,"p2":2.44},
+ "hojas-vuelta2 (V)":{"p1":3.83,"p2":3.5},
+ "hojas-vuelta3 (D)":{"p1":{"profundidad":4,"luz_color":4,"movimiento":4,"tipografia":4,"composicion":4,"coherencia":4,"detalle":4,"marca":4,"gancho_cierre":3.5,"promedio":3.94},"p2":{"profundidad":3.5,"luz_color":3.5,"movimiento":3.5,"tipografia":3.5,"composicion":3.5,"coherencia":4,"detalle":3.5,"marca":4,"gancho_cierre":3.5,"promedio":3.61}}},
+"evidencia_clave":{
+ "gatos-vuelta3":["p1/p2: pelaje con fibras y ojos vidriosos (clave-0_0, clave-26_3)","p1/p2: la etiqueta 'tapetum lucidum' no se lee como una capa reflectante detrás de los bastones (clave-18_1)","p1/p2: 'conos' casi no se lee (14.2 s); chip 'Mito o verdad' pierde contraste sobre escenas claras","p1/p2: el zoom al ojo en 2.2 s deja un cuadro borroso; pico de movimiento en 12-14 s","p2: retina rosa y fondo cian todavía planos"],
+ "hojas-vuelta3":["p1: la alfombra de lípidos y los anillos de porfirina dan microdetalle (clave-18_6)","p1/p2: título del cuadro 0 a media aparición y lavado por el bloom del sol","p1/p2: haces que cruzan el chip de la serie (4.2 y 6.2 s)","p1/p2: 'tu ojo' se lee como esfera abstracta (20.2 s)","p2: plano de tilacoides (12-14 s) sin paralaje ni desenfoque"]},
+"reconciliacion":"La pasada 2 puntúa en promedio 0,3 más bajo, pero ningún criterio difiere más de 1 punto; no hace falta reconciliar."}

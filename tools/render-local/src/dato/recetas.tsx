@@ -3,6 +3,9 @@
 // transversal y destellos de absorción. Cada video dibuja su tema desde cero en src/dato/temas/<id>.tsx
 // y usa estas recetas para animarlo. Nada aquí se repite en bucle: todo avanza de inicio a fin del plano.
 import React from "react";
+import { getInputProps } from "remotion";
+/** Código de color único por etiqueta para el QA automático (punto de ancla en magenta con azul = código). */
+export const codigoEtiqueta = (texto: string) => { let h = 7; for (const ch of texto) h = (h * 31 + ch.charCodeAt(0)) % 997; return 40 + (h % 54) * 4; };
 import { clamp, ease, hexA, mezclar } from "../anuncio/ui";
 
 export type P = [number, number];
@@ -81,7 +84,11 @@ export const Destello: React.FC<{ x: number; y: number; t: number; t0: number; c
 /** Etiqueta de 1 a 3 palabras con línea guía que nace en el punto que nombra. Siempre dentro de la zona segura. */
 export const Etiqueta: React.FC<{ x: number; y: number; lx: number; ly: number; texto: string; k: number; color: string; tam?: number; ancla?: "izq" | "der" | "centro" }> = ({ x, y, lx, ly, texto, k, color, tam = 38, ancla }) => {
   if (k <= 0) return null;
-  const kl = ease("cubic-inout", clamp(k * 1.7)), kt = clamp((k - 0.4) / 0.6);
+  // Modo QA: "punto" dibuja solo el ancla con su código de color; "ocultar" no dibuja la etiqueta.
+  const ip = getInputProps() as any, qa = ip?.qaEtiquetas;
+  if (qa === "ocultar") return null;
+  if (qa === "punto") return <rect x={Math.round(x) - 3} y={Math.round(y) - 3} width={7} height={7} fill={`rgb(255,0,${ip?.qaCodigos?.[texto] ?? codigoEtiqueta(texto)})`} shapeRendering="crispEdges" />;
+  const kl = ease("cubic-inout", clamp(k * 1.7)), kt = clamp((k - 0.25) / 0.35);
   const ex = mezclar(x, lx, kl), ey = mezclar(y, ly, kl);
   const w = texto.length * tam * 0.56 + 44, h = tam + 26;
   const lado = ancla ?? (lx < x ? "izq" : "der");

@@ -1,279 +1,372 @@
-// Tema: ¿los gatos ven sin luz? (Mito o verdad). Dibujado desde cero para este video.
-// Estructuras y pasos según la ficha visual (storyboards/datos/gatos-vision.json → ficha):
-// pupila que se abre, córnea, cristalino, retina con bastones y conos, tapetum lucidum que devuelve la luz.
-import React from "react";
-import { clamp, ease, hexA, mezclar, tramo } from "../../anuncio/ui";
-import { azar, Destello, Etiqueta, Fotones, LineaCorte, P, Rayo, zoomG } from "../recetas";
+// Tema: ¿los gatos ven sin luz? (Mito o verdad). Modelado desde cero en 3D para este video (three.js).
+// Estructuras según la ficha visual (storyboards/datos/gatos-vision.json → ficha): gato, brillo de los ojos,
+// pupila, córnea, cristalino, retina, bastones, conos y tapetum lucidum. Nada más: no hay otras partes del ojo.
+// Un solo "mundo" del ojo (globo en corte) sirve a los planos 3 a 6: la cámara baja de escala sin cortes.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { Etiqueta } from "../recetas";
+import { zoomLog, texPunto, cl, Cam, Destello3D, entreCamaras, Escena, Foton3D, HazVolumen, lerp, lerpV, Particulas, proyectar, puntoEn, Rayo3D, resorte, salida, suave, texCanvas, texRuido, V3 } from "../kit3d";
+import { mulberry32 } from "../../comun3d";
 
 type C = { t: number; u: number; dur: number; p: any; plan: any };
-const PIEL = ["#0F1522", "#26324A"], LUNA = "#CFE3FF", BRILLO_OJO = "#A6F27E";
-const IRIS = ["#EEF58A", "#A6CF4E", "#4C7A2E"], RETINA = "#F08CA2", TAPETUM = "#5EEAD4", BASTON = "#7FA8FF", CONO = "#FFB86B";
-const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>{children}</svg>;
+const LUNA = "#CFE3FF", VERDE_OJO = "#A6F27E", RETINA = "#C77F9A", TAPETUM = "#3A98B8", BASTON = "#7FA8FF", CONO = "#FFB86B";
+const rad = (g: number) => (g * Math.PI) / 180;
 
-// ── Cuarto de noche con ventana (gancho y remate) ──
-const Cuarto: React.FC<{ luz: number; id: string }> = ({ luz, id }) => (
-  <g>
-    <defs>
-      <linearGradient id={`${id}-v`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={LUNA} stopOpacity={0.9 * luz} /><stop offset="1" stopColor="#6E8FC8" stopOpacity={0.55 * luz} /></linearGradient>
-      <linearGradient id={`${id}-haz`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor={LUNA} stopOpacity={0.22 * luz} /><stop offset="1" stopColor={LUNA} stopOpacity={0} /></linearGradient>
-    </defs>
-    <rect x={0} y={0} width={1080} height={1920} fill="#070A12" />
-    <rect x={0} y={1300} width={1080} height={620} fill="#0A0F1A" />
-    <rect x={700} y={590} width={230} height={320} rx={8} fill={`url(#${id}-v)`} stroke="#1C2638" strokeWidth={10} />
-    <line x1={815} y1={590} x2={815} y2={910} stroke="#1C2638" strokeWidth={8} /><line x1={700} y1={750} x2={930} y2={750} stroke="#1C2638" strokeWidth={8} />
-    <polygon points="700,620 930,880 520,1310 170,1310" fill={`url(#${id}-haz)`} />
-  </g>
-);
+// ── Texturas del ojo ──
+const texIris = () => texCanvas(512, 512, (g, w) => {
+  const r = mulberry32(11), c = w / 2;
+  const gr = g.createRadialGradient(c, c, 0, c, c, c);
+  gr.addColorStop(0, "#F6FB9C"); gr.addColorStop(0.35, "#C7E04F"); gr.addColorStop(0.7, "#7FB02F"); gr.addColorStop(0.93, "#3C6A1E"); gr.addColorStop(1, "#16280E");
+  g.fillStyle = gr; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 900; i++) {                        // fibras radiales con largos y brillos distintos
+    const a = r() * Math.PI * 2, r0 = c * (0.12 + r() * 0.25), r1 = c * (0.55 + r() * 0.42);
+    g.strokeStyle = `rgba(${r() > 0.5 ? "30,60,10" : "250,255,170"},${0.07 + r() * 0.2})`; g.lineWidth = 0.6 + r() * 1.6;
+    g.beginPath(); g.moveTo(c + Math.cos(a) * r0, c + Math.sin(a) * r0); g.lineTo(c + Math.cos(a + (r() - 0.5) * 0.05) * r1, c + Math.sin(a + (r() - 0.5) * 0.05) * r1); g.stroke();
+  }
+  g.strokeStyle = "rgba(255,255,200,0.22)"; g.lineWidth = 3; g.beginPath(); g.arc(c, c, c * 0.42, 0, Math.PI * 2); g.stroke();   // collarete
+  g.strokeStyle = "rgba(5,15,2,0.65)"; g.lineWidth = 16; g.beginPath(); g.arc(c, c, c * 0.985, 0, Math.PI * 2); g.stroke();       // anillo límbico
+});
+const texPiel = () => texCanvas(256, 256, (g, w) => {
+  const r = mulberry32(5); g.fillStyle = "#808080"; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * w; g.strokeStyle = `rgba(${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},${0.08 + r() * 0.2})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 8, y + 6 + r() * 14); g.stroke(); }
+}, { repeat: [3, 3], srgb: false });
+const texEsclera = () => texCanvas(256, 256, (g, w) => {
+  const r = mulberry32(21); g.fillStyle = "#CFC8BC"; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(190,90,90,${0.05 + r() * 0.12})`; g.lineWidth = 1 + r() * 1.5; g.beginPath(); const x = r() * w, y = r() * w; g.moveTo(x, y); g.bezierCurveTo(x + 30, y + 10, x + 50, y + 40, x + 80, y + 50 + r() * 30); g.stroke(); }
+}, {});
 
-const Gato: React.FC<{ hx: number; hy: number; luz: number; brillo: number; pupila: number; cola: number; id: string }> = ({ hx, hy, luz, brillo, pupila, cola, id }) => {
-  const ojos: P[] = [[hx - 58, hy - 5], [hx + 58, hy - 5]];
-  return (
-    <g>
-      <defs>
-        <linearGradient id={`${id}-piel`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={PIEL[0]} /><stop offset="1" stopColor={mezclarHex(PIEL[0], PIEL[1], 0.35 + 0.65 * luz)} /></linearGradient>
-        <radialGradient id={`${id}-iris`}><stop offset="0" stopColor={IRIS[0]} /><stop offset="0.6" stopColor={IRIS[1]} /><stop offset="1" stopColor={IRIS[2]} /></radialGradient>
-        <filter id={`${id}-difuso`} x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation={16} /></filter>
-      </defs>
-      <path d={`M${hx + 190} ${hy + 370} C${hx + 330} ${hy + 395} ${hx + 390} ${hy + 280 - 70 * cola} ${hx + 300 - 30 * cola} ${hy + 190 - 50 * cola}`} fill="none" stroke={`url(#${id}-piel)`} strokeWidth={46} strokeLinecap="round" />
-      <path d={`M${hx - 110} ${hy + 90} C${hx - 230} ${hy + 180} ${hx - 250} ${hy + 330} ${hx - 200} ${hy + 390} L${hx + 200} ${hy + 390} C${hx + 250} ${hy + 330} ${hx + 230} ${hy + 180} ${hx + 110} ${hy + 90} Z`} fill={`url(#${id}-piel)`} />
-      <ellipse cx={hx - 70} cy={hy + 388} rx={56} ry={22} fill={PIEL[0]} /><ellipse cx={hx + 70} cy={hy + 388} rx={56} ry={22} fill={`url(#${id}-piel)`} />
-      <polygon points={`${hx - 142},${hy - 30} ${hx - 122},${hy - 192} ${hx - 36},${hy - 112}`} fill={`url(#${id}-piel)`} />
-      <polygon points={`${hx + 36},${hy - 112} ${hx + 122},${hy - 192} ${hx + 142},${hy - 30}`} fill={`url(#${id}-piel)`} />
-      <polygon points={`${hx - 120},${hy - 60} ${hx - 112},${hy - 150} ${hx - 64},${hy - 108}`} fill="#3A2A3A" opacity={0.6} />
-      <polygon points={`${hx + 64},${hy - 108} ${hx + 112},${hy - 150} ${hx + 120},${hy - 60}`} fill="#3A2A3A" opacity={0.6} />
-      <ellipse cx={hx} cy={hy} rx={152} ry={132} fill={`url(#${id}-piel)`} />
-      {/* luz de la ventana en el borde derecho del gato */}
-      <path d={`M${hx + 60} ${hy - 120} A152 132 0 0 1 ${hx + 150} ${hy + 20}`} fill="none" stroke={LUNA} strokeOpacity={0.55 * luz} strokeWidth={5} strokeLinecap="round" />
-      <path d={`M${hx + 120} ${hy + 110} C${hx + 230} ${hy + 190} ${hx + 250} ${hy + 330} ${hx + 200} ${hy + 388}`} fill="none" stroke={LUNA} strokeOpacity={0.4 * luz} strokeWidth={5} strokeLinecap="round" />
-      {ojos.map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r={62} fill={BRILLO_OJO} opacity={0.75 * brillo} filter={`url(#${id}-difuso)`} />
-          <ellipse cx={x} cy={y} rx={40} ry={30} fill={`url(#${id}-iris)`} opacity={0.25 + 0.75 * Math.max(brillo, luz * 0.6)} />
-          <ellipse cx={x} cy={y} rx={mezclar(5, 27, pupila)} ry={28} fill="#020305" />
-          <ellipse cx={x} cy={y} rx={mezclar(5, 27, pupila) * 0.8} ry={22} fill={BRILLO_OJO} opacity={0.7 * brillo} />
-          <circle cx={x - 12} cy={y - 10} r={6} fill="#FFFFFF" opacity={0.6 * luz} />
-        </g>
-      ))}
-      <path d={`M${hx - 14} ${hy + 44} L${hx + 14} ${hy + 44} L${hx} ${hy + 60} Z`} fill="#C98A9A" opacity={0.5 + 0.4 * luz} />
-      <path d={`M${hx} ${hy + 60} Q${hx - 16} ${hy + 80} ${hx - 34} ${hy + 72} M${hx} ${hy + 60} Q${hx + 16} ${hy + 80} ${hx + 34} ${hy + 72}`} fill="none" stroke="#5A6A86" strokeWidth={3} opacity={0.6} />
-      {[-1, 1].map((s) => [0, 1, 2].map((j) => <line key={`${s}${j}`} x1={hx + s * 46} y1={hy + 58 + j * 8} x2={hx + s * 220} y2={hy + 28 + j * 30} stroke="#CBD5E1" strokeWidth={2} opacity={0.22 + 0.3 * luz} />))}
-    </g>
-  );
-};
-function mezclarHex(a: string, b: string, k: number) {
-  const n = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const A = n(a), B = n(b); return `#${A.map((v, i) => Math.round(mezclar(v, B[i], clamp(k))).toString(16).padStart(2, "0")).join("")}`;
+const unica = <T,>(f: () => T) => { let v: T | null = null; return () => v ?? (v = f()); };
+const tPiel = unica(texPiel), tIrisU = unica(texIris), tEscU = unica(texEsclera), tRuido3 = unica(() => texRuido(3, 128, 0.6)), tRuido9 = unica(() => texRuido(9, 128, 0.4));
+const PIEL = (rep = 1) => <meshPhysicalMaterial color="#1A2236" roughness={0.9} sheen={1} sheenColor={new THREE.Color("#8FB0E8")} sheenRoughness={0.45} bumpMap={tPiel()} bumpScale={rep * 0.6} />;
+
+// ── El ojo: globo con córnea, iris con pupila vertical, cristalino, retina y tapetum ──
+export type OjoP = { capas?: number; rx: number; luzOjo: number; corte?: number | null; apagado?: number; t: number; pupilaVisible?: boolean };
+const R_IRIS = 0.47, RY_PUPILA = 0.3;
+function geoIris(rx: number) {
+  const s = new THREE.Shape(); s.absarc(0, 0, R_IRIS, 0, Math.PI * 2, false);
+  const h = new THREE.Path(); h.absellipse(0, 0, Math.max(0.012, rx), RY_PUPILA, 0, Math.PI * 2, true, 0); s.holes.push(h);
+  const g = new THREE.ShapeGeometry(s, 64); const p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R_IRIS) + 0.5, p.getY(i) / (2 * R_IRIS) + 0.5);
+  return g;
 }
+const Ojo: React.FC<OjoP & { escala?: number }> = ({ capas = 1, rx, luzOjo, corte = null, apagado = 0, t, escala = 1 }) => {
+  const plano = useMemo(() => (corte === null ? null : new THREE.Plane(new THREE.Vector3(-1, 0, 0), corte)), [corte]);
+  const planoTap = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.02), []);
+  const cp = plano ? [plano] : [];
+  const iris = useMemo(() => geoIris(Math.round(rx * 200) / 200), [Math.round(rx * 200)]); // eslint-disable-line
+  const tIris = tIrisU(), tEsc = tEscU(), ruido = tRuido3();
+  const esfera = (r: number, th0: number, th1: number) => { const g = new THREE.SphereGeometry(r, 72, 56, 0, Math.PI * 2, th0, th1 - th0); g.rotateX(Math.PI / 2); return g; };   // polo hacia +Z (el frente)
+  const gEsclera = useMemo(() => esfera(1, 0.6, Math.PI), []), gCornea = useMemo(() => { const g = new THREE.SphereGeometry(0.8, 72, 40, 0, Math.PI * 2, 0, 0.82); g.rotateX(Math.PI / 2); g.translate(0, 0, 0.21); return g; }, []);
+  const gRetina = useMemo(() => esfera(0.955, 1.55, 3.0), []), gTap = useMemo(() => esfera(0.972, 1.6, 3.05), []);
+  const gCara = useMemo(() => { const sh = new THREE.Shape(); sh.absarc(0, 0, 1.0, 0.62, Math.PI * 2 - 0.62, false); sh.absarc(0, 0, 0.94, Math.PI * 2 - 0.62, 0.62, true); return new THREE.ShapeGeometry(sh, 64); }, []);
+  const gArcoCornea = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => { const a = -0.8 + (1.6 * i) / 24; return new THREE.Vector3(0, 0.8 * Math.sin(a), 0.21 + 0.8 * Math.cos(a)); })), 64, 0.016, 8), []);
+  const gLente = useMemo(() => { const g = new THREE.SphereGeometry(1, 48, 40); g.scale(0.36, 0.36, 0.27); g.translate(0, 0, 0.26); return g; }, []);
+  const sombra = apagado;                                         // 0 con luz, 1 todo apagado
+  return (
+    <group scale={escala}>
+      {/* esclera (por fuera) */}
+      <mesh geometry={gEsclera} visible={capas > 0.03}><meshPhysicalMaterial map={tEsc} color="#D8D1C4" roughness={0.55} clearcoat={0.5} clearcoatRoughness={0.35} side={THREE.DoubleSide} transparent opacity={Math.max(0.0, capas)} clippingPlanes={cp} /></mesh>
+      {corte !== null && corte < 0.06 && <mesh geometry={gCara} position={[corte - 0.002, 0, 0]} rotation={[0, -Math.PI / 2, 0]}><meshPhysicalMaterial map={tEsc} color="#E7DED0" roughness={0.7} side={THREE.DoubleSide} transparent opacity={capas * cl(1 - corte / 0.06)} /></mesh>}
+      {/* retina: capa fina rosada, algo translúcida, sobre el tapetum */}
+      <mesh geometry={gRetina} visible={capas > 0.03}><meshPhysicalMaterial color={new THREE.Color(RETINA).lerp(new THREE.Color("#3A3F4C"), sombra)} roughness={0.6} transparent opacity={0.85 * capas} emissive={new THREE.Color(RETINA)} emissiveIntensity={0.35 * (1 - sombra)} bumpMap={ruido} bumpScale={0.5} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      {/* tapetum lucidum: banda turquesa con brillo metálico detrás de la retina */}
+      <mesh geometry={gTap}><meshPhysicalMaterial color={new THREE.Color(TAPETUM).lerp(new THREE.Color("#22303C"), sombra)} metalness={0.85 * (1 - sombra)} roughness={0.16 + 0.45 * sombra} iridescence={0.7 * (1 - sombra)} iridescenceIOR={1.6} envMapIntensity={2.2} emissive={new THREE.Color(TAPETUM)} emissiveMap={tRuido3()} emissiveIntensity={0.5 * (1 - sombra)} bumpMap={ruido} bumpScale={0.8} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      {/* iris con textura y pupila vertical */}
+      <mesh geometry={iris} position={[0, 0, 0.56]}><meshPhysicalMaterial map={tIris} roughness={0.5} emissive={new THREE.Color(VERDE_OJO)} emissiveMap={tIris} emissiveIntensity={0.1 + 0.55 * luzOjo} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      {/* fondo oscuro tras la pupila y destello verde del tapetum cuando entra luz (eyeshine) */}
+      <mesh position={[0, 0, 0.34]}><circleGeometry args={[0.52, 40]} /><meshBasicMaterial color="#020305" side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      <mesh position={[0, 0, 0.36]} scale={[Math.max(0.05, rx / 0.3), 1, 1]}><circleGeometry args={[RY_PUPILA, 40]} /><meshBasicMaterial color={new THREE.Color(VERDE_OJO).multiplyScalar(2.2 * luzOjo)} transparent opacity={0.85 * luzOjo} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+      {/* cristalino: lente transparente con refracción */}
+      <mesh geometry={gLente} visible={capas > 0.04}><meshPhysicalMaterial color="#EAF3FF" transmission={1} ior={1.43} thickness={0.6} roughness={0.02} attenuationColor={new THREE.Color("#F2E9B8")} attenuationDistance={2.5} transparent clippingPlanes={cp} /></mesh>
+      {/* córnea en sección: el borde cortado muestra su grosor */}
+      {corte !== null && corte < 0.06 && <mesh geometry={gArcoCornea} position={[corte - 0.004, 0, 0]}><meshPhysicalMaterial color="#D6EBFF" roughness={0.1} clearcoat={1} emissive={new THREE.Color("#9CC8FF")} emissiveIntensity={0.5} transparent opacity={0.85 * capas} /></mesh>}
+      {/* córnea: cúpula transparente con reflejos */}
+      <mesh geometry={gCornea} visible={capas > 0.04}><meshPhysicalMaterial color="#FFFFFF" transmission={0.97} ior={1.376} thickness={0.08} roughness={0} clearcoat={1} clearcoatRoughness={0} envMapIntensity={1.6} transparent side={THREE.DoubleSide} clippingPlanes={cp} /></mesh>
+    </group>
+  );
+};
 
-// 1. Gancho: el gato en el cuarto oscuro, los ojos brillan; la cámara se acerca a los ojos.
+// ── Pelaje por capas (shell fur): copias de la malla desplazadas por la normal con hebras recortadas ──
+const texHebras = unica(() => texCanvas(512, 512, (g, w) => {
+  const r = mulberry32(31); g.fillStyle = "#000"; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 70000; i++) { const v = 60 + r() * 195; g.fillStyle = `rgb(${v},${v},${v})`; const x = r() * w, y = r() * w; g.fillRect(x, y, 2.2, 3.2); }
+}, { srgb: false }));
+function desplazar(geo: THREE.BufferGeometry, d: number) {
+  const g = geo.clone(); if (!g.attributes.normal) g.computeVertexNormals();
+  const p = g.attributes.position, n = g.attributes.normal;
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * d, p.getY(i) + n.getY(i) * d, p.getZ(i) + n.getZ(i) * d);
+  return g;
+}
+const CAPAS_PELO = 18;
+const Peludo: React.FC<{ geo: THREE.BufferGeometry; pos?: V3; rot?: V3; esc?: V3; largo?: number; base?: string; punta?: string; rep?: number }> = ({ geo, pos = [0, 0, 0], rot = [0, 0, 0], esc = [1, 1, 1], largo = 0.045, base = "#3E4759", punta = "#C3CEE2", rep = 9 }) => {
+  const minEsc = Math.max(...esc);
+  const capas = useMemo(() => Array.from({ length: CAPAS_PELO }, (_, i) => desplazar(geo, ((i + 1) / CAPAS_PELO) * (largo / minEsc))), [geo, largo, minEsc]);
+  const hebras = useMemo(() => { const t = texHebras().clone(); t.needsUpdate = true; t.repeat.set(rep, rep); return t; }, [rep]);
+  return (
+    <group position={pos} rotation={rot} scale={esc}>
+      <mesh geometry={geo} castShadow receiveShadow><meshPhysicalMaterial color={base} roughness={0.95} sheen={0.6} sheenColor={new THREE.Color(punta)} sheenRoughness={0.6} bumpMap={tPiel()} bumpScale={0.4} /></mesh>
+      {capas.map((g, i) => { const k = (i + 1) / CAPAS_PELO; return (
+        <mesh key={i} geometry={g}><meshStandardMaterial color={new THREE.Color(base).lerp(new THREE.Color(punta), Math.pow(k, 1.4))} roughness={0.9} alphaMap={hebras} alphaTest={0.25 + 0.7 * k} transparent={false} /></mesh>); })}
+    </group>
+  );
+};
+const ESFERA = new THREE.SphereGeometry(1, 64, 48);
+
+// ── El gato (gancho y cierre): cuerpo sentado, cabeza con mejillas y hocico, orejas, bigotes y cola ──
+const Gato: React.FC<{ luzOjo: number; rx: number; t: number }> = ({ luzOjo, rx, t }) => {
+  const cuerpo = useMemo(() => { const c = new THREE.SplineCurve([[0.0, 0], [0.38, 0.03], [0.56, 0.2], [0.55, 0.5], [0.44, 0.82], [0.3, 1.06], [0.2, 1.2], [0.0, 1.27]].map(([x, y]) => new THREE.Vector2(x, y))); return new THREE.LatheGeometry(c.getPoints(48), 72); }, []);
+  const cola = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.3, 0.12, -0.25), new THREE.Vector3(0.72, 0.08, 0.05), new THREE.Vector3(0.86, 0.2, 0.42), new THREE.Vector3(0.62, 0.3, 0.66)]), 48, 0.075, 16), []);
+  const pata = useMemo(() => new THREE.CapsuleGeometry(0.095, 0.5, 8, 24), []);
+  const oreja = useMemo(() => { const g = new THREE.ConeGeometry(0.21, 0.42, 32, 4); g.scale(1, 1, 0.5); return g; }, []);
+  const parpado = useMemo(() => new THREE.TorusGeometry(0.125, 0.026, 16, 48), []);
+  return (
+    <group>
+      <Peludo geo={cuerpo} esc={[1, 1, 0.86]} />
+      <Peludo geo={ESFERA} pos={[0, 0.78, 0.26]} esc={[0.34, 0.4, 0.28]} punta="#D3DCEB" />
+      {[-1, 1].map((s) => <Peludo key={`p${s}`} geo={pata} pos={[s * 0.17, 0.33, 0.32]} rot={[0.1, 0, 0]} />)}
+      {[-1, 1].map((s) => <Peludo key={`m${s}`} geo={ESFERA} pos={[s * 0.17, 0.06, 0.42]} esc={[0.12, 0.075, 0.16]} punta="#D3DCEB" largo={0.03} />)}
+      <Peludo geo={ESFERA} pos={[0, 1.45, 0.12]} esc={[0.52, 0.44, 0.45]} />
+      {[-1, 1].map((s) => <Peludo key={`c${s}`} geo={ESFERA} pos={[s * 0.25, 1.32, 0.24]} esc={[0.2, 0.16, 0.18]} largo={0.04} />)}
+      {[-1, 1].map((s) => <Peludo key={`h${s}`} geo={ESFERA} pos={[s * 0.075, 1.27, 0.47]} esc={[0.09, 0.075, 0.08]} punta="#E0E7F2" largo={0.025} rep={16} />)}
+      <Peludo geo={ESFERA} pos={[0, 1.2, 0.43]} esc={[0.075, 0.06, 0.06]} punta="#E0E7F2" largo={0.02} />
+      <mesh position={[0, 1.335, 0.54]} scale={[0.05, 0.032, 0.03]}><sphereGeometry args={[1, 24, 16]} /><meshPhysicalMaterial color="#B97D8E" roughness={0.35} clearcoat={0.6} /></mesh>
+      {[-1, 1].map((s) => (
+        <group key={`o${s}`} position={[s * 0.3, 1.82, 0.02]} rotation={[0.12, s * 0.15, s * -0.3]}>
+          <Peludo geo={oreja} largo={0.03} />
+          <mesh position={[0, -0.03, 0.06]} scale={[0.7, 0.75, 0.6]} geometry={oreja}><meshPhysicalMaterial color="#5A3E4E" roughness={0.75} sheen={1} sheenColor={new THREE.Color("#C99AAE")} /></mesh>
+        </group>
+      ))}
+      {[-1, 1].map((s) => [0, 1, 2].map((j) => (
+        <mesh key={`b${s}${j}`} position={[s * 0.33, 1.26 - j * 0.03, 0.5]} rotation={[0, s * (0.2 + j * 0.05) * -1, s * (Math.PI / 2 + (j - 1) * 0.12)]}><cylinderGeometry args={[0.003, 0.0008, 0.5, 6]} /><meshPhysicalMaterial color="#E3EAF7" roughness={0.3} emissive={new THREE.Color("#8FB0E8")} emissiveIntensity={0.35} /></mesh>
+      )))}
+      {[-1, 1].map((s) => <group key={`e${s}`} position={[s * 0.2, 1.47, 0.47]}>
+        <Ojo rx={rx} luzOjo={luzOjo} t={t} escala={0.12} />
+        <mesh geometry={parpado} position={[0, 0, 0.055]}><meshPhysicalMaterial color="#141A28" roughness={0.6} clearcoat={0.3} /></mesh>
+        <sprite position={[0, 0, 0.16]} scale={[0.24, 0.24, 1]}><spriteMaterial map={texPunto()} color={new THREE.Color(VERDE_OJO).multiplyScalar(1.8)} transparent opacity={0.4 * luzOjo} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>
+      </group>)}
+      <Peludo geo={cola} largo={0.04} />
+    </group>
+  );
+};
+
+const BLANCO_GATO = (() => { const o = new THREE.Object3D(); o.position.set(0, 1.35, 0.2); return o; })();
+// ── Cuarto de noche (capas: polvo cercano, gato, piso con luz, ventana, pared con muebles, bokeh lejano) ──
+const Cuarto: React.FC<{ luz: number; t: number }> = ({ luz, t }) => {
+  const tex = tRuido9();
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30, 30]} /><meshPhysicalMaterial color="#0C121E" roughness={0.55} clearcoat={0.4} clearcoatRoughness={0.4} bumpMap={tex} bumpScale={0.3} /></mesh>
+      <mesh position={[0, 4, -3.4]}><planeGeometry args={[30, 12]} /><meshBasicMaterial color="#070B14" /></mesh>
+      {/* muebles lejanos (siluetas que se desenfocan) */}
+      <mesh position={[2.8, 1.1, -3.2]}><boxGeometry args={[1.4, 2.2, 0.5]} /><meshStandardMaterial color="#0A1020" roughness={0.9} /></mesh>
+      <mesh position={[-3.4, 0.6, -3]}><boxGeometry args={[1.2, 1.2, 0.6]} /><meshStandardMaterial color="#0B1222" roughness={0.9} /></mesh>
+      {/* ventana a la izquierda, con la luna */}
+      <group position={[1.05, 2.05, -3.3]}>
+        <mesh><planeGeometry args={[1.3, 1.8]} /><meshBasicMaterial color={new THREE.Color("#9DBDF2").multiplyScalar(0.2 + 1.05 * luz)} toneMapped={false} /></mesh>
+        {[[0, 0, 1.36, 0.06], [0, 0, 0.06, 1.86], [0.68, 0, 0.08, 1.86], [-0.68, 0, 0.08, 1.86], [0, 0.93, 1.44, 0.08], [0, -0.93, 1.44, 0.08]].map((q, i) => <mesh key={i} position={[q[0], q[1], 0.03]}><boxGeometry args={[q[2], q[3], 0.08]} /><meshStandardMaterial color="#10192B" roughness={0.7} /></mesh>)}
+      </group>
+            <primitive object={BLANCO_GATO} />
+      <spotLight position={[0.9, 2.3, -3.0]} target={BLANCO_GATO} angle={0.5} penumbra={0.7} intensity={520 * luz} color="#CFE3FF" distance={14} decay={1.6} castShadow shadow-bias={-0.0005} />
+      <spotLight position={[-1.6, 2.4, -2.2]} target={BLANCO_GATO} angle={0.45} penumbra={0.8} intensity={160 * luz} color="#9EC5FF" distance={10} decay={1.6} />
+      <pointLight position={[1.6, 1.6, 2.4]} intensity={2.2 * (0.3 + luz)} color="#3B5B9A" distance={8} decay={1.5} />
+      <Particulas n={140} semilla={4} caja={[[-0.6, 0.1, -3], [1.8, 2.6, 0.2]]} t={t} color="#CFE3FF" tam={0.03} deriva={[0.02, 0.05, 0]} opacidad={0.7 * luz} />
+      <Particulas n={30} semilla={7} caja={[[-1.5, 0.2, 2.6], [1.5, 2.4, 3.6]]} t={t} color="#CFE3FF" tam={0.09} deriva={[0.03, 0.04, 0]} opacidad={0.35 * luz} />
+      {[[3.4, 2.4, -3, "#3B82F6"], [-4, 3.3, -3.2, "#60A5FA"], [4.6, 1.2, -3.1, "#1D4ED8"]].map((b, i) => <sprite key={i} position={[b[0] as number, b[1] as number, b[2] as number]} scale={[1.6, 1.6, 1]}><spriteMaterial color={b[3] as string} transparent opacity={0.16 * (0.4 + luz)} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>)}
+    </group>
+  );
+};
+
+const CAM_GATO: Cam[] = [
+  { pos: [0.45, 1.0, 5.4], look: [0.05, 1.45, 0.2], fov: 30, foco: [0, 1.45, 0.5], bokeh: 1.6 },
+  { pos: [-0.21, 1.47, 1.15], look: [-0.21, 1.46, 0.55], fov: 26, foco: [-0.21, 1.46, 0.6], bokeh: 2.2 },
+];
+const LUZ_NOCHE = { llave: [-2.5, 2.5, 3] as V3, colorLlave: "#7FA6E8", intLlave: 0.45, rim: [-1.2, 2.6, -2.2] as V3, colorRim: "#CFE3FF", intRim: 40, ambiente: "#0E1830", intAmb: 0.35 };
+
+// 1. Gancho: el gato mira a cámara con los ojos brillando; la cámara entra al ojo (zoom macro).
 const GatoNoche: React.FC<{ c: C }> = ({ c }) => {
-  const k = ease("cubic-inout", c.u);
-  return (
-    <Svg>
-      <g transform={zoomG(k, { x: 520, y: 930, s: 1.22 - 0.03 * Math.sin(Math.min(1, c.u * 6) * Math.PI) }, { x: 500, y: 880, s: 1.6 }, 900)}>
-        <Cuarto luz={0.55} id="gn" />
-        <Gato hx={470} hy={900} luz={0.55} brillo={0.55 + 0.45 * k} pupila={0.85} cola={k} id="gn" />
-      </g>
-    </Svg>
-  );
+  const k = c.u;
+  const cam = entreCamaras(CAM_GATO[0], CAM_GATO[1], Math.pow(k, 1.3), 0.06);
+  return <Escena cam={cam} luz={LUZ_NOCHE} fondo={["#0A1020", "#05070B"]} bloom={0.55} sombra={{ y: 0.002, escala: 6, opacidad: 0.8 }} niebla={["#070B14", 9, 22]}>
+    <Cuarto luz={0.8} t={c.t} />
+    <Gato luzOjo={0.6 + 0.4 * k} rx={0.17} t={c.t} />
+  </Escena>;
 };
 
-// 2. La pupila se abre de rendija a casi un círculo; entra más luz.
+// 2. Pupila macro: la pupila vertical se agranda hasta casi un círculo; entran más rayos.
+const CAM_MACRO: Cam = { pos: [0, 0.02, 2.5], look: [0, 0.02, 0.4], fov: 26, bokeh: 3 };
 const Pupila: React.FC<{ c: C }> = ({ c }) => {
-  const kp = clamp((c.u - 0.04) / 0.94);
-  const rx = mezclar(20, 250, kp);
-  const r = azar(7);
-  const fibras = Array.from({ length: 110 }, (_, i) => { const a = (i / 110) * Math.PI * 2 + r() * 0.03; return { a, o: 0.15 + r() * 0.35, l: 0.75 + r() * 0.25 }; });
-  const rayos = [-3, -2, -1, 0, 1, 2, 3];
-  return (
-    <Svg>
-      <defs>
-        <radialGradient id="pu-iris"><stop offset="0.3" stopColor={IRIS[0]} /><stop offset="0.75" stopColor={IRIS[1]} /><stop offset="1" stopColor={IRIS[2]} /></radialGradient>
-        <radialGradient id="pu-piel" cx="0.5" cy="0.45" r="0.7"><stop offset="0.45" stopColor="#1A2333" /><stop offset="1" stopColor="#06080D" /></radialGradient>
-        <clipPath id="pu-ojo"><path d="M150 820 Q540 450 930 820 Q540 1190 150 820 Z" /></clipPath>
-      </defs>
-      <g transform={zoomG(c.u, { x: 540, y: 820, s: 1.18 }, { x: 540, y: 820, s: 1.0 })}>
-        <rect x={-200} y={0} width={1480} height={1920} fill="url(#pu-piel)" />
-        <g clipPath="url(#pu-ojo)">
-          <circle cx={540} cy={820} r={340} fill="url(#pu-iris)" />
-          {fibras.map((f, i) => <line key={i} x1={540 + Math.cos(f.a) * 130} y1={820 + Math.sin(f.a) * 130} x2={540 + Math.cos(f.a) * 330 * f.l} y2={820 + Math.sin(f.a) * 330 * f.l} stroke="#2E4A1C" strokeWidth={3} opacity={f.o} />)}
-          <circle cx={540} cy={820} r={336} fill="none" stroke="#24361A" strokeWidth={14} opacity={0.7} />
-          <ellipse cx={540} cy={820} rx={rx} ry={mezclar(300, 280, kp)} fill="#020305" />
-          {rayos.map((j, i) => {
-            const visible = Math.abs(j) <= kp * 3.4;
-            const k = tramo(c.t, 0.3 + i * c.dur * 0.1, 1.4, "cubic-inout");
-            return visible ? <Rayo key={i} pts={[[300 + j * 60, 380], [540 + j * rx * 0.28, 820]]} k={k} color={LUNA} ancho={7} opac={0.85} /> : null;
-          })}
-          <ellipse cx={430} cy={680} rx={54} ry={30} fill="#FFFFFF" opacity={0.75} transform="rotate(-25 430 680)" />
-        </g>
-        <path d="M150 820 Q540 450 930 820 Q540 1190 150 820 Z" fill="none" stroke="#05070B" strokeWidth={20} />
-      </g>
-      <Etiqueta x={540 + rx * 0.95} y={700} lx={830} ly={470} texto="pupila" k={tramo(c.t, c.dur * 0.35, 0.8)} color={c.plan.paleta.acento2} ancla="centro" />
-    </Svg>
-  );
+  const kp = suave((c.u - 0.1) / 0.8);
+  const rx = lerp(0.03, 0.26, kp);
+  const cam = entreCamaras({ ...CAM_MACRO, pos: [0.05, 0.03, 2.0], fov: 24, bokeh: 1.2 }, { ...CAM_MACRO, pos: [0, 0.02, 2.7] }, c.u);
+  const piel = useMemo(() => {
+    const s = new THREE.Shape(); s.moveTo(-3, -3); s.lineTo(3, -3); s.lineTo(3, 3); s.lineTo(-3, 3); s.closePath();
+    const h = new THREE.Path(); h.moveTo(-0.66, 0); h.bezierCurveTo(-0.4, 0.5, 0.4, 0.52, 0.7, 0.02); h.bezierCurveTo(0.4, -0.5, -0.4, -0.5, -0.66, 0); s.holes.push(h);
+    return new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 8, curveSegments: 40 });
+  }, []);
+  const rayos = [-0.9, -0.5, -0.15, 0.15, 0.5, 0.9];
+  const pPupila = proyectar(cam, [rx * 0.9, 0.12, 0.6]);
+  return <>
+    <Escena cam={cam} luz={{ llave: [-2.5, 1.4, 3], colorLlave: "#DDEBFF", intLlave: 1.6, rim: [2.5, 2, 1.5], colorRim: "#60A5FA", intRim: 14, ambiente: "#10192F", intAmb: 0.4 }} fondo={["#0B1222", "#05070B"]} bloom={0.6}>
+      <Ojo rx={rx} luzOjo={0.4 + 0.5 * kp} t={c.t} />
+      <mesh geometry={piel} position={[0, 0, 0.74]}>{PIEL(2)}</mesh>
+      {rayos.map((j, i) => { const k = cl((c.t - 0.2 - i * 0.12) / 0.7); const visible = Math.abs(j) < 0.28 + kp * 0.8; return visible ? <Rayo3D key={i} pts={[[j * 1.4 - 0.5, j * 0.9 + 0.7, 2.4], [j * 0.45, j * 0.3, 0.62]]} k={k} color={LUNA} ancho={0.0045} intensidad={1.5} halo={4} /> : null; })}
+      <Particulas n={50} semilla={3} caja={[[-1, -1, 1], [1, 1, 2.2]]} t={c.t} color="#CFE3FF" tam={0.03} opacidad={0.5} />
+    </Escena>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <Etiqueta x={pPupila.x} y={pPupila.y} lx={pPupila.x + 140} ly={pPupila.y - 280} texto="pupila" k={cl((c.t - c.dur * 0.35) / 0.8)} color={c.plan.paleta.acento2} ancla="centro" />
+    </svg>
+  </>;
 };
 
-// Ojo en corte transversal (vista lateral, la luz entra por la izquierda). Se reutiliza dentro de este video.
-const OjoCorte: React.FC<{ corte: number; luz: number; brilloRetina: number; id: string; gris?: number }> = ({ corte, luz, brilloRetina, id, gris = 0 }) => {
-  const arco = (r: number, a0: number, a1: number) => `M${560 + r * Math.cos(a0)} ${820 + r * Math.sin(a0)} A${r} ${r} 0 0 1 ${560 + r * Math.cos(a1)} ${820 + r * Math.sin(a1)}`;
-  const g = (d: number) => (d * Math.PI) / 180;
+// ── Mundo del ojo en corte (planos 3 a 6) ──
+const PARCHE_DIR = new THREE.Vector3(-0.42, 0.2, -0.88).normalize();
+const PS = 0.3;
+const PARCHE_POS: V3 = [PARCHE_DIR.x * 0.955, PARCHE_DIR.y * 0.955, PARCHE_DIR.z * 0.955];
+const orbita = (az: number, d: number, y = 0, look: V3 = [0, 0, 0]): V3 => [look[0] + Math.sin(rad(az)) * d, look[1] + y, look[2] + Math.cos(rad(az)) * d];
+const RAYOS_Y = [0.2, 0, -0.2];
+/** Camino de un rayo en el plano del corte: aire → córnea (se dobla) → pupila → cristalino (se dobla más) → retina. */
+const caminoRayo = (y: number): V3[] => [[-0.012, y * 1.5, 3.2], [-0.012, y * 1.26, 1.04], [-0.012, y * 1.0, 0.56], [-0.012, y * 0.72, 0.36], [-0.012, y * 0.5, 0.12], [-0.012, 0.0, -0.95]];
+
+const RODS = (() => { const r = mulberry32(8); const a: { x: number; z: number; cono: boolean; h: number }[] = []; for (let i = 0; i < 13; i++) for (let j = 0; j < 9; j++) a.push({ x: (i - 6) * 0.028 + (r() - 0.5) * 0.008 + (j % 2) * 0.012, z: (j - 4) * 0.03 + (r() - 0.5) * 0.008, cono: (i + j * 2) % 6 === 3, h: 0.045 + r() * 0.012 }); return a; })();
+const masCentral = (cono: boolean, dx = 0, dz = 0) => RODS.filter((q) => q.cono === cono).sort((a, b) => Math.hypot(a.x - dx, a.z - dz) - Math.hypot(b.x - dx, b.z - dz))[0];
+const Parche: React.FC<{ t: number; fotonT: (i: number) => number; rebote: boolean; activo: number; apagado?: number }> = ({ t, fotonT, rebote, activo, apagado = 0 }) => {
+  const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), PARCHE_DIR.clone().negate()), []);
+  const rods = RODS;
   return (
-    <g>
-      <rect x={-400} y={-400} width={1880} height={2720} fill="#070B14" />
-      <defs>
-        <radialGradient id={`${id}-vitreo`} cx="0.45" cy="0.5"><stop offset="0" stopColor="#16263D" /><stop offset="1" stopColor="#0B1422" /></radialGradient>
-        <clipPath id={`${id}-corte`}><rect x={0} y={480} width={1080} height={700 * corte} /></clipPath>
-      </defs>
-      <circle cx={560} cy={820} r={324} fill={`url(#${id}-vitreo)`} stroke="#CBD5E1" strokeWidth={8} opacity={1 - corte} /><ellipse cx={420} cy={700} rx={60} ry={28} fill="#FFFFFF" opacity={0.18 * (1 - corte)} transform="rotate(-35 420 700)" />
-      <g clipPath={`url(#${id}-corte)`}>
-        <circle cx={560} cy={820} r={322} fill={`url(#${id}-vitreo)`} />
-        <path d={arco(322, g(-145), g(145))} fill="none" stroke="#CBD5E1" strokeWidth={18} />
-        <path d={arco(300, g(-72), g(72))} fill="none" stroke={RETINA} strokeWidth={16} opacity={(0.55 + 0.45 * brilloRetina) * (1 - gris)} style={{ filter: `drop-shadow(0 0 ${14 * brilloRetina}px ${RETINA})` }} />
-        <path d={arco(300, g(-72), g(72))} fill="none" stroke="#3B4658" strokeWidth={16} opacity={gris} />
-        <path d={arco(313, g(-70), g(-8))} fill="none" stroke={TAPETUM} strokeWidth={9} opacity={(0.35 + 0.65 * luz) * (1 - gris)} />
-        <path d={arco(313, g(-70), g(-8))} fill="none" stroke="#2B3A4A" strokeWidth={9} opacity={gris} />
-        <path d="M298 636 Q170 820 298 1004" fill="rgba(158,197,255,0.12)" stroke="#9EC5FF" strokeWidth={10} />
-        <line x1={322} y1={668} x2={322} y2={768} stroke="#86B24F" strokeWidth={22} strokeLinecap="round" />
-        <line x1={322} y1={872} x2={322} y2={972} stroke="#86B24F" strokeWidth={22} strokeLinecap="round" />
-        <ellipse cx={385} cy={820} rx={56} ry={118} fill="rgba(190,220,255,0.3)" stroke="#BFD8FF" strokeWidth={4} />
-      </g>
-    </g>
+    <group position={PARCHE_POS} quaternion={q} scale={PS}>
+      {rods.map((r, i) => r.cono
+        ? <mesh key={i} position={[r.x, r.h * 0.4, r.z]} castShadow><coneGeometry args={[0.016, r.h * 0.82, 32]} /><meshPhysicalMaterial color={CONO} roughness={0.4} clearcoat={0.5} emissive={new THREE.Color(CONO)} emissiveIntensity={0.4} /></mesh>
+        : <group key={i} position={[r.x, r.h / 2, r.z]}>
+            <mesh castShadow><capsuleGeometry args={[0.0075, r.h - 0.015, 8, 20]} /><meshPhysicalMaterial color={BASTON} roughness={0.42} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={0.6} sheen={0.5} sheenColor={new THREE.Color("#CFE0FF")} clearcoat={0.4} transmission={0.2} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.1} /></mesh>
+            <mesh scale={[1, 1, 1]}><capsuleGeometry args={[0.0095, r.h - 0.012, 6, 12]} /><meshBasicMaterial color={new THREE.Color(BASTON).lerp(new THREE.Color("#FFFFFF"), 0.2).multiplyScalar(1.15 * fotonT(i))} transparent opacity={Math.min(0.5, fotonT(i) * 0.5)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+          </group>)}
+    </group>
   );
 };
-const rayosOjo = (dy: number): P[] => [[100, 820 + dy], [236, 820 + dy * 0.92], [385, 820 + dy * 0.78], [858, 820]];
-
-// 3. Corte del ojo: la luz entra por la córnea y la pupila, el cristalino la enfoca en la retina.
-const CorteOjo: React.FC<{ c: C }> = ({ c }) => {
-  const corte = ease("cubic-inout", clamp(0.18 + (c.t / (c.dur * 0.3)) * 0.82));
-  const kr = (i: number) => tramo(c.t, c.dur * 0.2 + i * c.dur * 0.05, c.dur * 0.5, "cubic-inout");
-  const llega = clamp((c.t - c.dur * 0.62) / (c.dur * 0.35));
-  const a = c.plan.paleta.acento2;
-  // Las etiquetas viven fuera del grupo con zoom: sus puntos se pasan a pantalla con la misma cámara.
-  const kz = ease("cubic-inout", c.u), zs = Math.exp(mezclar(Math.log(1.08), Math.log(1.32), kz)), zx = mezclar(520, 640, kz), zy = mezclar(830, 820, kz);
-  const pant = (x: number, y: number) => ({ x: 540 + zs * (x - zx), y: 820 + zs * (y - zy) });
-  const pCor = pant(244, 746), pCri = pant(385, 800), pRet = pant(820, 670);
-  return (
-    <Svg>
-      <g transform={zoomG(kz, { x: 520, y: 830, s: 1.08 }, { x: 640, y: 820, s: 1.32 })}>
-        <OjoCorte corte={corte} luz={0.3} brilloRetina={llega} id="co" />
-        <LineaCorte k={corte} x0={220} x1={900} y0={480} y1={1180} color={a} />
-        {[-70, 0, 70].map((dy, i) => <Rayo key={i} pts={rayosOjo(dy)} k={kr(i)} color={LUNA} ancho={7} />)}
-        <Destello x={858} y={820} t={c.t} t0={c.dur * 0.72} color={RETINA} r={46} />
-      </g>
-      <g opacity={clamp((c.dur - c.t) / 0.45)}>
-        <Etiqueta x={pCor.x} y={pCor.y} lx={pCor.x - 20} ly={pCor.y - 190} texto="córnea" k={tramo(c.t, c.dur * 0.3, 0.7)} color={a} ancla="centro" />
-        <Etiqueta x={pCri.x} y={pCri.y} lx={pCri.x + 80} ly={pCri.y - 330} texto="cristalino" k={tramo(c.t, c.dur * 0.45, 0.7)} color={a} ancla="centro" />
-        <Etiqueta x={pRet.x} y={pRet.y} lx={pRet.x - 40} ly={pRet.y - 120} texto="retina" k={tramo(c.t, c.dur * 0.66, 0.7)} color={a} ancla="centro" />
-      </g>
-    </Svg>
-  );
+// Campo de bastones y conos alrededor del parche: la pared de la retina se resuelve en células al acercarse.
+const CampoRetina: React.FC<{ apagado?: number }> = ({ apagado = 0 }) => {
+  const { bast, conos } = useMemo(() => {
+    const r = mulberry32(77), eje = PARCHE_DIR.clone(), b: THREE.Matrix4[] = [], c: THREE.Matrix4[] = [];
+    const up = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3(1, 0, 0);
+    const u1 = new THREE.Vector3().crossVectors(eje, tmp).normalize(), u2 = new THREE.Vector3().crossVectors(eje, u1).normalize();
+    const paso = 0.012;
+    for (let i = -54; i <= 54; i++) for (let j = -58; j <= 58; j++) {
+      const a = i * paso + (j % 2) * paso * 0.5 + (r() - 0.5) * paso * 0.3, bb = j * paso * 0.9 + (r() - 0.5) * paso * 0.3, d = Math.hypot(a, bb);
+      if (d > 0.62 || d < 0.056) continue;
+      const n = eje.clone().add(u1.clone().multiplyScalar(a)).add(u2.clone().multiplyScalar(bb)).normalize();
+      const h = (0.045 + r() * 0.012) * PS, cono = r() < 0.07;
+      const pos = n.clone().multiplyScalar(0.955 - h / 2 - 0.002);
+      const q = new THREE.Quaternion().setFromUnitVectors(up, n.clone().negate());
+      const m = new THREE.Matrix4().compose(pos, q, new THREE.Vector3(1, h / (0.05 * PS), 1));
+      (cono ? c : b).push(m);
+    }
+    return { bast: b, conos: c };
+  }, []);
+  const refB = React.useRef<THREE.InstancedMesh>(null), refC = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => { bast.forEach((m, i) => refB.current?.setMatrixAt(i, m)); conos.forEach((m, i) => refC.current?.setMatrixAt(i, m)); if (refB.current) refB.current.instanceMatrix.needsUpdate = true; if (refC.current) refC.current.instanceMatrix.needsUpdate = true; }, [bast, conos]);
+  return <>
+    <instancedMesh ref={refB} args={[undefined, undefined, bast.length]}><capsuleGeometry args={[0.0075 * PS, 0.035 * PS, 6, 12]} /><meshPhysicalMaterial color={new THREE.Color(BASTON).lerp(new THREE.Color("#3A3F4C"), apagado)} roughness={0.42} roughnessMap={tRuido9()} bumpMap={tRuido3()} bumpScale={0.6} sheen={0.5} sheenColor={new THREE.Color("#CFE0FF")} clearcoat={0.4} emissive={new THREE.Color(BASTON)} emissiveIntensity={0.12 * (1 - apagado)} /></instancedMesh>
+    <instancedMesh ref={refC} args={[undefined, undefined, conos.length]}><coneGeometry args={[0.016 * PS, 0.04 * PS, 28]} /><meshPhysicalMaterial color={CONO} roughness={0.4} emissive={new THREE.Color(CONO)} emissiveIntensity={0.3 * (1 - apagado)} /></instancedMesh>
+  </>;
 };
+const ARR: V3 = [0, 1, 0];
+void ARR; void lerpV; void puntoEn;
 
-// Capa de fotorreceptores (vista de cerca de la retina). La luz llega desde arriba; detrás, el tapetum.
-const COLUMNAS = Array.from({ length: 24 }, (_, i) => ({ x: 120 + i * 36, cono: i % 6 === 3 }));
-const Fotorreceptores: React.FC<{ encendido: (i: number) => number; tapetum: number }> = ({ encendido, tapetum }) => (
-  <g>
-    <rect x={-400} y={-400} width={1880} height={2720} fill="#070B14" />
-    <rect x={60} y={500} width={960} height={640} rx={30} fill="#0E1726" />
-    <rect x={60} y={1110} width={960} height={50} rx={14} fill={TAPETUM} opacity={0.25 + 0.75 * tapetum} style={{ filter: `drop-shadow(0 0 ${22 * tapetum}px ${TAPETUM})` }} />
-    {COLUMNAS.map((col, i) => {
-      const e = encendido(i);
-      if (col.cono) return (
-        <g key={i}>
-          <rect x={col.x - 12} y={600} width={24} height={250} rx={12} fill="#3B2F25" />
-          <path d={`M${col.x - 14} 850 L${col.x + 14} 850 L${col.x} 990 Z`} fill={CONO} opacity={0.55 + 0.45 * e} />
-        </g>
-      );
-      return (
-        <g key={i}>
-          <rect x={col.x - 10} y={560} width={20} height={250} rx={10} fill="#22304A" />
-          <rect x={col.x - 10} y={810} width={20} height={280} rx={10} fill={BASTON} opacity={0.35 + 0.65 * e} style={{ filter: e > 0.05 ? `drop-shadow(0 0 ${16 * e}px ${BASTON})` : undefined }} />
-          {[0, 1, 2, 3, 4, 5, 6].map((d) => <line key={d} x1={col.x - 9} x2={col.x + 9} y1={830 + d * 36} y2={830 + d * 36} stroke="#0E1726" strokeWidth={3} opacity={0.6} />)}
-        </g>
-      );
-    })}
-  </g>
+const MundoOjo: React.FC<{ capas?: number; bloom?: number; parche?: boolean; corte: number; apagado?: number; rx: number; luzOjo: number; t: number; hijos?: React.ReactNode; cam: Cam; actPar?: (i: number) => number; rebote?: boolean; activoTap?: number }> = ({ capas = 1, bloom = 0.6, parche = true, corte, apagado = 0, rx, luzOjo, t, hijos, cam, actPar = () => 0, rebote = false, activoTap = 0 }) => (
+  <Escena cam={cam} luz={{ llave: [3, 2.5, 3], colorLlave: "#E4EEFF", intLlave: 1.2, rim: [-1.5, 3, -3], colorRim: "#60A5FA", intRim: 16, ambiente: "#101B33", intAmb: 0.55 }} fondo={["#0E1626", "#05070B"]} bloom={bloom} grano={0.12}>
+    <pointLight position={[-0.15, 0.1, -0.1]} intensity={1.6 * (1 - apagado)} color="#BFD6FF" distance={3} decay={1.5} />
+    <Ojo capas={capas} rx={rx} luzOjo={luzOjo} corte={corte} apagado={apagado} t={t} />
+    {parche && <Parche t={t} fotonT={actPar} rebote={rebote} activo={activoTap} apagado={apagado} />}
+    {parche && <CampoRetina apagado={apagado} />}
+    {hijos}
+    <Particulas n={60} semilla={2} caja={[[-2.5, -1.5, -1.5], [2.5, 1.5, 3]]} t={t} color="#9EC5FF" tam={0.03} opacidad={0.45} />
+    <Particulas n={34} semilla={5} caja={[[-5, -4, -5], [5, 4, 5]]} t={t} color="#60A5FA" tam={0.11} opacidad={0.28} />
+  </Escena>
 );
 
-// 4. Zoom de escala del ojo a la retina: muchos bastones (luz débil) y pocos conos.
+// 3. Corte del ojo: el globo se abre y tres rayos cruzan córnea y cristalino hasta la retina.
+const CorteOjo: React.FC<{ c: C }> = ({ c }) => {
+  const corte = lerp(1.3, 0, suave((c.t - 0.15) / 1.2));
+  const az = lerp(38, 80, suave(c.t / 2.6)) + 10 * suave(c.u);
+  const cam: Cam = { pos: orbita(az, lerp(9.2, 8.0, suave(c.u)), 0.0, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, foco: [0, 0, 0.3], bokeh: 2.2 };
+  const kr = (i: number) => cl((c.t - 1.35 - i * 0.18) / 2.0);
+  const a = c.plan.paleta.acento2;
+  const P = { cor: proyectar(cam, [-0.01, 0.8 * Math.sin(0.45), 0.21 + 0.8 * Math.cos(0.45)]), cri: proyectar(cam, [-0.01, 0.2, 0.45]), ret: proyectar(cam, [-0.45, 0.14, -0.82]) };
+  return <>
+    <MundoOjo parche={false} corte={corte} rx={0.22} luzOjo={0.5} t={c.t} cam={cam} hijos={<>{RAYOS_Y.map((y, i) => <React.Fragment key={i}><Rayo3D pts={caminoRayo(y)} k={kr(i)} color={LUNA} ancho={0.006} intensidad={1.8} halo={4} /><Foton3D pts={caminoRayo(y)} k={cl((c.t - 1.35 - i * 0.18) / 2.0)} color={LUNA} r={0.022} intensidad={2.5} /></React.Fragment>)}<Destello3D p={[-0.01, 0, -0.95]} t={c.t} t0={3.3} color="#F08CA2" r={0.28} /></>} />
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, opacity: cl((c.dur - c.t) / 0.4) }}>
+      <Etiqueta x={P.cor.x} y={P.cor.y} lx={P.cor.x - 40} ly={P.cor.y - 160} texto="córnea" k={cl((c.t - 1.8) / 0.7)} color={a} ancla="centro" />
+      <Etiqueta x={P.cri.x} y={P.cri.y} lx={P.cri.x + 40} ly={P.cri.y - 300} texto="cristalino" k={cl((c.t - 2.3) / 0.7)} color={a} ancla="centro" />
+      <Etiqueta x={P.ret.x} y={P.ret.y} lx={P.ret.x - 20} ly={P.ret.y - 200} texto="retina" k={cl((c.t - 3.0) / 0.7)} color={a} ancla="centro" />
+    </svg>
+  </>;
+};
+
+// Patch local (x a lo ancho, z a lo largo, y hacia el cristalino) → mundo.
+const Q_PARCHE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), PARCHE_DIR.clone().negate());
+const loc = (x: number, y: number, z: number): V3 => { const v = new THREE.Vector3(x * PS, y * PS, z * PS).applyQuaternion(Q_PARCHE); return [PARCHE_POS[0] + v.x, PARCHE_POS[1] + v.y, PARCHE_POS[2] + v.z]; };
+const CAM_ANCHA: Cam = { pos: orbita(90, 8.0, 0, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, foco: [0, 0, 0.3], bokeh: 2.2 };
+const CAM_RETINA: Cam = { pos: loc(0.2, 0.82, 0.5), look: loc(0, 0.03, 0), fov: 30, foco: loc(0, 0.03, 0), bokeh: 3.6 };
+
+// 4. Retina: la cámara baja de escala hasta la capa de bastones y conos; los fotones los encienden.
 const Retina: React.FC<{ c: C }> = ({ c }) => {
-  const kz = ease("cubic-inout", clamp(c.t / (c.dur * 0.32)));
-  const capa = clamp((c.t - c.dur * 0.22) / 0.4);
+  // Arranque suave y llegada larga: el tramo final (entrar al campo de bastones) es el que más cambia la imagen.
+  // El giro de la cámara se hace lejos (primera mitad) y el acercamiento después: así ningún tramo cambia la imagen de golpe.
+  const z0 = zoomLog(CAM_ANCHA, CAM_RETINA, c.u, (k) => 0.35 * k + 0.65 * suave(k), (k) => suave(cl(k * 1.7)));
+  const cam = { ...z0, bokeh: (z0.bokeh ?? 3) + 9 * Math.sin(Math.PI * suave(c.u)) };
+  const act = (i: number) => suave((c.t - 2.0 - (i % 13) * 0.08) / 1.4) * (1 - 0.5 * cl((c.t - 3.2 - (i % 13) * 0.05) / 0.6));
   const a = c.plan.paleta.acento2;
-  const llegada = (i: number) => c.dur * 0.38 + (i % 8) * 0.22 + Math.floor(i / 8) * 0.07;
-  const encendido = (i: number) => (COLUMNAS[i].cono ? 0.15 : clamp((c.t - (llegada(i) + 0.55)) / 0.4));
-  return (
-    <Svg>
-      <g opacity={1 - capa} transform={zoomG(kz, { x: 560, y: 820, s: 1 }, { x: 858, y: 820, s: 6 })}><OjoCorte corte={1} luz={0.3} brilloRetina={0.6} id="re" /></g>
-      <g opacity={capa} transform={zoomG(c.u, { x: 540, y: 830, s: 1.12 }, { x: 540, y: 830, s: 1.0 })}>
-        <Fotorreceptores encendido={encendido} tapetum={0.2} />
-        {COLUMNAS.map((col, i) => (col.cono ? null : <Fotones key={i} pts={[[col.x, 330], [col.x, 900]]} t={c.t} t0={llegada(i)} n={1} gap={1} viaje={0.6} color={LUNA} r={7} hasta={1} destello estela={6} />))}
-      </g>
-      <Etiqueta x={COLUMNAS[8].x} y={960} lx={300} ly={1230} texto="bastones" k={tramo(c.t, c.dur * 0.5, 0.7)} color={a} ancla="centro" />
-      <Etiqueta x={COLUMNAS[15].x} y={930} lx={760} ly={1230} texto="conos" k={tramo(c.t, c.dur * 0.68, 0.7)} color={CONO} ancla="centro" />
-    </Svg>
-  );
+  const rB = masCentral(false, 0.06, 0.02);
+  // Cono para la etiqueta: el más cercano a la cámara entre los que quedan en el centro del cuadro (no lo tapa ningún bastón).
+  const rC = RODS.filter((q) => q.cono).map((q) => ({ q, p: proyectar(cam, loc(q.x, q.h * 0.45, q.z)) })).filter(({ p }) => p.x > 260 && p.x < 820 && p.y > 520 && p.y < 1150).sort((a, b) => a.p.z - b.p.z)[0]?.q ?? masCentral(true);
+  const pB = proyectar(cam, loc(rB.x, rB.h * 0.85, rB.z)), pC = proyectar(cam, loc(rC.x, rC.h * 0.45, rC.z));
+  return <>
+    <MundoOjo capas={1 - suave((c.u - 0.22) / 0.3)} bloom={0.4} corte={0} rx={0.22} luzOjo={0.5} t={c.t} cam={cam} actPar={act} activoTap={0.3} />
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <Etiqueta x={pB.x} y={pB.y} lx={Math.min(760, pB.x + 160)} ly={pB.y - 300} texto="bastones" k={cl((c.t - 2.2) / 0.7)} color={a} ancla="centro" />
+      <Etiqueta x={pC.x} y={pC.y} lx={Math.max(200, pC.x - 230)} ly={Math.min(1220, pC.y + 190)} texto="conos" k={cl((c.t - 2.7) / 0.7)} color={a} ancla="centro" />
+    </svg>
+  </>;
 };
 
-// 5. El tapetum lucidum devuelve la luz que pasó: los bastones la reciben otra vez.
+// 5. Tapetum: los fotones rebotan en la capa turquesa y encienden los bastones por segunda vez.
 const Tapetum: React.FC<{ c: C }> = ({ c }) => {
-  const a = c.plan.paleta.acento2;
-  const tap = tramo(c.t, c.dur * 0.25, 0.8);
-  const cols = [2, 5, 8, 11, 14, 17, 20];
-  const bajada = (j: number) => c.dur * 0.12 + j * 0.28;
-  const encendido = (i: number) => {
-    if (COLUMNAS[i].cono) return 0.15;
-    const j = cols.findIndex((q) => Math.abs(q - i) <= 1);
-    if (j < 0) return 0.35;
-    const primera = clamp((c.t - (bajada(j) + 0.45)) / 0.3) * 0.5;
-    const segunda = clamp((c.t - (bajada(j) + 1.05)) / 0.3) * 0.5;
-    return 0.35 + 0.65 * (primera + segunda);
-  };
-  return (
-    <Svg>
-      <g transform={zoomG(c.u, { x: 540, y: 900, s: 1.02 }, { x: 540, y: 980, s: 1.2 }, 860)}>
-        <Fotorreceptores encendido={encendido} tapetum={tap} />
-        {cols.map((ci, j) => {
-          const x = COLUMNAS[ci].x;
-          const pts: P[] = [[x - 40, 330], [x, 1112], [x + 40, 330]];
-          return <g key={j}>
-            <Fotones pts={pts} t={c.t} t0={bajada(j)} n={1} gap={1} viaje={1.6} color={LUNA} r={8} hasta={0.92} destello estela={6} />
-            <Destello x={x} y={1112} t={c.t} t0={bajada(j) + 0.8} color={TAPETUM} r={40} />
-          </g>;
-        })}
-      </g>
-      <Etiqueta x={700} y={1170} lx={620} ly={1260} texto="tapetum lucidum" k={tramo(c.t, c.dur * 0.3, 0.7)} color={TAPETUM} ancla="centro" />
-    </Svg>
-  );
+  const cam = entreCamaras(CAM_RETINA, { pos: loc(0.0, 0.62, 0.22), look: loc(0, 0.02, 0), fov: 30, foco: loc(0, 0.03, 0), bokeh: 3.6 }, c.u);
+  const colX = [-0.12, -0.06, 0, 0.06, 0.12];
+  const tBaja = (j: number) => 0.3 + j * 0.45;
+  const act = (i: number) => { const j = Math.max(0, Math.min(4, Math.round(((i % 13) - 6) / 3 + 2))); const tb = tBaja(j); return 0.2 + 0.8 * Math.max(cl((c.t - tb - 0.8) / 0.25) * (1 - cl((c.t - tb - 1.2) / 0.5)), cl((c.t - tb - 1.5) / 0.25)); };
+  const fotones = colX.map((x, j) => { const pts = [loc(x, 0.22, 0.0), loc(x, 0.0, 0.0), loc(x + 0.012, 0.22, 0.0)]; return { pts, k: cl((c.t - tBaja(j)) / 1.9) }; });
+  const a = c.plan.paleta.acento2, pT = proyectar(cam, loc(0.026, -0.05, 0.016));
+  return <>
+    <MundoOjo capas={0} bloom={0.4} corte={0} rx={0.22} luzOjo={0.5} t={c.t} cam={cam} actPar={act} activoTap={cl(c.t / 1)} hijos={<>{fotones.map((f, j) => <React.Fragment key={j}><Rayo3D pts={f.pts} k={f.k} k0={Math.max(0, f.k - 0.5)} color={LUNA} ancho={0.0005} intensidad={1.6} halo={2.5} /><Foton3D pts={f.pts} k={f.k} color={LUNA} r={0.0026} estela={0.08} intensidad={2} /><Destello3D p={loc(colX[j], 0, 0)} t={c.t} t0={tBaja(j) + 0.95} color={TAPETUM} r={0.016} dur={0.8} /></React.Fragment>)}</>} />
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <Etiqueta x={pT.x} y={pT.y} lx={Math.min(800, Math.max(280, pT.x - 60))} ly={Math.min(1180, pT.y - 220)} texto="tapetum lucidum" k={cl((c.t - 0.6) / 0.7)} color={TAPETUM} ancla="centro" />
+    </svg>
+  </>;
 };
 
-// 6. Sin nada de luz: los rayos se apagan, la retina y el tapetum no tienen qué devolver.
+// 6. Sin nada de luz: los rayos se apagan; retina y tapetum quedan sin brillo antes del sello.
 const SinLuz: React.FC<{ c: C }> = ({ c }) => {
-  const apaga = clamp((c.u - 0.02) / 0.3);
-  return (
-    <Svg>
-      <rect width={1080} height={1920} fill="#0B1322" />
-      <g transform={zoomG(c.u, { x: 640, y: 820, s: 1.3 }, { x: 560, y: 840, s: 0.95 })} opacity={1 - apaga * 0.3}>
-        <OjoCorte corte={1} luz={0.9 * (1 - apaga)} brilloRetina={1 - apaga} gris={apaga} id="sl" />
-        {[-70, 0, 70].map((dy, i) => <Rayo key={i} pts={rayosOjo(dy)} k={1} cabeza={false} color={LUNA} ancho={7} desvanece={clamp(apaga * 1.3 - i * 0.05)} />)}
-      </g>
-    </Svg>
-  );
+  const ap = suave((c.u - 0.02) / 0.3);
+  const cam = entreCamaras({ pos: orbita(90, 8.0, 0, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, { pos: orbita(62, 11.8, 0.28, [0, 0, 0.1]), look: [0, 0, 0.1], fov: 30, bokeh: 2.2 }, c.u);
+  const oscuro = 1 - 0.55 * ap;
+  return <>
+    <MundoOjo corte={0} apagado={ap} rx={0.28} luzOjo={0.1 * (1 - ap)} t={c.t} cam={cam} hijos={<>{RAYOS_Y.map((y, i) => <Rayo3D key={i} pts={caminoRayo(y)} k={1} k0={cl(ap * 1.25 - i * 0.05)} color={LUNA} ancho={0.012} intensidad={2.6 * (1 - ap)} />)}</>} />
+    <div style={{ position: "absolute", inset: 0, background: `rgba(3,5,10,${1 - oscuro})`, pointerEvents: "none" }} />
+  </>;
 };
 
-// 7. Remate: el mismo cuarto; la luz de la ventana se va y el brillo de los ojos se apaga con ella.
+// 7. Remate: el cuarto, la ventana se oscurece y el brillo de los ojos se apaga con ella (es luz devuelta).
 const RemateGato: React.FC<{ c: C }> = ({ c }) => {
-  const luz = mezclar(0.55, 0.08, ease("cubic-inout", clamp((c.u - 0.05) / 0.9)));
-  return (
-    <Svg>
-      <g transform={zoomG(c.u, { x: 500, y: 900, s: 1.2 }, { x: 470, y: 895, s: 2.1 }, 900)}>
-        <Cuarto luz={luz} id="rg" />
-        <Gato hx={470} hy={900} luz={luz} brillo={clamp((luz - 0.08) / 0.47)} pupila={mezclar(0.85, 1, c.u)} cola={1 - c.u * 0.5} id="rg" />
-      </g>
-    </Svg>
-  );
+  const luz = lerp(0.8, 0.0, suave((c.u - 0.05) / 0.75));
+  const cam = entreCamaras({ pos: [0.04, 1.6, 2.1], look: [0.02, 1.58, 0.4], fov: 26, foco: [0.2, 1.6, 0.5], bokeh: 5 }, { pos: [0.3, 1.45, 3.4], look: [0, 1.4, 0.3], fov: 30, foco: [0, 1.58, 0.45], bokeh: 4 }, c.u * 0.85); // termina todavía en movimiento: no hay cuadro final quieto
+  return <Escena cam={cam} luz={{ ...LUZ_NOCHE, intRim: 22 * luz, intLlave: 0.6 * luz }} fondo={["#0A1020", "#05070B"]} bloom={0.55} sombra={{ y: 0.002, escala: 6, opacidad: 0.8 }} niebla={["#070B14", 6, 16]}>
+    <Cuarto luz={luz} t={c.t} />
+    <Gato luzOjo={luz / 0.8} rx={lerp(0.17, 0.26, suave(c.u))} t={c.t} />
+  </Escena>;
 };
 
 export const ESCENAS: Record<string, React.FC<{ c: C }>> = {
   "gato-noche": GatoNoche, pupila: Pupila, "corte-ojo": CorteOjo, retina: Retina, tapetum: Tapetum, "sin-luz": SinLuz, "remate-gato": RemateGato,
 };
+void salida; void resorte;

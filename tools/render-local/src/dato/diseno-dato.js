@@ -87,6 +87,8 @@ export const VENTA = [
   /\bdeja de (perder|responder|contestar)\b/, /\btu negocio (necesita|deberia|merece)\b/, /\bautomatiza(r|lo|la|ndo)?\b/,
   /\b(te ayudamos|lo hacemos por ti|contactanos|escribenos)\b/,
 ];
+// Puro entretenimiento (Juan José, 2026-12-18): nada que lleve a Noveka, a la bio o a la web en la voz, el texto o el CTA.
+export const A_NOVEKA = [/\bnoveka\b/, /\b(enlace|link)\b/, /\bbio\b/, /\b(nuestra|la|mi) (web|pagina)\b/, /\b(escribenos|escribeme)\b/, /\bpor (dm|interno|privado)\b/];
 
 // ── El tema es el protagonista (Juan José, 2026-12-18) ──
 // Qué cuenta como tema real, como gráfica/icono genérico y como solo texto.
@@ -183,6 +185,7 @@ export function revisarPlano(p, i, cfg) {
   }
   // Un dato curioso no es un anuncio disfrazado (Juan José, 2026-12-18): ni en la voz ni en la pieza.
   const todo = norm([p.frase, JSON.stringify(p.datos ?? {})].join(" "));
+  if (A_NOVEKA.some((r) => r.test(todo))) fallas.push("lleva a Noveka, a la bio o a la web: este formato es puro entretenimiento (CTA solo seguir, guardar, compartir o comentar)");
   if (VENTA.some((r) => r.test(todo))) fallas.push("suena a anuncio (problema → solución de servicio, ahorro, 'a mano contra…'): el dato debe sorprender solo");
   if (!p.porque || p.porque.length < 20) fallas.push("falta el porqué del plano (mínimo 20 caracteres)");
   if (p.visual === "veredicto" && !["mito", "verdad", "depende"].includes(p.datos?.veredicto)) fallas.push("veredicto debe ser mito, verdad o depende");
@@ -239,15 +242,17 @@ export function crearPlanDato({ config, voz, semilla, evitar = {} }) {
       const opciones = barajar(r, TRANS_POR_RELACION[relacion]).filter((x) => !usadas.has(x));
       transicion = opciones[0] ?? barajar(r, TRANS_POR_RELACION.continua).find((x) => !usadas.has(x)) ?? "corte-seco";
       usadas.add(transicion);
+      // El storyboard puede fijar la transición cuando la imagen la motiva (pasar a través, cámara continua).
+      if (p.transicion) transicion = p.transicion;
     }
-    const conDuracion = ["whip-pan", "whip-tilt", "zoom-a-traves", "mascara-circulo", "barrido-luz", "enfoque", "cinta", "empuje", "empuje-vertical"].includes(transicion);
+    const conDuracion = ["atraves", "fundido", "whip-pan", "whip-tilt", "zoom-a-traves", "mascara-circulo", "barrido-luz", "enfoque", "cinta", "empuje", "empuje-vertical"].includes(transicion);
     const coherencia = revisarPlano(p, i, config);
     // Subtítulos: si la pieza ya muestra casi la misma frase, no se repite abajo.
     const enPieza = new Set(norm([p.datos?.texto, p.datos?.etiqueta, p.datos?.explica, p.titulo].filter(Boolean).join(" ")).split(/\s+/).filter((w) => w.length > 2));
     const deFrase = norm(p.frase).split(/\s+/).filter((w) => w.length > 2);
     const repetidas = deFrase.length ? deFrase.filter((w) => enPieza.has(w)).length / deFrase.length : 0;
     return {
-      ...p, relacion, transicion, transDur: conDuracion ? 10 : 0,
+      ...p, relacion, transicion, transFija: !!p.transicion, transDur: conDuracion ? (transicion === "atraves" ? 14 : 10) : 0, e3d: p.e3d ?? config.motor === "three",
       anim: { tipo: camaras[i % camaras.length], easing: CURVAS_CAM[Math.floor(r() * CURVAS_CAM.length)], recorrido: +(0.06 + r() * 0.05).toFixed(3), secundarias: [] },
       fondo2d: fondos[i % fondos.length], semilla: Math.floor(r() * 1e6),
       tecnica: "2d", tecnica_explica: p.tecnica ?? null, layout: "dato-centro", sujeto: p.datos?.etiqueta ?? p.datos?.texto ?? "", coherencia,
@@ -266,7 +271,7 @@ export function crearPlanDato({ config, voz, semilla, evitar = {} }) {
   planos.forEach((p, i) => { if (CONTENIDO[p.visual] === "texto" && !(i === 0 && p.dur < COBERTURA.ganchoTextoMax)) cobertura.fallas.push(`plano ${i + 1} es solo texto sobre fondo (${p.visual})`); });
   if (CONTENIDO[planos.at(-1)?.visual] !== "tema") cobertura.fallas.push("el cierre no muestra el tema (remate visual, no solo texto)");
   const plan = {
-    formato: "datos_curiosos", id: config.id, serie, nombreSerie: NOMBRE_SERIE[serie] ?? serie, subtema: config.subtema ?? "", carril: config.carril,
+    formato: "datos_curiosos", id: config.id, serie, nombreSerie: NOMBRE_SERIE[serie] ?? serie, subtema: config.subtema ?? "",
     fps: FPS, total, cuadros: Math.ceil(total * FPS), semilla, conVoz: !!voz?.words?.length,
     paleta: { clave: COLOR_SERIE[serie]?.clave ?? "cielo", fondo: BASE.fondo, superficie: BASE.superficie, acento, acento2: colorSerie },
     veredictoColor: veredicto ? VEREDICTO[veredicto] : null,
