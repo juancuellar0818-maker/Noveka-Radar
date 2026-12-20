@@ -136,7 +136,7 @@ La plantilla de historia ahora tiene profundidad real:
 
 ## Datos curiosos (F16, desde 2026-12-18, en prueba)
 
-Formato de atracción (seguir, guardar, ir a la web), no vende. Guía completa: `references/datos-curiosos.md`. Se arma aparte del Anuncio Pro, que no cambia: composición `tools/render-local/src/dato/` y armador `tools/render-local/dato.mjs`.
+Formato de puro entretenimiento (seguir, guardar, compartir, comentar); no vende ni enlaza a la web. Marca discreta: solo el nombre de Noveka pequeño en la esquina. Guía completa: `references/datos-curiosos.md`. Se arma aparte del Anuncio Pro, que no cambia: composición `tools/render-local/src/dato/` y armador `tools/render-local/dato.mjs`.
 
 - **Storyboard obligatorio** (`storyboards/datos/<id>.json`): por plano, rol, frase, ancla, pieza, porqué y datos. Si la imagen no ilustra la frase, o una cifra se ve y no se dice, no se renderiza nada.
 - **Lenguaje de datos:** número de rodillo, lado a lado, barras, línea, pictograma, mapa esquemático ("no a escala"), icono con etiquetas, veredicto MITO/VERDAD, texto cinético y remate. Todo en 2D elegante. El 3D solo si aporta, y en este formato aún no hace falta.

@@ -1,0 +1,322 @@
+{
+  "motor": "three",
+  "id": "vomitorio-romano",
+  "_nota": "Dato curioso del 20 dic 2026 (borrador). Voz Liam de ElevenLabs.",
+  "serie": "mito_o_verdad",
+  "subtema": "civilizaciones",
+  "semilla": 202,
+  "tema_modulo": "vomitorio-romano",
+  "animo": "curioso",
+  "fuente_rotulo": "Fuente: Scientific American y U. de Queensland",
+  "ficha": {
+    "tema": "El vomitorio de los anfiteatros romanos",
+    "mostrable": true,
+    "estructuras": [
+      {
+        "id": "vomitorio",
+        "nombre": "vomitorio",
+        "sinonimos": [
+          "pasillo",
+          "vomitorios"
+        ],
+        "que_es": "Pasillo abovedado debajo o alrededor de las gradas de un anfiteatro o teatro romano.",
+        "como_funciona": "Por él el público entraba desde los corredores y salía hacia las gradas o hacia fuera al terminar el espectáculo.",
+        "dibujo": "Túnel de bloques de piedra caliza con bóveda de medio punto, suelo de losas gastadas, luz del día en la boca que da a las gradas.",
+        "fuentes": [
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "Physically, vomitoriums were arched tunnels built beneath or around seating areas.",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Vomitorium",
+            "medio": "Wikipedia",
+            "cita": "vomitoria were designed to provide rapid egress for large crowds at amphitheatres and stadia",
+            "consultado": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "anfiteatro",
+        "nombre": "anfiteatro",
+        "sinonimos": [
+          "anfiteatros"
+        ],
+        "que_es": "Edificio romano de planta elíptica con arena al centro y gradas alrededor.",
+        "como_funciona": "Recibía a miles de espectadores; los vomitorios repartían y vaciaban al público.",
+        "dibujo": "Óvalo de piedra con arcos en la fachada, gradas escalonadas que bajan a la arena de arena clara; bocas oscuras de los vomitorios entre las gradas.",
+        "fuentes": [
+          {
+            "url": "https://scientificamerican.com/article/purging-the-myth-of-the-vomitorium",
+            "medio": "Scientific American",
+            "cita": "To Romans, vomitoriums were the entrances/exits in stadiums or theaters",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "A vomitorium was essentially an entrance or exit corridor in a theater, amphitheater, or stadium.",
+            "consultado": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "gradas",
+        "nombre": "gradas",
+        "sinonimos": [
+          "asientos"
+        ],
+        "que_es": "Los escalones donde se sentaba el público.",
+        "como_funciona": "El público llegaba a ellas saliendo por las bocas de los vomitorios.",
+        "dibujo": "Escalones de piedra en anillos elípticos, con las bocas de los pasillos abiertas entre ellos.",
+        "fuentes": [
+          {
+            "url": "https://hpi.uq.edu.au/node/1686",
+            "medio": "University of Queensland",
+            "cita": "the passages through which spectators could “spew forth” into their seats",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "Spectators passed through these covered passageways before emerging into the stands.",
+            "consultado": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "publico",
+        "nombre": "público",
+        "sinonimos": [
+          "multitud",
+          "gente"
+        ],
+        "que_es": "Los espectadores que entraban y salían del anfiteatro.",
+        "como_funciona": "Pasaba en masa por los vomitorios para llegar a las gradas o salir rápido.",
+        "dibujo": "Figuras pequeñas con túnicas de colores tierra que caminan en fila y se reparten por las gradas (no a escala exacta).",
+        "fuentes": [
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "ancient Romans used it to describe a passageway that emptied crowds from large venues.",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Vomitorium",
+            "medio": "Wikipedia",
+            "cita": "vomitoria were designed to provide rapid egress for large crowds at amphitheatres and stadia",
+            "consultado": "2026-12-19"
+          }
+        ]
+      }
+    ],
+    "mecanismo": [
+      {
+        "id": "m1",
+        "paso": "La palabra viene del latín vomitar, pero ninguna fuente antigua la usa para un lugar donde se vomitaba.",
+        "fuentes": [
+          {
+            "url": "https://hpi.uq.edu.au/node/1686",
+            "medio": "University of Queensland",
+            "cita": "the verbs vomo (“I vomit”) and vomito (“I keep on vomiting”)",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://scientificamerican.com/article/purging-the-myth-of-the-vomitorium",
+            "medio": "Scientific American",
+            "cita": "The adjective vomitus already existed in Latin",
+            "consultado": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "paso": "No había cuartos para vomitar en las casas, ni siquiera en las de los ricos.",
+        "fuentes": [
+          {
+            "url": "https://scientificamerican.com/article/purging-the-myth-of-the-vomitorium",
+            "medio": "Scientific American",
+            "cita": "even the wealthiest did not have special rooms for purging.",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "there is no concrete evidence that Romans constructed dedicated spaces for this purpose.",
+            "consultado": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "paso": "El público pasa por los pasillos cubiertos y brota hacia las gradas; al final, sale por ellos.",
+        "fuentes": [
+          {
+            "url": "https://hpi.uq.edu.au/node/1686",
+            "medio": "University of Queensland",
+            "cita": "the passages through which spectators could “spew forth” into their seats",
+            "consultado": "2026-12-19"
+          },
+          {
+            "url": "https://www.mentalfloss.com/history/misconceptions/roman-vomitorium-wasn-t-what-you-think-",
+            "medio": "Mental Floss",
+            "cita": "Spectators passed through these covered passageways before emerging into the stands.",
+            "consultado": "2026-12-19"
+          }
+        ]
+      }
+    ],
+    "movimiento": "La cámara recorre el pasillo abovedado hacia la luz, sale, sube y revela el anfiteatro; cae el sello MITO; el público sale por las bocas de los pasillos y se reparte por las gradas; al final vuelve el pasillo con el sello encima.",
+    "colores": [
+      {
+        "nombre": "piedra",
+        "uso": "pasillo y gradas",
+        "valor": "travertino crema #D9CBB0 con sombras cálidas (ilustrativo)"
+      },
+      {
+        "nombre": "arena",
+        "uso": "suelo central",
+        "valor": "#E7D3A6 (ilustrativo)"
+      },
+      {
+        "nombre": "luz de tarde",
+        "uso": "sol",
+        "valor": "#FFD9A0 (ilustrativo)"
+      }
+    ],
+    "escala": "El anfiteatro es genérico, no una copia exacta del Coliseo; el público es esquemático y no representa una cifra.",
+    "cifras": []
+  },
+  "planos": [
+    {
+      "rol": "hook",
+      "frase": "\"Los romanos vomitaban en el vomitorio.\" ¿Mito o verdad?",
+      "ancla": "vomitorio",
+      "visual": "tema",
+      "escena": "tunel",
+      "tecnica": "escena",
+      "pasos": [
+        "m1"
+      ],
+      "etiquetas": [],
+      "muestra": "Un pasillo abovedado de piedra visto desde adentro",
+      "estructuras": [
+        "vomitorio"
+      ],
+      "porque": "La frase del mito nombra el vomitorio y se ve el lugar real que la gente imagina como cuarto",
+      "titulo": "“Los romanos vomitaban en el vomitorio.” ¿Mito o verdad?",
+      "cursiva": "¿Mito o verdad?"
+    },
+    {
+      "rol": "contexto",
+      "frase": "Suena creíble, porque vomitorio sí viene del latín vomitar.",
+      "ancla": "vomitorio",
+      "visual": "tema",
+      "escena": "avanzar",
+      "tecnica": "seguimiento",
+      "pasos": [
+        "m1"
+      ],
+      "etiquetas": [
+        "vomitorio"
+      ],
+      "muestra": "La cámara avanza por el pasillo hacia la luz",
+      "estructuras": [
+        "vomitorio"
+      ],
+      "porque": "Mientras se explica de dónde viene la palabra, se recorre el vomitorio mismo"
+    },
+    {
+      "rol": "escalada",
+      "frase": "Pero no estaba en las casas: estaba en el anfiteatro.",
+      "ancla": "anfiteatro",
+      "visual": "tema",
+      "escena": "revelar",
+      "tecnica": "zoom-escala",
+      "pasos": [
+        "m2"
+      ],
+      "etiquetas": [
+        "anfiteatro",
+        "gradas"
+      ],
+      "muestra": "La cámara sale y revela el anfiteatro con gradas y arcos",
+      "estructuras": [
+        "anfiteatro",
+        "gradas",
+        "vomitorio"
+      ],
+      "porque": "La voz dice dónde estaba y la imagen muestra el anfiteatro completo en ese momento",
+      "transicion": "atraves"
+    },
+    {
+      "rol": "revelacion",
+      "frase": "Mito. El vomitorio era el pasillo por donde entraba y salía el público.",
+      "ancla": "pasillo",
+      "visual": "tema",
+      "escena": "mito",
+      "tecnica": "flujo",
+      "pasos": [
+        "m3"
+      ],
+      "etiquetas": [
+        "vomitorio",
+        "público"
+      ],
+      "muestra": "Sello MITO y el público entrando y saliendo por las bocas de los pasillos",
+      "estructuras": [
+        "vomitorio",
+        "publico",
+        "gradas"
+      ],
+      "porque": "Se ve para qué servía el pasillo: mover al público, como dice la voz",
+      "sello": "mito",
+      "sello_t": 0.15
+    },
+    {
+      "rol": "revelacion",
+      "frase": "Se llamaba así porque por ahí la multitud brotaba hacia las gradas.",
+      "ancla": "gradas",
+      "visual": "tema",
+      "escena": "brotar",
+      "tecnica": "proceso",
+      "pasos": [
+        "m3"
+      ],
+      "etiquetas": [
+        "vomitorio",
+        "gradas"
+      ],
+      "muestra": "La multitud sale de una boca del pasillo y se reparte por las gradas",
+      "estructuras": [
+        "vomitorio",
+        "publico",
+        "gradas"
+      ],
+      "porque": "El origen del nombre se ve literal: la gente brota del pasillo hacia las gradas"
+    },
+    {
+      "rol": "remate",
+      "frase": "Así que si alguien lo repite, ya sabes qué era el vomitorio. Guárdalo para contarlo después.",
+      "ancla": "vomitorio",
+      "visual": "tema",
+      "escena": "remate",
+      "tecnica": "escena",
+      "pasos": [
+        "m3"
+      ],
+      "etiquetas": [],
+      "muestra": "El pasillo del gancho con el sello MITO y el público saliendo",
+      "estructuras": [
+        "vomitorio",
+        "publico"
+      ],
+      "porque": "Cierra el bucle con la imagen del inicio, ahora resuelta con el sello",
+      "cta": "Guárdalo para contarlo después",
+      "sello": "mito",
+      "sello_t": 0.35
+    }
+  ],
+  "musica": "musica/curioso/galactic-rap"
+}

@@ -1,14 +1,14 @@
 # Formato 4: "Datos curiosos" (diseño, paso 1)
 
-Rama `mejoras/datos-curiosos`. Estado: **propuesta en revisión** (paso 1 de 6). Lo leen las tres skills: `marketing-noveka`, `guion-noveka` y `diseno-noveka`. Los pasos 2 a 4 detallan cada skill; este archivo es la definición común del formato y manda sobre ellas si algo choca.
+Rama `mejoras/datos-curiosos`. Estado: **en prueba**. **Ajuste de Juan José del 2026-12-18 (manda sobre todo lo anterior): los datos curiosos son puro entretenimiento.** Sin carriles, sin puente a Noveka, sin UTM ni medición de visitas a la web o DMs, y la página `/datos-curiosos` quedó descartada. Lo leen las tres skills: `marketing-noveka`, `guion-noveka` y `diseno-noveka`. Los pasos 2 a 4 detallan cada skill; este archivo es la definición común del formato y manda sobre ellas si algo choca.
 
 Etiquetas como en `docs/analitica/2026-12-17/`: **OBS** (está en datos), **INF** (se deduce), **HIP** (hipótesis sin datos propios). El formato es nuevo: no hay ningún video propio de datos curiosos medido, así que **todo número de mezcla, frecuencia o duración de este archivo es HIP** hasta que se mida.
 
 ## 1. Para qué sirve y qué no hace
 
-- **Propósito:** atracción. Ganar seguidores, vistas y visitas al perfil, al enlace de la bio y a la web. No vende servicios en el video.
-- **Métrica principal del formato:** seguidores nuevos por 1.000 vistas. De apoyo: retención a 3 s (TikTok) y salto (Instagram), compartidos y guardados por 1.000 vistas, visitas al perfil y a la web (UTM), DMs. Cómo se decide si una serie sigue: paso 2 (skill de marketing).
-- **Diferencia con los otros formatos:** las historias y los anuncios hablan del dueño de negocio y de Noveka; aquí el protagonista es **el dato**. Noveka aparece solo como firma (logo discreto) y, a veces, en un puente suave al final.
+- **Propósito:** puro entretenimiento. El único fin es ganar vistas y seguidores. No tiene relación con lo que hace Noveka: no vende, no anuncia y no lleva enlaces a la web.
+- **Métricas que deciden** (por serie y por video): retención a los 3 s, tiempo promedio visto, tasa de finalización, vistas desde "Para ti", compartidos y guardados por vista, seguidores nuevos por cada 1.000 vistas y comentarios. No se mide si mandan gente a la web ni DMs. Cómo se decide si una serie sigue: skill de marketing.
+- **Diferencia con los otros formatos:** las historias y los anuncios hablan del dueño de negocio y de Noveka; aquí el protagonista es **el tema**, ilustrado y animado. Noveka aparece solo como marca discreta (el nombre pequeño en una esquina) para que quien llegue por el video reconozca la cuenta. Nunca hay mensajes comerciales dentro del video.
 
 ## 2. Veracidad (regla número uno del formato)
 
@@ -48,28 +48,25 @@ Se guarda en `video_briefs.metricas.datos_curiosos.verificacion` (ver sección 9
 }
 ```
 
-## 3. Dos carriles de contenido
+## 3. Temas (sin carriles)
 
-| Carril | Qué cubre | Para qué | Mezcla inicial (HIP) |
-| :-- | :-- | :-- | :-- |
-| **AFÍN** (prioridad) | Negocios y consumo, comercio en Colombia, psicología del cliente, WhatsApp y mensajería, tecnología e IA cotidiana, ventas y atención al cliente | Atraer seguidores que se parecen al cliente de Noveka (dueños, vendedores, emprendedores) | 70 % |
-| **AMPLIO** (solo alcance) | Ciencia cotidiana, historia ligera, animales, comida, cultura de internet. Divertido y seguro | Alcance y seguidores en general; probar si ese público también escribe o visita la web | 30 % |
+Los temas se eligen **solo por su potencial de curiosidad y de retención**: que sorprendan, que se entiendan rápido y que se puedan **mostrar con una imagen real** (el tema es el protagonista visual, ver la ficha visual en `guion-noveka/references/datos-curiosos.md`).
 
-- Cada brief lleva `carril`. Se mide **por separado** qué carril trae seguidores que escriben por DM o visitan la web (UTM, ver paso 2). El sitio hoy solo guarda `utm_source`, `utm_medium` y `utm_campaign` (`src/lib/utm.ts`), así que el carril y la serie van dentro de `utm_campaign` (por ejemplo `dc-afin-mito1`). Ojo: la bio tiene un solo enlace, así que la visita por video solo se puede atribuir con enlaces propios por video (DM, comentario fijado o una página de datos, paso 5); el enlace de la bio mide el formato entero.
-- El carril AMPLIO nunca lleva puente a Noveka (no tiene sentido y suena a trampa).
-- Ejemplos de temas AFÍN (sin verificar todavía, solo para orientar): por qué los precios terminan en 900, de dónde salen los dos chulitos azules, cuándo nació el código de barras, por qué el carrito del supermercado es cada vez más grande, cuántas veces al día se revisa el celular, la historia del "¿me regala…?" en Colombia.
+Temas que entran: ciencia cotidiana, animales, cuerpo humano (cómo funciona, nunca salud ni consejos médicos), historia ligera, comida, espacio, cultura de internet y Colombia.
+
+Siguen prohibidos: salud, política, religión, tragedias y personas identificables (sección 2). Ya no hay carril afín ni mezcla 70/30, y ningún tema se elige por parecerse al cliente de Noveka.
 
 ## 4. Series (nombre fijo y formato repetible)
 
 Una serie se reconoce por su nombre en pantalla (mismo rótulo, misma posición y mismo color en todos sus capítulos) y por su estructura. Así el que la ve sabe qué esperar y vuelve.
 
-| Serie | Promesa | Estructura propia | Carril típico |
+| Serie | Promesa | Estructura propia | Cuándo |
 | :-- | :-- | :-- | :-- |
-| **Número del día** | Un número grande que cambia cómo ves algo | El número aparece animado → qué mide → con qué compararlo → remate | Afín y amplio |
-| **Mito o verdad** | Una frase que todos repiten, juzgada con evidencia | La frase → "¿mito o verdad?" → pista → veredicto con sello → qué dice la evidencia | Afín y amplio |
-| **Por qué pasa** | Explica algo cotidiano que nadie se pregunta | Lo cotidiano → la pregunta → la causa real → remate | Afín sobre todo |
-| **Comparación visual** | Dos cosas lado a lado y la diferencia sorprende | A vs B en pantalla → apuesta del espectador → revelación → remate | Amplio sobre todo |
-| **Dato del día** (pedida por Juan José, 2026-12-18) | Una curiosidad corta de cualquier tema, con su explicación | El dato en una frase → por qué es así (su información) → detalle que sorprende → remate. Subtema en pantalla debajo del nombre de la serie | Amplio sobre todo |
+| **Número del día** | Un número grande que cambia cómo ves algo | El número aparece animado → qué mide → con qué compararlo → remate | Siempre |
+| **Mito o verdad** | Una frase que todos repiten, juzgada con evidencia | La frase → "¿mito o verdad?" → pista → veredicto con sello → qué dice la evidencia | Siempre |
+| **Por qué pasa** | Explica algo cotidiano que nadie se pregunta | Lo cotidiano → la pregunta → la causa real → remate | Siempre |
+| **Comparación visual** | Dos cosas lado a lado y la diferencia sorprende | A vs B en pantalla → apuesta del espectador → revelación → remate | Siempre |
+| **Dato del día** (pedida por Juan José, 2026-12-18) | Una curiosidad corta de cualquier tema, con su explicación | El dato en una frase → por qué es así (su información) → detalle que sorprende → remate. Subtema en pantalla debajo del nombre de la serie | Siempre |
 | **3 datos de…** | Tres datos cortos de un mismo tema | Tema → dato 1 → dato 2 → "y el tercero es el mejor" → dato 3 | Más adelante (ver nota) |
 
 **Subtemas de "Dato del día"** (rótulo pequeño bajo el nombre de la serie, para que cada público reconozca el suyo):
@@ -80,7 +77,6 @@ Una serie se reconoce por su nombre en pantalla (mismo rótulo, misma posición 
 | Civilizaciones antiguas | Egipto, Roma, mayas, incas, muiscas, Grecia, China: inventos, vida diaria, comida, oficios | Mucha leyenda circula como dato (pirámides, "hombres primitivos"): si es mito, se dice que es mito. Sin teorías conspirativas |
 | Tradiciones | Origen de costumbres de Colombia y del mundo: comida, fiestas, juegos, frases | **Solo el lado cultural e histórico.** Nada que juzgue o explique creencias religiosas (regla de temas prohibidos); si una tradición es religiosa, se cuenta qué se hace y desde cuándo, sin opinar |
 | Cualquier cosa | Ciencia cotidiana, cuerpo de los objetos, idioma, inventos, comida, cultura de internet | Mismas reglas de veracidad; nada de salud ni consejos médicos |
-| Negocios y consumo | Igual que el carril AFÍN, cuando el día toca afín | Puede llevar el puente a Noveka |
 
 "Su información": cada Dato del día trae la explicación de por qué es así, no solo el dato suelto. Esa explicación también se verifica con las 2 fuentes y va completa en la descripción del post, con las fuentes.
 
@@ -111,24 +107,25 @@ Notas:
 
 Divertido, ágil y cercano, en español de Colombia natural (perfil de voz de `guion-noveka`). Sin burlas a personas ni humor a costa de grupos (regiones, oficios, edades, géneros). Sorpresa honesta: el asombro sale del dato, no de exagerarlo.
 
-## 7. CTA suave (una por video)
+## 7. CTA de crecimiento (máximo uno por video)
 
-Rotación, sin repetir la misma en dos videos seguidos del formato:
+Solo CTA que hacen crecer la cuenta, en rotación y sin repetir el mismo en dos videos seguidos del formato:
 
-1. "Sígueme para más datos como este."
-2. "Guárdalo para cuando lo necesites contar." (variante de "guárdalo para compartirlo")
-3. "¿Cuál te sorprendió más? Te leo en los comentarios." (pregunta abierta real)
-4. **Puente a Noveka** (solo carril AFÍN, de vez en cuando: HIP 1 de cada 3 afines): "Si tienes un negocio, en el enlace de mi bio te contamos cómo usamos esto." Solo cuando el dato tiene relación directa con lo que hace Noveka.
+1. Seguir: "Sígueme para más datos como este."
+2. Guardar: "Guárdalo para contarlo después."
+3. Compartir: "Compártelo con alguien que…" (alguien concreto y relacionado con el tema: "que tenga gato", "que nunca se pregunta esto").
+4. Comentar: "¿Cuál te sorprendió más? Cuéntame en los comentarios."
 
 Reglas:
-- Máximo un CTA por video. Nada de "comenta 1 si…", "solo el 10 % lo sabe", "etiqueta a 3 amigos", ni decir que comentar o compartir ayuda a que el video llegue a más gente.
-- Por qué: Instagram dice que no recomienda contenido que pide de forma explícita compartir, comentar o etiquetar para ganar alcance (por ejemplo, "comenta esta palabra"), pero que la conversación genuina con la audiencia o la captación de clientes por comentarios y DMs no es engagement bait ([Social Media Today, 2 y 5 jun 2024](https://www.socialmediatoday.com/news/instagram-clarifies-advice-single-word-ctas-longer-reels/718151/), fuente secundaria; [ayuda de Instagram](https://help.instagram.com/313829416281232) lista el engagement bait entre lo que no recomienda). TikTok deja fuera del "Para ti" el contenido que intenta manipular para conseguir seguidores, likes o vistas ([Normas de la comunidad, Integridad y autenticidad](https://www.tiktok.com/community-guidelines/en/integrity-authenticity/)). Consultado 2026-12-18. Las fuentes no dicen nada explícito de "sígueme" o "guárdalo": por eso van suaves, una por video y nunca ligadas a "para que llegue a más gente" (INF).
-- **Excepción a la regla de la analítica "todo brief lleva palabra de CTA":** esa regla (rama `mejoras/analitica-2026-12-17`) busca conversación por DM; este formato busca seguidores. Los datos curiosos **no llevan "Comenta PALABRA"** (sería engagement bait en un video que no ofrece nada a cambio). La conversación se mide por DM directo y visitas con UTM. Esto choca con esa regla y queda **pendiente de aprobación de Juan José**.
+- Máximo un CTA por video. Nada de puentes a Noveka, ni "mira el enlace de mi bio", ni "escríbenos", ni enlaces a la web.
+- Nada de "comenta 1 si…", "solo el 10 % lo sabe", "etiqueta a 3 amigos", ni decir que comentar o compartir ayuda a que el video llegue a más gente.
+- Por qué: Instagram dice que no recomienda contenido que pide de forma explícita compartir, comentar o etiquetar para ganar alcance ([Social Media Today, 2 y 5 jun 2024](https://www.socialmediatoday.com/news/instagram-clarifies-advice-single-word-ctas-longer-reels/718151/), fuente secundaria; [ayuda de Instagram](https://help.instagram.com/313829416281232) lista el engagement bait entre lo que no recomienda). TikTok deja fuera del "Para ti" el contenido que intenta manipular para conseguir seguidores, likes o vistas ([Normas de la comunidad, Integridad y autenticidad](https://www.tiktok.com/community-guidelines/en/integrity-authenticity/)). Consultado 2026-12-18. Por eso el CTA va suave, uno solo y nunca ligado a "para que llegue a más gente" (INF).
+- Los datos curiosos **no llevan "Comenta PALABRA"**: no hay nada que entregar por DM.
 
 ## 8. Identidad visual (resumen; el detalle es del paso 4)
 
 - Más luminoso y juguetón que los anuncios, **dentro de la paleta Noveka** (azules #1D4ED8, #3B82F6, #60A5FA sobre #05070B / #0B0F17, textos #F8FAFC y #94A3B8). Un acento extra por serie (HIP, se define en el paso 4) solo como color de la serie, sin cambiar la marca.
-- Logo y nombre **discretos** (esquina, pequeño, sin animación de anuncio).
+- **Marca discreta:** el nombre de Noveka pequeño en una esquina (o un cierre muy corto), sin animación de anuncio y sin mensajes comerciales.
 - Primer cuadro con movimiento y texto. Zonas seguras de TikTok e Instagram. Storyboard obligatorio, 2D elegante y 3D solo si aporta, sin reciclar modelos, medidor de similitud contra los últimos 10 videos.
 - El formato motion graphics aprobado (Anuncio Pro v1) **no se toca**.
 
@@ -142,13 +139,11 @@ Todo lo nuevo va dentro de `video_briefs.metricas`, **bajo una sola llave** `dat
     "formato": "datos_curiosos",
     "serie": "mito_o_verdad",
     "capitulo": 1,
-    "carril": "afin",
     "tipo_gancho": "pregunta_concreta",
-    "cta_tipo": "seguir | guardar | pregunta | puente",
+    "cta_tipo": "seguir | guardar | compartir | comentar",
     "duracion_objetivo_s": 22,
     "hipotesis": "…",
-    "metrica_que_decide": "seguidores por 1.000 vistas",
-    "utm": "https://noveka-ai.vercel.app/?utm_source=…&utm_medium=bio&utm_campaign=dc-<carril>-<serie><capitulo>",
+    "metrica_que_decide": "retención 3 s, tiempo visto, finalización, vistas Para ti, compartidos y guardados por vista, seguidores por 1.000 vistas, comentarios",
     "verificacion": [ { "…ficha de la sección 2…" } ]
   }
 }
@@ -159,22 +154,6 @@ Por qué bajo una llave propia: la función `analytics_ingest` mezcla en `metric
 - `format_type` del brief: la columna solo acepta los 5 de `VIDEO_FORMAT_TYPES`. Se usa `"UI Código Problema-Solución"` como valor de relleno (igual que las historias) y el formato real va en `por_que.formato_video = "datos_curiosos"` y en `metricas.datos_curiosos.formato`.
 - Estado del brief: siempre `borrador`. Nunca `listo` ni `programado` (el publicador publica los `listo`).
 
-## 10. Perfil: propuesta (espera OK de Juan José)
+## 10. Perfil
 
-Objetivo: que un seguidor nuevo entienda en 3 s qué es Noveka y a dónde ir. **No pude ver las bios actuales** (no tengo acceso a las cuentas); la propuesta sale de lo que hace Noveka y del sitio.
-
-**Instagram** (nombre ≤ 30 caracteres, bio ≤ 150):
-- Nombre: `Noveka · IA para negocios`
-- Bio:
-  > Datos curiosos de negocios, clientes y tecnología.
-  > Hacemos webs y asistentes de WhatsApp con IA para negocios en Colombia.
-  > Cali · Mira la web 👇
-- Enlace: `https://noveka-ai.vercel.app/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`
-
-**TikTok** (bio corta; el límite exacto se confirma en la app):
-- Nombre: `Noveka · IA para negocios`
-- Bio:
-  > Datos curiosos de negocios y tecnología. Webs y WhatsApp con IA · Cali
-- Enlace: según guías de terceros, TikTok solo muestra el campo de enlace con 1.000 seguidores o cuenta de empresa (las fuentes no coinciden; [Buffer](https://buffer.com/resources/how-to-put-a-link-in-tiktok-bio), [Stan](https://stan.store/blog/tiktok-link-bio-requirements-2026-guide/), consultado 2026-12-18). Con 7 seguidores y cuenta personal, si el campo no aparece: pasar a cuenta de empresa (gratis) o dejar "Escríbenos por DM" en la bio. Si aparece: `…?utm_source=tiktok&utm_medium=bio&utm_campaign=perfil`.
-
-Video fijado (HIP): fijar en las dos redes el primer "Mito o verdad" y un anuncio que explique qué hace Noveka, para que quien llega por un dato vea las dos caras de la cuenta.
+La propuesta de bio con enlace y UTM de este formato quedó **descartada** con el ajuste del 2026-12-18: los datos curiosos no buscan visitas a la web. La bio de la cuenta sigue siendo la de Noveka y no se cambia por este formato.

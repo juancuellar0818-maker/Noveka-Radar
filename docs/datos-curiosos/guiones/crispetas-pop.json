@@ -1,0 +1,586 @@
+{
+  "_nota": "Guion del dato curioso del 21 dic 2026 (borrador hasta que Juan José apruebe). Voz Liam (ElevenLabs).",
+  "script_json": {
+    "title": "¿Por qué explota una crispeta?",
+    "niche": "Por qué pasa · cualquier cosa",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Por qué pasa: la crispeta",
+    "estimated_duration_sec": 26,
+    "hook_3s": {
+      "spoken": "¿Por qué explota una crispeta?",
+      "on_screen_text": "¿Por qué explota?",
+      "visual_concept": "Grano de maíz gigante temblando sobre la olla caliente desde el cuadro 0."
+    },
+    "ab_test_hooks": [
+      "¿Qué hace que el maíz reviente?",
+      "¿De dónde sale el pop de la crispeta?",
+      "Lo que pasa adentro de una crispeta"
+    ],
+    "scenes": [
+      {
+        "scene_number": 1,
+        "start_sec": 0,
+        "end_sec": 2.5,
+        "role": "hook",
+        "voiceover": "¿Por qué explota una crispeta?",
+        "on_screen_headline": "¿Por qué explota?",
+        "highlight_keyword": "explota",
+        "visual_direction": "Un grano de maíz dorado tiembla sobre la olla caliente junto a una crispeta ya reventada.",
+        "sound_fx_cue": "chisporroteo",
+        "ui_or_media_elements": []
+      },
+      {
+        "scene_number": 2,
+        "start_sec": 2.5,
+        "end_sec": 6,
+        "role": "contexto",
+        "voiceover": "Cada grano de maíz lleva adentro una gotica de agua.",
+        "on_screen_headline": "Una gotica de agua",
+        "highlight_keyword": "agua",
+        "visual_direction": "El grano se vuelve translúcido: adentro se ve la gotica de agua rodeada de almidón.",
+        "sound_fx_cue": "burbuja",
+        "ui_or_media_elements": []
+      },
+      {
+        "scene_number": 3,
+        "start_sec": 6,
+        "end_sec": 13,
+        "role": "escalada",
+        "voiceover": "Con el calor, esa agua se vuelve vapor y la cáscara no lo deja salir.",
+        "on_screen_headline": "Vapor atrapado",
+        "highlight_keyword": "vapor",
+        "visual_direction": "La gotica hierve y se vuelve vapor que empuja contra la cáscara, que se estira.",
+        "sound_fx_cue": "hervor",
+        "ui_or_media_elements": []
+      },
+      {
+        "scene_number": 4,
+        "start_sec": 13,
+        "end_sec": 16.5,
+        "role": "revelacion",
+        "voiceover": "A unos 180 grados, la presión rompe la cáscara de golpe.",
+        "on_screen_headline": "180 °C",
+        "highlight_keyword": "180",
+        "visual_direction": "La cáscara se rompe de golpe en cámara lenta. Rótulo: Fuente: Scientific American y Phys.org.",
+        "sound_fx_cue": "pop",
+        "ui_or_media_elements": []
+      },
+      {
+        "scene_number": 5,
+        "start_sec": 16.5,
+        "end_sec": 20.5,
+        "role": "revelacion",
+        "voiceover": "El almidón se infla como una espuma blanca y se endurece al enfriarse.",
+        "on_screen_headline": "Espuma de almidón",
+        "highlight_keyword": "almidón",
+        "visual_direction": "El almidón sale e infla una espuma blanca que se enfría y queda dura: la crispeta.",
+        "sound_fx_cue": "whoosh",
+        "ui_or_media_elements": []
+      },
+      {
+        "scene_number": 6,
+        "start_sec": 20.5,
+        "end_sec": 26,
+        "role": "remate",
+        "voiceover": "Y un detalle más: el pop no es la cáscara rompiéndose, es el vapor saliendo. Compártelo con quien se roba tus crispetas.",
+        "on_screen_headline": "Es el vapor",
+        "highlight_keyword": "vapor",
+        "visual_direction": "La crispeta salta y suelta un chorro de vapor; vuelve el grano del cuadro 0 junto a la crispeta.",
+        "sound_fx_cue": "pop",
+        "ui_or_media_elements": []
+      }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Por qué pasa #1 · La crispeta\nAdentro de cada grano de maíz hay una gotica de agua. Con el calor se vuelve vapor, la cáscara aguanta hasta que revienta y el almidón se infla en espuma. Y el pop no es la cáscara: es el vapor saliendo.\n\nFuentes: Scientific American, Phys.org (AFP) y The Popcorn Board.",
+      "cta_keyword": "",
+      "hashtags": [
+        "#datoscuriosos",
+        "#porquepasa",
+        "#crispetas",
+        "#ciencia",
+        "#cienciadivertida",
+        "#curiosidades",
+        "#sabiasesto",
+        "#fisica",
+        "#aprendeentiktok",
+        "#colombia",
+        "#palomitas",
+        "#cocina"
+      ]
+    }
+  },
+  "voice_text": "¿Por qué explota una crispeta?\n\nCada grano de maíz lleva adentro una gotica de agua.\n\nCon el calor, esa agua se vuelve vapor y la cáscara no lo deja salir.\n\nA unos 180 grados, la presión rompe la cáscara de golpe.\n\nEl almidón se infla como una espuma blanca y se endurece al enfriarse.\n\nY un detalle más: el pop no es la cáscara rompiéndose, es el vapor saliendo. Compártelo con quien se roba tus crispetas.",
+  "revision": {
+    "formato": "datos_curiosos",
+    "serie": "por_que_pasa",
+    "subtema": "cualquier_cosa",
+    "tipo_gancho": "pregunta_concreta",
+    "cta_tipo": "compartir",
+    "remate_id": "R06",
+    "bucle": "Vuelve el grano de maíz del cuadro 0, ahora junto a la crispeta que soltó el vapor",
+    "verificacion": [
+      {
+        "dato": "El grano guarda agua; con el calor se vuelve vapor atrapado por la cáscara",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          {
+            "titulo": "Explore the \"POP\" in popcorn",
+            "editor": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+            "consultado": "2026-12-19",
+            "cita": "The reason why popcorn pops is the water trapped inside its kernel."
+          },
+          {
+            "titulo": "What Makes Popcorn Pop?",
+            "editor": "The Popcorn Board",
+            "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+            "consultado": "2026-12-19",
+            "cita": "Each kernel of popcorn contains a small drop of water stored inside a circle of soft starch."
+          }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y Phys.org",
+        "confianza": "alta"
+      },
+      {
+        "dato": "A unos 180 grados la presión rompe la cáscara",
+        "numeros": [
+          180
+        ],
+        "es_mito": false,
+        "fuentes": [
+          {
+            "titulo": "Explore the \"POP\" in popcorn",
+            "editor": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+            "consultado": "2026-12-19",
+            "cita": "the temperature reaches about 180 degrees Celsius (355 degrees Fahrenheit)"
+          },
+          {
+            "titulo": "Physics of food shows secrets of popcorn",
+            "editor": "Phys.org (AFP)",
+            "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+            "consultado": "2026-12-19",
+            "cita": "As the temperature rose to around 180 C (356 F), pressure built to around 10 bar"
+          }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y Phys.org",
+        "confianza": "alta",
+        "notas": "The Popcorn Board da 347 grados sin unidad (Fahrenheit, unos 175 °C); por eso la voz dice 'a unos'."
+      },
+      {
+        "dato": "El almidón se infla en una espuma que se endurece al enfriarse",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          {
+            "titulo": "Physics of food shows secrets of popcorn",
+            "editor": "Phys.org (AFP)",
+            "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+            "consultado": "2026-12-19",
+            "cita": "the granules spewing from inside expand to form a spongey flake."
+          },
+          {
+            "titulo": "Explore the \"POP\" in popcorn",
+            "editor": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+            "consultado": "2026-12-19",
+            "cita": "Once it cools down, the solidified flake we know as popcorn is formed."
+          }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y Phys.org",
+        "confianza": "alta"
+      },
+      {
+        "dato": "El pop lo hace el vapor al salir, no la cáscara al romperse",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          {
+            "titulo": "Explore the \"POP\" in popcorn",
+            "editor": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+            "consultado": "2026-12-19",
+            "cita": "The characteristic popping sound does not originate from the cracking of the hull"
+          },
+          {
+            "titulo": "Physics of food shows secrets of popcorn",
+            "editor": "Phys.org (AFP)",
+            "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+            "consultado": "2026-12-19",
+            "cita": "from the sudden release of water vapour"
+          }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y Phys.org",
+        "confianza": "alta",
+        "notas": "Estudio de Virot y Ponomarenko (2015), contado por Scientific American y AFP."
+      }
+    ],
+    "numeros_contexto": [],
+    "coherencia": [
+      {
+        "escena": 1,
+        "ancla": "crispeta",
+        "se_ve": "Un grano de maíz dorado tiembla sobre la olla caliente junto a una crispeta ya reventada.",
+        "porque": "La pregunta nombra la crispeta y se ve el grano a punto de reventar desde el cuadro 0",
+        "contenido": "tema",
+        "estructuras": [
+          "grano",
+          "crispeta"
+        ]
+      },
+      {
+        "escena": 2,
+        "ancla": "gotica de agua",
+        "se_ve": "El grano se vuelve translúcido: adentro se ve la gotica de agua rodeada de almidón.",
+        "porque": "La voz dice qué guarda el grano y se ve la gota adentro en ese momento",
+        "contenido": "tema",
+        "estructuras": [
+          "grano",
+          "agua",
+          "almidon"
+        ]
+      },
+      {
+        "escena": 3,
+        "ancla": "vapor",
+        "se_ve": "La gotica hierve y se vuelve vapor que empuja contra la cáscara, que se estira.",
+        "porque": "Se ve el agua volverse vapor y la cáscara aguantando, como dice la frase",
+        "contenido": "tema",
+        "estructuras": [
+          "agua",
+          "vapor",
+          "cascara"
+        ]
+      },
+      {
+        "escena": 4,
+        "ancla": "cáscara",
+        "se_ve": "La cáscara se rompe de golpe en cámara lenta.",
+        "porque": "La cáscara se rompe justo cuando la voz lo dice",
+        "contenido": "tema",
+        "estructuras": [
+          "cascara",
+          "vapor"
+        ]
+      },
+      {
+        "escena": 5,
+        "ancla": "almidón",
+        "se_ve": "El almidón sale e infla una espuma blanca que se enfría y queda dura: la crispeta.",
+        "porque": "Se ve el almidón inflarse en espuma y endurecerse",
+        "contenido": "tema",
+        "estructuras": [
+          "almidon",
+          "crispeta"
+        ]
+      },
+      {
+        "escena": 6,
+        "ancla": "vapor",
+        "se_ve": "La crispeta salta y suelta un chorro de vapor; vuelve el grano del cuadro 0 junto a la crispeta.",
+        "porque": "El remate muestra el vapor saliendo con el pop y cierra con el grano del inicio",
+        "contenido": "tema",
+        "estructuras": [
+          "crispeta",
+          "vapor",
+          "grano"
+        ]
+      }
+    ],
+    "ficha_visual": {
+      "tema": "Por qué una crispeta (palomita de maíz) explota",
+      "mostrable": true,
+      "estructuras": [
+        {
+          "id": "grano",
+          "nombre": "grano de maíz",
+          "sinonimos": [
+            "grano",
+            "maíz"
+          ],
+          "que_es": "Semilla de maíz pira con cáscara dura.",
+          "como_funciona": "Guarda adentro agua y almidón blando.",
+          "dibujo": "Grano dorado en forma de gota achatada, brillante, con punta clara donde iba pegado a la mazorca.",
+          "fuentes": [
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "Each kernel of popcorn contains a small drop of water stored inside a circle of soft starch.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "The reason why popcorn pops is the water trapped inside its kernel.",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "agua",
+          "nombre": "gotica de agua",
+          "sinonimos": [
+            "agua",
+            "gota",
+            "humedad"
+          ],
+          "que_es": "La humedad que el grano lleva adentro.",
+          "como_funciona": "Con el calor se vuelve vapor.",
+          "dibujo": "Gota azul clara en el centro del grano, rodeada de almidón.",
+          "fuentes": [
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "Each kernel of popcorn contains a small drop of water stored inside a circle of soft starch.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "some of the moisture inside the corn started to turn into steam",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "cascara",
+          "nombre": "cáscara",
+          "sinonimos": [
+            "cascara",
+            "concha"
+          ],
+          "que_es": "La capa dura de afuera del grano.",
+          "como_funciona": "No deja salir el vapor hasta que la presión la rompe.",
+          "dibujo": "Capa delgada ámbar y brillante que se estira y se raja.",
+          "fuentes": [
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "The pressure inside the grain will reach 135 pounds per square inch before finally bursting the hull open.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "Unable to withstand the stress, the outer shell broke open",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "vapor",
+          "nombre": "vapor",
+          "sinonimos": [
+            "vapor de agua"
+          ],
+          "que_es": "El agua del grano convertida en gas.",
+          "como_funciona": "Queda atrapado, sube la presión y al final sale de golpe.",
+          "dibujo": "Volutas blancas translúcidas que empujan desde adentro y salen en chorro.",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "this water will transform into steam",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "some of the moisture inside the corn started to turn into steam",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "almidon",
+          "nombre": "almidón",
+          "sinonimos": [
+            "almidon"
+          ],
+          "que_es": "La parte blanda que llena el grano.",
+          "como_funciona": "Con el calor se vuelve una masa que sale e infla una espuma.",
+          "dibujo": "Masa blanca crema que sale por la grieta e infla burbujas.",
+          "fuentes": [
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "changes the starch inside each kernel into a superheated gelatinous substance",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "the granules spewing from inside expand to form a spongey flake.",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "crispeta",
+          "nombre": "crispeta",
+          "sinonimos": [
+            "crispetas",
+            "palomita"
+          ],
+          "que_es": "El grano ya reventado.",
+          "como_funciona": "La espuma de almidón se enfría y queda dura.",
+          "dibujo": "Copo blanco esponjoso con restos de cáscara ámbar en la base.",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "Once it cools down, the solidified flake we know as popcorn is formed.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "cooling immediately and forming into the odd shape we know and love.",
+              "consultado": "2026-12-19"
+            }
+          ]
+        }
+      ],
+      "mecanismo": [
+        {
+          "id": "m1",
+          "paso": "El grano guarda una gotica de agua dentro del almidón blando.",
+          "fuentes": [
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "Each kernel of popcorn contains a small drop of water stored inside a circle of soft starch.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "The reason why popcorn pops is the water trapped inside its kernel.",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "paso": "Con el calor el agua se vuelve vapor y la cáscara no lo deja salir.",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "the steam has nowhere to go",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "some of the moisture inside the corn started to turn into steam",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "paso": "Hacia los 180 °C la presión rompe la cáscara.",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "the temperature reaches about 180 degrees Celsius (355 degrees Fahrenheit)",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "As the temperature rose to around 180 C (356 F), pressure built to around 10 bar",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "paso": "El almidón se expande en una espuma que se endurece al enfriarse.",
+          "fuentes": [
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "the granules spewing from inside expand to form a spongey flake.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+              "medio": "The Popcorn Board",
+              "cita": "cooling immediately and forming into the odd shape we know and love.",
+              "consultado": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "paso": "El pop lo hace el vapor al salir, no la cáscara al romperse.",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "results from the vapor release after the kernel has cracked.",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "from the sudden release of water vapour",
+              "consultado": "2026-12-19"
+            }
+          ]
+        }
+      ],
+      "movimiento": "El grano tiembla en la olla, se vuelve translúcido, la gota hierve en vapor, la cáscara se estira y se rompe en cámara lenta, el almidón infla una espuma que se endurece, la crispeta salta soltando vapor.",
+      "colores": [
+        {
+          "nombre": "grano",
+          "uso": "cáscara",
+          "valor": "ámbar dorado #E0A43A (ilustrativo)"
+        },
+        {
+          "nombre": "almidón",
+          "uso": "crispeta",
+          "valor": "blanco crema #FFF4DC (ilustrativo)"
+        },
+        {
+          "nombre": "calor",
+          "uso": "fondo de la olla",
+          "valor": "naranja #FF7A2E (ilustrativo)"
+        }
+      ],
+      "escala": "El grano se ve gigante; el agua, el vapor y el almidón son esquemáticos y no están a escala.",
+      "cifras": [
+        {
+          "valor": 180,
+          "unidad": "°C",
+          "dato": "temperatura aproximada a la que revienta el grano",
+          "fuentes": [
+            {
+              "url": "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+              "medio": "Scientific American",
+              "cita": "the temperature reaches about 180 degrees Celsius (355 degrees Fahrenheit)",
+              "consultado": "2026-12-19"
+            },
+            {
+              "url": "https://phys.org/news/2015-02-physics-food-secrets-popcorn.html",
+              "medio": "Phys.org (AFP)",
+              "cita": "As the temperature rose to around 180 C (356 F), pressure built to around 10 bar",
+              "consultado": "2026-12-19"
+            }
+          ]
+        }
+      ]
+    },
+    "tradicion_cultural": false,
+    "caracteres_voz": 407,
+    "notas": "Voz Liam Social Media Creator (TX3LPaxmHKxFdv7VOQHJ). revisar-guion.mjs pide conflicto en la primera frase; en datos curiosos el gancho es la duda."
+  }
+}

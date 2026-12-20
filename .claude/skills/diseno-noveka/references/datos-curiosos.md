@@ -1,6 +1,6 @@
 # Diseñador: datos curiosos (F16)
 
-Formato de atracción (seguidores, vistas, visitas a la web). La definición completa del formato está en `docs/referencias/FORMATO-DATOS-CURIOSOS.md`. El guion llega ya revisado por `revisar-dato.mjs` (veracidad, fuentes, coherencia). Este archivo dice **cómo se ve y cómo se arma**.
+Formato de puro entretenimiento (vistas y seguidores; sin enlaces ni mensajes de Noveka). La definición completa del formato está en `docs/referencias/FORMATO-DATOS-CURIOSOS.md`. El guion llega ya revisado por `revisar-dato.mjs` (veracidad, fuentes, coherencia). Este archivo dice **cómo se ve y cómo se arma**.
 
 El Anuncio Pro v1 no se toca. Este formato tiene su propia composición (`tools/render-local/src/dato/`) y su propio armador (`tools/render-local/dato.mjs`). Solo importa constantes y curvas de `src/anuncio/` (zona segura, curvas, fondos, iconos, vidrio).
 
@@ -11,7 +11,7 @@ Cada escena del guion es un plano del storyboard (`tools/render-local/storyboard
 ```json
 {
   "id": "dc-amplio-mito01",
-  "serie": "mito_o_verdad", "subtema": "", "carril": "amplio", "semilla": 101,
+  "serie": "mito_o_verdad", "subtema": "", "semilla": 101,
   "fuente_rotulo": "Fuente: Editor A (2025) y Editor B (2024)",
   "numeros_contexto": [],
   "musica": "pulso",
@@ -131,7 +131,7 @@ Si un video falla por algo que se repite, se arregla la pieza o el armador, y la
 
 ## 8. Errores ya corregidos en las pruebas (2026-12-18)
 
-- **La primera prueba parecía un anuncio de Noveka** ("70 mensajes; a mano 2 horas contra 10 minutos con respuestas guardadas"). Juan José la rechazó: eso no es un dato curioso. Ahora, tanto `revisar-dato.mjs` (Guionista) como `dato.mjs` (Diseñador) rechazan cualquier problema → solución de servicio: "a mano contra…", "con un bot en X minutos", "respuestas guardadas", "ahorras tiempo", "automatiza", "tu negocio necesita", "te ayudamos". Un dato curioso sorprende solo. El carril afín habla de clientes y comercio como curiosidad, nunca como venta. Las pruebas de render también siguen esta regla (`storyboards/datos/prueba-gatos.json`).
+- **La primera prueba parecía un anuncio de Noveka** ("70 mensajes; a mano 2 horas contra 10 minutos con respuestas guardadas"). Juan José la rechazó: eso no es un dato curioso. Ahora, tanto `revisar-dato.mjs` (Guionista) como `dato.mjs` (Diseñador) rechazan cualquier problema → solución de servicio: "a mano contra…", "con un bot en X minutos", "respuestas guardadas", "ahorras tiempo", "automatiza", "tu negocio necesita", "te ayudamos". Un dato curioso sorprende solo. Desde el ajuste del 2026-12-18 ya no hay carril afín: ningún dato habla de Noveka. Las pruebas de render también siguen esta regla (`storyboards/datos/prueba-gatos.json`).
 - El remate quedaba quieto: ahora el signo de pregunta del gancho vuelve y crece (bucle visual).
 
 - Contador que parpadeaba al cambiar cifras: se reemplazó por el rodillo con desenfoque de movimiento.

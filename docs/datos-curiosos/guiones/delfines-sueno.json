@@ -1,0 +1,148 @@
+{
+  "_nota": "Guion del dato curioso de 19 dic 2026 (borrador hasta que Juan José apruebe). Voz Liam (ElevenLabs).",
+  "script_json": {
+    "title": "¿Cómo duerme un delfín sin ahogarse?",
+    "niche": "Dato del día · animales",
+    "format_type": "UI Código Problema-Solución",
+    "angle_type": "Dato del día: cómo duerme un delfín",
+    "estimated_duration_sec": 25,
+    "hook_3s": {
+      "spoken": "¿Cómo duerme un delfín sin ahogarse?",
+      "on_screen_text": "¿Cómo duerme un delfín sin ahogarse?",
+      "visual_concept": "Un delfín 3D nada de noche bajo la superficie iluminada por la luna; la pregunta arriba desde el cuadro 0."
+    },
+    "ab_test_hooks": [
+      "¿Un delfín puede dormir debajo del agua?",
+      "Este animal duerme con medio cerebro. ¿Cómo?",
+      "¿Por qué el delfín no se ahoga dormido?"
+    ],
+    "scenes": [
+      { "scene_number": 1, "start_sec": 0, "end_sec": 3, "role": "hook", "voiceover": "¿Cómo duerme un delfín sin ahogarse?", "on_screen_headline": "¿Cómo duerme sin ahogarse?", "highlight_keyword": "ahogarse", "visual_direction": "Delfín nadando de noche bajo la superficie con rayos de luna.", "sound_fx_cue": "whoosh agua", "ui_or_media_elements": ["delfín 3D"] },
+      { "scene_number": 2, "start_sec": 3, "end_sec": 6.5, "role": "contexto", "voiceover": "Respira aire por el espiráculo, arriba de la cabeza.", "on_screen_headline": "Espiráculo", "highlight_keyword": "Espiráculo", "visual_direction": "Primer plano de la cabeza en la superficie: la tapa muscular del espiráculo se abre, sale el aire y se cierra.", "sound_fx_cue": "soplido", "ui_or_media_elements": ["etiqueta espiráculo"] },
+      { "scene_number": 3, "start_sec": 6.5, "end_sec": 10, "role": "escalada", "voiceover": "Y el delfín tiene que subir cada pocos minutos, incluso dormido.", "on_screen_headline": "Cada pocos minutos", "highlight_keyword": "minutos", "visual_direction": "Plano amplio: el delfín sube en arco a la superficie, respira y vuelve a bajar.", "sound_fx_cue": "burbujas", "ui_or_media_elements": [] },
+      { "scene_number": 4, "start_sec": 10, "end_sec": 12.5, "role": "escalada", "voiceover": "Por eso su cerebro no puede apagarse entero, como el nuestro.", "on_screen_headline": "Cerebro", "highlight_keyword": "Cerebro", "visual_direction": "El cuerpo se vuelve translúcido y se ve el cerebro entero encendido dentro de la cabeza.", "sound_fx_cue": "riser", "ui_or_media_elements": [] },
+      { "scene_number": 5, "start_sec": 12.5, "end_sec": 17, "role": "revelacion", "voiceover": "Duerme con medio cerebro: una mitad descansa y la otra sigue despierta.", "on_screen_headline": "Medio cerebro", "highlight_keyword": "Medio", "visual_direction": "El cerebro visto de cerca: la mitad derecha se apaga en azul con ondas lentas y la izquierda sigue encendida. Rótulo: Fuente: Scientific American y UT Austin.", "sound_fx_cue": "impacto suave", "ui_or_media_elements": ["etiquetas mitad dormida / mitad despierta"] },
+      { "scene_number": 6, "start_sec": 17, "end_sec": 21, "role": "revelacion", "voiceover": "Y cierra solo el ojo del lado contrario a la mitad dormida.", "on_screen_headline": "Un ojo cerrado", "highlight_keyword": "ojo", "visual_direction": "Vista desde arriba de la cabeza: cerebro y los dos ojos; se cierra el ojo izquierdo, opuesto a la mitad derecha dormida.", "sound_fx_cue": "tick", "ui_or_media_elements": ["etiquetas ojo cerrado / ojo abierto"] },
+      { "scene_number": 7, "start_sec": 21, "end_sec": 25, "role": "remate", "voiceover": "Sí: duerme con un ojo abierto. Sígueme para más datos como este.", "on_screen_headline": "Un ojo abierto", "highlight_keyword": "abierto", "visual_direction": "Vuelve el delfín del gancho, de frente: un ojo abierto y el otro cerrado mientras nada bajo la luna.", "sound_fx_cue": "cierre", "ui_or_media_elements": ["CTA seguir"] }
+    ],
+    "caption_and_hashtags": {
+      "post_copy": "Dato del día · Animales #1\n¿Cómo duerme un delfín sin ahogarse? Respira aire por el espiráculo y tiene que subir cada pocos minutos, incluso dormido. Por eso duerme con medio cerebro: una mitad descansa y la otra lo hace nadar y subir a respirar. El ojo del lado contrario a la mitad dormida se cierra.\n\nFuentes: Scientific American, Marine Science Institute de UT Austin (Science and the Sea), Smithsonian Magazine, National Geographic, SeaWorld y Universidad de Washington.",
+      "cta_keyword": "",
+      "hashtags": ["#datoscuriosos", "#datodeldia", "#delfines", "#animales", "#ciencia", "#oceano", "#sabiasesto", "#curiosidades", "#naturaleza", "#aprendeentiktok", "#colombia", "#biologia"]
+    }
+  },
+  "voice_text": "¿Cómo duerme un delfín sin ahogarse?\n\nRespira aire por el espiráculo, arriba de la cabeza.\n\nY el delfín tiene que subir cada pocos minutos, incluso dormido.\n\nPor eso su cerebro no puede apagarse entero, como el nuestro.\n\nDuerme con medio cerebro: una mitad descansa y la otra sigue despierta.\n\nY cierra solo el ojo del lado contrario a la mitad dormida.\n\nSí: duerme con un ojo abierto. Sígueme para más datos como este.",
+  "revision": {
+    "formato": "datos_curiosos",
+    "serie": "dato_del_dia",
+    "subtema": "animales",
+    "tipo_gancho": "pregunta_concreta",
+    "cta_tipo": "seguir",
+    "remate_id": "R20",
+    "bucle": "Vuelve el delfín nadando de noche del cuadro 0, ahora de frente con un ojo abierto y el otro cerrado",
+    "verificacion": [
+      {
+        "dato": "Duerme con medio cerebro: una mitad descansa y la otra sigue despierta",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          { "titulo": "Meet the Animals That Literally Sleep with One Eye Open", "editor": "Scientific American", "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "consultado": "2026-12-19", "cita": "one hemisphere of the animals' brain was in a state of slow-wave sleep, while the other was awake" },
+          { "titulo": "Dolphins Sleep With Only Half Their Brain at a Time", "editor": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/", "consultado": "2026-12-19", "cita": "Dolphins sleep with only half of their brains at a time" }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y UT Austin",
+        "confianza": "alta",
+        "notas": "Scientific American (artículo del investigador Mascetti) y Smithsonian (nota sobre otro estudio de 2012) son editores distintos."
+      },
+      {
+        "dato": "Cierra el ojo del lado contrario a la mitad dormida",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          { "titulo": "Sleeping Dolphins (Science and the Sea)", "editor": "Marine Science Institute, The University of Texas at Austin", "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "consultado": "2026-12-19", "cita": "One side of the brain goes to sleep, with the eye on the opposite side of the head closed." },
+          { "titulo": "Meet the Animals That Literally Sleep with One Eye Open", "editor": "Scientific American", "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "consultado": "2026-12-19", "cita": "the animal's one open eye, linked to the contralateral awake hemisphere of the brain" }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y UT Austin",
+        "confianza": "alta"
+      },
+      {
+        "dato": "Respira aire por el espiráculo y tiene que subir cada pocos minutos, incluso dormido",
+        "numeros": [],
+        "es_mito": false,
+        "fuentes": [
+          { "titulo": "Sleeping Dolphins (Science and the Sea)", "editor": "Marine Science Institute, The University of Texas at Austin", "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "consultado": "2026-12-19", "cita": "Since they have to breathe every few minutes, they can't just nod off the way people do." },
+          { "titulo": "All About Bottlenose Dolphins - Adaptations", "editor": "SeaWorld", "url": "https://seaworld.org/animals/all-about/bottlenose-dolphin/adaptations/", "consultado": "2026-12-19", "cita": "A dolphin breathes through a single blowhole on the top surface of its head." }
+        ],
+        "depende_de_fecha": false,
+        "rotulo_en_pantalla": "Fuente: Scientific American y UT Austin",
+        "confianza": "alta"
+      }
+    ],
+    "numeros_contexto": [],
+    "coherencia": [
+      { "escena": 1, "ancla": "delfín", "se_ve": "El delfín nadando de noche bajo la superficie", "porque": "La pregunta nombra al delfín y él es el protagonista desde el cuadro 0", "contenido": "tema", "estructuras": ["delfin"] },
+      { "escena": 2, "ancla": "espiráculo", "se_ve": "El espiráculo arriba de la cabeza se abre y sale el aire", "porque": "La frase dice por dónde respira y se ve el orificio abrirse en ese momento", "contenido": "tema", "estructuras": ["espiraculo", "delfin"] },
+      { "escena": 3, "ancla": "subir", "se_ve": "El delfín sube en arco a la superficie, respira y vuelve a bajar", "porque": "La subida a respirar que dice la voz se ve completa", "contenido": "tema", "estructuras": ["delfin", "espiraculo"] },
+      { "escena": 4, "ancla": "cerebro", "se_ve": "El cuerpo translúcido deja ver el cerebro entero encendido", "porque": "Se ve el cerebro del que habla la frase, todo encendido, antes de la revelación", "contenido": "tema", "estructuras": ["cerebro", "delfin"] },
+      { "escena": 5, "ancla": "medio cerebro", "se_ve": "Una mitad del cerebro se apaga en azul y la otra sigue encendida", "porque": "La mitad que descansa y la que sigue despierta se ven separadas en el cerebro", "contenido": "tema", "estructuras": ["cerebro", "mitad-dormida", "mitad-despierta"] },
+      { "escena": 6, "ancla": "ojo", "se_ve": "Desde arriba, se cierra el ojo opuesto a la mitad dormida", "porque": "Se ve qué ojo se cierra y de qué lado está la mitad dormida, como dice la voz", "contenido": "tema", "estructuras": ["ojo-cerrado", "mitad-dormida", "mitad-despierta", "ojo-abierto"] },
+      { "escena": 7, "ancla": "ojo abierto", "se_ve": "El delfín del gancho de frente, con un ojo abierto y el otro cerrado", "porque": "El remate se ve literal en la cara del delfín y cierra el bucle con el gancho", "contenido": "tema", "estructuras": ["delfin", "ojo-abierto", "ojo-cerrado"] }
+    ],
+    "ficha_visual": {
+      "tema": "Sueño unihemisférico del delfín",
+      "mostrable": true,
+      "estructuras": [
+        { "id": "delfin", "nombre": "delfín", "sinonimos": ["delfines"], "que_es": "Delfín nariz de botella, mamífero que respira aire.", "como_funciona": "Nada cerca de la superficie y sube a respirar; duerme unas horas al día sin dejar de moverse.", "dibujo": "Cuerpo fusiforme 3D gris pizarra arriba y claro abajo (contrasombreado), hocico corto, melón en la frente, aleta dorsal curva, pectorales y aleta caudal horizontal.", "fuentes": [
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "bottlenose dolphins need about eight hours of sleep a day", "consultado": "2026-12-19" },
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "frequently moving their flippers and tail to swim and hover near the surface while they sleep", "consultado": "2026-12-19" } ] },
+        { "id": "espiraculo", "nombre": "espiráculo", "sinonimos": ["respira aire"], "que_es": "Orificio único arriba de la cabeza por donde el delfín respira.", "como_funciona": "Una tapa muscular lo sella bajo el agua; el delfín la contrae para abrirlo, exhala e inhala en la superficie y la relaja para cerrarlo.", "dibujo": "Orificio oscuro en media luna sobre la cabeza, detrás del melón, con una tapa de piel que se abre y se cierra.", "fuentes": [
+          { "url": "https://seaworld.org/animals/all-about/bottlenose-dolphin/adaptations/", "medio": "SeaWorld", "cita": "A dolphin breathes through a single blowhole on the top surface of its head.", "consultado": "2026-12-19" },
+          { "url": "https://www.washington.edu/news/2021/08/05/dolphin-whale-blowholes/", "medio": "University of Washington", "cita": "exits at the top of the head as a blowhole.", "consultado": "2026-12-19" } ] },
+        { "id": "cerebro", "nombre": "cerebro", "sinonimos": ["medio cerebro"], "que_es": "El cerebro del delfín, con dos hemisferios.", "como_funciona": "Cada hemisferio puede entrar en sueño de ondas lentas por separado mientras el otro sigue despierto.", "dibujo": "Dos hemisferios redondeados con pliegues, más anchos que largos, dentro de la cabeza detrás del melón; se ven al volver translúcido el cuerpo (no está a escala).", "fuentes": [
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "one hemisphere of the animals' brain was in a state of slow-wave sleep, while the other was awake", "consultado": "2026-12-19" },
+          { "url": "https://www.nationalgeographic.com/animals/article/surprising-ways-that-animals-sleep", "medio": "National Geographic", "cita": "Dolphins, meanwhile, can stay alert with half of their brain while the other half can fall into a deep sleep.", "consultado": "2026-12-19" } ] },
+        { "id": "mitad-dormida", "nombre": "mitad dormida", "sinonimos": ["hemisferio dormido", "una mitad descansa"], "que_es": "El hemisferio que está en sueño de ondas lentas.", "como_funciona": "Su actividad baja a ondas lentas (sueño profundo) mientras dura el descanso de esa mitad.", "dibujo": "Hemisferio que se apaga a azul profundo con bandas de onda lenta que lo cruzan una sola vez.", "fuentes": [
+          { "url": "https://www.nationalgeographic.com/animals/article/surprising-ways-that-animals-sleep", "medio": "National Geographic", "cita": "is called unihemispheric slow wave sleep, a deep state of sleep", "consultado": "2026-12-19" },
+          { "url": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/", "medio": "Smithsonian Magazine", "cita": "The researchers call the dolphins' trick for staying alert unihemispheric sleep", "consultado": "2026-12-19" } ] },
+        { "id": "mitad-despierta", "nombre": "mitad despierta", "sinonimos": ["sigue despierta", "hemisferio despierto"], "que_es": "El hemisferio que sigue alerta.", "como_funciona": "Controla el nado y la subida a respirar y vigila; el ojo conectado a esta mitad sigue abierto.", "dibujo": "Hemisferio encendido en ámbar cálido con chispas pequeñas de actividad.", "fuentes": [
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "During USWS the awake hemisphere of a dolphin's brain controls swimming and surfacing to breathe.", "consultado": "2026-12-19" },
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "stays alert enough to watch for predators and know when it's time to head to the surface for a breath", "consultado": "2026-12-19" } ] },
+        { "id": "ojo-cerrado", "nombre": "ojo cerrado", "sinonimos": ["ojo", "cierra solo el ojo"], "que_es": "El ojo del lado opuesto a la mitad dormida.", "como_funciona": "Se cierra mientras duerme el hemisferio del lado contrario de la cabeza.", "dibujo": "Ojo pequeño al costado de la cabeza con el párpado cerrado en una línea.", "fuentes": [
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "One side of the brain goes to sleep, with the eye on the opposite side of the head closed.", "consultado": "2026-12-19" },
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "observing that the animals keep only one eye closed during their daily rest", "consultado": "2026-12-19" } ] },
+        { "id": "ojo-abierto", "nombre": "ojo abierto", "sinonimos": ["ojo"], "que_es": "El ojo conectado a la mitad despierta.", "como_funciona": "Sigue abierto y vigilando porque lo controla el hemisferio despierto del lado contrario.", "dibujo": "Ojo oscuro y brillante al otro costado de la cabeza, abierto.", "fuentes": [
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "the animal's one open eye, linked to the contralateral awake hemisphere of the brain", "consultado": "2026-12-19" },
+          { "url": "https://www.nationalgeographic.com/animals/article/surprising-ways-that-animals-sleep", "medio": "National Geographic", "cita": "This enables dolphins to sleep with one eye open, looking for predators.", "consultado": "2026-12-19" } ] }
+      ],
+      "mecanismo": [
+        { "id": "m1", "paso": "El delfín tiene que subir a respirar cada pocos minutos, también cuando duerme.", "fuentes": [
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "Since they have to breathe every few minutes, they can't just nod off the way people do.", "consultado": "2026-12-19" },
+          { "url": "https://hoopermuseum.carleton.ca/cetaceans/mechanic.htm", "medio": "Carleton University (Hooper Museum)", "cita": "They begin to exhale just before reaching the surface, inhale above the water", "consultado": "2026-12-19" } ] },
+        { "id": "m2", "paso": "En la superficie la tapa muscular del espiráculo se abre para exhalar e inhalar y se cierra al sumergirse.", "fuentes": [
+          { "url": "https://seaworld.org/animals/all-about/bottlenose-dolphin/adaptations/", "medio": "SeaWorld", "cita": "At the surface, the dolphin quickly inhales and relaxes the muscular flap to close the blowhole.", "consultado": "2026-12-19" },
+          { "url": "https://hoopermuseum.carleton.ca/cetaceans/mechanic.htm", "medio": "Carleton University (Hooper Museum)", "cita": "then close a muscular flap over the blowhole(s) as they submerge again.", "consultado": "2026-12-19" } ] },
+        { "id": "m3", "paso": "Una mitad del cerebro entra en sueño de ondas lentas y la otra sigue despierta.", "fuentes": [
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "one hemisphere of the animals' brain was in a state of slow-wave sleep, while the other was awake", "consultado": "2026-12-19" },
+          { "url": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/", "medio": "Smithsonian Magazine", "cita": "Dolphins sleep with only half of their brains at a time", "consultado": "2026-12-19" } ] },
+        { "id": "m4", "paso": "La mitad despierta lo mantiene nadando y subiendo a respirar.", "fuentes": [
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "During USWS the awake hemisphere of a dolphin's brain controls swimming and surfacing to breathe.", "consultado": "2026-12-19" },
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "stays alert enough to watch for predators and know when it's time to head to the surface for a breath", "consultado": "2026-12-19" } ] },
+        { "id": "m5", "paso": "Se cierra el ojo del lado contrario a la mitad dormida; el otro queda abierto.", "fuentes": [
+          { "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/", "medio": "UT Austin Marine Science Institute", "cita": "One side of the brain goes to sleep, with the eye on the opposite side of the head closed.", "consultado": "2026-12-19" },
+          { "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open", "medio": "Scientific American", "cita": "the animal's one open eye, linked to the contralateral awake hemisphere of the brain", "consultado": "2026-12-19" } ] }
+      ],
+      "movimiento": "El delfín nada de noche bajo la luna; sube, la tapa del espiráculo se abre, sale el aire y se cierra; sube en arco y vuelve a bajar; el cuerpo se vuelve translúcido y aparece el cerebro encendido; la mitad derecha se apaga en azul con ondas lentas; desde arriba se cierra el ojo izquierdo; al final vuelve el delfín de frente con un ojo abierto y otro cerrado.",
+      "colores": [
+        { "nombre": "agua de noche", "uso": "fondo", "valor": "#06182C a #05070B (ilustrativo)" },
+        { "nombre": "mitad despierta", "uso": "brillo del hemisferio", "valor": "#FFC15A (código de color del video, no un color real del cerebro)" },
+        { "nombre": "mitad dormida", "uso": "hemisferio en ondas lentas", "valor": "#3B82F6 (código de color del video)" }
+      ],
+      "escala": "El cerebro se agranda y se ilumina para verlo; los colores de los hemisferios son un código, no el color real del tejido.",
+      "cifras": []
+    },
+    "tradicion_cultural": false,
+    "caracteres_voz": 403,
+    "notas": "Voz Liam Social Media Creator (TX3LPaxmHKxFdv7VOQHJ). Lado: mitad derecha dormida, ojo izquierdo cerrado (contralateral)."
+  }
+}

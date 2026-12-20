@@ -116,9 +116,8 @@ Para cada escena, en `revision.coherencia`:
   "formato": "datos_curiosos",
   "serie": "mito_o_verdad",
   "subtema": "animales",
-  "carril": "amplio",
   "tipo_gancho": "afirmacion_a_juzgar",
-  "cta_tipo": "seguir | guardar | pregunta | puente",
+  "cta_tipo": "seguir | guardar | compartir | comentar",
   "remate_id": "R08",
   "bucle": "La frase del mito vuelve con el sello MITO encima, igual que en el cuadro 0",
   "verificacion": [ "ficha de FORMATO-DATOS-CURIOSOS.md sección 2, con cita textual en cada fuente" ],
@@ -137,7 +136,9 @@ Para cada escena, en `revision.coherencia`:
 ## 7. Voz y CTA
 
 - Voz divertida, ágil y cercana; mismas reglas del perfil de voz y de las correcciones. Frases de 6 a 14 palabras, números en letras en la voz.
-- Un solo CTA, suave, de la rotación del formato (seguir, guardar, pregunta, puente solo en afín). Sin palabra en mayúsculas, sin "etiqueta", sin "compártelo para que llegue a más gente".
+- Un solo CTA de crecimiento, de la rotación del formato (seguir, guardar, compartir, comentar). Nunca puente a Noveka, "enlace de mi bio" ni la web. Sin palabra en mayúsculas, sin "etiqueta", sin "compártelo para que llegue a más gente".
+- Ojo con verbos que el revisor lee como CTA: "guarda", "sigue", "comparte" o "comenta" en cualquier frase cuentan como un segundo CTA (pasó con "cada grano guarda agua", 19 dic). Usa "lleva", "continúa", etc.
+- Con la voz real los tiempos cambian: la revelación debe caer después de la mitad del audio, no solo en los tiempos estimados. Si el gancho y el contexto son cortos, la revelación llega antes (pasó con vomitorio y crispetas, 19 dic): alarga el contexto o la escalada.
 - `caption_and_hashtags.cta_keyword`: vacío (`""`). La regla de la analítica "todo video lleva palabra" no aplica a este formato (decisión de Juan José del 18 dic).
 
 ## Ficha visual obligatoria (desde 2026-12-18, manda sobre lo anterior)

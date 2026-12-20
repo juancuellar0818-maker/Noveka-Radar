@@ -62,5 +62,56 @@
       "propio/impacto-1",
       "propio/contador-final"
     ]
+  },
+  {
+    "video": "delfines-sueno",
+    "formato": "dato",
+    "fecha": "2026-12-20T15:49:27.791Z",
+    "musica": "musica/curioso/villa-penthouse",
+    "atribucion": null,
+    "sfx": [
+      "propio/tick-3",
+      "mixkit/fast-small-sweep-transition",
+      "propio/zoom-in",
+      "propio/riser-1",
+      "propio/sello",
+      "propio/riser-2",
+      "mixkit/movie-trailer-epic-impact",
+      "propio/whoosh-02",
+      "propio/remate-2"
+    ]
+  },
+  {
+    "video": "vomitorio-romano",
+    "formato": "dato",
+    "fecha": "2026-12-20T16:06:05.658Z",
+    "musica": "musica/curioso/galactic-rap",
+    "atribucion": "Galactic Rap Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sfx": [
+      "propio/tick-1",
+      "propio/riser-4",
+      "propio/impacto-3",
+      "propio/riser-2",
+      "propio/sello",
+      "propio/contador-final"
+    ]
+  },
+  {
+    "video": "crispetas-pop",
+    "formato": "dato",
+    "fecha": "2026-12-20T16:13:50.579Z",
+    "musica": "musica/curioso/curiosity",
+    "atribucion": null,
+    "sfx": [
+      "propio/tick-3",
+      "mixkit/fast-small-sweep-transition",
+      "propio/zoom-in",
+      "propio/riser-4",
+      "propio/sello",
+      "propio/riser-2",
+      "propio/impacto-3",
+      "propio/whoosh-03",
+      "propio/contador-final"
+    ]
   }
 ]

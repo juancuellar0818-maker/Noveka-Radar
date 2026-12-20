@@ -53,7 +53,10 @@ const casos = [
   ["sin bucle", (g) => { g.revision.bucle = ""; }, "bucle"],
   ["dos CTA", (g) => { escena(g, "remate").voiceover = "Ya tienes la respuesta. Sígueme y guárdalo para después."; g.revision.coherencia[4].ancla = "la respuesta"; }, "Más de un CTA"],
   ["CTA con palabra", (g) => { escena(g, "remate").voiceover = "Ya tienes la respuesta. Comenta DORMIR y te cuento más."; g.revision.cta_tipo = "pregunta"; }, "CTA con trampa"],
-  ["puente en carril amplio", (g) => { g.revision.cta_tipo = "puente"; }, "solo va en el carril afín"],
+  ["CTA a la bio", (g) => { escena(g, "remate").voiceover = "Así que ya tienes la respuesta. Mira el enlace de mi bio para más."; }, "Lleva a Noveka"],
+  ["menciona Noveka", (g) => { escena(g, "contexto").voiceover = "En Noveka lo vemos en los videos de animales porque casi nunca lo ves despierto."; }, "Lleva a Noveka"],
+  ["cta_tipo viejo (puente)", (g) => { g.revision.cta_tipo = "puente"; }, "debe ser seguir, guardar, compartir o comentar"],
+  ["CTA compartir pasa", (g) => { escena(g, "remate").voiceover = "Así que la próxima vez que veas este animal, ya tienes la respuesta. Compártelo con alguien que lo dude."; g.revision.cta_tipo = "compartir"; }, null],
   ["remate fuera de la caja", (g) => { g.revision.remate_id = "R99"; }, "no está en la caja"],
   ["remate repetido", (g, f) => { fs.writeFileSync(f, JSON.stringify([{ remate_id: "R08", fecha: "2026-12-17" }])); }, "se usó en los últimos 10"],
 ];

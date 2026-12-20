@@ -287,11 +287,16 @@ for (const r of ["hook", "contexto", "escalada", "revelacion", "remate"]) if (!r
 const revel = escenas.find((e) => sinTildes(e.role) === "revelacion");
 if (revel && Number(revel.start_sec) < dur / 2 - 0.5) rechazos.push(`La revelación empieza en ${revel.start_sec} s, antes de la mitad (${dur / 2} s).`);
 if (String(rev.bucle ?? "").length < 15) rechazos.push("Falta revision.bucle: cómo el remate conecta con la imagen inicial.");
-const CTA = { seguir: /\bsigu?eme\b|\bseguirnos\b|\bsiguenos\b/, guardar: /\bguarda(lo|la)?\b/, pregunta: /\?\s*$|\bte leo\b|\bcomentarios\b/, puente: /\b(enlace|link) de (mi|la) bio\b/ };
+// CTA solo de crecimiento (ajuste del 2026-12-18): seguir, guardar, compartir o comentar.
+const CTA = { seguir: /\bsigu?eme\b|\bseguirnos\b|\bsiguenos\b/, guardar: /\bguarda(lo|la)?\b/, compartir: /\bcomparte(lo|la)?\b|\bcompartelo\b|\bmandaselo\b/, comentar: /\bcomentarios\b|\bte leo\b|\bcuentame\b/ };
 const ctas = Object.entries(CTA).filter(([, r]) => r.test(sinTildes(voz))).map(([k]) => k);
 if (ctas.length > 1) rechazos.push(`Más de un CTA en la voz: ${ctas.join(", ")}.`);
-if (!CTA[rev.cta_tipo]) rechazos.push(`revision.cta_tipo debe ser seguir, guardar, pregunta o puente (llegó "${rev.cta_tipo ?? ""}").`);
-if (rev.cta_tipo === "puente" && rev.carril !== "afin") rechazos.push("El puente a Noveka solo va en el carril afín.");
+if (!CTA[rev.cta_tipo]) rechazos.push(`revision.cta_tipo debe ser seguir, guardar, compartir o comentar (llegó "${rev.cta_tipo ?? ""}").`);
+// Puro entretenimiento: nada que lleve a Noveka, a la bio, a la web o a escribir por DM.
+const A_NOVEKA = [/\bnoveka\b/, /\b(enlace|link)\b/, /\bbio\b/, /\b(nuestra|la|mi) (web|pagina)\b/, /\b(escribenos|escribeme)\b/, /\bpor (dm|interno|privado)\b/];
+const enPantalla = sinTildes(`${voz} ${escenas.map((e) => e.on_screen_headline ?? "").join(" ")}`);
+const aNoveka = A_NOVEKA.filter((r) => r.test(enPantalla)).map((r) => enPantalla.match(r)[0]);
+if (aNoveka.length) rechazos.push(`Lleva a Noveka, a la bio o a la web (${aNoveka.join(", ")}): los datos curiosos son puro entretenimiento, sin enlaces ni menciones comerciales.`);
 const TRAMPA = [/\b[Cc]omenta\s+[A-ZÁÉÍÓÚÑ]{3,}\b/, /\betiqueta\b/, /\bcomparte\w* (para|y) que (llegue|lo vea)/, /\bcomenta \d\b/, /\bdale like\b/, /\bpara que el algoritmo\b/];
 const trampa = TRAMPA.filter((r) => r.test(voz) || r.test(sinTildes(voz)));
 if (trampa.length) rechazos.push("CTA con trampa (palabra en mayúsculas, etiquetar, 'comenta 1', like o 'para que llegue a más gente'). Este formato no pide palabra.");

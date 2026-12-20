@@ -410,7 +410,7 @@ const Sello: React.FC<{ c: C; v: "mito" | "verdad" | "depende" }> = ({ c, v }) =
   const t0 = c.p.sello_t ?? 0.2;
   const k = ease("resorte", clamp((c.t - t0) / 0.5));
   return (
-    <div style={{ position: "absolute", right: 1080 - SEGURA.x1 + 10, top: 345, transform: `rotate(${mezclar(-10, -5, c.u)}deg) scale(${mezclar(1.8, 1, k)})`, transformOrigin: "100% 0", opacity: clamp((c.t - t0) / 0.1), padding: "12px 30px", border: `7px solid ${color}`, borderRadius: 22, background: "rgba(5,7,11,0.55)", boxShadow: `0 0 40px ${hexA(color, 0.5)}` }}>
+    <div style={{ position: "absolute", right: 1080 - SEGURA.x1 + 10, top: c.p.cta ? 470 : 345, transform: `rotate(${mezclar(-10, -5, c.u)}deg) scale(${mezclar(1.8, 1, k)})`, transformOrigin: "100% 0", opacity: clamp((c.t - t0) / 0.1), padding: "12px 30px", border: `7px solid ${color}`, borderRadius: 22, background: "rgba(5,7,11,0.55)", boxShadow: `0 0 40px ${hexA(color, 0.5)}` }}>
       <div style={{ fontFamily: c.plan.tipografia.sans, fontSize: 112, lineHeight: 1, color, letterSpacing: 2 }}>{palabra}</div>
     </div>
   );
@@ -502,7 +502,7 @@ const Transicion: React.FC<{ tipo: string; k: number; A: React.ReactNode; B: Rea
       return <>{capa(A, { transform: mv(-d * L), filter: `blur(${blur}px)` })}{capa(B, { transform: mv((1 - d) * L), filter: `blur(${blur}px)` })}</>;
     }
     // Pasar a través sin desenfoque: A crece hacia la cámara y se desvanece; B llega desde un poco más lejos.
-    case "atraves": return <>{capa(B, { transform: `scale(${0.9 + 0.1 * e})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: clamp(k * 1.6) })}{capa(A, { transform: `scale(${1 + 0.5 * ease("expo-out", k)})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: 1 - clamp(k * 1.9) })}</>;
+    case "atraves": return <>{capa(B, { transform: `scale(${1.1 - 0.1 * e})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: clamp(k * 1.6) })}{capa(A, { transform: `scale(${1 + 0.5 * ease("expo-out", k)})`, transformOrigin: `${CAJA.cx}px ${CAJA.cy}px`, opacity: 1 - clamp(k * 1.9) })}</>;
     case "fundido": return <>{capa(A, {})}{capa(B, { opacity: e })}</>;
     case "enfoque": return k < 0.5 ? capa(A, { filter: `blur(${k * 2 * 26}px)` }) : capa(B, { filter: `blur(${(1 - k) * 2 * 26}px)` });
     case "cinta": { const pos = -0.3 + e * 1.6; return <>{capa(A, {})}{capa(B, { clipPath: `polygon(0 0, ${pos * 100 + 20}% 0, ${pos * 100 - 20}% 100%, 0 100%)` })}<AbsoluteFill style={{ clipPath: `polygon(${pos * 100 + 20}% 0, ${pos * 100 + 26}% 0, ${pos * 100 - 14}% 100%, ${pos * 100 - 20}% 100%)`, background: color, boxShadow: `0 0 40px ${color}` }} /></>; }
