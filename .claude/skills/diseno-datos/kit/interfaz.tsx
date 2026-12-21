@@ -13,7 +13,7 @@ export const Titulo: React.FC<{ f: number; grupos: Grupo[] }> = ({ f, grupos }) 
   return (
     <AbsoluteFill data-qa="titulo">
       {g.lineas.map((l, i) => (
-        <div key={i} style={{ position: "absolute", left: 0, width: 1080, top: t.tapa_linea1 + i * t.salto_linea - 24, height: 100, lineHeight: "100px", textAlign: "center", whiteSpace: "nowrap", fontFamily: TIT, fontWeight: 900, fontVariationSettings: `"wdth" ${T.fuentes.titulo.ancho_wdth}, "wght" 900`, fontSize: Math.min(t.cuerpo, 770 / (0.815 * Math.max(1, l.map((p) => p.w).join(" ").length))), /* una palabra muy larga se encoge, no se corta */ letterSpacing: "0.002em", color: C.titulo }}>
+        <div key={i} style={{ position: "absolute", left: 0, width: 1080, top: t.tapa_linea1 + i * t.salto_linea - 24, height: 100, lineHeight: "100px", textAlign: "center", whiteSpace: "nowrap", fontFamily: TIT, fontWeight: 900, fontVariationSettings: `"wdth" ${T.fuentes.titulo.ancho_wdth}, "wght" 900`, fontSize: Math.min(t.cuerpo, 745 / (0.815 * Math.max(1, l.map((p) => p.w).join(" ").length))), /* una palabra muy larga se encoge, no se corta */ letterSpacing: "0.002em", color: C.titulo }}>
           {l.map((p, j) => { const k = va(f, p.f, t.entrada_cuadros, CURVA.lineal); return <span key={j} data-qa="palabra" style={{ display: "inline-block", marginLeft: j ? "0.24em" : 0, opacity: k, transform: `translateY(${(1 - k) * t.sube_px}px)`, color: p.color ?? (p.clave ? C.clave : undefined), textShadow: "0 3px 14px rgba(4,6,24,.55), 0 1px 3px rgba(4,6,24,.5)" }}>{p.w}</span>; })}
         </div>
       ))}
@@ -26,13 +26,13 @@ export const SombraTitulo: React.FC<{ color?: string; op?: number }> = ({ color 
 /* ── etiqueta: monoespaciada, letra a letra, barra lateral y línea al objeto ── */
 export const Etiqueta: React.FC<{ f: number; t0: number; t1?: number; texto: string; x: number; y: number; a?: [number, number]; color?: string; cuerpo?: number; objeto?: string }> = ({ f, t0, t1 = 1e9, texto, x, y, a, color = C.lima, cuerpo = T.etiqueta.cuerpo, objeto }) => {
   if (f < t0 || f > t1 + 6) return null;
-  const n = Math.floor((f - t0 - 2) / Math.min(T.etiqueta.cuadros_por_letra, T.etiqueta.escribe_max_cuadros / texto.length)), sale = f > t1 ? 1 - (f - t1) / 6 : 1, letras = f > t1 ? Math.ceil(texto.length * sale) : lim(n, 0, texto.length);
+  const n = 1 + Math.floor((f - t0) / Math.min(T.etiqueta.cuadros_por_letra, T.etiqueta.escribe_max_cuadros / texto.length)), sale = f > t1 ? 1 - (f - t1) / 6 : 1, letras = f > t1 ? Math.ceil(texto.length * sale) : lim(n, 0, texto.length);
   const w = texto.length * cuerpo * ANCHO_MONO + 44, h = cuerpo * 1.82, abre = va(f, t0, 5), ln = va(f, t0 + 2, 9, CURVA.viaje);
   const ox = a ? lim(a[0], x + 14, x + w - 14) : 0, oy = a ? (a[1] > y + h / 2 ? y + h : y) : 0;
   return (
     <g data-qa="rotulo" data-ln={ln} data-tx={a?.[0]} data-ty={a?.[1]} data-texto={texto} opacity={Math.min(1, abre * 1.6) * Math.min(1, sale * 2)}>
       {a && <><line data-qa="guia" data-objeto={objeto ?? texto} x1={ox} y1={oy} x2={mezcla(ox, a[0], ln)} y2={mezcla(oy, a[1], ln)} stroke={color} strokeWidth={T.etiqueta.linea} /><circle cx={a[0]} cy={a[1]} r={9 * brinca(f, t0 + 9)} fill={color} /><circle cx={a[0]} cy={a[1]} r={9 + 26 * va(f, t0 + 9, 16)} fill="none" stroke={color} strokeWidth={3} opacity={(1 - va(f, t0 + 9, 16)) * (f > t0 + 9 ? 1 : 0)} /></>}
-      <g data-qa="etiqueta"><rect x={x} y={y} width={w * abre} height={h} fill={C.caja} opacity={0.94} /></g>
+      <g data-qa="etiqueta"><rect x={x} y={y} width={Math.min(w, 44 + Math.max(1, letras) * cuerpo * ANCHO_MONO)} height={h} fill={C.caja} opacity={0.94} /></g>
       <rect x={x} y={y} width={T.etiqueta.barra} height={h} fill={color} />
       <text x={x + 24} y={y + h / 2 + cuerpo * 0.36} fontFamily={MONO} fontWeight={800} fontSize={cuerpo} fill={color} xmlSpace="preserve">{texto.slice(0, letras)}</text>
     </g>
@@ -66,7 +66,7 @@ export const Medida: React.FC<{ f: number; t0: number; de: [number, number]; a: 
 export const Foco: React.FC<{ f: number; cy?: number; centro?: string; motas?: number }> = ({ f, cy = 900, centro = C.foco_centro, motas = 46 }) => {
   const id = useId("fo");
   return <g data-fondo={1}><defs><radialGradient id={id} gradientUnits="userSpaceOnUse" cx={540} cy={cy} r={1050}><stop offset="0" stopColor={centro} /><stop offset=".6" stopColor={mix(centro, C.foco)} /><stop offset="1" stopColor={C.foco} /></radialGradient></defs><rect x={-400} y={-400} width={1900} height={2800} fill={`url(#${id})`} />
-    <Trama caja={[-10, 480, 1100, 900]} color="#8FA2FF" op={0.07} paso={14} g={{ tipo: "radial", cx: 540, cy, desde: 640, hasta: 120, max: 0.5 }} />
+    <Trama caja={[-10, 0, 1100, 1930]} color="#8FA2FF" op={0.07} paso={14} g={{ tipo: "radial", cx: 540, cy, desde: 640, hasta: 120, max: 0.5 }} />
     {Array.from({ length: motas }, (_, i) => { const x = (i * 397.3) % 1080, y = (((i * 611.7) % 1920) - f * (0.25 + (i % 5) * 0.12) + 3840) % 1920; return <circle key={i} cx={x + vive(f, 6, 120 + i, i)} cy={y} r={1.4 + (i % 3) * 0.8} fill="#C9D3FF" opacity={0.18 + 0.16 * Math.sin(f / 17 + i)} />; })}</g>;
 };
 const mix = (a: string, b: string) => "#" + [1, 3, 5].map((i) => Math.round((parseInt(a.slice(i, i + 2), 16) + parseInt(b.slice(i, i + 2), 16)) / 2).toString(16).padStart(2, "0")).join("");

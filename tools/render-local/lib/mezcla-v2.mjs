@@ -55,17 +55,21 @@ export function limitarCapas(sfx, capas = 3, ventana = 0.5) {
  * @param {number} o.duracion    segundos
  * @param {string} [o.voz]       archivo de voz
  * @param {number} [o.vozDesde]  segundo en que entra la voz
+ * @param {number} [o.musicaDesde] segundo de la pista en que arranca (para cuadrar cortes con el pulso)
  * @param {string} o.musica      archivo de música (se repite si es corta)
  * @param {Array<{t:number,archivo:string,vol?:number,lejos?:boolean,prioridad?:number}>} [o.sfx]
+ * @param {Array<[number,number]>} [o.musicaCurva] volumen de la música en dB por segundo
+ * @param {number} [o.capas] efectos a la vez (3)
+ * @param {number|null} [o.techoDb] limitador final en dB (sin él el AAC puede pasar de -1 dBTP)
  * @param {number} [o.semilla]
  * @param {number} [o.bajoVozLU] cuántos LU queda la música bajo la voz (18–22)
  */
-export function mezclarV2({ video, salida, duracion, voz, vozDesde = 0, musica, sfx = [], semilla = 1, bajoVozLU = 20, musicaSinVozLufs = -17, stems = null, id = path.basename(salida, ".mp4"), formato = null, registrar = false }) {
+export function mezclarV2({ video, salida, duracion, voz, vozDesde = 0, musicaDesde = 0, musica, sfx = [], semilla = 1, bajoVozLU = 20, musicaSinVozLufs = -17, musicaCurva = null, capas = 3, techoDb = null, stems = null, id = path.basename(salida, ".mp4"), formato = null, registrar = false }) {
   // Licencias primero: si la música o un efecto no está en el manifest con uso comercial, no se mezcla.
   validarAudio({ video: id, musica, sfx: sfx.map((e) => e.archivo) });
   const r = azar(semilla);
   // Sin música (versión para agregar un sonido en tendencia dentro de la app): silencio en su lugar.
-  const ins = musica ? ["-i", video, "-stream_loop", "-1", "-i", musica] : ["-i", video, "-f", "lavfi", "-t", duracion.toFixed(3), "-i", "anullsrc=r=48000:cl=stereo"];
+  const ins = musica ? ["-i", video, "-stream_loop", "-1", ...(musicaDesde ? ["-ss", musicaDesde.toFixed(3)] : []), "-i", musica] : ["-i", video, "-f", "lavfi", "-t", duracion.toFixed(3), "-i", "anullsrc=r=48000:cl=stereo"];
   const f = [];
   const musLufs = !musica ? 0 : lufsFiltrado(musica, `aresample=48000,aformat=channel_layouts=stereo,${voz ? EQ_MUSICA : EQ_MUSICA.replace(",equalizer=f=2500:t=o:w=1.6:g=-4", "")}`);
   let gMus, vozLufs = null;
@@ -85,9 +89,11 @@ export function mezclarV2({ video, salida, duracion, voz, vozDesde = 0, musica, 
     gMus = musica ? musicaSinVozLufs - musLufs : 0;
     f.push(`[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D},${EQ_MUSICA.replace(",equalizer=f=2500:t=o:w=1.6:g=-4", "")},volume=${gMus.toFixed(2)}dB[m1]`);
   }
-  f.push(`[m1]afade=t=in:st=0:d=0.6,afade=t=out:st=${Math.max(0, duracion - 1.5).toFixed(2)}:d=1.5[mus]`);
+  // Curva de volumen de la música [[segundo, dB], …] para que respire cuando no hay voz.
+  if (musicaCurva) { const e = musicaCurva.slice(1).reduceRight((r, [t, d], i) => { const [t0, d0] = musicaCurva[i]; return `if(lt(t,${t.toFixed(2)}),${d0}+(${d - d0})*(t-${t0.toFixed(2)})/${Math.max(0.01, t - t0).toFixed(2)},${r})`; }, String(musicaCurva.at(-1)[1])); f.push(`[m1]volume='pow(10,(${e})/20)':eval=frame[m1c]`); }
+  f.push(`[${musicaCurva ? "m1c" : "m1"}]afade=t=in:st=0:d=0.6,afade=t=out:st=${Math.max(0, duracion - 1.5).toFixed(2)}:d=1.5[mus]`);
 
-  const efectos = limitarCapas(sfx);
+  const efectos = limitarCapas(sfx, capas);
   const base = voz ? 3 : 2;
   efectos.forEach((e, k) => {
     ins.push("-i", e.archivo);
@@ -111,7 +117,7 @@ export function mezclarV2({ video, salida, duracion, voz, vozDesde = 0, musica, 
   const j = JSON.parse(log.slice(log.lastIndexOf("{"), log.lastIndexOf("}") + 1));
   const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
   const tmp = salida + ".tmp.mp4";
-  correr(["-y", "-i", video, "-i", tmpWav, "-filter_complex", `[1:a]${ln},aresample=48000[out]`, "-map", "0:v", "-map", "[out]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", D, tmp]);
+  correr(["-y", "-i", video, "-i", tmpWav, "-filter_complex", `[1:a]${ln}${techoDb === null ? "" : `,aresample=192000,alimiter=limit=${Math.pow(10, techoDb / 20).toFixed(4)}:attack=2:release=60:level=false`},aresample=48000[out]`, "-map", "0:v", "-map", "[out]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", D, tmp]);
   fs.rmSync(tmpWav, { force: true });
   fs.renameSync(tmp, salida);
   const atribucion = registrar ? registrarUso({ video: id, musica, sfx: efectos.map((e) => e.archivo), formato }) : null;

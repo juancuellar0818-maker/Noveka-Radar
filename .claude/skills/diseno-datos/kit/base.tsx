@@ -18,6 +18,10 @@ export const va = (f: number, t0: number, dur: number, curva: (x: number) => num
 export const brinca = (f: number, t0: number, tipo: keyof typeof tk.resortes = "pop") => (f < t0 ? 0 : spring({ frame: f - t0, fps: FPS, config: tk.resortes[tipo] }));
 /** Anticipación + salto: baja un poco antes de crecer. */
 export const anticipa = (f: number, t0: number) => brinca(f, t0) - 0.12 * Math.sin(Math.PI * va(f, t0 - 5, 5, CURVA.lineal));
+/** Reacción a un golpe en t0: sale rápido y se amortigua (hoja que tiembla, molécula que cede). Vale 0 antes del golpe. */
+export const sacude = (f: number, t0: number, amp: number, periodo = 11, cae = 9) => (f < t0 ? 0 : amp * Math.exp(-(f - t0) / cae) * Math.sin((2 * Math.PI * (f - t0)) / periodo));
+/** Aparición con peso: se encoge un poco antes, se pasa y asienta. Para lupas, frutos y objetos grandes. */
+export const crece = (f: number, t0: number) => (f < t0 ? 0 : interpolate(f, [t0, t0 + 6, t0 + 9, t0 + 14, t0 + 19], [0, 0.94, 1.1, 0.97, 1], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }));
 /** Movimiento de vida: nunca se queda quieto. */
 export const vive = (f: number, amp: number, periodo = 90, fase = 0) => amp * Math.sin((2 * Math.PI * f) / periodo + fase);
 export const mezcla = (a: number, b: number, k: number) => a + (b - a) * k;

@@ -1,6 +1,6 @@
 // Ilustraciones de ESTE video (no se reutilizan en otro). Dibujadas desde cero en SVG.
 import React from "react";
-import { Brillo, C, Halo, Trama, Vol, anticipa, brinca, lim, mancha, mezcla, mezclaColor, suave, tallo, useId, va, vive } from "@kit/base";
+import { Brillo, C, Halo, Trama, Vol, anticipa, brinca, lim, mancha, sacude, mezcla, mezclaColor, suave, tallo, useId, va, vive } from "@kit/base";
 type P2 = [number, number];
 
 /* ── hoja: silueta ovada con punta, mitad en sombra, nervios y trama ── */
@@ -8,7 +8,7 @@ export const perfil = (t: number) => Math.pow(Math.max(0, Math.sin(Math.PI * Mat
 export const bordeHoja = (L: number, A: number, curva: number, onda = 0): { izq: P2[]; der: P2[]; eje: P2[] } => {
   const izq: P2[] = [], der: P2[] = [], eje: P2[] = [];
   for (let i = 0; i <= 16; i++) {
-    const t = i / 16, x = curva * t * t, y = -L * t, w = A * perfil(t) * (1 + 0.018 * Math.sin(i * 2.1 + onda)), ang = Math.atan2(2 * curva * t, L);
+    const t = i / 16, x = curva * t * t, y = -L * t, w = A * perfil(t) * (1 + 0.008 * Math.sin(i * 0.9 + onda)), ang = Math.atan2(2 * curva * t, L);
     eje.push([x, y]); izq.push([x - w * Math.cos(ang), y - w * Math.sin(ang)]); der.push([x + w * Math.cos(ang), y + w * Math.sin(ang)]);
   }
   return { izq, der, eje };
@@ -48,11 +48,11 @@ const HOJAS: { r: number; L: number; A: number; c: number; h: number; t: Tono }[
   { r: -88, L: 300, A: 90, c: -76, h: 70, t: VERDE2 }, { r: 90, L: 300, A: 90, c: 76, h: 84, t: VERDE2 }, { r: -44, L: 370, A: 108, c: -50, h: 270, t: VERDE2 }, { r: 46, L: 370, A: 108, c: 50, h: 262, t: VERDE2 },
   { r: 2, L: 400, A: 122, c: 14, h: 330, t: VERDE },
 ];
-export const Mata: React.FC<{ f: number; ilumina?: number }> = ({ f, ilumina = 0 }) => (
-  <g>
+export const Mata: React.FC<{ f: number; ilumina?: number; golpes?: [number, number][] }> = ({ f, ilumina = 0, golpes = [] }) => (
+  <g transform={`scale(${1 + golpes.reduce((s, [t, a]) => s + sacude(f, t, a * 0.004, 12, 7), 0)} ${1 - golpes.reduce((s, [t, a]) => s + sacude(f, t, a * 0.007, 12, 7), 0)})`}>
     <path d={tallo([[0, 20], [-8, -140], [6, -280], [0, -440]], 34, 16)} fill="#0B6B57" /><path d={tallo([[-6, 20], [-14, -140], [0, -280], [-3, -430]], 12, 5)} fill="#4FD07A" opacity={0.7} />
     {HOJAS.map((q, i) => (
-      <g key={i} transform={`translate(${Math.sin(q.h / 90) * 5} ${-q.h}) rotate(${q.r + vive(f, 2.4, 96 + i * 7, i * 1.3)}) scale(${1 + 0.02 * Math.sin(f / 21 + i)})`}>
+      <g key={i} transform={`translate(${Math.sin(q.h / 90) * 5} ${-q.h}) rotate(${q.r + vive(f, 3.4, 84 + i * 7, i * 1.3) + golpes.reduce((s, [t, a]) => s + sacude(f, t + ((i * 5) % 9) * 1.2, (q.r < 0 ? -a : a) * 1.1, 14, 11), 0)}) scale(${1 + 0.02 * Math.sin(f / 21 + i)})`}>
         <path d={tallo([[0, 4], [q.c * 0.02, -30], [0, -62]], 14, 9)} fill={q.t.sombra} />
         <g transform="translate(0 -52)"><Hoja L={q.L} A={q.A} curva={q.c} tono={ilumina ? { ...q.t, base: mezclaColor(q.t.base, "#4BEF6E", ilumina * 0.75), sombra: mezclaColor(q.t.sombra, "#22C765", ilumina * 0.6) } : q.t} onda={f / 26 + i} /></g>
       </g>

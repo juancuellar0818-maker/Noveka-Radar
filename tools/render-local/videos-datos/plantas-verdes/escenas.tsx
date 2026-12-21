@@ -1,6 +1,6 @@
 // Escenas 1 a 5 y registro. Cada escena recibe f (cuadro local), d (duración) y a (anclas de palabras, en cuadros).
 import React from "react";
-import { Brillo, C, CURVA, Capa, Halo, Lienzo, Trama, Vol, aPantalla, azar, brinca, camaraEn, lim, mancha, mezcla, mezclaColor, suave, superficie, tallo, useId, va, vive } from "@kit/base";
+import { Brillo, C, CURVA, Capa, Halo, Lienzo, Trama, Vol, aPantalla, azar, brinca, camaraEn, crece, lim, sacude, mancha, mezcla, mezclaColor, suave, superficie, tallo, useId, va, vive } from "@kit/base";
 import { Contador, Destello, Etiqueta, Foco, Lupa, SombraTitulo } from "@kit/interfaz";
 import { Chispa, CloroMini, Hoja, Luz, Mariquita, Mata, Retono, Sol } from "./dibujos";
 import { Azucar, Cloroplasto, Rebote, Trampa, Vieja } from "./escenas-b";
@@ -11,10 +11,10 @@ const AZUL = "#3D8BFF", ROJA = "#FF4A3D", VLUZ = "#6CFF5E";
 
 /* ═════════ jardín (gancho, devuelve, otra) ═════════ */
 const PIEDRAS = (() => { const r = azar(9), o: { x: number; y: number; w: number; h: number; q: number; s: number }[] = []; for (let i = 0; i < 90; i++) { const y = 1235 + Math.pow(r(), 1.25) * 420; o.push({ x: -60 + r() * 1200, y, w: 11 + r() * 24, h: 8 + r() * 13, q: r() * 180, s: i }); } return o; })();
-const LADO: [number, number, number][] = [[120, 0.95, 0], [945, 1, 2], [255, 0.72, 2], [840, 0.74, 1], [30, 1.15, 1], [1040, 1.2, 0], [330, 0.5, 0], [765, 0.5, 0]];
-const RAICES: number[][] = [[0, 0, 40, 180, 34], [-150, 60, -60, 240, 22], [160, 70, 70, 250, 22], [-290, 90, -90, 130, 15], [300, 80, 110, 140, 15], [30, 330, 20, 200, 18]];
+const LADO: [number, number, number][] = [[120, 0.95, 0], [945, 1, 2], [255, 0.72, 2], [840, 0.74, 1], [-70, 1.15, 1], [1150, 1.2, 0], [330, 0.5, 0], [765, 0.5, 0]];
+const RAICES: number[][] = [[-150, 60, -60, 240, 22], [160, 70, 70, 250, 22], [-290, 90, -90, 130, 15], [300, 80, 110, 140, 15], [30, 330, 20, 200, 18]];
 const NUBE = "M-120 22Q-128 -6 -84 -8Q-74 -44 -30 -36Q6 -66 44 -34Q92 -34 90 -4Q132 0 122 22Z";
-const Jardin: React.FC<{ f: number; cam: Cam; retonos?: number; ilumina?: number; dentro?: React.ReactNode; bicho?: React.ReactNode }> = ({ f, cam, retonos = -999, ilumina = 0, dentro, bicho }) => {
+const Jardin: React.FC<{ f: number; cam: Cam; retonos?: number; ilumina?: number; golpes?: [number, number][]; dentro?: React.ReactNode; bicho?: React.ReactNode }> = ({ f, cam, retonos = -999, ilumina = 0, golpes, dentro, bicho }) => {
   const id = useId("ja"), suelo = superficie(1180, 10, 900, 0.6), col1 = superficie(1075, 34, 760, 1.2), col2 = superficie(1130, 26, 560, 3.1);
   const brotes = (delante: boolean) => LADO.map(([x, s, t], i) => ((i % 2 === 0 || i > 3) !== delante ? <g key={i} transform={`translate(${x} ${suelo.y(x) + (delante ? 18 : 10)})`}><Retono f={f} t0={retonos + i * 9} s={s * 1.15} tipo={t} /></g> : null));
   return <>
@@ -35,12 +35,12 @@ const Jardin: React.FC<{ f: number; cam: Cam; retonos?: number; ilumina?: number
     <Capa cam={cam} p={0.8} fondo><path d={col2.area} fill="#125A78" /><path d={col2.linea} stroke="#3FB6A8" strokeWidth={5} fill="none" /></Capa>
     <Capa cam={cam}>
       {brotes(false)}
-      <g transform="translate(540 1190) scale(0.86)"><Mata f={f} ilumina={ilumina} /></g>
+      <g transform="translate(540 1190) scale(0.86)"><Mata f={f} ilumina={ilumina} golpes={golpes} /></g>
       {dentro}
       <path d={suelo.area} fill={`url(#${id}s)`} />
       <Trama caja={[-200, 1230, 1480, 1000]} color="#120C28" paso={12} g={{ ang: 90, desde: 1240, hasta: 1640, max: 1.1 }} />
       {PIEDRAS.map((p) => <rect key={p.s} x={-p.w / 2} y={-p.h / 2} width={p.w} height={p.h} rx={p.h * 0.46} transform={`translate(${p.x} ${p.y}) rotate(${p.q})`} fill={["#F4EBDD", "#D9A98F", "#A2718A"][p.s % 3]} opacity={lim(1.05 - (p.y - 1230) / 400) * 0.85} />)}
-      <g fill="#C98B5E">{RAICES.map(([x, y, mx, my, w], i) => <path key={i} d={tallo([[540 + (i === 5 ? 6 : 0), 1186], [540 + mx, 1186 + my * 0.55], [540 + x * 0.8, 1186 + my + y * 0.4], [540 + x + vive(f, 7, 100, i), 1186 + my + y]], w, 3)} />)}</g>
+      <g fill="#C98B5E">{RAICES.map(([x, y, mx, my, w], i) => <path key={i} d={tallo([[540 + (i === 4 ? 4 : 0), 1186], [540 + mx, 1186 + my * 0.55], [540 + x * 0.8, 1186 + my + y * 0.4], [540 + x + vive(f, 7, 100, i), 1186 + my + y]], w, 3)} />)}</g>
       <path d={superficie(1180, 10, 900, 0.6, 1212).area} fill="#1B7C58" /><path d={suelo.linea} stroke="#7FE36C" strokeWidth={9} fill="none" />
       {Array.from({ length: 44 }, (_, i) => { const x = -40 + i * 27.3 + (i % 3) * 7, h = 20 + ((i * 7) % 22), y = suelo.y(x); return <path key={i} d={`M${x - 6} ${y + 5}Q${x + vive(f, 5, 70, i)} ${y - h * 0.6} ${x + 5 + vive(f, 8, 70, i)} ${y - h}Q${x + 6} ${y - h * 0.4} ${x + 6} ${y + 5}Z`} fill={i % 2 ? "#2FBF6C" : "#1B9A60"} />; })}
       {brotes(true)}
@@ -53,7 +53,7 @@ const JardinGancho: React.FC<E> = ({ f, d, a }) => {
   const cam = camaraEn(f, [{ t: 0, z: 1, y: 925 }, { t: a.verde - 6, z: 1.045, y: 915, curva: "lineal" }, { t: a.verde + 18, z: 1.42, x: 500, y: 760, curva: "camara" }, { t: d + 10, z: 1.52, x: 500, y: 745, curva: "lineal" }]);
   const t1 = a.luz - 2, kA = va(f, t1, 13, CURVA.lineal), kR = va(f, t1 + 7, 13, CURVA.lineal), t3 = a.menos - 6, kV = va(f, t3, 11, CURVA.lineal), kV2 = va(f, t3 + 11, 22, CURVA.lineal), w = va(f, 4, 150, CURVA.lineal);
   return <Lienzo>
-    <Jardin f={f} cam={cam} retonos={a.verdes - 6} bicho={<Mariquita f={f} x={mezcla(300, 590, w)} y={1178 - Math.abs(Math.sin(f / 5)) * 3} rot={-2} s={0.8} />} dentro={<>
+    <Jardin f={f} cam={cam} retonos={a.verdes - 6} golpes={[[a.plantas - 2, 9], [t1 + 13, 5], [t1 + 20, 5], [t3 + 11, 10]]} bicho={<Mariquita f={f} x={mezcla(300, 590, w)} y={1178 - Math.abs(Math.sin(f / 5)) * 3} rot={-2} s={0.8} />} dentro={<>
       <Luz f={f} de={[60, 300]} a={[HERO[0] - 30, HERO[1] - 10]} k={kA} color={AZUL} op={1 - va(f, t1 + 13, 5)} /><Chispa f={f} t0={t1 + 13} x={HERO[0] - 30} y={HERO[1] - 10} color={AZUL} />
       <Luz f={f} de={[190, 230]} a={[HERO[0] + 30, HERO[1] + 70]} k={kR} color={ROJA} op={1 - va(f, t1 + 20, 5)} /><Chispa f={f} t0={t1 + 20} x={HERO[0] + 30} y={HERO[1] + 70} color={ROJA} />
       {kV2 <= 0 ? <Luz f={f} de={[130, 260]} a={[HERO[0] + 20, HERO[1] + 10]} k={kV} color={VLUZ} ancho={16} /> : <Luz f={f} de={[HERO[0] + 20, HERO[1] + 10]} a={[1080, 330]} k={kV2} color={VLUZ} ancho={16} />}
@@ -68,7 +68,7 @@ const JardinDevuelve: React.FC<E> = ({ f, d, a }) => {
   const cam = camaraEn(f, [{ t: 0, z: 1.5, x: 520, y: 800 }, { t: a.es - 4, z: 1.6, x: 530, y: 790, curva: "lineal" }, { t: a.devuelve + 14, z: 1.12, x: 540, y: 880, curva: "camara" }, { t: d, z: 1.08, x: 540, y: 890, curva: "lineal" }]);
   const il = va(f, a.devuelve - 3, 9) * (1 - 0.35 * va(f, a.devuelve + 14, 40));
   return <Lienzo>
-    <Jardin f={f + 900} cam={cam} ilumina={il} bicho={<Mariquita f={f} x={760} y={1178} s={0.8} mira={-1} />} dentro={<>
+    <Jardin f={f + 900} cam={cam} ilumina={il} golpes={[[905, 5], [900 + a.verde + 3, 5], [900 + a.queda - 6, 6], [900 + a.devuelve - 5, 14]]} bicho={<Mariquita f={f} x={760} y={1178} s={0.8} mira={-1} />} dentro={<>
       {il > 0.01 && <Halo x={540} y={820} r={700} color="#7CFF6B" op={il * 0.65} />}
       {DIANAS.map((p, i) => { const t = a.verde - 10 + i * 13, c = i % 2 ? ROJA : AZUL; return <g key={i}><Luz f={f} de={[p[0] - 330, p[1] - 330]} a={p} k={va(f, t, 13, CURVA.lineal)} color={c} op={1 - va(f, t + 13, 5)} /><Chispa f={f} t0={t + 13} x={p[0]} y={p[1]} color={c} /></g>; })}
       {Array.from({ length: 13 }, (_, i) => { const an = -Math.PI * (0.02 + (i / 12) * 0.96); return <Luz key={i} f={f} de={[540 + Math.cos(an) * 90, 800 + Math.sin(an) * 90]} a={[540 + Math.cos(an) * 900, 800 + Math.sin(an) * 900]} k={va(f, a.devuelve - 4 + (i % 4) * 5, 34, CURVA.lineal)} color={VLUZ} ancho={15} largo={260} />; })}
@@ -115,7 +115,7 @@ const SolEsc: React.FC<E> = ({ f, d, a }) => {
 const ESPONJA: number[][] = [[-120, 1335, 120, 74], [120, 1300, 96, 82], [330, 1360, 130, 70], [560, 1310, 104, 84], [780, 1365, 128, 72], [1000, 1310, 104, 82], [1200, 1350, 110, 78]];
 const CELULA: P2[] = [[-74, -190], [-46, -232], [0, -242], [46, -232], [74, -190], [79, -60], [76, 90], [72, 190], [44, 236], [0, 246], [-44, 236], [-72, 190], [-78, 80], [-76, -70]];
 const CLOROS = Array.from({ length: 10 }, (_, i) => { const r = azar(70 + i); return Array.from({ length: 10 }, (_, j) => [(j % 2 ? 1 : -1) * (36 + r() * 10), -186 + Math.floor(j / 2) * 88 + r() * 26, 0.92 + r() * 0.22]); });
-const Tejido: React.FC<{ f: number; c0: number; k0: number; cam: Cam }> = ({ f, c0, k0, cam }) => {
+const Tejido: React.FC<{ f: number; c0: number; k0: number; onda?: number; cam: Cam }> = ({ f, c0, k0, onda, cam }) => {
   const id = useId("te");
   return <>
     <Capa cam={cam} p={0.3} fondo><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B3A6A" /><stop offset=".45" stopColor="#0A5C72" /><stop offset="1" stopColor="#062B4A" /></linearGradient></defs>
@@ -126,7 +126,7 @@ const Tejido: React.FC<{ f: number; c0: number; k0: number; cam: Cam }> = ({ f, 
       {Array.from({ length: 10 }, (_, i) => { const k = brinca(f, c0 - 10 + i * 1.5); return k <= 0 ? null : <g key={i} transform={`translate(${-300 + i * 190} 660) scale(${k})`}><Vol d={mancha(97, 56, 12, 0.05, 20 + i, f / 30)} caja={[-104, -62, 208, 124]} base="#A9E4D6" sombra="#3E9FA6" canto="#1E6D80" cantoDy={7} /><circle cx={-20 + (i % 3) * 18} cy={4} r={19} fill="#3E7FC0" /><circle cx={-24 + (i % 3) * 18} cy={-1} r={7} fill="#BFE6FF" /></g>; })}
       {CLOROS.map((cl, i) => {
         const k = brinca(f, c0 - 2 + Math.abs(i - 5) * 3); if (k <= 0) return null; const dd = suave(CELULA.map(([x, y], j) => [x + vive(f, 2.5, 80, j + i), y] as P2));
-        return <g key={i} transform={`translate(${-330 + i * 174} 975) scale(${0.6 + 0.4 * k} ${k})`}><defs><clipPath id={`${id}c${i}`}><path d={dd} /></clipPath></defs><path d={dd} transform="translate(5 10)" fill="#06364A" /><path d={dd} fill="#1C8F78" />
+        return <g key={i} transform={`translate(${-330 + i * 174} 975) scale(${(0.6 + 0.4 * k) * (1 + sacude(f, (onda ?? 9999) + Math.abs(i - 5) * 2.5, 0.09))} ${k * (1 - sacude(f, (onda ?? 9999) + Math.abs(i - 5) * 2.5, 0.09))})`}><defs><clipPath id={`${id}c${i}`}><path d={dd} /></clipPath></defs><path d={dd} transform="translate(5 10)" fill="#06364A" /><path d={dd} fill="#1C8F78" />
           <Trama clip={`${id}c${i}`} caja={[-90, -250, 180, 510]} color="#0B5566" g={{ ang: 60, desde: -120, hasta: 260, max: 0.9 }} /><ellipse rx={46} ry={176} fill="#46C3BC" opacity={0.55} /><ellipse cx={-8} cy={-12} rx={34} ry={150} fill="#8FEBDC" opacity={0.28} /><path d={dd} fill="none" stroke="#B6F3A0" strokeWidth={8} />
           {i % 3 === 1 && <g transform="translate(6 40)"><circle r={26} fill="#8A5CE8" /><circle r={11} cx={4} cy={3} fill="#4B2BA8" /><circle r={6} cx={-9} cy={-10} fill="#E3D5FF" /></g>}
           {cl.map(([cx, cy, s], j) => { const q = brinca(f, k0 + ((i * 3 + j * 2) % 17)); return q <= 0 ? null : <g key={j} transform={`translate(${cx + vive(f, 5, 90, j + i)} ${cy + vive(f, 13, 120 + j * 6, j * 1.7 + i)})`}><CloroMini f={f} s={s * q * 1.02} i={j + i} /></g>; })}
@@ -139,7 +139,7 @@ const Tejido: React.FC<{ f: number; c0: number; k0: number; cam: Cam }> = ({ f, 
   </>;
 };
 const Entrar: React.FC<E> = ({ f, d, a }) => {
-  const cam = camaraEn(f, [{ t: 0, z: 1.05 }, { t: d, z: 1.35, y: 900, curva: "lineal" }]), t0 = Math.min(a.hoja, d - 16) - 8, sal = va(f, d - 9, 10, CURVA.sale), R = f < t0 ? 0 : 190 * brinca(f, t0, "suave") + 1500 * sal, id = useId("en"), c2 = camaraEn(0, [{ t: 0, z: 1.25, x: 540, y: 1000 }]);
+  const cam = camaraEn(f, [{ t: 0, z: 1.05 }, { t: d, z: 1.35, y: 900, curva: "lineal" }]), t0 = Math.min(a.hoja, d - 16) - 8, sal = va(f, d - 9, 10, CURVA.sale), R = f < t0 ? 0 : 190 * crece(f, t0) + 1500 * sal, id = useId("en"), c2 = camaraEn(0, [{ t: 0, z: 1.25, x: 540, y: 1000 }]);
   return <Lienzo><defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1C2A8A" /><stop offset="1" stopColor="#0A5C72" /></linearGradient></defs><rect data-fondo={1} width={1080} height={1920} fill={`url(#${id})`} /><Trama caja={[-10, 0, 1100, 1930]} color="#4C7BFF" op={0.4} paso={14} g={{ ang: 45, desde: 1500, hasta: 0, max: 0.7 }} />
     <Capa cam={cam}><g transform={`translate(700 1720) rotate(${-14 + vive(f, 1.4, 70)})`}><Hoja L={1420} A={470} curva={-120} onda={f / 30} paso={15} nervios={9} canto={26} /></g><Mariquita f={f} x={mezcla(250, 420, va(f, 0, d, CURVA.lineal))} y={1190 - f * 0.9} rot={-24} s={1.35} /></Capa>
     <Lupa x={540} y={910} r={R}><g transform={`translate(540 910) scale(${mezcla(0.42, 1, sal)}) translate(-540 -910)`}><Tejido f={f} c0={-60} k0={9999} cam={c2} /></g></Lupa><SombraTitulo />
@@ -147,7 +147,7 @@ const Entrar: React.FC<E> = ({ f, d, a }) => {
 };
 const Celulas: React.FC<E> = ({ f, d, a }) => {
   const cam = camaraEn(f, [{ t: 0, z: 1.25, x: 540, y: 1000 }, { t: a.celulas + 12, z: 1.02, x: 540, y: 985, curva: "camara" }, { t: a.flotan - 6, z: 1.06, curva: "lineal" }, { t: a.cloro + 6, z: 2.05, x: 560, y: 985, curva: "camara" }, { t: d + 6, z: 2.2, x: 566, y: 975, curva: "lineal" }]);
-  return <Lienzo><Tejido f={f} c0={-60} k0={a.flotan - 6} cam={cam} />
+  return <Lienzo><Tejido f={f} c0={-60} k0={a.flotan - 6} onda={a.celulas - 4} cam={cam} />
     <Capa cam={cam}>{Array.from({ length: 10 }, (_, i) => { const k = va(f, a.celulas - 4 + Math.abs(i - 5) * 2.5, 12), x = -330 + i * 174; return k > 0 && k < 1 ? <rect key={i} x={x - 84} y={725} width={168} height={500} rx={84} fill="none" stroke={C.lima} strokeWidth={12 * (1 - k)} transform={`translate(${x} 975) scale(${1 + 0.1 * k}) translate(${-x} -975)`} /> : null; })}</Capa>
     <SombraTitulo color="#06223F" />
     <Etiqueta f={f} t0={a.celulas + 4} t1={a.flotan - 2} texto="CÉLULA" x={150} y={1290} a={aPantalla(cam, 366, 1120)} />
@@ -158,7 +158,7 @@ const Celulas: React.FC<E> = ({ f, d, a }) => {
 /* ═════════ medio millón por mm² ═════════ */
 const NUBE500: P2[] = Array.from({ length: 500 }, (_, i) => { const an = i * 2.39996, r = Math.sqrt((i + 0.5) / 500) * 270; return [Math.cos(an) * r, Math.sin(an) * r]; });
 const Millon: React.FC<E> = ({ f, d, a }) => {
-  const R = 292 * brinca(f, a.hay - 14, "suave"), cx = 540, cy = 800, id = useId("mi"), z = 1 + 0.03 * (f / d), k = va(f, a.hay - 4, a.millon + 8 - (a.hay - 4), CURVA.viaje), P = (x: number, y: number): P2 => [540 + (x - 540) * z, 925 + (y - 925) * z];
+  const R = 292 * crece(f, a.hay - 14), cx = 540, cy = 800, id = useId("mi"), z = 1 + 0.03 * (f / d), k = va(f, a.hay - 4, a.millon + 8 - (a.hay - 4), CURVA.viaje), P = (x: number, y: number): P2 => [540 + (x - 540) * z, 925 + (y - 925) * z];
   return <Lienzo><Foco f={f} cy={860} />
     <g transform={`translate(540 925) scale(${z}) translate(-540 -925)`}>
       <g transform={`translate(0 ${mezcla(60, 0, brinca(f, 0, "suave"))})`}>

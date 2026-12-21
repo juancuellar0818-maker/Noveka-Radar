@@ -1,33 +1,788 @@
 {
-  "id": "plantas-verdes",
-  "titulo": "¿Por qué las plantas son verdes?",
-  "estado": "borrador",
-  "semilla": 41,
-  "musica": "musica/curioso/envision",
-  "pregunta_abierta": "¿Por qué son verdes si el verde es la luz que menos atrapan?",
-  "claves": ["verdes", "colores", "cloroplastos", "medio", "millón", "trampa", "azul", "roja", "azúcar", "ojos", "amarillo", "devuelve"],
-  "claves_color": { "azul": "#6FB1FF", "amarillo": "#FFC93C", "verdes": "#6CFF5E", "devuelve": "#6CFF5E" },
-  "fuentes": [
-    { "dato": "La clorofila absorbe sobre todo azul y rojo; el verde casi no", "refs": ["https://www.webexhibits.org/causesofcolor/7A.html", "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1"] },
-    { "dato": "En la hoja, la luz verde es la que menos se absorbe y la que más se refleja", "refs": ["https://www.canr.msu.edu/floriculture/uploads/files/is%20green%20light%20useful.pdf", "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.619987/pdf"] },
-    { "dato": "La luz blanca del sol trae todos los colores", "refs": ["https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1", "https://jic.ac.uk/blog/why-are-plants-green/"] },
-    { "dato": "Cerca de medio millón de cloroplastos por mm² de hoja", "refs": ["https://micro.magnet.fsu.edu/cells/chloroplasts/chloroplasts.html", "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105591"], "nota": "BioNumbers da 5,5e11 por m² = 550.000 por mm² (división propia). Es un promedio: por eso 'como medio millón'." },
-    { "dato": "Los cloroplastos están en las células de la hoja y la clorofila en sus tilacoides", "refs": ["https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "https://jic.ac.uk/blog/why-are-plants-green/"] },
-    { "dato": "Con la energía de la luz la planta fabrica azúcar", "refs": ["https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "https://jic.ac.uk/blog/why-are-plants-green/"] },
-    { "dato": "Al envejecer la hoja la clorofila se degrada y se ven los carotenoides, que ya estaban", "refs": ["https://ipm.missouri.edu/MEG/2010/10/Theres-a-Method-to-Fall-Color-Madness", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007487"] }
+ "id": "plantas-verdes",
+ "titulo": "¿Por qué las plantas son verdes?",
+ "estado": "borrador",
+ "semilla": 41,
+ "bpm": 99.4,
+ "musica": "musica/curioso/envision",
+ "pregunta_abierta": "¿Por qué son verdes si el verde es la luz que menos atrapan?",
+ "claves": [
+  "verdes",
+  "colores",
+  "cloroplastos",
+  "medio",
+  "millón",
+  "trampa",
+  "azul",
+  "roja",
+  "azúcar",
+  "ojos",
+  "amarillo",
+  "devuelve"
+ ],
+ "claves_color": {
+  "azul": "#6FB1FF",
+  "amarillo": "#FFC93C",
+  "verdes": "#6CFF5E",
+  "devuelve": "#6CFF5E"
+ },
+ "fuentes": [
+  {
+   "dato": "La clorofila absorbe sobre todo azul y rojo; el verde casi no",
+   "refs": [
+    "https://www.webexhibits.org/causesofcolor/7A.html",
+    "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1"
+   ]
+  },
+  {
+   "dato": "En la hoja, la luz verde es la que menos se absorbe y la que más se refleja",
+   "refs": [
+    "https://www.canr.msu.edu/floriculture/uploads/files/is%20green%20light%20useful.pdf",
+    "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.619987/pdf"
+   ]
+  },
+  {
+   "dato": "La luz blanca del sol trae todos los colores",
+   "refs": [
+    "https://www.open.edu/openlearn/science-maths-technology/biofuels/content-section-2.1",
+    "https://jic.ac.uk/blog/why-are-plants-green/"
+   ]
+  },
+  {
+   "dato": "Cerca de medio millón de cloroplastos por mm² de hoja",
+   "refs": [
+    "https://micro.magnet.fsu.edu/cells/chloroplasts/chloroplasts.html",
+    "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105591"
+   ],
+   "nota": "BioNumbers da 5,5e11 por m² = 550.000 por mm² (división propia). Es un promedio: por eso 'como medio millón'."
+  },
+  {
+   "dato": "Los cloroplastos están en las células de la hoja y la clorofila en sus tilacoides",
+   "refs": [
+    "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis",
+    "https://jic.ac.uk/blog/why-are-plants-green/"
+   ]
+  },
+  {
+   "dato": "Con la energía de la luz la planta fabrica azúcar",
+   "refs": [
+    "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis",
+    "https://jic.ac.uk/blog/why-are-plants-green/"
+   ]
+  },
+  {
+   "dato": "Al envejecer la hoja la clorofila se degrada y se ven los carotenoides, que ya estaban",
+   "refs": [
+    "https://ipm.missouri.edu/MEG/2010/10/Theres-a-Method-to-Fall-Color-Madness",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007487"
+   ]
+  }
+ ],
+ "escenas": [
+  {
+   "id": "jardin",
+   "frase": "¿Por qué las plantas son verdes, si el verde es la luz que menos atrapan?",
+   "ilustracion": "Una mata protagonista al amanecer, suelo en corte con raíces, retoños alrededor, mariquita",
+   "animacion": "Hojas respiran, brotan 8 retoños uno a uno; caen un rayo azul, uno rojo y uno verde: solo el verde rebota",
+   "camara": "quieta con deriva, empuje en 'verde'",
+   "transicion": "inicio",
+   "anclas": {
+    "plantas": "plantas",
+    "verdes": "verdes",
+    "verde": "verde",
+    "luz": "luz",
+    "menos": "menos"
+   },
+   "sfx": [
+    [
+     "noche",
+     "ini",
+     -24
+    ],
+    [
+     "pop",
+     "plantas",
+     -20
+    ],
+    [
+     "pop",
+     "verdes",
+     -18,
+     -6
+    ],
+    [
+     "pop",
+     "verdes",
+     -19,
+     3
+    ],
+    [
+     "pop",
+     "verdes",
+     -20,
+     12
+    ],
+    [
+     "pop",
+     "verdes",
+     -20,
+     21
+    ],
+    [
+     "whoosh",
+     "verde",
+     -20,
+     -4
+    ],
+    [
+     "whip",
+     "luz",
+     -19
+    ],
+    [
+     "pop",
+     "luz",
+     -15,
+     11
+    ],
+    [
+     "pop",
+     "luz",
+     -15,
+     18
+    ],
+    [
+     "whip",
+     "menos",
+     -17,
+     -6
+    ],
+    [
+     "impacto",
+     "menos",
+     -18,
+     5
+    ],
+    [
+     "brillo",
+     "menos",
+     -18,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "sol",
+   "frase": "La luz del sol parece blanca, pero trae todos los colores.",
+   "ilustracion": "Sol, haz blanco, prisma y abanico de colores",
+   "animacion": "El haz se dibuja, el prisma cae, el abanico se abre banda por banda",
+   "camara": "deriva lateral con el abanico",
+   "transicion": "corte",
+   "anclas": {
+    "luz": "luz",
+    "blanca": "blanca",
+    "trae": "trae",
+    "todos": "todos",
+    "colores": "colores"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "luz",
+     -18,
+     -8
+    ],
+    [
+     "aire",
+     "ini",
+     -24
+    ],
+    [
+     "whip",
+     "trae",
+     -18,
+     -10
+    ],
+    [
+     "impacto",
+     "trae",
+     -19
+    ],
+    [
+     "tick",
+     "todos",
+     -16,
+     -5
+    ],
+    [
+     "tick",
+     "todos",
+     -16,
+     1
+    ],
+    [
+     "tick",
+     "todos",
+     -15,
+     7
+    ],
+    [
+     "magia",
+     "todos",
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "entrar",
+   "frase": "Entremos a una hoja.",
+   "ilustracion": "Una hoja enorme con sus nervios y la mariquita",
+   "animacion": "La lupa se abre sobre la hoja y crece hasta llenar el cuadro",
+   "camara": "empuje a través de la hoja",
+   "transicion": "corte",
+   "anclas": {
+    "hoja": "hoja"
+   },
+   "sfx": [
+    [
+     "pop",
+     "ini",
+     -19,
+     4
+    ],
+    [
+     "pop",
+     "hoja",
+     -14,
+     -8
+    ],
+    [
+     "zoom",
+     "hoja",
+     -14,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "celulas",
+   "frase": "Está hecha de células, y adentro flotan cloroplastos.",
+   "ilustracion": "Corte transversal de la hoja: epidermis, células en empalizada, tejido esponjoso y estoma",
+   "animacion": "Las células brotan una a una; luego los cloroplastos dentro de ellas",
+   "camara": "empuje a una célula",
+   "transicion": "lupa",
+   "anclas": {
+    "celulas": "células",
+    "flotan": "flotan",
+    "cloro": "cloroplastos"
+   },
+   "sfx": [
+    [
+     "tick",
+     "células",
+     -17,
+     -4
+    ],
+    [
+     "tick",
+     "células",
+     -17,
+     1
+    ],
+    [
+     "tick",
+     "células",
+     -17,
+     6
+    ],
+    [
+     "pop",
+     "flotan",
+     -19,
+     -6
+    ],
+    [
+     "pop",
+     "flotan",
+     -18,
+     0
+    ],
+    [
+     "pop",
+     "flotan",
+     -18,
+     6
+    ],
+    [
+     "pop",
+     "flotan",
+     -19,
+     11
+    ],
+    [
+     "whoosh",
+     "cloroplastos",
+     -17,
+     -8
+    ]
+   ]
+  },
+  {
+   "id": "millon",
+   "frase": "En un milímetro cuadrado hay como medio millón.",
+   "ilustracion": "Regla con un pedacito de hoja; lupa sobre 1 mm² con 500 cloroplastos (cada uno vale mil)",
+   "animacion": "Se traza la medida, se abre la lupa, el contador sube a 500.000 y los puntos se encienden",
+   "camara": "fija, foco oscuro",
+   "transicion": "corte",
+   "anclas": {
+    "mm": "milímetro",
+    "hay": "hay",
+    "millon": "millón"
+   },
+   "sfx": [
+    [
+     "tick",
+     "milímetro",
+     -16
+    ],
+    [
+     "pop",
+     "hay",
+     -14,
+     -14
+    ],
+    [
+     "contador",
+     "hay",
+     -13,
+     -4
+    ],
+    [
+     "impacto",
+     "millón",
+     -15,
+     8
+    ],
+    [
+     "remate",
+     "millón",
+     -20,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "cloroplasto",
+   "frase": "Ahí vive la clorofila, una trampa para la luz.",
+   "ilustracion": "Cloroplasto en corte con sus pilas de tilacoides y moléculas de clorofila en la membrana",
+   "animacion": "Los discos se apilan uno a uno, la clorofila se enciende, la cámara entra a un disco",
+   "camara": "empuje al disco",
+   "transicion": "corte",
+   "anclas": {
+    "vive": "vive",
+    "clorofila": "clorofila",
+    "trampa": "trampa"
+   },
+   "sfx": [
+    [
+     "tick",
+     "ini",
+     -19,
+     2
+    ],
+    [
+     "tick",
+     "ini",
+     -19,
+     8
+    ],
+    [
+     "tick",
+     "ini",
+     -18,
+     14
+    ],
+    [
+     "tick",
+     "ini",
+     -18,
+     20
+    ],
+    [
+     "tick",
+     "ini",
+     -17,
+     26
+    ],
+    [
+     "brillo",
+     "clorofila",
+     -15
+    ],
+    [
+     "zoom",
+     "trampa",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "trampa",
+   "frase": "Atrapa la azul. Atrapa la roja.",
+   "ilustracion": "Fila de clorofilas ancladas en la membrana del tilacoide",
+   "animacion": "Un paquete de luz azul cae y se apaga en una clorofila, que se enciende; luego uno rojo",
+   "camara": "seguimiento corto hacia cada captura",
+   "transicion": "corte",
+   "anclas": {
+    "a1": "Atrapa",
+    "azul": "azul",
+    "a2": "Atrapa#2",
+    "roja": "roja"
+   },
+   "sfx": [
+    [
+     "whip",
+     "Atrapa",
+     -15
+    ],
+    [
+     "impacto",
+     "azul",
+     -14,
+     -2
+    ],
+    [
+     "brillo",
+     "azul",
+     -19
+    ],
+    [
+     "whip",
+     "Atrapa#2",
+     -15
+    ],
+    [
+     "impacto",
+     "roja",
+     -13,
+     -2
+    ],
+    [
+     "brillo",
+     "roja",
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "azucar",
+   "frase": "Y con esa energía la planta fabrica azúcar.",
+   "ilustracion": "Mata con hojas en rayos X, tallo y un tomate",
+   "animacion": "Cristales de azúcar salen de las hojas, bajan por el tallo y el fruto crece y se pone rojo",
+   "camara": "baja de la hoja al fruto",
+   "transicion": "corte",
+   "anclas": {
+    "energia": "energía",
+    "fabrica": "fabrica",
+    "azucar": "azúcar"
+   },
+   "sfx": [
+    [
+     "aire",
+     "ini",
+     -23
+    ],
+    [
+     "pop",
+     "fabrica",
+     -18,
+     -6
+    ],
+    [
+     "tick",
+     "fabrica",
+     -17,
+     2
+    ],
+    [
+     "tick",
+     "fabrica",
+     -17,
+     8
+    ],
+    [
+     "tick",
+     "fabrica",
+     -16,
+     14
+    ],
+    [
+     "pop",
+     "azúcar",
+     -13,
+     -6
+    ],
+    [
+     "remate",
+     "azúcar",
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "rebote",
+   "frase": "¿Y la verde? Esa casi no la atrapa: una parte rebota y llega a tus ojos.",
+   "ilustracion": "La hoja de cerca y una niña que la mira",
+   "animacion": "El rayo verde cae en la hoja, rebota y viaja hasta el ojo, que se ilumina y se abre",
+   "camara": "sigue al rayo de la hoja a los ojos",
+   "transicion": "corte",
+   "anclas": {
+    "verde": "verde",
+    "casi": "casi",
+    "rebota": "rebota",
+    "llega": "llega",
+    "ojos": "ojos"
+   },
+   "sfx": [
+    [
+     "whip",
+     "verde",
+     -17
+    ],
+    [
+     "pop",
+     "casi",
+     -13,
+     4
+    ],
+    [
+     "pop",
+     "atrapa",
+     -15
+    ],
+    [
+     "pop",
+     "una",
+     -16
+    ],
+    [
+     "whoosh",
+     "rebota",
+     -15
+    ],
+    [
+     "impacto",
+     "rebota",
+     -17,
+     -2
+    ],
+    [
+     "magia",
+     "ojos",
+     -15
+    ],
+    [
+     "cierre",
+     "ojos",
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "vieja",
+   "frase": "Cuando la hoja envejece, la clorofila se descompone y sale el amarillo que siempre estuvo ahí.",
+   "ilustracion": "Una hoja grande sobre foco oscuro que pasa de verde a amarillo",
+   "animacion": "Los puntos de clorofila se encogen desde el borde y dejan ver el amarillo; el medidor de clorofila baja a cero",
+   "camara": "deriva y leve giro",
+   "transicion": "corte",
+   "anclas": {
+    "envejece": "envejece",
+    "clorofila": "clorofila",
+    "des": "descompone",
+    "sale": "sale",
+    "amarillo": "amarillo",
+    "siempre": "siempre"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "envejece",
+     -20
+    ],
+    [
+     "reverso",
+     "descompone",
+     -16,
+     -8
+    ],
+    [
+     "tick",
+     "se",
+     -20
+    ],
+    [
+     "brillo",
+     "amarillo",
+     -15
+    ],
+    [
+     "pop",
+     "siempre",
+     -14,
+     -3
+    ],
+    [
+     "tick",
+     "estuvo",
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "devuelve",
+   "frase": "Así que el verde no es lo que la planta se queda: es lo que te devuelve.",
+   "ilustracion": "La mata protagonista con los tres colores de luz",
+   "animacion": "Azul y rojo entran y se apagan en las hojas; el verde sale en todas las direcciones",
+   "camara": "se aleja con el verde",
+   "transicion": "corte",
+   "anclas": {
+    "verde": "verde",
+    "queda": "queda",
+    "es": "es#2",
+    "devuelve": "devuelve"
+   },
+   "sfx": [
+    [
+     "whip",
+     "verde",
+     -19,
+     -10
+    ],
+    [
+     "pop",
+     "verde",
+     -17,
+     3
+    ],
+    [
+     "pop",
+     "verde",
+     -17,
+     16
+    ],
+    [
+     "pop",
+     "queda",
+     -17
+    ],
+    [
+     "riser",
+     "es#2",
+     -19,
+     -14
+    ],
+    [
+     "impacto",
+     "devuelve",
+     -11
+    ],
+    [
+     "magia",
+     "devuelve",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "otra",
+   "frase": "Ahora mira otra vez una hoja.",
+   "ilustracion": "El jardín del inicio, con el mismo encuadre",
+   "animacion": "La cámara llega al encuadre del primer cuadro (bucle)",
+   "camara": "aterriza en el cuadro 0",
+   "transicion": "continua",
+   "anclas": {
+    "mira": "mira",
+    "hoja": "hoja"
+   },
+   "sfx": [
+    [
+     "noche",
+     "ini",
+     -24
+    ],
+    [
+     "whoosh",
+     "otra",
+     -18
+    ],
+    [
+     "cierre",
+     "hoja",
+     -17
+    ]
+   ]
+  }
+ ],
+ "musica_curva": [
+  [
+   0,
+   0
   ],
-  "escenas": [
-    { "id": "jardin", "frase": "¿Por qué las plantas son verdes, si el verde es la luz que menos atrapan?", "ilustracion": "Una mata protagonista al amanecer, suelo en corte con raíces, retoños alrededor, mariquita", "animacion": "Hojas respiran, brotan 8 retoños uno a uno; caen un rayo azul, uno rojo y uno verde: solo el verde rebota", "camara": "quieta con deriva, empuje en 'verde'", "transicion": "inicio", "anclas": { "verdes": "verdes", "verde": "verde", "luz": "luz", "menos": "menos" }, "sfx": [["pop", "verdes", -20], ["pop", "luz", -20], ["brillo", "menos", -18]] },
-    { "id": "sol", "frase": "La luz del sol parece blanca, pero trae todos los colores.", "ilustracion": "Sol, haz blanco, prisma y abanico de colores", "animacion": "El haz se dibuja, el prisma cae, el abanico se abre banda por banda", "camara": "deriva lateral con el abanico", "transicion": "corte", "anclas": { "luz": "luz", "blanca": "blanca", "trae": "trae", "todos": "todos", "colores": "colores" }, "sfx": [["impacto", "trae", -20], ["brillo", "todos", -16]] },
-    { "id": "entrar", "frase": "Entremos a una hoja.", "ilustracion": "Una hoja enorme con sus nervios y la mariquita", "animacion": "La lupa se abre sobre la hoja y crece hasta llenar el cuadro", "camara": "empuje a través de la hoja", "transicion": "corte", "anclas": { "hoja": "hoja" }, "sfx": [["zoom", "una", -15]] },
-    { "id": "celulas", "frase": "Está hecha de células, y adentro flotan cloroplastos.", "ilustracion": "Corte transversal de la hoja: epidermis, células en empalizada, tejido esponjoso y estoma", "animacion": "Las células brotan una a una; luego los cloroplastos dentro de ellas", "camara": "empuje a una célula", "transicion": "lupa", "anclas": { "celulas": "células", "flotan": "flotan", "cloro": "cloroplastos" }, "sfx": [["pop", "células", -19], ["pop", "flotan", -19], ["whoosh", "adentro", -18]] },
-    { "id": "millon", "frase": "En un milímetro cuadrado hay como medio millón.", "ilustracion": "Regla con un pedacito de hoja; lupa sobre 1 mm² con 500 cloroplastos (cada uno vale mil)", "animacion": "Se traza la medida, se abre la lupa, el contador sube a 500.000 y los puntos se encienden", "camara": "fija, foco oscuro", "transicion": "corte", "anclas": { "mm": "milímetro", "hay": "hay", "millon": "millón" }, "sfx": [["tick", "milímetro", -18], ["contador", "hay", -15], ["impacto", "millón", -17]] },
-    { "id": "cloroplasto", "frase": "Ahí vive la clorofila, una trampa para la luz.", "ilustracion": "Cloroplasto en corte con sus pilas de tilacoides y moléculas de clorofila en la membrana", "animacion": "Los discos se apilan uno a uno, la clorofila se enciende, la cámara entra a un disco", "camara": "empuje al disco", "transicion": "corte", "anclas": { "vive": "vive", "clorofila": "clorofila", "trampa": "trampa" }, "sfx": [["pop", "vive", -20], ["brillo", "clorofila", -17], ["zoom", "trampa", -15]] },
-    { "id": "trampa", "frase": "Atrapa la azul. Atrapa la roja.", "ilustracion": "Fila de clorofilas ancladas en la membrana del tilacoide", "animacion": "Un paquete de luz azul cae y se apaga en una clorofila, que se enciende; luego uno rojo", "camara": "seguimiento corto hacia cada captura", "transicion": "corte", "anclas": { "a1": "Atrapa", "azul": "azul", "a2": "Atrapa#2", "roja": "roja" }, "sfx": [["whip", "Atrapa", -17], ["impacto", "azul", -15], ["whip", "Atrapa#2", -17], ["impacto", "roja", -15]] },
-    { "id": "azucar", "frase": "Y con esa energía la planta fabrica azúcar.", "ilustracion": "Mata con hojas en rayos X, tallo y un tomate", "animacion": "Cristales de azúcar salen de las hojas, bajan por el tallo y el fruto crece y se pone rojo", "camara": "baja de la hoja al fruto", "transicion": "corte", "anclas": { "energia": "energía", "fabrica": "fabrica", "azucar": "azúcar" }, "sfx": [["pop", "fabrica", -18], ["remate", "azúcar", -20]] },
-    { "id": "rebote", "frase": "¿Y la verde? Esa casi no la atrapa: una parte rebota y llega a tus ojos.", "ilustracion": "La hoja de cerca y una niña que la mira", "animacion": "El rayo verde cae en la hoja, rebota y viaja hasta el ojo, que se ilumina y se abre", "camara": "sigue al rayo de la hoja a los ojos", "transicion": "corte", "anclas": { "verde": "verde", "casi": "casi", "rebota": "rebota", "llega": "llega", "ojos": "ojos" }, "sfx": [["whoosh", "verde", -18], ["impacto", "rebota", -16], ["whoosh", "llega", -18], ["brillo", "ojos", -15]] },
-    { "id": "vieja", "frase": "Cuando la hoja envejece, la clorofila se descompone y sale el amarillo que siempre estuvo ahí.", "ilustracion": "Una hoja grande sobre foco oscuro que pasa de verde a amarillo", "animacion": "Los puntos de clorofila se encogen desde el borde y dejan ver el amarillo; el medidor de clorofila baja a cero", "camara": "deriva y leve giro", "transicion": "corte", "anclas": { "envejece": "envejece", "clorofila": "clorofila", "des": "descompone", "sale": "sale", "amarillo": "amarillo", "siempre": "siempre" }, "sfx": [["reverso", "descompone", -17], ["brillo", "amarillo", -16]] },
-    { "id": "devuelve", "frase": "Así que el verde no es lo que la planta se queda: es lo que te devuelve.", "ilustracion": "La mata protagonista con los tres colores de luz", "animacion": "Azul y rojo entran y se apagan en las hojas; el verde sale en todas las direcciones", "camara": "se aleja con el verde", "transicion": "corte", "anclas": { "verde": "verde", "queda": "queda", "es": "es#2", "devuelve": "devuelve" }, "sfx": [["pop", "queda", -19], ["riser", "lo#2", -20], ["impacto", "devuelve", -14]] },
-    { "id": "otra", "frase": "Ahora mira otra vez una hoja.", "ilustracion": "El jardín del inicio, con el mismo encuadre", "animacion": "La cámara llega al encuadre del primer cuadro (bucle)", "camara": "aterriza en el cuadro 0", "transicion": "continua", "anclas": { "mira": "mira", "hoja": "hoja" }, "sfx": [["whoosh", "otra", -19]] }
+  [
+   "sol",
+   -1
+  ],
+  [
+   "entrar",
+   1
+  ],
+  [
+   "celulas",
+   1
+  ],
+  [
+   "millon",
+   -2
+  ],
+  [
+   "cloroplasto",
+   0
+  ],
+  [
+   "trampa",
+   3
+  ],
+  [
+   "azucar",
+   1
+  ],
+  [
+   "rebote",
+   -1
+  ],
+  [
+   "vieja",
+   -5
+  ],
+  [
+   "vieja:amarillo",
+   -2
+  ],
+  [
+   "devuelve",
+   -1
+  ],
+  [
+   "devuelve:es",
+   -7
+  ],
+  [
+   "devuelve:devuelve",
+   4
+  ],
+  [
+   "otra",
+   1
   ]
+ ]
 }
