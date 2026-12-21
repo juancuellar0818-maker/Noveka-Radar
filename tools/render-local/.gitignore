@@ -8,3 +8,4 @@ logs/
 estado/
 public/
 blender/
+src/*.gen.tsx

@@ -29,3 +29,13 @@ Las ilustraciones de `tools/render-local/src/dato/temas/` (gato, ojo en corte, r
 - Visión del gato: Woodgreen Pets Charity, PetMD (revisado por veterinario, feb. 2026), MSD Veterinary Manual (versión para dueños), Wikipedia (Tapetum lucidum, Lens, Cornea, Cat senses; texto CC BY-SA, solo consultado).
 - Hojas verdes: John Innes Centre (blog, 2019), The Open University – OpenLearn, WebExhibits "Causes of Color", CUNY City Tech OpenLab, OpenStax Biology 2e 8.1 (CC BY 4.0, solo consultado), NASA Science (luz visible).
 - Música y efectos: sintetizados en local por `tools/render-local` (propios).
+
+## Datos vectoriales (skill `diseno-datos`), 2026-12-21
+
+| Asset | Dónde está | Origen | Licencia | Notas |
+|---|---|---|---|---|
+| Archivo (variable) | npm `@fontsource-variable/archivo` 5.3.1 | Omnibus-Type (Google Fonts) | SIL OFL 1.1 | Títulos y marca |
+| JetBrains Mono | npm `@fontsource/jetbrains-mono` 5.3.1 | JetBrains (Google Fonts) | SIL OFL 1.1 | Etiquetas y contadores |
+| Ilustraciones de `videos-datos/plantas-verdes` | `tools/render-local/videos-datos/plantas-verdes/` | SVG dibujado con código para este video | Propio | Nada calcado ni tomado de la referencia de estilo |
+| Música "Envision" | `assets/audio/manifest.json` | Kevin MacLeod, incompetech.com | CC BY 4.0 | **Exige crédito en la publicación** |
+| Video de referencia de estilo | Solo local, fuera de git | Terceros | Sin licencia | Solo para medir el estilo; nada de él entra a los videos |

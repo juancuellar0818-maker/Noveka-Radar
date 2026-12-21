@@ -21,3 +21,6 @@ assets/audio/musica/*/
 !assets/audio/musica/propia/
 assets/audio/musica/propia/*.wav
 assets/audio/sfx/descargas/
+
+# Video de referencia de terceros y sus cuadros: solo estudio local, nunca al repo (es publico).
+referencias/estilo-datos/
