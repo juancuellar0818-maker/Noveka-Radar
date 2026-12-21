@@ -19,3 +19,9 @@ Lo calificado en la vuelta 2 fue el primer render, con "DESCOMPONE" fuera de zon
 1. Títulos: dos tamaños de letra en un mismo bloque; "MILLÓN." y "AZÚCAR." tocan el dibujo. Corrección: un solo cuerpo por bloque y bajar esos dibujos 60 a 90 px.
 2. Etiquetas: "AZUL" se borra antes de completarse (21,2 s) y a los 38,4 s entra luz roja cuando la etiqueta aún va en "SE QUEDA: AZUL". Corrección: sostener cada etiqueta 0,6 s completa y atar "Y ROJA" al rayo rojo.
 3. Fondos de enfoque casi negros y parecidos (5,6 s, 16,6 s, 23,9 s, 31,2 s) y uniones flojas (tallo del fruto, pecíolo, patas de la mariquita).
+
+## Vuelta 3: voz real (21 dic 2026, pedida por Juan José; sin nueva calificación ciega)
+- Voz Liam, eleven_v4, una toma, 41,4 s. Los tiempos por palabra coinciden con las pausas reales del audio (±0,08 s).
+- Aplicadas las brechas 1 y 2 en el kit: un solo tamaño de título por bloque y `sostiene_min_cuadros` para las etiquetas. Pendiente la 3 (fondos oscuros parecidos y uniones flojas).
+- Con voz, `vector-cierre.mjs` baja 7 dB los efectos fuertes: antes pisaban cinco palabras.
+- Medido: −14,3 LUFS, pico −1,8 dBTP, voz 16,7 LU sobre la música, 0 pruebas bloqueadas, render 243 s.

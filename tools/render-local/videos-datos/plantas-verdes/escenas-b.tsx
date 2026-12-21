@@ -49,7 +49,7 @@ export const Trampa: React.FC<E> = ({ f, d, a }) => {
       <Luz f={f} de={[1120, 330]} a={[X[i2], Y - 30]} k={va(f, c2 - 13, 13, CURVA.lineal)} color={ROJA} ancho={22} amp={30} largo={330} onda={120} op={1 - va(f, c2, 4)} /><Chispa f={f} t0={c2} x={X[i2]} y={Y} color="#FF8A6B" r={210} n={12} />
       {[[c1, i1, "#9CC8FF", 3], [c2, i2, "#FFB09A", -3]].map(([c, i, col, v]) => f > (c as number) + 6 && <circle key={i} cx={X[i as number]} cy={Y} r={128 + vive(f, 5, 20)} fill="none" stroke={col as string} strokeWidth={5} strokeDasharray="16 14" transform={`rotate(${f * (v as number)} ${X[i as number]} ${Y})`} />)}
     </Capa><SombraTitulo color="#0C1650" />
-    <Etiqueta f={f} t0={c1 + 2} t1={a.a2 - 8} texto="AZUL: ATRAPADA" x={440} y={560} color="#8FC4FF" a={aPantalla(cam, X[i1], Y - 70)} />
+    <Etiqueta f={f} t0={Math.max(0, c1 - 6)} t1={a.a2 - 8} texto="AZUL: ATRAPADA" x={440} y={560} color="#8FC4FF" a={aPantalla(cam, X[i1], Y - 70)} />
     <Etiqueta f={f} t0={c2 + 2} texto="ROJA: ATRAPADA" x={150} y={560} color="#FF9A86" a={aPantalla(cam, X[i2], Y - 70)} />
   </Lienzo>;
 };
@@ -60,7 +60,7 @@ const RAMA: P2[] = [[330, 1330], [350, 1080], [440, 860], [600, 800], [720, 860]
 const HOJAS_AZ: number[][] = [[372, 990, -72, 330, 104], [430, 870, -34, 350, 112], [560, 800, 18, 320, 104]];
 const enCamino = (p: P2[], t: number): P2 => { const n = p.length - 1, s = lim(t) * n, i = Math.min(n - 1, Math.floor(s)), u = s - i; return [mezcla(p[i][0], p[i + 1][0], u), mezcla(p[i][1], p[i + 1][1], u)]; };
 export const Azucar: React.FC<E> = ({ f, d, a }) => {
-  const cam = camaraEn(f, [{ t: 0, z: 1.3, x: 420, y: 760 }, { t: a.fabrica - 4, z: 1.24, x: 440, y: 790, curva: "lineal" }, { t: a.azucar + 4, z: 1.12, x: 570, y: 950, curva: "camara" }, { t: d + 4, z: 1.18, x: 590, y: 965, curva: "lineal" }]);
+  const cam = camaraEn(f, [{ t: 0, z: 1.3, x: 420, y: 760 }, { t: a.fabrica - 4, z: 1.24, x: 440, y: 790, curva: "lineal" }, { t: a.azucar + 4, z: 1.1, x: 570, y: 860, curva: "camara" }, { t: d + 4, z: 1.14, x: 590, y: 872, curva: "lineal" }]);
   const R = mezcla(92, 172, crece(f, a.azucar - 6)), rojo = va(f, a.fabrica + 4, a.azucar - a.fabrica + 4);
   return <Lienzo><Foco f={f} cy={880} centro="#16284A" /><Capa cam={cam}>
     <Halo x={720} y={1040} r={430} color="#FF7A4D" op={0.35 * rojo} />
@@ -80,7 +80,7 @@ export const Azucar: React.FC<E> = ({ f, d, a }) => {
     <Chispa f={f} t0={a.azucar} x={750} y={1080} color="#FFD0B8" r={270} n={14} />
   </Capa><SombraTitulo color={C.foco} op={0.5} />
     <Etiqueta f={f} t0={Math.max(0, a.energia - 8)} t1={a.azucar - 8} texto="ENERGÍA" x={86} y={490} a={aPantalla(cam, 318, 660)} />
-    <Etiqueta f={f} t0={a.azucar - 1} texto="AZÚCAR" x={130} y={1210} color={C.crema} a={aPantalla(cam, 660, 1090)} />
+    <Etiqueta f={f} t0={a.azucar - 1} texto="AZÚCAR" x={130} y={1310} color={C.crema} a={aPantalla(cam, 660, 1090)} />
   </Lienzo>;
 };
 

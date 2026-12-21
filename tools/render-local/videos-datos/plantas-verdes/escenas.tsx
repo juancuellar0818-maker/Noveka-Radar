@@ -74,7 +74,7 @@ const JardinDevuelve: React.FC<E> = ({ f, d, a }) => {
       {Array.from({ length: 13 }, (_, i) => { const an = -Math.PI * (0.02 + (i / 12) * 0.96); return <Luz key={i} f={f} de={[540 + Math.cos(an) * 90, 800 + Math.sin(an) * 90]} a={[540 + Math.cos(an) * 900, 800 + Math.sin(an) * 900]} k={va(f, a.devuelve - 4 + (i % 4) * 5, 34, CURVA.lineal)} color={VLUZ} ancho={15} largo={260} />; })}
     </>} />
     <SombraTitulo /><Destello f={f} t={a.devuelve} max={0.35} color="#C8FF9E" />
-    <Etiqueta f={f} t0={a.queda - 14} t1={a.devuelve - 6} texto="SE QUEDA: AZUL Y ROJA" x={300} y={1080} color="#8FC4FF" a={aPantalla(cam, 540, 830)} />
+    <Etiqueta f={f} t0={a.verde + 3} t1={a.devuelve - 6} texto="SE QUEDA: AZUL Y ROJA" x={300} y={1080} color="#8FC4FF" a={aPantalla(cam, 540, 830)} />
     <Etiqueta f={f} t0={a.devuelve + 1} texto="TE DEVUELVE: VERDE" x={330} y={1100} a={aPantalla(cam, 560, 800)} />
   </Lienzo>;
 };
@@ -158,7 +158,7 @@ const Celulas: React.FC<E> = ({ f, d, a }) => {
 /* ═════════ medio millón por mm² ═════════ */
 const NUBE500: P2[] = Array.from({ length: 500 }, (_, i) => { const an = i * 2.39996, r = Math.sqrt((i + 0.5) / 500) * 270; return [Math.cos(an) * r, Math.sin(an) * r]; });
 const Millon: React.FC<E> = ({ f, d, a }) => {
-  const R = 292 * crece(f, a.hay - 14), cx = 540, cy = 800, id = useId("mi"), z = 1 + 0.03 * (f / d), k = va(f, a.hay - 4, a.millon + 8 - (a.hay - 4), CURVA.viaje), P = (x: number, y: number): P2 => [540 + (x - 540) * z, 925 + (y - 925) * z];
+  const R = 262 * crece(f, a.hay - 14), cx = 540, cy = 850, id = useId("mi"), z = 1 + 0.03 * (f / d), k = va(f, a.hay - 4, a.millon + 8 - (a.hay - 4), CURVA.viaje), P = (x: number, y: number): P2 => [540 + (x - 540) * z, 925 + (y - 925) * z];
   return <Lienzo><Foco f={f} cy={860} />
     <g transform={`translate(540 925) scale(${z}) translate(-540 -925)`}>
       <g transform={`translate(0 ${mezcla(60, 0, brinca(f, 0, "suave"))})`}>
@@ -170,10 +170,10 @@ const Millon: React.FC<E> = ({ f, d, a }) => {
       </g>
       {R > 4 && <path d={`M${cx - R * 0.93} ${cy + R * 0.38}L538 1092M${cx + R * 0.93} ${cy + R * 0.38}L566 1092`} stroke={C.lima} strokeWidth={4} opacity={0.8} />}
       <Lupa x={cx} y={cy} r={R}><rect x={200} y={450} width={700} height={700} fill="#0A4A4C" /><Trama caja={[230, 490, 620, 620]} color="#052F38" g={{ ang: 45, desde: 900, hasta: 1350, max: 0.9 }} />
-        {NUBE500.map(([x, y], i) => { const on = lim((k * 506 - i) / 6); return <g key={i} transform={`translate(${cx + x} ${cy + y}) rotate(${((i * 47) % 180) + vive(f, 10, 80, i)}) scale(${on ? 1 + 0.6 * Math.sin(Math.PI * on) : 0.55})`}><ellipse rx={9.4} ry={6.2} fill={on ? (i % 3 ? "#3FD468" : "#8DEB6E") : "#0F6A5E"} />{on > 0 && <ellipse cx={-3} cy={-2} rx={2.6} ry={1.4} fill="#F0FFD8" />}</g>; })}</Lupa>
+        {NUBE500.map(([x, y], i) => { const on = lim((k * 506 - i) / 6); return <g key={i} transform={`translate(${cx + x * 0.9} ${cy + y * 0.9}) rotate(${((i * 47) % 180) + vive(f, 10, 80, i)}) scale(${on ? 1 + 0.6 * Math.sin(Math.PI * on) : 0.55})`}><ellipse rx={9.4} ry={6.2} fill={on ? (i % 3 ? "#3FD468" : "#8DEB6E") : "#0F6A5E"} />{on > 0 && <ellipse cx={-3} cy={-2} rx={2.6} ry={1.4} fill="#F0FFD8" />}</g>; })}</Lupa>
     </g><SombraTitulo color={C.foco} op={0.4} />
     <Etiqueta f={f} t0={a.mm} texto="1 MM²" x={690} y={1010} a={P(566, 1106)} />
-    <Etiqueta f={f} t0={a.hay + 8} texto="CADA PUNTO = MIL" x={86} y={510} color={C.crema} cuerpo={26} a={P(395, 620)} />
+    <Etiqueta f={f} t0={a.hay + 8} texto="CADA PUNTO = MIL" x={86} y={570} color={C.crema} cuerpo={26} a={P(415, 672)} />
     <Contador f={f} t0={a.hay - 4} t1={a.millon + 8} hasta={500000} x={200} y={1345} cuerpo={74} formato={(n) => { const s = String(Math.round(n / 1000) * 1000).padStart(6, "0"); return s.slice(0, 3) + "." + s.slice(3); }} rotulo={["CLOROPLASTOS", "EN 1 MM²"]} />
   </Lienzo>;
 };

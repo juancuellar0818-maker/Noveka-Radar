@@ -10,10 +10,11 @@ const ANCHO_MONO = 0.6; // JetBrains Mono: 600/1000 por letra
 export type Grupo = { ini: number; fin: number; lineas: { w: string; f: number; clave?: boolean; color?: string }[][] };
 export const Titulo: React.FC<{ f: number; grupos: Grupo[] }> = ({ f, grupos }) => {
   const g = grupos.find((x) => f >= x.ini && f < x.fin); if (!g) return null; const t = T.titulo;
+  const cuerpo = Math.min(t.cuerpo, 745 / (0.815 * Math.max(...g.lineas.map((l) => l.map((p) => p.w).join(" ").length)))); // un solo tamaño por bloque: manda la línea más larga
   return (
     <AbsoluteFill data-qa="titulo">
       {g.lineas.map((l, i) => (
-        <div key={i} style={{ position: "absolute", left: 0, width: 1080, top: t.tapa_linea1 + i * t.salto_linea - 24, height: 100, lineHeight: "100px", textAlign: "center", whiteSpace: "nowrap", fontFamily: TIT, fontWeight: 900, fontVariationSettings: `"wdth" ${T.fuentes.titulo.ancho_wdth}, "wght" 900`, fontSize: Math.min(t.cuerpo, 745 / (0.815 * Math.max(1, l.map((p) => p.w).join(" ").length))), /* una palabra muy larga se encoge, no se corta */ letterSpacing: "0.002em", color: C.titulo }}>
+        <div key={i} style={{ position: "absolute", left: 0, width: 1080, top: t.tapa_linea1 + i * t.salto_linea - 24, height: 100, lineHeight: "100px", textAlign: "center", whiteSpace: "nowrap", fontFamily: TIT, fontWeight: 900, fontVariationSettings: `"wdth" ${T.fuentes.titulo.ancho_wdth}, "wght" 900`, fontSize: cuerpo, letterSpacing: "0.002em", color: C.titulo }}>
           {l.map((p, j) => { const k = va(f, p.f, t.entrada_cuadros, CURVA.lineal); return <span key={j} data-qa="palabra" style={{ display: "inline-block", marginLeft: j ? "0.24em" : 0, opacity: k, transform: `translateY(${(1 - k) * t.sube_px}px)`, color: p.color ?? (p.clave ? C.clave : undefined), textShadow: "0 3px 14px rgba(4,6,24,.55), 0 1px 3px rgba(4,6,24,.5)" }}>{p.w}</span>; })}
         </div>
       ))}
@@ -24,7 +25,8 @@ export const Titulo: React.FC<{ f: number; grupos: Grupo[] }> = ({ f, grupos }) 
 export const SombraTitulo: React.FC<{ color?: string; op?: number }> = ({ color = C.noche, op = 0.72 }) => { const id = useId("st"); return <><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={op * 0.8} /><stop offset=".55" stopColor={color} stopOpacity={op} /><stop offset="1" stopColor={color} stopOpacity="0" /></linearGradient></defs><rect data-qa="deco" width="1080" height="640" fill={`url(#${id})`} /></>; };
 
 /* ── etiqueta: monoespaciada, letra a letra, barra lateral y línea al objeto ── */
-export const Etiqueta: React.FC<{ f: number; t0: number; t1?: number; texto: string; x: number; y: number; a?: [number, number]; color?: string; cuerpo?: number; objeto?: string }> = ({ f, t0, t1 = 1e9, texto, x, y, a, color = C.lima, cuerpo = T.etiqueta.cuerpo, objeto }) => {
+export const Etiqueta: React.FC<{ f: number; t0: number; t1?: number; texto: string; x: number; y: number; a?: [number, number]; color?: string; cuerpo?: number; objeto?: string }> = ({ f, t0, t1: pide = 1e9, texto, x, y, a, color = C.lima, cuerpo = T.etiqueta.cuerpo, objeto }) => {
+  const t1 = Math.max(pide, t0 + T.etiqueta.escribe_max_cuadros + T.etiqueta.sostiene_min_cuadros); // siempre se alcanza a leer completa
   if (f < t0 || f > t1 + 6) return null;
   const n = 1 + Math.floor((f - t0) / Math.min(T.etiqueta.cuadros_por_letra, T.etiqueta.escribe_max_cuadros / texto.length)), sale = f > t1 ? 1 - (f - t1) / 6 : 1, letras = f > t1 ? Math.ceil(texto.length * sale) : lim(n, 0, texto.length);
   const w = texto.length * cuerpo * ANCHO_MONO + 44, h = cuerpo * 1.82, abre = va(f, t0, 5), ln = va(f, t0 + 2, 9, CURVA.viaje);
