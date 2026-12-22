@@ -1,0 +1,50 @@
+{
+ "estado": "borrador",
+ "nota": "No está en Supabase ni programado.",
+ "piezas": [
+  {
+   "id": "dos-tobys",
+   "carril": "historia_noveka",
+   "objetivo": "que un dueño de negocio se reconozca en el enredo",
+   "publico": "negocios que atienden con cita",
+   "embudo": "descubrimiento",
+   "portada": "Perro rapado mirando a cámara. Texto: Ese no es mi perro",
+   "descripcion": "Dos Tobys, una sola máquina de afeitar. ¿Te ha pasado con un cliente? Historia de ficción. Link en la bio.",
+   "hashtags": [
+    "#peluqueriacanina",
+    "#perros",
+    "#emprendedorescolombia"
+   ],
+   "comentario_fijado": "¿Cuál ha sido el enredo más grande en tu negocio?",
+   "hora": "franja habitual de historias; fuera de la prueba de TikTok 3 p. m.",
+   "experimento": {
+    "variable": "entrada de Noveka",
+    "hipotesis": "si el asistente cierra el chiste en vez de presentarse, menos gente se va al final",
+    "medir": "retención de los últimos 6 s frente a historias anteriores"
+   },
+   "pendiente": "confirmar que el asistente puede pedir y recibir la foto"
+  },
+  {
+   "id": "cuervos-mascara",
+   "carril": "datos",
+   "objetivo": "entretenimiento, sin venta",
+   "publico": "general",
+   "embudo": "alcance",
+   "portada": "La máscara con un cuervo encima. Texto: ¿Por qué a él?",
+   "descripcion": "Atraparon siete cuervos con una máscara y años después otros todavía le gritaban. Fuentes: Marzluff y otros (2010); Cornell, Marzluff y Pecoraro (2012); National Wildlife Federation.",
+   "hashtags": [
+    "#cuervos",
+    "#datoscuriosos",
+    "#animales"
+   ],
+   "comentario_fijado": "¿Qué animal te ha guardado rencor a ti?",
+   "hora": "franja habitual de datos; fuera de la prueba de TikTok 3 p. m.",
+   "experimento": {
+    "variable": "duración",
+    "hipotesis": "22 s retiene más que 33 s con el mismo gancho",
+    "medir": "segundos vistos y completo"
+   },
+   "pendiente": "una vuelta de recorte y leer la fuente primaria del 47 de 53"
+  }
+ ]
+}

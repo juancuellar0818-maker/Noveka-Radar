@@ -1,0 +1,121 @@
+{
+ "id": "perro",
+ "version": "v3",
+ "carril": "historia_noveka",
+ "dur": 31,
+ "titulo": "Los dos Tobys",
+ "bajada": "Historia con Noveka · 31 s · bocetos de encuadre, no el estilo final",
+ "planos": [
+  {
+   "s0": 0,
+   "s1": 3,
+   "plano": "medio, tres personajes",
+   "voz": "¡Quedó divino! Ese no es mi perro.",
+   "texto": "Ese no es mi perro",
+   "accion": "Nidia, peluquera canina, entrega un perro rapado con moño; la señora ni estira los brazos",
+   "sonido": "campanita, silencio incómodo",
+   "boceto": "p1"
+  },
+  {
+   "s0": 3,
+   "s1": 7,
+   "plano": "frontal, los dos perros",
+   "voz": "Había dos Tobys. Uno venía a raparse. El otro, solo por las uñas.",
+   "texto": "Rapar / Solo uñas",
+   "accion": "Dos perros peludos idénticos, cada uno con un papelito que dice Toby",
+   "sonido": "pop, pop",
+   "boceto": "p2"
+  },
+  {
+   "s0": 7,
+   "s1": 9,
+   "plano": "mismo encuadre, uno cambió",
+   "voz": "Adivina a cuál rapó.",
+   "texto": "¿A cuál rapó?",
+   "accion": "La máquina se apaga; una montaña de pelo; el Toby peludo estornuda",
+   "sonido": "máquina que se apaga, estornudo",
+   "boceto": "p3"
+  },
+  {
+   "s0": 9,
+   "s1": 12,
+   "plano": "por la vitrina",
+   "voz": "Y el dueño del otro ya viene en camino.",
+   "texto": "Ya viene el dueño",
+   "accion": "Por la vitrina se ve un señor cruzando la calle, contento, con la correa en la mano",
+   "sonido": "pasos que se acercan",
+   "boceto": "p4"
+  },
+  {
+   "s0": 12,
+   "s1": 14.6,
+   "plano": "medio",
+   "voz": "Nidia intentó devolverle el pelo.",
+   "texto": "Devolverle el pelo",
+   "accion": "Le pega mechones a manotadas; el perro queda como un tapete mal cortado",
+   "sonido": "palmadas, mechón que cae",
+   "boceto": "p5"
+  },
+  {
+   "s0": 14.6,
+   "s1": 16.6,
+   "plano": "detalle",
+   "voz": "Mejor le puso un saco.",
+   "texto": "Plan B",
+   "accion": "El perro sale con un saco de lana hasta las orejas",
+   "sonido": "música que se corta",
+   "boceto": "p6"
+  },
+  {
+   "s0": 16.6,
+   "s1": 18.6,
+   "plano": "general, puerta",
+   "voz": "¿Y ese saco?",
+   "texto": "¿Y ese saco?",
+   "accion": "El dueño en la puerta, mirando al perro",
+   "sonido": "campanita",
+   "boceto": "p7"
+  },
+  {
+   "s0": 18.6,
+   "s1": 22.4,
+   "plano": "primer plano",
+   "voz": "¿Toby tenía ojos?",
+   "texto": "¿Tenía ojos?",
+   "accion": "Le baja el saco: por primera vez se le ve la cara, con ojos enormes; mueve la cola y el señor se derrite",
+   "sonido": "silencio y luego un piano suave",
+   "boceto": "p8"
+  },
+  {
+   "s0": 22.4,
+   "s1": 25,
+   "plano": "medio, noche",
+   "voz": "Esa noche pidió otra cita. Para Toby.",
+   "texto": "Otra cita para Toby",
+   "accion": "El señor en el sofá, escribiendo con una mano y abrazando a Toby con la otra",
+   "sonido": "teclas, un suspiro del perro",
+   "boceto": "p9"
+  },
+  {
+   "s0": 25,
+   "s1": 28.2,
+   "plano": "pantalla del celular",
+   "voz": "¿Cuál Toby? Mándeme una foto, por favor.",
+   "texto": "Asistente de Noveka",
+   "accion": "El chat: contesta el asistente de Noveka de la peluquería; Nidia, al fondo, duerme tranquila",
+   "sonido": "mensaje",
+   "boceto": "p10"
+  },
+  {
+   "s0": 28.2,
+   "s1": 31,
+   "plano": "pantalla del celular",
+   "voz": "El de los ojos.",
+   "texto": "",
+   "accion": "Llega la foto: Toby a dos centímetros de la cámara, puros ojos",
+   "sonido": "clic de foto y campanita",
+   "boceto": "p11"
+  }
+ ],
+ "cambio_c5": "El texto en pantalla ahora cuenta la historia completa sin sonido: 'no entiendo' fue la objeción más repetida entre quienes van sin audio."
+}

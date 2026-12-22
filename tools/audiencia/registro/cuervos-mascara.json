@@ -1,0 +1,57 @@
+{
+ "version": "V6-sistema-guion",
+ "skill": "guion-director",
+ "plataformas": [
+  "tiktok",
+  "instagram"
+ ],
+ "voz": "desconocido",
+ "musica": "desconocido",
+ "estado": "borrador",
+ "id": "cuervos-mascara",
+ "titulo": "La máscara que los cuervos no perdonan",
+ "formato": "dato curioso animado",
+ "carril": "datos",
+ "tema": "animales",
+ "angulo": "una máscara, no una persona",
+ "gancho": "Este señor no les ha hecho nada. La máscara sí.",
+ "gancho_tipo": "contradiccion",
+ "cta": "ninguna",
+ "dur_s": 32.6,
+ "estilo": "diseno-datos (propuesto)",
+ "portada": "la máscara con un cuervo encima; texto: ¿Por qué a él?",
+ "fuentes": [
+  {
+   "dato": "Siete cuervos atrapados con la máscara en 2006; la reconocen con sombrero o al revés; casi siete años después aún le gritaban",
+   "url": "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces",
+   "consultado": "2026-12-21"
+  },
+  {
+   "dato": "Cuervos nunca capturados aprenden a reconocerla (aprendizaje social), 5 años y al menos 1,2 km",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554",
+   "consultado": "2026-12-21"
+  },
+  {
+   "dato": "Equipo independiente (Viena): cuervos grandes distinguen una máscara peligrosa hasta 4 años",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7609869/",
+   "consultado": "2026-12-21"
+  },
+  {
+   "dato": "La mayoría de los que gritaban en 2020 no habían nacido al empezar",
+   "url": "https://nwf.org/Magazines/National-Wildlife/2020/June-July/Conservation/Crow-Smarts",
+   "consultado": "2026-12-21"
+  },
+  {
+   "dato": "47 de 53 en un solo recorrido; es una caminata, no el promedio",
+   "url": "https://en.wikipedia.org/wiki/John_Marzluff",
+   "consultado": "2026-12-21",
+   "pendiente": "leer la fuente primaria antes de producir"
+  }
+ ],
+ "commit": "013f0d2",
+ "registrado_en": "2026-12-22T01:37:34.254Z",
+ "brief_id": null,
+ "job_id": null,
+ "prediccion": null,
+ "objeciones": []
+}

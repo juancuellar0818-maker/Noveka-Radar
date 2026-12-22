@@ -1,0 +1,121 @@
+{
+ "id": "cuervo",
+ "version": "v3",
+ "carril": "datos",
+ "dur": 32.6,
+ "titulo": "La máscara que los cuervos no perdonan",
+ "bajada": "Dato · 32,6 s · bocetos de encuadre, no el estilo final (se produciría con diseno-datos)",
+ "planos": [
+  {
+   "s0": 0,
+   "s1": 3,
+   "plano": "general, en acción",
+   "voz": "Este señor no les ha hecho nada. La máscara sí.",
+   "texto": "¿Por qué a él?",
+   "accion": "Un señor con máscara de cavernícola; el cielo lleno de cuervos que le caen gritando",
+   "sonido": "graznidos",
+   "boceto": "c1"
+  },
+  {
+   "s0": 3,
+   "s1": 6.4,
+   "plano": "medio",
+   "voz": "Con ella, unos científicos de Seattle atraparon siete cuervos.",
+   "texto": "Con esta máscara atraparon 7",
+   "accion": "Alguien con la misma máscara lanza una red sobre siete cuervos",
+   "sonido": "red",
+   "boceto": "c2"
+  },
+  {
+   "s0": 6.4,
+   "s1": 8.4,
+   "plano": "detalle que se aleja",
+   "voz": "Los soltaron sin un rasguño.",
+   "texto": "Los soltaron",
+   "accion": "Los sueltan con un anillo en la pata; uno, ya volando, se voltea a mirar la máscara",
+   "sonido": "aleteo y un segundo de silencio",
+   "boceto": "c3"
+  },
+  {
+   "s0": 8.4,
+   "s1": 12.2,
+   "plano": "general, pasa el tiempo",
+   "voz": "Casi siete años después la ven, y todavía le gritan.",
+   "texto": "Casi 7 años después",
+   "accion": "Los árboles cambian de color varias veces; el mismo señor pasa con la máscara y canas, y un cuervo viejo con anillo lo señala",
+   "sonido": "viento, un graznido ronco",
+   "boceto": "c4"
+  },
+  {
+   "s0": 12.2,
+   "s1": 14.2,
+   "plano": "medio, quieto",
+   "voz": "Con otra máscara, nada.",
+   "texto": "Otra máscara: nada",
+   "accion": "Pasa otra máscara; los cuervos siguen comiendo",
+   "sonido": "silencio",
+   "boceto": "c5"
+  },
+  {
+   "s0": 14.2,
+   "s1": 17.2,
+   "plano": "primer plano",
+   "voz": "¿Y si se la ponen al revés? Igual la reconocen.",
+   "texto": "Al revés: igual",
+   "accion": "La máscara boca abajo; un cuervo gira la cabeza hasta quedar él también boca abajo, y grita",
+   "sonido": "pausa y graznido",
+   "boceto": "c6"
+  },
+  {
+   "s0": 17.2,
+   "s1": 20,
+   "plano": "primer plano",
+   "voz": "Mira a este: nunca lo atraparon, y también le grita.",
+   "texto": "A este nunca lo atraparon",
+   "accion": "Un cuervo sin anillo grita desde una rama",
+   "sonido": "un graznido",
+   "boceto": "c7"
+  },
+  {
+   "s0": 20,
+   "s1": 22.4,
+   "plano": "medio, dos cuervos",
+   "voz": "Lo aprendió de los otros.",
+   "texto": "Lo aprendió",
+   "accion": "Se ve antes: mira al del anillo y copia el gesto, como un alumno",
+   "sonido": "dos graznidos iguales",
+   "boceto": "c8"
+  },
+  {
+   "s0": 22.4,
+   "s1": 26.2,
+   "plano": "general muy abierto",
+   "voz": "Un día, de cincuenta y tres cuervos, le gritaron cuarenta y siete.",
+   "texto": "47 de 53",
+   "accion": "Se abre el plano: el árbol entero le grita; contador hasta 47. Rótulo pequeño: Fuente: Universidad de Washington",
+   "sonido": "coro que crece",
+   "boceto": "c9"
+  },
+  {
+   "s0": 26.2,
+   "s1": 30.2,
+   "plano": "detalle",
+   "voz": "Y hay unos que le gritan sin haber nacido cuando todo empezó.",
+   "texto": "Ni había nacido",
+   "accion": "Un pichón en el nido, con la cáscara en la cabeza, le grita a la máscara",
+   "sonido": "un graznido chiquito",
+   "boceto": "c10"
+  },
+  {
+   "s0": 30.2,
+   "s1": 32.6,
+   "plano": "general, igual al primero",
+   "voz": "",
+   "texto": "No lo hagas",
+   "accion": "Otro señor recoge la máscara del pasto y se la pone; el cielo se oscurece (igual al primer cuadro)",
+   "sonido": "silencio y aleteo",
+   "boceto": "c11"
+  }
+ ],
+ "cambio_c5": "El texto en pantalla ahora cuenta la historia completa sin sonido: 'no entiendo' fue la objeción más repetida entre quienes van sin audio."
+}

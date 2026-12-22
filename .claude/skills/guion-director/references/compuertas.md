@@ -17,3 +17,5 @@
 - Máximo 3 vueltas. En cada una se escribe la causa común de las objeciones antes de tocar el texto. Si en la tercera sigue la misma causa, se descarta la idea y pasa la siguiente.
 - No se reevalúa lo que no cambió: los lotes se guardan por hash.
 - Consumo: anota por compuerta los `subagent_tokens` que devuelve cada agente y el total, y muéstraselo a Juan José.
+- El agente-tdah tampoco predijo la fuga real (6 videos). Si no bloquea, eso no prueba que el gancho sea bueno.
+- Versiones parecidas en la misma ronda: la segunda sale castigada con "ya lo vi". Compáralas con `tools/audiencia/primera-vista.mjs`, solo donde cada una se vio primero.

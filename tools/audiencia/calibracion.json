@@ -126,5 +126,12 @@
   }
  },
  "sirve_para_numeros": false,
- "veredicto": "NO supera la regla simple: el panel es solo lista de objeciones, sin proyecciones numéricas"
+ "veredicto": "NO supera la regla simple: el panel es solo lista de objeciones, sin proyecciones numéricas",
+ "agente_tdah": {
+  "fecha": "2026-12-21",
+  "videos": 6,
+  "salidas_en_0_3s": "1 de 6; la fuga real media ahí es 55 %",
+  "despues_de_3s": "ventanas marcadas: fuga 17 % (11); sin marcar: 20 % (47)",
+  "veredicto": "No predice la fuga real y es blando al inicio. Que no bloquee no prueba que el gancho sea bueno."
+ }
 }

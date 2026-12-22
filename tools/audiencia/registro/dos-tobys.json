@@ -1,0 +1,30 @@
+{
+ "version": "V6-sistema-guion",
+ "skill": "guion-director",
+ "plataformas": [
+  "tiktok",
+  "instagram"
+ ],
+ "voz": "desconocido",
+ "musica": "desconocido",
+ "estado": "borrador",
+ "id": "dos-tobys",
+ "titulo": "Los dos Tobys",
+ "formato": "historia animada",
+ "carril": "historia_noveka",
+ "tema": "peluquería canina",
+ "angulo": "raparon al Toby equivocado",
+ "gancho": "¡Quedó divino! Ese no es mi perro.",
+ "gancho_tipo": "voz_cliente",
+ "cta": "ninguna en voz; link en la bio en la descripción",
+ "dur_s": 31,
+ "estilo": "historia animada (por definir)",
+ "portada": "el perro rapado mirando a cámara; texto: Ese no es mi perro",
+ "pendiente": "Confirmar que el asistente puede pedir y guardar la foto de la mascota",
+ "commit": "013f0d2",
+ "registrado_en": "2026-12-22T01:37:34.393Z",
+ "brief_id": null,
+ "job_id": null,
+ "prediccion": null,
+ "objeciones": []
+}

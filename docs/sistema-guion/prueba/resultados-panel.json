@@ -1,0 +1,667 @@
+{
+ "c1": {
+  "valida": true,
+  "n": 30,
+  "control": {
+   "puesto": "17 de 17",
+   "ret3": 0,
+   "like": 0
+  },
+  "marca": "simulada, sin calibrar",
+  "piezas": [
+   {
+    "id": "perro",
+    "ret3": 93.3,
+    "visto_s": 12.97,
+    "completo": 20,
+    "like": 16.4,
+    "comentar": 1.5,
+    "guardar": 5,
+    "compartir": 4.8,
+    "seguir": 0.9
+   },
+   {
+    "id": "siempre",
+    "ret3": 86.7,
+    "visto_s": 10.42,
+    "completo": 16.7,
+    "like": 9.3,
+    "comentar": 0,
+    "guardar": 2.5,
+    "compartir": 1.9,
+    "seguir": 0.2
+   },
+   {
+    "id": "cuervo",
+    "ret3": 83.3,
+    "visto_s": 10.07,
+    "completo": 13.3,
+    "like": 10.1,
+    "comentar": 0,
+    "guardar": 3.8,
+    "compartir": 2.4,
+    "seguir": 0.3
+   },
+   {
+    "id": "gallina",
+    "ret3": 76.7,
+    "visto_s": 9.98,
+    "completo": 16.7,
+    "like": 8.7,
+    "comentar": 0,
+    "guardar": 2.6,
+    "compartir": 2,
+    "seguir": 0
+   },
+   {
+    "id": "cubos",
+    "ret3": 90,
+    "visto_s": 9.92,
+    "completo": 10,
+    "like": 12.2,
+    "comentar": 0.1,
+    "guardar": 3.5,
+    "compartir": 3.6,
+    "seguir": 0.5
+   },
+   {
+    "id": "cuaderno",
+    "ret3": 86.7,
+    "visto_s": 9.88,
+    "completo": 6.7,
+    "like": 10.6,
+    "comentar": 0,
+    "guardar": 3.2,
+    "compartir": 2.8,
+    "seguir": 0.5
+   },
+   {
+    "id": "suegra",
+    "ret3": 90,
+    "visto_s": 9.59,
+    "completo": 6.7,
+    "like": 10.1,
+    "comentar": 0.1,
+    "guardar": 3.2,
+    "compartir": 3.1,
+    "seguir": 0.6
+   },
+   {
+    "id": "torta",
+    "ret3": 90,
+    "visto_s": 9.23,
+    "completo": 13.3,
+    "like": 10.4,
+    "comentar": 0.1,
+    "guardar": 3.1,
+    "compartir": 2.5,
+    "seguir": 0.3
+   },
+   {
+    "id": "novias",
+    "ret3": 83.3,
+    "visto_s": 8.46,
+    "completo": 10,
+    "like": 7.7,
+    "comentar": 0.1,
+    "guardar": 2.1,
+    "compartir": 1.7,
+    "seguir": 0.2
+   },
+   {
+    "id": "lluvia",
+    "ret3": 93.3,
+    "visto_s": 8.2,
+    "completo": 3.3,
+    "like": 9.5,
+    "comentar": 0,
+    "guardar": 5.9,
+    "compartir": 3,
+    "seguir": 0.6
+   },
+   {
+    "id": "yema",
+    "ret3": 93.3,
+    "visto_s": 8.19,
+    "completo": 6.7,
+    "like": 7.8,
+    "comentar": 0,
+    "guardar": 4,
+    "compartir": 1.9,
+    "seguir": 0.3
+   },
+   {
+    "id": "hormigas",
+    "ret3": 60,
+    "visto_s": 6.57,
+    "completo": 3.3,
+    "like": 5.2,
+    "comentar": 0,
+    "guardar": 1.3,
+    "compartir": 1,
+    "seguir": 0
+   },
+   {
+    "id": "letrero",
+    "ret3": 76.7,
+    "visto_s": 6.17,
+    "completo": 6.7,
+    "like": 7.3,
+    "comentar": 0,
+    "guardar": 3,
+    "compartir": 1.5,
+    "seguir": 0.2
+   },
+   {
+    "id": "notas",
+    "ret3": 40,
+    "visto_s": 6.05,
+    "completo": 6.7,
+    "like": 5.4,
+    "comentar": 0.7,
+    "guardar": 1.1,
+    "compartir": 0.7,
+    "seguir": 0.1
+   },
+   {
+    "id": "pasto",
+    "ret3": 73.3,
+    "visto_s": 6.05,
+    "completo": 6.7,
+    "like": 5.5,
+    "comentar": 0,
+    "guardar": 2.2,
+    "compartir": 1.4,
+    "seguir": 0.2
+   },
+   {
+    "id": "lengua",
+    "ret3": 76.7,
+    "visto_s": 5.95,
+    "completo": 3.3,
+    "like": 5.6,
+    "comentar": 0,
+    "guardar": 2.9,
+    "compartir": 1.7,
+    "seguir": 0.5
+   },
+   {
+    "id": "control",
+    "ret3": 0,
+    "visto_s": 1.4,
+    "completo": 0,
+    "like": 0,
+    "comentar": 0,
+    "guardar": 0,
+    "compartir": 0,
+    "seguir": 0.1
+   }
+  ]
+ },
+ "c2": {
+  "valida": true,
+  "n": 30,
+  "control": {
+   "puesto": "19 de 19",
+   "ret3": 0,
+   "like": 0
+  },
+  "marca": "simulada, sin calibrar",
+  "piezas": [
+   {
+    "id": "cuervo-careta",
+    "ret3": 90,
+    "visto_s": 8.68,
+    "completo": 0,
+    "like": 8.2,
+    "comentar": 0.2,
+    "guardar": 3.7,
+    "compartir": 2.1,
+    "seguir": 1.7
+   },
+   {
+    "id": "perro-perro",
+    "ret3": 83.3,
+    "visto_s": 8.3,
+    "completo": 3.3,
+    "like": 8.3,
+    "comentar": 0.2,
+    "guardar": 2.6,
+    "compartir": 2.6,
+    "seguir": 1.6
+   },
+   {
+    "id": "cuervo-venganza",
+    "ret3": 86.7,
+    "visto_s": 7.69,
+    "completo": 0,
+    "like": 6.8,
+    "comentar": 0.1,
+    "guardar": 2.7,
+    "compartir": 1.6,
+    "seguir": 1.2
+   },
+   {
+    "id": "perro-senora",
+    "ret3": 90,
+    "visto_s": 7.55,
+    "completo": 0,
+    "like": 8,
+    "comentar": 0.3,
+    "guardar": 2.1,
+    "compartir": 2.4,
+    "seguir": 1.3
+   },
+   {
+    "id": "perro-dueno",
+    "ret3": 90,
+    "visto_s": 6.8,
+    "completo": 0,
+    "like": 6.3,
+    "comentar": 0.2,
+    "guardar": 2,
+    "compartir": 1.6,
+    "seguir": 1.1
+   },
+   {
+    "id": "suegra-yerno",
+    "ret3": 70,
+    "visto_s": 6.79,
+    "completo": 0,
+    "like": 7.6,
+    "comentar": 0.2,
+    "guardar": 1.5,
+    "compartir": 2.1,
+    "seguir": 1.2
+   },
+   {
+    "id": "siempre-mama",
+    "ret3": 60,
+    "visto_s": 6.42,
+    "completo": 0,
+    "like": 6,
+    "comentar": 0.4,
+    "guardar": 2.1,
+    "compartir": 1.7,
+    "seguir": 1.1
+   },
+   {
+    "id": "siempre-nuevo",
+    "ret3": 73.3,
+    "visto_s": 6.28,
+    "completo": 0,
+    "like": 6.4,
+    "comentar": 0.1,
+    "guardar": 1.6,
+    "compartir": 1.9,
+    "seguir": 0.9
+   },
+   {
+    "id": "cubos-detective",
+    "ret3": 80,
+    "visto_s": 6.18,
+    "completo": 0,
+    "like": 4.5,
+    "comentar": 0,
+    "guardar": 2.7,
+    "compartir": 1.1,
+    "seguir": 0.8
+   },
+   {
+    "id": "cubos-como",
+    "ret3": 66.7,
+    "visto_s": 6.06,
+    "completo": 0,
+    "like": 4,
+    "comentar": 0.1,
+    "guardar": 2.6,
+    "compartir": 0.7,
+    "seguir": 0.8
+   },
+   {
+    "id": "siempre-cliente",
+    "ret3": 56.7,
+    "visto_s": 5.64,
+    "completo": 0,
+    "like": 5.3,
+    "comentar": 0.2,
+    "guardar": 1.4,
+    "compartir": 1.5,
+    "seguir": 0.8
+   },
+   {
+    "id": "suegra-vende",
+    "ret3": 60,
+    "visto_s": 5.31,
+    "completo": 0,
+    "like": 4.3,
+    "comentar": 0.1,
+    "guardar": 1.1,
+    "compartir": 1.5,
+    "seguir": 0.6
+   },
+   {
+    "id": "cuervo-explica",
+    "ret3": 53.3,
+    "visto_s": 5.28,
+    "completo": 0,
+    "like": 4.5,
+    "comentar": 0,
+    "guardar": 2.7,
+    "compartir": 1.1,
+    "seguir": 1
+   },
+   {
+    "id": "suegra-taller",
+    "ret3": 56.7,
+    "visto_s": 5.07,
+    "completo": 0,
+    "like": 4.5,
+    "comentar": 0.1,
+    "guardar": 1,
+    "compartir": 1.4,
+    "seguir": 0.6
+   },
+   {
+    "id": "gallina-camara",
+    "ret3": 60,
+    "visto_s": 4.41,
+    "completo": 0,
+    "like": 5.5,
+    "comentar": 0.2,
+    "guardar": 1.2,
+    "compartir": 2.2,
+    "seguir": 0.5
+   },
+   {
+    "id": "gallina-juego",
+    "ret3": 70,
+    "visto_s": 4.3,
+    "completo": 0,
+    "like": 3.5,
+    "comentar": 0,
+    "guardar": 2.3,
+    "compartir": 1.1,
+    "seguir": 0.4
+   },
+   {
+    "id": "cubos-explica",
+    "ret3": 40,
+    "visto_s": 3.79,
+    "completo": 0,
+    "like": 2.9,
+    "comentar": 0,
+    "guardar": 1.6,
+    "compartir": 0.5,
+    "seguir": 0.4
+   },
+   {
+    "id": "gallina-explica",
+    "ret3": 40,
+    "visto_s": 3.74,
+    "completo": 0,
+    "like": 2,
+    "comentar": 0,
+    "guardar": 1.2,
+    "compartir": 0.4,
+    "seguir": 0.2
+   },
+   {
+    "id": "control",
+    "ret3": 0,
+    "visto_s": 1.28,
+    "completo": 0,
+    "like": 0,
+    "comentar": 0,
+    "guardar": 0,
+    "compartir": 0,
+    "seguir": 0
+   }
+  ]
+ },
+ "c3": {
+  "valida": true,
+  "n": 30,
+  "control": {
+   "puesto": "11 de 11",
+   "ret3": 0,
+   "like": 0.1
+  },
+  "marca": "simulada, sin calibrar",
+  "piezas": [
+   {
+    "id": "p1",
+    "ret3": 83.3,
+    "visto_s": 8.27,
+    "completo": 3.3,
+    "like": 5.6,
+    "comentar": 0.1,
+    "guardar": 2.1,
+    "compartir": 1,
+    "seguir": 0.4
+   },
+   {
+    "id": "p5",
+    "ret3": 86.7,
+    "visto_s": 7.7,
+    "completo": 0,
+    "like": 6,
+    "comentar": 0.1,
+    "guardar": 2.2,
+    "compartir": 1.2,
+    "seguir": 0.4
+   },
+   {
+    "id": "g3",
+    "ret3": 80,
+    "visto_s": 7.55,
+    "completo": 6.7,
+    "like": 5.1,
+    "comentar": 0.2,
+    "guardar": 2.8,
+    "compartir": 1,
+    "seguir": 0.4
+   },
+   {
+    "id": "g1",
+    "ret3": 83.3,
+    "visto_s": 6.97,
+    "completo": 0,
+    "like": 5.1,
+    "comentar": 0.1,
+    "guardar": 2.2,
+    "compartir": 0.9,
+    "seguir": 0.3
+   },
+   {
+    "id": "p2",
+    "ret3": 80,
+    "visto_s": 6.65,
+    "completo": 0,
+    "like": 5.3,
+    "comentar": 0.1,
+    "guardar": 2.1,
+    "compartir": 1,
+    "seguir": 0.3
+   },
+   {
+    "id": "p3",
+    "ret3": 63.3,
+    "visto_s": 6.4,
+    "completo": 0,
+    "like": 4.1,
+    "comentar": 0.1,
+    "guardar": 1.9,
+    "compartir": 0.7,
+    "seguir": 0.1
+   },
+   {
+    "id": "g2",
+    "ret3": 80,
+    "visto_s": 6.04,
+    "completo": 0,
+    "like": 5,
+    "comentar": 0.1,
+    "guardar": 2,
+    "compartir": 0.8,
+    "seguir": 0.2
+   },
+   {
+    "id": "g4",
+    "ret3": 63.3,
+    "visto_s": 5.83,
+    "completo": 3.3,
+    "like": 4.3,
+    "comentar": 0.1,
+    "guardar": 1.6,
+    "compartir": 0.7,
+    "seguir": 0.3
+   },
+   {
+    "id": "g5",
+    "ret3": 73.3,
+    "visto_s": 4.44,
+    "completo": 0,
+    "like": 2.9,
+    "comentar": 0.1,
+    "guardar": 1,
+    "compartir": 0.3,
+    "seguir": 0.1
+   },
+   {
+    "id": "p4",
+    "ret3": 56.7,
+    "visto_s": 4.22,
+    "completo": 0,
+    "like": 3.2,
+    "comentar": 0,
+    "guardar": 1.1,
+    "compartir": 0.6,
+    "seguir": 0.1
+   },
+   {
+    "id": "control",
+    "ret3": 0,
+    "visto_s": 1.4,
+    "completo": 0,
+    "like": 0.1,
+    "comentar": 0,
+    "guardar": 0,
+    "compartir": 0,
+    "seguir": 0
+   }
+  ]
+ },
+ "c4": {
+  "valida": true,
+  "n": 100,
+  "control": {
+   "puesto": "5 de 5",
+   "ret3": 9,
+   "like": 0.1
+  },
+  "marca": "simulada, sin calibrar",
+  "piezas": [
+   {
+    "id": "perro-v1",
+    "ret3": 86,
+    "visto_s": 15.25,
+    "completo": 15,
+    "like": 6.9,
+    "comentar": 0.4,
+    "guardar": 1.9,
+    "compartir": 3.1,
+    "seguir": 1.2
+   },
+   {
+    "id": "cuervo-v3",
+    "ret3": 72,
+    "visto_s": 10.21,
+    "completo": 11,
+    "like": 4.7,
+    "comentar": 0.1,
+    "guardar": 2.4,
+    "compartir": 2.1,
+    "seguir": 1
+   },
+   {
+    "id": "perro-v3",
+    "ret3": 61,
+    "visto_s": 9.25,
+    "completo": 10,
+    "like": 3,
+    "comentar": 0.1,
+    "guardar": 1.3,
+    "compartir": 1.2,
+    "seguir": 0.6
+   },
+   {
+    "id": "cuervo-v1",
+    "ret3": 76,
+    "visto_s": 11.3,
+    "completo": 13,
+    "like": 4.8,
+    "comentar": 0.3,
+    "guardar": 2.6,
+    "compartir": 2.1,
+    "seguir": 1.2
+   },
+   {
+    "id": "control",
+    "ret3": 9,
+    "visto_s": 2.42,
+    "completo": 0,
+    "like": 0.1,
+    "comentar": 0,
+    "guardar": 0,
+    "compartir": 0,
+    "seguir": 0
+   }
+  ]
+ },
+ "c5": {
+  "valida": true,
+  "n": 30,
+  "control": {
+   "puesto": "3 de 3",
+   "ret3": 23.3,
+   "like": 0
+  },
+  "marca": "simulada, sin calibrar",
+  "piezas": [
+   {
+    "id": "perro-c5",
+    "ret3": 90,
+    "visto_s": 17.23,
+    "completo": 20,
+    "like": 12.3,
+    "comentar": 0.3,
+    "guardar": 3.8,
+    "compartir": 5.1,
+    "seguir": 3
+   },
+   {
+    "id": "cuervo-c5",
+    "ret3": 83.3,
+    "visto_s": 14.96,
+    "completo": 13.3,
+    "like": 10.8,
+    "comentar": 0,
+    "guardar": 8.4,
+    "compartir": 4,
+    "seguir": 2.6
+   },
+   {
+    "id": "control",
+    "ret3": 23.3,
+    "visto_s": 2.77,
+    "completo": 0,
+    "like": 0,
+    "comentar": 0,
+    "guardar": 0,
+    "compartir": 0,
+    "seguir": 0
+   }
+  ]
+ }
+}
