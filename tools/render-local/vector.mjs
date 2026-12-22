@@ -30,7 +30,7 @@ const serveUrl = await bundle({
   webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, modules: [path.join(AQUI, "node_modules"), "node_modules"], alias: { ...c.resolve?.alias, "@kit": path.join(SKILL, "kit"), "@video": dir } } }),
 });
 process.on("exit", () => { try { fs.rmSync(serveUrl, { recursive: true, force: true }); } catch {} });
-const browserExecutable = await chrome(), chromiumOptions = { gl: GL }, inputProps = { plan, qa: "si" }; // Remotion usa las props resueltas en selectComposition
+const browserExecutable = await chrome(), chromiumOptions = { gl: GL }, inputProps = { plan, qa: args.includes("--sin-titulo") ? "sin-titulo" : "si" }; // Remotion usa las props resueltas en selectComposition
 const composition = await selectComposition({ onBrowserLog: (l) => l.type === "error" && console.log("NAVEGADOR:", l.text.slice(0, 300)), serveUrl, id: "DatoVectorial", inputProps, browserExecutable, chromiumOptions });
 
 const cu = opt("cuadros");

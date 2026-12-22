@@ -1833,6 +1833,114 @@
       "verificado": "2026-12-18",
       "estado": "listo",
       "lufs": -24.7
+    },
+    {
+      "id": "propio/agua-golpe-1",
+      "archivo": "sfx/propios/agua/agua-golpe-1.wav",
+      "duracion_s": 0.34,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-golpe-1",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
+    },
+    {
+      "id": "propio/agua-golpe-2",
+      "archivo": "sfx/propios/agua/agua-golpe-2.wav",
+      "duracion_s": 0.34,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-golpe-2",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
+    },
+    {
+      "id": "propio/agua-golpe-3",
+      "archivo": "sfx/propios/agua/agua-golpe-3.wav",
+      "duracion_s": 0.34,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-golpe-3",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
+    },
+    {
+      "id": "propio/agua-chapuzon",
+      "archivo": "sfx/propios/agua/agua-chapuzon.wav",
+      "duracion_s": 1.2,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-chapuzon",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
+    },
+    {
+      "id": "propio/agua-burbujas",
+      "archivo": "sfx/propios/agua/agua-burbujas.wav",
+      "duracion_s": 1.1,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-burbujas",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
+    },
+    {
+      "id": "propio/agua-carrera",
+      "archivo": "sfx/propios/agua/agua-carrera.wav",
+      "duracion_s": 1.4,
+      "categoria": "agua",
+      "descripcion": "Agua sintetizada: agua-carrera",
+      "usos": [
+        "efecto"
+      ],
+      "creador": "Noveka (generado por fórmula)",
+      "url": null,
+      "licencia": "propia",
+      "uso_comercial_redes": true,
+      "atribucion": null,
+      "verificado": "2026-12-22",
+      "estado": "listo",
+      "lufs": null
     }
   ]
 }

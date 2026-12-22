@@ -46,5 +46,5 @@ export function planear(v, voz, tk) {
     if (/[.?!:]$/.test(p.w) || (/,$/.test(p.w) && g.lineas.flat().length >= 3)) g = null;
   }); });
   grupos.forEach((x, k) => { x.fin = grupos[k + 1]?.ini ?? cuadros; });
-  return { id: v.id, fps, cuadros, total: cuadros / fps, pulso_s, escenas, grupos, conVoz: !!voz, errores };
+  return { id: v.id, marca: v.marca !== false, fps, cuadros, total: cuadros / fps, pulso_s, escenas, grupos, conVoz: !!voz, errores };
 }

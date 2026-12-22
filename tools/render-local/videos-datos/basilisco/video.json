@@ -1,0 +1,576 @@
+{
+ "id": "basilisco",
+ "titulo": "Cómo corre el basilisco sobre el agua",
+ "estado": "borrador",
+ "marca": false,
+ "semilla": 53,
+ "bpm": 143.55,
+ "musica": "musica/energetico/paradise-found",
+ "pregunta_abierta": "¿Cómo corre sobre el agua sin hundirse?",
+ "claves": [
+  "corre",
+  "hunde",
+  "basilisco",
+  "Colombia",
+  "asusta",
+  "dos",
+  "flecos",
+  "golpea",
+  "hueco",
+  "aire",
+  "saca",
+  "ocho",
+  "sobrada",
+  "apenas",
+  "nadando",
+  "cien",
+  "quince",
+  "nada"
+ ],
+ "claves_color": {
+  "colombia": "#FFD23F",
+  "hueco": "#8FF3FF",
+  "aire": "#8FF3FF",
+  "flecos": "#FFC45A",
+  "sobrada": "#B6F25C",
+  "nadando": "#6FD0FF",
+  "ocho": "#FFC93C",
+  "nada": "#6FD0FF",
+  "dos": "#FFD23F"
+ },
+ "fuentes": [
+  {
+   "dato": "El pie golpea, empuja y abre una cavidad de aire; sale antes de que se cierre",
+   "refs": [
+    "https://doi.org/10.1038/380340a0",
+    "https://doi.org/10.1073/pnas.0405736101"
+   ]
+  },
+  {
+   "dato": "Corre en dos patas para huir de depredadores",
+   "refs": [
+    "https://doi.org/10.1073/pnas.0405736101",
+    "https://nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water"
+   ]
+  },
+  {
+   "dato": "Flecos de escamas en los dedos 3, 4 y 5 de las patas de atrás, que se abren contra el agua",
+   "refs": [
+    "https://en.wikipedia.org/wiki/Common_basilisk",
+    "https://sicb.org/?p=43660"
+   ]
+  },
+  {
+   "dato": "Vive en Colombia",
+   "refs": [
+    "https://en.wikipedia.org/wiki/List_of_lizards_of_Colombia",
+    "https://librosaccesoabierto.uptc.edu.co/index.php/editorial-uptc/catalog/download/44/77/3248?inline=1"
+   ],
+   "nota": "Tierras bajas del Pacífico y del Caribe y valles interandinos."
+  },
+  {
+   "dato": "Unas 8 zancadas por segundo",
+   "refs": [
+    "https://doi.org/10.1371/journal.pone.0037300",
+    "https://doi.org/10.1098/rsfs.2024.0055"
+   ],
+   "nota": "Una zancada es el ciclo completo de una pata; medido en Basiliscus basiliscus de unos 90 g."
+  },
+  {
+   "dato": "Uno de 2 g puede generar 225 % del impulso que necesita; uno de 200 g, 110 %",
+   "refs": [
+    "https://doi.org/10.1242/jeb.199.12.2611",
+    "https://tau.ac.il/~kantor/QUIZ/96/F01.96b.html"
+   ],
+   "nota": "La segunda es el resumen del mismo estudio en la página de la universidad: no es una fuente independiente."
+  },
+  {
+   "dato": "Cuando no puede seguir corriendo, se hunde y nada",
+   "refs": [
+    "https://nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water",
+    "https://en.wikipedia.org/wiki/Common_basilisk"
+   ]
+  },
+  {
+   "dato": "Una persona tendría que golpear el agua a más de 30 m/s (108 km/h), con unas 15 veces su potencia muscular",
+   "refs": [
+    "https://doi.org/10.1371/journal.pone.0037300",
+    "https://doi.org/10.1038/380340a0"
+   ],
+   "nota": "Cálculo de Glasheen y McMahon, citado en el estudio de 2012."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "frase": "Este lagarto corre sobre el agua, pero si frena, se hunde.",
+   "ilustracion": "Vista partida: el basilisco corre en dos patas; arriba selva, abajo el agua con los huecos que deja cada pie",
+   "animacion": "Corre, frena en seco, mira a cámara y se hunde",
+   "camara": "lo sigue",
+   "transicion": "corte",
+   "anclas": {
+    "corre": "corre",
+    "agua": "agua",
+    "frena": "frena",
+    "hunde": "hunde"
+   },
+   "sfx": [
+    [
+     "carrera",
+     "ini",
+     -13
+    ],
+    [
+     "carrera",
+     "agua",
+     -15
+    ],
+    [
+     "tick",
+     "frena",
+     -11
+    ],
+    [
+     "chapuzon",
+     "hunde",
+     -9
+    ],
+    [
+     "burbujas",
+     "hunde",
+     -15,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "colombia",
+   "frase": "Es el basilisco, y también vive en Colombia.",
+   "ilustracion": "El basilisco quieto sobre una rama encima del río; en la lupa, el mapa de Colombia",
+   "animacion": "Respira, parpadea y levanta la cresta; el mapa se marca",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "basilisco": "basilisco",
+    "tambien": "también",
+    "colombia": "Colombia"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -16
+    ],
+    [
+     "pop",
+     "basilisco",
+     -14
+    ],
+    [
+     "pop",
+     "también",
+     -14
+    ],
+    [
+     "brillo",
+     "Colombia",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "susto",
+   "frase": "Cuando algo lo asusta, se tira al río y arranca en dos patas.",
+   "ilustracion": "Un gavilán pasa por encima; el basilisco salta de la rama y sale corriendo sobre el agua",
+   "animacion": "Se agacha, salta, cae y corre",
+   "camara": "barrido con el salto",
+   "transicion": "corte",
+   "anclas": {
+    "asusta": "asusta",
+    "tira": "tira",
+    "rio": "río",
+    "arranca": "arranca",
+    "dos": "dos"
+   },
+   "sfx": [
+    [
+     "whip",
+     "asusta",
+     -14,
+     -8
+    ],
+    [
+     "riser",
+     "asusta",
+     -22
+    ],
+    [
+     "whoosh",
+     "tira",
+     -13
+    ],
+    [
+     "chapuzon",
+     "río",
+     -13,
+     2
+    ],
+    [
+     "carrera",
+     "arranca",
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "dedos",
+   "frase": "Sus dedos de atrás tienen flecos que se abren contra el agua.",
+   "ilustracion": "La pata trasera gigante vista desde arriba, con las escamas de los dedos 3, 4 y 5",
+   "animacion": "Los flecos están pegados y se abren al tocar el agua",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "dedos": "dedos",
+    "flecos": "flecos",
+    "abren": "abren",
+    "agua": "agua"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -16
+    ],
+    [
+     "tick",
+     "flecos",
+     -13
+    ],
+    [
+     "pop",
+     "abren",
+     -11
+    ],
+    [
+     "agua",
+     "abren",
+     -12,
+     2
+    ],
+    [
+     "brillo",
+     "agua",
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "golpe",
+   "frase": "Mira en cámara lenta: el pie golpea, empuja hacia abajo y abre un hueco de aire.",
+   "ilustracion": "Primer plano partido por la superficie: una sola pata",
+   "animacion": "Golpe, empuje y hueco de aire, uno por uno",
+   "camara": "baja con el pie",
+   "transicion": "corte",
+   "anclas": {
+    "camara": "cámara",
+    "golpea": "golpea",
+    "empuja": "empuja",
+    "abajo": "abajo",
+    "abre": "abre",
+    "hueco": "hueco",
+    "aire": "aire"
+   },
+   "sfx": [
+    [
+     "reverso",
+     "ini",
+     -17
+    ],
+    [
+     "impacto",
+     "golpea",
+     -12
+    ],
+    [
+     "agua",
+     "golpea",
+     -9
+    ],
+    [
+     "whoosh",
+     "empuja",
+     -14
+    ],
+    [
+     "burbujas",
+     "abre",
+     -15
+    ],
+    [
+     "pop",
+     "hueco",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "saca",
+   "frase": "Y antes de que el hueco se cierre, saca el pie.",
+   "ilustracion": "La misma pata; el hueco empieza a cerrarse",
+   "animacion": "El pie se pliega y sale; el hueco colapsa en burbujas",
+   "camara": "sube con el pie",
+   "transicion": "corte",
+   "anclas": {
+    "antes": "antes",
+    "cierre": "cierre",
+    "saca": "saca",
+    "pie": "pie"
+   },
+   "sfx": [
+    [
+     "riser",
+     "antes",
+     -20
+    ],
+    [
+     "whip",
+     "saca",
+     -12
+    ],
+    [
+     "agua",
+     "pie",
+     -13
+    ],
+    [
+     "burbujas",
+     "pie",
+     -12,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "ocho",
+   "frase": "Cada pata lo repite unas ocho veces por segundo.",
+   "ilustracion": "De frente: el basilisco corre hacia la cámara",
+   "animacion": "Las patas se vuelven un borrón y un contador llega a 8",
+   "camara": "se acerca",
+   "transicion": "corte",
+   "anclas": {
+    "cada": "Cada",
+    "ocho": "ocho",
+    "segundo": "segundo"
+   },
+   "sfx": [
+    [
+     "carrera",
+     "ini",
+     -10
+    ],
+    [
+     "contador",
+     "repite",
+     -18
+    ],
+    [
+     "impacto",
+     "ocho",
+     -14
+    ],
+    [
+     "carrera",
+     "veces",
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "peso",
+   "frase": "Una cría de dos gramos va sobrada. Un adulto de doscientos apenas se sostiene.",
+   "ilustracion": "Una cría diminuta y un macho adulto corren juntos, a escala",
+   "animacion": "La cría rebota alto; el adulto va hundido y salpica",
+   "camara": "de la cría al adulto",
+   "transicion": "corte",
+   "anclas": {
+    "cria": "cría",
+    "dos": "dos",
+    "sobrada": "sobrada",
+    "adulto": "adulto",
+    "doscientos": "doscientos",
+    "apenas": "apenas"
+   },
+   "sfx": [
+    [
+     "pop",
+     "cría",
+     -13
+    ],
+    [
+     "brillo",
+     "sobrada",
+     -15
+    ],
+    [
+     "whoosh",
+     "Un",
+     -14
+    ],
+    [
+     "impacto",
+     "doscientos",
+     -14
+    ],
+    [
+     "agua",
+     "apenas",
+     -10
+    ],
+    [
+     "agua",
+     "sostiene",
+     -11
+    ]
+   ]
+  },
+  {
+   "id": "nadando",
+   "frase": "Y cuando se cansa, se hunde y sigue nadando.",
+   "ilustracion": "Bajo el agua",
+   "animacion": "Se hunde entre burbujas, pega las patas y nada con la cola",
+   "camara": "baja con él",
+   "transicion": "corte",
+   "anclas": {
+    "cansa": "cansa",
+    "hunde": "hunde",
+    "sigue": "sigue",
+    "nadando": "nadando"
+   },
+   "sfx": [
+    [
+     "chapuzon",
+     "hunde",
+     -10
+    ],
+    [
+     "burbujas",
+     "hunde",
+     -13,
+     8
+    ],
+    [
+     "whoosh",
+     "sigue",
+     -16
+    ],
+    [
+     "burbujas",
+     "nadando",
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "humano",
+   "frase": "¿Y tú? Tendrías que golpear el agua a más de cien kilómetros por hora, con quince veces la potencia de tus músculos.",
+   "ilustracion": "Una persona intenta correr sobre el agua",
+   "animacion": "Patalea cada vez más rápido, sube el velocímetro y se le inflan las piernas",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "tu": "tú",
+    "golpear": "golpear",
+    "mas": "más",
+    "cien": "cien",
+    "hora": "hora",
+    "quince": "quince",
+    "potencia": "potencia",
+    "musculos": "músculos"
+   },
+   "sfx": [
+    [
+     "pop",
+     "tú",
+     -12
+    ],
+    [
+     "carrera",
+     "golpear",
+     -13
+    ],
+    [
+     "contador",
+     "más",
+     -16
+    ],
+    [
+     "impacto",
+     "cien",
+     -13
+    ],
+    [
+     "carrera",
+     "kilómetros",
+     -15
+    ],
+    [
+     "pop",
+     "quince",
+     -11
+    ],
+    [
+     "pop",
+     "veces",
+     -12
+    ],
+    [
+     "remate",
+     "músculos",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "cierre",
+   "frase": "Así que mejor nada, que para correr está él.",
+   "ilustracion": "La persona nada con la cabeza afuera; el basilisco la pasa corriendo",
+   "animacion": "Entra corriendo por la izquierda y queda como en el primer cuadro",
+   "camara": "aterriza en el cuadro 0",
+   "transicion": "corte",
+   "anclas": {
+    "mejor": "mejor",
+    "nada": "nada",
+    "para": "para",
+    "correr": "correr",
+    "el": "él"
+   },
+   "sfx": [
+    [
+     "chapuzon",
+     "ini",
+     -13
+    ],
+    [
+     "burbujas",
+     "nada",
+     -17
+    ],
+    [
+     "carrera",
+     "para",
+     -11
+    ],
+    [
+     "carrera",
+     "está",
+     -11
+    ],
+    [
+     "cierre",
+     "él",
+     -15
+    ]
+   ]
+  }
+ ]
+}

@@ -31,7 +31,7 @@ export const crear = (ESCENAS: Record<string, React.FC<any>>) => {
       <AbsoluteFill style={{ background: C.foco, overflow: "hidden" }}>
         <S key={e.id} f={f - e.ini} d={e.dur} a={e.a} />
         {qa !== "sin-titulo" && <Titulo f={f} grupos={plan.grupos} />}
-        <Lienzo><Marca /></Lienzo>
+        {plan.marca !== false && <Lienzo><Marca /></Lienzo>}
       </AbsoluteFill>
     );
   };
