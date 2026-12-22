@@ -1,0 +1,279 @@
+{
+ "id": "ultima-hamburguesa",
+ "titulo": "La última hamburguesa",
+ "estado": "borrador",
+ "modo": "b",
+ "nicho": "comidas rápidas",
+ "semilla": 21,
+ "claves": [
+  "una",
+  "dos",
+  "cincuenta",
+  "tres",
+  "arriendo",
+  "hermanita",
+  "escogió",
+  "nadie",
+  "apagó",
+  "samuel",
+  "salón",
+  "noveka",
+  "bio",
+  "cuchillo",
+  "todos"
+ ],
+ "musica": [
+  {
+   "acto": "dilema",
+   "id": "musica/divertido/goblin-tinker-soldier-spy",
+   "desde": "gancho",
+   "segundo": 0.1,
+   "db": 0
+  },
+  {
+   "acto": "caida",
+   "id": "musica/emotivo/dream-culture",
+   "desde": "seva",
+   "en": "arriendo",
+   "mas": -20,
+   "db": 1,
+   "entra": 0.3,
+   "silencio": 2.5,
+   "funde": 0.5
+  },
+  {
+   "acto": "giro",
+   "id": "musica/calido/pleasant-porridge",
+   "desde": "salon",
+   "en": "sube",
+   "mas": 14,
+   "segundo": 0.1,
+   "db": 2
+  },
+  {
+   "acto": "eco",
+   "id": "musica/divertido/goblin-tinker-soldier-spy",
+   "desde": "eco",
+   "segundo": 0.1,
+   "db": 0,
+   "silencio": 0.4,
+   "funde": 0.25
+  },
+  {
+   "acto": "cierre",
+   "id": "musica/calido/esperanza",
+   "desde": "corta",
+   "en": "baja",
+   "mas": 10,
+   "segundo": 0.25,
+   "db": 2
+  }
+ ],
+ "tomas": [
+  {
+   "id": "gancho",
+   "texto": "Quedaba una hamburguesa y dos clientes.",
+   "aire": 0.7,
+   "plano": "detalle → general",
+   "angulo": "mostrador",
+   "emocion": "tensión",
+   "accion": "La hamburguesa cae al mostrador; la cámara retrocede y aparecen Don Octavio, Nidia y Samuel.",
+   "anclas": {
+    "dos": "dos"
+   }
+  },
+  {
+   "id": "octavio",
+   "texto": "Don Octavio tenía cincuenta mil pesos.",
+   "aire": 0.4,
+   "plano": "primer plano",
+   "angulo": "cliente (izquierda)",
+   "emocion": "altivo",
+   "accion": "Saca el billete y lo hace sonar.",
+   "anclas": {
+    "billete": "cincuenta"
+   }
+  },
+  {
+   "id": "samuel",
+   "texto": "Samuel, tres monedas.",
+   "aire": 0.7,
+   "plano": "primer plano picado",
+   "angulo": "cliente (derecha)",
+   "emocion": "pena",
+   "accion": "Abre la mano: tres monedas saltan.",
+   "anclas": {
+    "monedas": "tres"
+   }
+  },
+  {
+   "id": "arriendo",
+   "texto": "Y a Nidia le faltaban justo cincuenta mil para el arriendo.",
+   "aire": 0.4,
+   "plano": "medio → aviso",
+   "angulo": "mostrador",
+   "emocion": "angustia",
+   "accion": "Mira a uno, mira al otro; la cámara encuentra el aviso.",
+   "anclas": {
+    "izq": "faltaban",
+    "aviso": "mil"
+   }
+  },
+  {
+   "id": "hermanita",
+   "texto": "Pero Samuel no la quería para él. Era para su hermanita.",
+   "aire": 0.8,
+   "plano": "general de acera",
+   "angulo": "calle, contraplano",
+   "emocion": "ternura",
+   "accion": "Samuel voltea; la cámara barre hasta Lucía, sentada en el andén.",
+   "anclas": {
+    "barre": "Era",
+    "lucia": "hermanita"
+   }
+  },
+  {
+   "id": "escoge",
+   "texto": "Nidia escogió.",
+   "aire": 1.5,
+   "plano": "detalle",
+   "angulo": "sobre el mostrador",
+   "emocion": "decisión",
+   "accion": "La mano empuja la hamburguesa hacia Samuel.",
+   "anclas": {
+    "empuja": "escogió"
+   }
+  },
+  {
+   "id": "seva",
+   "texto": "Don Octavio se fue. Y con él, el arriendo.",
+   "aire": 0.7,
+   "plano": "sobre el hombro",
+   "angulo": "detrás del mostrador",
+   "emocion": "duda",
+   "accion": "Octavio se aleja; el billete se va con él.",
+   "anclas": {
+    "arriendo": "arriendo"
+   }
+  },
+  {
+   "id": "vacio",
+   "texto": "Esa semana casi nadie paró.",
+   "aire": 0.7,
+   "plano": "general",
+   "angulo": "calle, de día",
+   "emocion": "soledad",
+   "accion": "Pasan carros de largo, el perro bosteza.",
+   "anclas": {}
+  },
+  {
+   "id": "celular",
+   "texto": "Y si escribían, ella tenía las manos en la plancha.",
+   "aire": 0.7,
+   "plano": "medio con primer término",
+   "angulo": "detrás del mostrador",
+   "emocion": "agobio",
+   "accion": "El celular vibra adelante; atrás, Nidia no alcanza.",
+   "anclas": {
+    "manos": "manos"
+   }
+  },
+  {
+   "id": "apaga",
+   "texto": "El viernes apagó la plancha.",
+   "aire": 1.3,
+   "plano": "medio",
+   "angulo": "adentro, a oscuras",
+   "emocion": "caída",
+   "accion": "Se apagan los bombillos uno a uno y baja la reja.",
+   "anclas": {
+    "apaga": "apagó"
+   }
+  },
+  {
+   "id": "toca",
+   "texto": "Y alguien tocó la reja.",
+   "aire": 0.7,
+   "plano": "primer plano",
+   "angulo": "adentro, a oscuras",
+   "emocion": "sorpresa",
+   "accion": "Tres golpes; Nidia levanta la cara.",
+   "anclas": {
+    "toc": "tocó"
+   }
+  },
+  {
+   "id": "salon",
+   "texto": "Era Samuel. ¡Con todo su salón!",
+   "aire": 1.4,
+   "plano": "contraplano general",
+   "angulo": "desde adentro hacia la calle",
+   "emocion": "alegría",
+   "accion": "La reja sube y entra la luz: Samuel y sus compañeros.",
+   "anclas": {
+    "sube": "Era",
+    "salon": "todo"
+   }
+  },
+  {
+   "id": "noveka",
+   "texto": "¿Quién anota tanto pedido? El asistente de Noveka. Ella cocina.",
+   "aire": 0.3,
+   "plano": "medio",
+   "angulo": "detrás del mostrador",
+   "emocion": "ritmo",
+   "accion": "Nidia cocina; el celular contesta y marca pedidos.",
+   "marca": true,
+   "anclas": {
+    "cel": "Noveka"
+   }
+  },
+  {
+   "id": "bio",
+   "texto": "Link en la bio. Ya, sigo.",
+   "aire": 0.5,
+   "plano": "primer plano a cámara",
+   "angulo": "mostrador",
+   "emocion": "complicidad",
+   "accion": "Nidia mira al narrador y le señala el reloj.",
+   "marca": true,
+   "anclas": {
+    "ya": "Ya"
+   }
+  },
+  {
+   "id": "eco",
+   "texto": "Esa noche quedó una hamburguesa. Y dos clientes.",
+   "aire": 0.8,
+   "plano": "general",
+   "angulo": "mostrador (igual al inicio)",
+   "emocion": "tensión",
+   "accion": "El mismo cuadro del inicio: Octavio, ahora apenado, y Samuel.",
+   "anclas": {
+    "dos": "dos"
+   }
+  },
+  {
+   "id": "corta",
+   "texto": "Nidia sacó el cuchillo.",
+   "aire": 1.85,
+   "plano": "detalle",
+   "angulo": "sobre el mostrador",
+   "emocion": "giro",
+   "accion": "El cuchillo baja tres veces y la hamburguesa queda en cuatro porciones.",
+   "anclas": {
+    "baja": "cuchillo"
+   }
+  },
+  {
+   "id": "final",
+   "texto": "Y alcanzó para todos.",
+   "aire": 2.0,
+   "plano": "general de acera",
+   "angulo": "calle",
+   "emocion": "calidez",
+   "accion": "Octavio, Samuel y Lucía comen juntos en el andén.",
+   "anclas": {}
+  }
+ ]
+}

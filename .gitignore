@@ -24,3 +24,6 @@ assets/audio/sfx/descargas/
 
 # Video de referencia de terceros y sus cuadros: solo estudio local, nunca al repo (es publico).
 referencias/estilo-datos/
+
+# Videos de referencia de historias: solo estudio local
+referencias/historias/

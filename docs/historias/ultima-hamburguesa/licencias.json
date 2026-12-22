@@ -1,0 +1,247 @@
+[
+ {
+  "id": "musica/divertido/goblin-tinker-soldier-spy",
+  "titulo": "Goblin Tinker Soldier Spy",
+  "creador": "Kevin MacLeod",
+  "licencia": "CC BY 4.0 (Kevin MacLeod, incompetech.com)",
+  "atribucion": "Goblin Tinker Soldier Spy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300001"
+ },
+ {
+  "id": "musica/emotivo/dream-culture",
+  "titulo": "Dream Culture",
+  "creador": "Kevin MacLeod",
+  "licencia": "CC BY 4.0 (Kevin MacLeod, incompetech.com)",
+  "atribucion": "Dream Culture Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046"
+ },
+ {
+  "id": "musica/calido/pleasant-porridge",
+  "titulo": "Pleasant Porridge",
+  "creador": "Kevin MacLeod",
+  "licencia": "CC BY 4.0 (Kevin MacLeod, incompetech.com)",
+  "atribucion": "Pleasant Porridge Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100004"
+ },
+ {
+  "id": "musica/calido/esperanza",
+  "titulo": "Esperanza",
+  "creador": "Michael Ramir C.",
+  "licencia": "Mixkit Stock Music Free License",
+  "atribucion": null,
+  "url": "https://mixkit.co/free-stock-music/tag/reggaeton/"
+ },
+ {
+  "id": "propio/whoosh-01",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/whoosh-03",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/impacto-3",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/whoosh-04",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/whoosh-02",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/whoosh-05",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/impacto-1",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "mixkit/happy-child-laughing",
+  "titulo": "Happy child laughing",
+  "creador": "Mixkit",
+  "licencia": "Mixkit Sound Effects Free License",
+  "atribucion": null,
+  "url": "https://mixkit.co/free-sound-effects/laugh/"
+ },
+ {
+  "id": "propio/impacto-2",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/notificacion-3",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/pulso-grave",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/notificacion-2",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/notificacion-1",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/riser-4",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "mixkit/small-group-cheer-and-applause",
+  "titulo": "Small group cheer and applause",
+  "creador": "Mixkit",
+  "licencia": "Mixkit Sound Effects Free License",
+  "atribucion": null,
+  "url": "https://mixkit.co/free-sound-effects/applause/"
+ },
+ {
+  "id": "propio/brillo",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/pop-2",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/pop-1",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/pop-3",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/ui-enviar",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/ui-check",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/ui-tap",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "mixkit/funny-giggling",
+  "titulo": "Funny Giggling",
+  "creador": "Mixkit",
+  "licencia": "Mixkit Sound Effects Free License",
+  "atribucion": null,
+  "url": "https://mixkit.co/free-sound-effects/laugh/"
+ },
+ {
+  "id": "propio/whoosh-06",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "propio/ambiente-noche",
+  "titulo": null,
+  "creador": "Noveka (generado por fórmula, calidad/generar-sfx.mjs)",
+  "licencia": "propia",
+  "atribucion": null,
+  "url": null
+ },
+ {
+  "id": "mixkit/restaurant-crowd-talking-ambience",
+  "titulo": "Restaurant crowd talking ambience",
+  "creador": "Mixkit",
+  "licencia": "Mixkit Sound Effects Free License",
+  "atribucion": null,
+  "url": "https://mixkit.co/free-sound-effects/crowd/"
+ },
+ {
+  "id": "sintetizados",
+  "creador": "Noveka (scripts/audio.py)",
+  "licencia": "propia"
+ }
+]
