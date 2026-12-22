@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BarChart3, Check, Copy, ExternalLink, Link2, Loader2, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import { MetricsHorarios, type HorCta, type HorPoint, type HorPost } from "@/components/MetricsHorarios";
+import { MetricsPredicciones } from "@/components/MetricsPredicciones";
 
 /* Métricas de videos (Instagram y TikTok). Los datos los carga n8n desde Zernio (tablas social_*);
    los rankings salen de la función analytics_rankings, la misma que lee la skill marketing-noveka. */
@@ -305,6 +306,8 @@ export function MetricsApp() {
               </section>
             </>
           )}
+
+          <MetricsPredicciones />
 
           <section className="liquid-glass rounded-3xl p-4 sm:p-5 space-y-3" aria-label="Publicaciones">
             <h2 className="text-sm font-semibold">Publicaciones recientes</h2>

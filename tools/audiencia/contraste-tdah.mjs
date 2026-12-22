@@ -1,0 +1,7 @@
+// Ventanas que el agente-tdah marcó contra la fuga real de TikTok en esas mismas ventanas (parte de los que quedaban que se va en 3 s).
+import fs from "node:fs"; import path from "node:path"; import { DATOS, leer } from "./lib/base.mjs";
+const D = path.join(DATOS, "calibracion/tdah"), T = leer(path.join(DATOS, "tabla.json")), m = [], n = [], det = []; let coinc = 0, tot = 0;
+for (const id of fs.readdirSync(D).filter((x) => fs.existsSync(path.join(D, x, "estado.json")))) { const e = leer(path.join(D, id, "estado.json")), t = T.find((x) => x.id === id && x.red === "tiktok"), c = (t.total?.curva || t.h24?.curva); if (!c) continue; const S = (s) => (s <= 0 ? 1 : c[Math.min(s, c.length - 1)]);
+  const f = e.d.map((x) => ({ s: x.s, va: x.r === "SE VA", fuga: S(x.s) > .02 ? 1 - S(x.s + 3) / S(x.s) : null, m: x.m })); for (const x of f) if (x.s > 0 && x.fuga != null) (x.va ? m : n).push(x.fuga); det.push({ id, primera_real: +(1 - S(3)).toFixed(2), marcadas: f.filter((x) => x.va).map((x) => `${x.s}s: ${x.m}`) }); tot++; if (f[0]?.va) coinc++; }
+const p = (a) => (a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : null); const o = { videos: tot, se_fue_en_0_3s: coinc, fuga_real_media_0_3s: p(det.map((d) => d.primera_real)), despues_de_3s: { fuga_en_marcadas: p(m), n_marcadas: m.length, fuga_en_no_marcadas: p(n), n_no_marcadas: n.length }, detalle: det };
+fs.writeFileSync(path.join(D, "../tdah.json"), JSON.stringify(o, null, 1)); console.log(JSON.stringify(o, null, 1));

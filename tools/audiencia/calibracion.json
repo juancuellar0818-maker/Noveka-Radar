@@ -1,0 +1,130 @@
+{
+ "fecha": "2026-12-21",
+ "metodo": "30 videos publicados, 15 para ajustar y 15 de prueba (separacion fijada antes). 30 perfiles por video, sin metricas a la vista. 3 rondas validas, control malo siempre en el ultimo puesto.",
+ "limite": "15 videos de prueba son muy pocos para afirmar una precision. Error igual al promedio de la cuenta.",
+ "validas": [
+  true,
+  true,
+  true
+ ],
+ "n_ajuste": 15,
+ "n_prueba": 15,
+ "metricas": {
+  "ret3": {
+   "rho_ajuste": 0.26,
+   "rho_prueba": -0.04,
+   "ic90_prueba": [
+    -0.52,
+    0.46
+   ],
+   "rho_todos": 0.21,
+   "ic90_todos": [
+    -0.12,
+    0.51
+   ],
+   "sesgo_ajuste": 16.63,
+   "error_crudo": 22.77,
+   "error_corregido": 5.34,
+   "error_promedio_cuenta": 5.38,
+   "factor": {
+    "pendiente": 0.08,
+    "corte": 39.28
+   },
+   "supera_promedio": true
+  },
+  "completo": {
+   "rho_ajuste": 0.28,
+   "rho_prueba": 0.15,
+   "ic90_prueba": [
+    -0.27,
+    0.54
+   ],
+   "rho_todos": 0.29,
+   "ic90_todos": [
+    -0.03,
+    0.58
+   ],
+   "sesgo_ajuste": -3.51,
+   "error_crudo": 5.32,
+   "error_corregido": 2.38,
+   "error_promedio_cuenta": 2.2,
+   "factor": {
+    "pendiente": 0.29,
+    "corte": 5.71
+   },
+   "supera_promedio": false
+  },
+  "visto_s": {
+   "rho_ajuste": 0.45,
+   "rho_prueba": -0.11,
+   "ic90_prueba": [
+    -0.59,
+    0.41
+   ],
+   "rho_todos": 0.19,
+   "ic90_todos": [
+    -0.15,
+    0.48
+   ],
+   "sesgo_ajuste": -1.38,
+   "error_crudo": 2.24,
+   "error_corregido": 1.21,
+   "error_promedio_cuenta": 1.17,
+   "factor": {
+    "pendiente": 0.22,
+    "corte": 6.24
+   },
+   "supera_promedio": false
+  },
+  "like": {
+   "rho_ajuste": -0.03,
+   "rho_prueba": -0.44,
+   "ic90_prueba": [
+    -0.75,
+    0.02
+   ],
+   "rho_todos": -0.16,
+   "ic90_todos": [
+    -0.44,
+    0.15
+   ],
+   "sesgo_ajuste": -1.09,
+   "error_crudo": 2.33,
+   "error_corregido": 1.29,
+   "error_promedio_cuenta": 1.29,
+   "factor": {
+    "pendiente": 0,
+    "corte": 3.98
+   },
+   "supera_promedio": false
+  },
+  "gancho_dos_redes": {
+   "rho_ajuste": 0.38,
+   "rho_prueba": -0.13,
+   "ic90_prueba": [
+    -0.67,
+    0.43
+   ],
+   "rho_todos": 0.22,
+   "ic90_todos": [
+    -0.1,
+    0.53
+   ]
+  },
+  "vistas": {
+   "rho_ajuste": -0.23,
+   "rho_prueba": 0.25,
+   "ic90_prueba": [
+    -0.23,
+    0.64
+   ],
+   "rho_todos": 0.02,
+   "ic90_todos": [
+    -0.3,
+    0.33
+   ]
+  }
+ },
+ "sirve_para_numeros": false,
+ "veredicto": "NO supera la regla simple: el panel es solo lista de objeciones, sin proyecciones numéricas"
+}
