@@ -1,0 +1,559 @@
+{
+ "id": "pez-globo",
+ "titulo": "El pez globo que talla un círculo en la arena para conseguir pareja",
+ "estado": "programado",
+ "semilla": 41,
+ "bpm": 76.0,
+ "musica": "musica/divertido/owies-ukulele",
+ "pregunta_abierta": "¿Qué es ese círculo y por qué lo hizo un pez?",
+ "claves": [
+  "pez",
+  "novia",
+  "doce",
+  "dos",
+  "zanjas",
+  "aletas",
+  "nueve",
+  "concha",
+  "fina",
+  "huevos",
+  "convence",
+  "seis",
+  "borra",
+  "otro"
+ ],
+ "claves_color": {
+  "novia": "#FF8FB0",
+  "concha": "#FFD27A",
+  "fina": "#FFE7A8",
+  "huevos": "#FF9EC2",
+  "borra": "#6FD0FF",
+  "otro": "#FFC93C"
+ },
+ "fuentes": [
+  {
+   "dato": "El macho mide unos 12 cm",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ],
+   "nota": "El estudio de 2013 dice cerca de 120 mm de largo total; Wikipedia redondea a 10 cm."
+  },
+  {
+   "dato": "El círculo mide casi 2 m",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ],
+   "nota": "Radio medido de 79 a 105 cm en 6 círculos, o sea de 1,6 a 2,1 m de diámetro."
+  },
+  {
+   "dato": "Abre surcos con las aletas nadando de afuera hacia adentro",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ]
+  },
+  {
+   "dato": "Tarda de 7 a 9 días",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ]
+  },
+  {
+   "dato": "Pone pedazos de concha y coral sobre las crestas",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://doaj.org/article/07f181bb96764466af1a037c388b320e"
+   ]
+  },
+  {
+   "dato": "Junta arena fina en el centro y allí quedan los huevos",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ]
+  },
+  {
+   "dato": "No se sabe qué rasgo convence a la hembra",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ],
+   "nota": "Los autores mencionan tamaño, simetría, adornos y arena fina como posibles factores."
+  },
+  {
+   "dato": "El macho cuida los huevos unos 6 días y no mantiene el círculo, que se aplana con la corriente",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ],
+   "nota": "Wikipedia da unos 5 días hasta que nacen."
+  },
+  {
+   "dato": "Nunca reutiliza el círculo: hace otro en otro lugar",
+   "refs": [
+    "https://doi.org/10.1038/srep02106",
+    "https://en.wikipedia.org/wiki/Torquigener_albomaculosus"
+   ]
+  },
+  {
+   "dato": "Hay círculos parecidos en Australia, hallados por otro equipo",
+   "refs": [
+    "https://doi.org/10.1111/jfb.14506"
+   ],
+   "nota": "No se menciona en el video."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "novia",
+   "frase": "Este pez hizo todo esto por una novia.",
+   "ilustracion": "Desde arriba: un pez diminuto en el centro de un círculo enorme tallado en la arena; llega la hembra",
+   "animacion": "La cámara arranca pegada al pez y se aleja hasta mostrar el círculo completo; ella entra y salta un corazón",
+   "camara": "se aleja de golpe",
+   "transicion": "inicio",
+   "anclas": {
+    "pez": "pez",
+    "todo": "todo",
+    "por": "por",
+    "novia": "novia"
+   },
+   "sfx": [
+    [
+     "noche",
+     "ini",
+     -26
+    ],
+    [
+     "pop",
+     "pez",
+     -16
+    ],
+    [
+     "whoosh",
+     "todo",
+     -13
+    ],
+    [
+     "impacto",
+     "todo",
+     -14,
+     6
+    ],
+    [
+     "pop",
+     "novia",
+     -12
+    ],
+    [
+     "brillo",
+     "novia",
+     -15,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "pez",
+   "frase": "Es un pez globo de unos doce centímetros,",
+   "ilustracion": "El pez globo de lado, café con manchas blancas y panza clara",
+   "animacion": "Aletea, parpadea y una regla lo mide de la boca a la cola",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "globo": "globo",
+    "doce": "doce",
+    "cm": "centímetros"
+   },
+   "sfx": [
+    [
+     "pop",
+     "ini",
+     -15,
+     2
+    ],
+    [
+     "tick",
+     "doce",
+     -12
+    ],
+    [
+     "whip",
+     "doce",
+     -17,
+     2
+    ],
+    [
+     "pop",
+     "centímetros",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "metros",
+   "frase": "y el círculo mide casi dos metros.",
+   "ilustracion": "El círculo desde arriba con un buzo acostado al lado, a la misma escala",
+   "animacion": "Entra el buzo y se traza la medida de lado a lado",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "circulo": "círculo",
+    "mide": "mide",
+    "dos": "dos",
+    "metros": "metros"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -14
+    ],
+    [
+     "pop",
+     "círculo",
+     -15
+    ],
+    [
+     "whip",
+     "mide",
+     -15
+    ],
+    [
+     "impacto",
+     "dos",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "zanjas",
+   "frase": "Nada hacia el centro y abre zanjas con las aletas.",
+   "ilustracion": "De lado, el pez avanza por la arena entre dos crestas",
+   "animacion": "Bate las aletas, levanta nubes de arena y deja un surco; un recuadro muestra el recorrido hacia el centro",
+   "camara": "lo sigue",
+   "transicion": "corte",
+   "anclas": {
+    "nada": "Nada",
+    "centro": "centro",
+    "abre": "abre",
+    "zanjas": "zanjas",
+    "aletas": "aletas"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -15
+    ],
+    [
+     "tick",
+     "centro",
+     -14
+    ],
+    [
+     "riser",
+     "abre",
+     -21
+    ],
+    [
+     "whoosh",
+     "zanjas",
+     -13
+    ],
+    [
+     "pop",
+     "aletas",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "dias",
+   "frase": "Tarda de siete a nueve días.",
+   "ilustracion": "El círculo desde arriba, a medio hacer",
+   "animacion": "Las crestas aparecen una por una y un contador llega a 7-9 días",
+   "camara": "gira despacio",
+   "transicion": "corte",
+   "anclas": {
+    "siete": "siete",
+    "nueve": "nueve",
+    "dias": "días"
+   },
+   "sfx": [
+    [
+     "contador",
+     "ini",
+     -17,
+     3
+    ],
+    [
+     "tick",
+     "siete",
+     -14
+    ],
+    [
+     "tick",
+     "nueve",
+     -13
+    ],
+    [
+     "impacto",
+     "días",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "conchas",
+   "frase": "Luego adorna las crestas con pedacitos de concha,",
+   "ilustracion": "Las crestas de lado, con conchas de colores",
+   "animacion": "El pez trae una concha en la boca y la deja en la cima; luego aparecen las demás",
+   "camara": "sigue al pez",
+   "transicion": "corte",
+   "anclas": {
+    "adorna": "adorna",
+    "crestas": "crestas",
+    "ped": "pedacitos",
+    "concha": "concha"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -16
+    ],
+    [
+     "pop",
+     "crestas",
+     -11,
+     4
+    ],
+    [
+     "pop",
+     "pedacitos",
+     -15
+    ],
+    [
+     "pop",
+     "pedacitos",
+     -16,
+     6
+    ],
+    [
+     "brillo",
+     "concha",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "centro",
+   "frase": "y en el centro junta la arena más fina, para los huevos.",
+   "ilustracion": "El centro del círculo desde arriba",
+   "animacion": "La arena fina corre por los surcos hacia el centro y dibuja un laberinto; aparece el lugar de los huevos",
+   "camara": "empuje al centro",
+   "transicion": "corte",
+   "anclas": {
+    "centro": "centro",
+    "junta": "junta",
+    "fina": "fina",
+    "huevos": "huevos"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "centro",
+     -16
+    ],
+    [
+     "riser",
+     "junta",
+     -20
+    ],
+    [
+     "brillo",
+     "fina",
+     -13
+    ],
+    [
+     "pop",
+     "huevos",
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "ella",
+   "frase": "Ella llega y revisa. ¿Qué la convence? Todavía no se sabe.",
+   "ilustracion": "La hembra entra al nido mientras él espera",
+   "animacion": "Ella mira de arriba abajo; salen tres burbujas con dudas: tamaño, conchas y arena",
+   "camara": "empuje a ella",
+   "transicion": "corte",
+   "anclas": {
+    "llega": "llega",
+    "revisa": "revisa",
+    "que": "Qué",
+    "convence": "convence",
+    "todavia": "Todavía",
+    "sabe": "sabe"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "llega",
+     -15
+    ],
+    [
+     "tick",
+     "revisa",
+     -13
+    ],
+    [
+     "tick",
+     "revisa",
+     -15,
+     8
+    ],
+    [
+     "pop",
+     "Qué",
+     -13
+    ],
+    [
+     "pop",
+     "convence",
+     -13
+    ],
+    [
+     "pop",
+     "convence",
+     -14,
+     7
+    ],
+    [
+     "reverso",
+     "Todavía",
+     -19
+    ],
+    [
+     "tick",
+     "sabe",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "cuida",
+   "frase": "Si acepta, él cuida los huevos unos seis días,",
+   "ilustracion": "De noche, él hace guardia sobre los huevos",
+   "animacion": "Va y viene por encima, vigila a los lados y los abanica",
+   "camara": "paneo leve",
+   "transicion": "corte",
+   "anclas": {
+    "acepta": "acepta",
+    "cuida": "cuida",
+    "huevos": "huevos",
+    "seis": "seis",
+    "dias": "días"
+   },
+   "sfx": [
+    [
+     "noche",
+     "ini",
+     -22
+    ],
+    [
+     "brillo",
+     "acepta",
+     -15
+    ],
+    [
+     "pop",
+     "huevos",
+     -14
+    ],
+    [
+     "contador",
+     "seis",
+     -18
+    ],
+    [
+     "tick",
+     "días",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "borra",
+   "frase": "mientras el mar borra el círculo.",
+   "ilustracion": "El círculo desde arriba con la corriente encima",
+   "animacion": "Las olas de corriente pasan y las crestas se van aplanando",
+   "camara": "deriva con la corriente",
+   "transicion": "corte",
+   "anclas": {
+    "mar": "mar",
+    "borra": "borra",
+    "circulo": "círculo"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "mar",
+     -13
+    ],
+    [
+     "reverso",
+     "borra",
+     -16
+    ],
+    [
+     "whoosh",
+     "círculo",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "otro",
+   "frase": "¿Y para la próxima novia? Le toca hacer otro.",
+   "ilustracion": "Arena lisa: el pez cansado; luego otro círculo desde arriba",
+   "animacion": "Suspira, y el círculo nuevo crece hasta quedar como en el primer cuadro",
+   "camara": "aterriza en el cuadro 0",
+   "transicion": "corte",
+   "anclas": {
+    "prox": "próxima",
+    "novia": "novia",
+    "toca": "toca",
+    "hacer": "hacer",
+    "otro": "otro"
+   },
+   "sfx": [
+    [
+     "pop",
+     "novia",
+     -14
+    ],
+    [
+     "tick",
+     "toca",
+     -13,
+     -3
+    ],
+    [
+     "whoosh",
+     "hacer",
+     -13
+    ],
+    [
+     "cierre",
+     "otro",
+     -14
+    ]
+   ]
+  }
+ ]
+}
