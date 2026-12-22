@@ -11,7 +11,7 @@ import { planear } from "../../.claude/skills/diseno-historias/scripts/plan.mjs"
 const args = process.argv.slice(2), opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const leer = (f) => JSON.parse(fs.readFileSync(f, "utf8").replace(/^﻿/, ""));
 const dir = path.resolve(args[0]), SKILL = path.resolve(AQUI, "../../.claude/skills/diseno-historias"), v = leer(path.join(dir, "historia.json"));
-const plan = planear(v); if (plan.errores.length) { console.error("PLAN RECHAZADO:\n  " + plan.errores.join("\n  ")); process.exit(3); }
+const vj = opt("voz") && path.join(path.resolve(opt("voz")), "voz.json"), plan = planear(v, vj ? leer(vj) : null); if (plan.errores.length) { console.error("PLAN RECHAZADO:\n  " + plan.errores.join("\n  ")); process.exit(3); }
 const salida = path.resolve(opt("salida") ?? path.join(AQUI, "out/historias", v.id)); fs.mkdirSync(salida, { recursive: true });
 fs.writeFileSync(path.join(salida, "plan.json"), JSON.stringify(plan, null, 1));
 console.log(`Plan: ${plan.tomas.length} tomas, ${plan.total.toFixed(1)} s: ` + plan.tomas.map((e) => `${e.id} ${(e.ini / 30).toFixed(1)}`).join(" | "));

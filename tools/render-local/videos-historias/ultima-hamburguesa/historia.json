@@ -73,11 +73,11 @@
   {
    "id": "gancho",
    "texto": "Quedaba una hamburguesa y dos clientes.",
-   "aire": 0.7,
+   "aire": 0.29,
    "plano": "detalle → general",
    "angulo": "mostrador",
    "emocion": "tensión",
-   "accion": "La hamburguesa cae al mostrador; la cámara retrocede y aparecen Don Octavio, Nidia y Samuel.",
+   "accion": "La hamburguesa cae al mostrador; antes de 1 s la cámara retrocede y aparecen Don Octavio, Nidia y Samuel.",
    "anclas": {
     "dos": "dos"
    }
@@ -85,7 +85,7 @@
   {
    "id": "octavio",
    "texto": "Don Octavio tenía cincuenta mil pesos.",
-   "aire": 0.4,
+   "aire": 0.12,
    "plano": "primer plano",
    "angulo": "cliente (izquierda)",
    "emocion": "altivo",
@@ -97,7 +97,7 @@
   {
    "id": "samuel",
    "texto": "Samuel, tres monedas.",
-   "aire": 0.7,
+   "aire": 0.41,
    "plano": "primer plano picado",
    "angulo": "cliente (derecha)",
    "emocion": "pena",
@@ -109,7 +109,7 @@
   {
    "id": "arriendo",
    "texto": "Y a Nidia le faltaban justo cincuenta mil para el arriendo.",
-   "aire": 0.4,
+   "aire": 0.57,
    "plano": "medio → aviso",
    "angulo": "mostrador",
    "emocion": "angustia",
@@ -122,7 +122,7 @@
   {
    "id": "hermanita",
    "texto": "Pero Samuel no la quería para él. Era para su hermanita.",
-   "aire": 0.8,
+   "aire": 0.63,
    "plano": "general de acera",
    "angulo": "calle, contraplano",
    "emocion": "ternura",
@@ -135,7 +135,7 @@
   {
    "id": "escoge",
    "texto": "Nidia escogió.",
-   "aire": 1.5,
+   "aire": 1.23,
    "plano": "detalle",
    "angulo": "sobre el mostrador",
    "emocion": "decisión",
@@ -147,7 +147,7 @@
   {
    "id": "seva",
    "texto": "Don Octavio se fue. Y con él, el arriendo.",
-   "aire": 0.7,
+   "aire": 0.54,
    "plano": "sobre el hombro",
    "angulo": "detrás del mostrador",
    "emocion": "duda",
@@ -159,7 +159,7 @@
   {
    "id": "vacio",
    "texto": "Esa semana casi nadie paró.",
-   "aire": 0.7,
+   "aire": 0.39,
    "plano": "general",
    "angulo": "calle, de día",
    "emocion": "soledad",
@@ -169,7 +169,7 @@
   {
    "id": "celular",
    "texto": "Y si escribían, ella tenía las manos en la plancha.",
-   "aire": 0.7,
+   "aire": 0.63,
    "plano": "medio con primer término",
    "angulo": "detrás del mostrador",
    "emocion": "agobio",
@@ -181,7 +181,7 @@
   {
    "id": "apaga",
    "texto": "El viernes apagó la plancha.",
-   "aire": 1.3,
+   "aire": 0.94,
    "plano": "medio",
    "angulo": "adentro, a oscuras",
    "emocion": "caída",
@@ -193,7 +193,7 @@
   {
    "id": "toca",
    "texto": "Y alguien tocó la reja.",
-   "aire": 0.7,
+   "aire": 0.75,
    "plano": "primer plano",
    "angulo": "adentro, a oscuras",
    "emocion": "sorpresa",
@@ -205,7 +205,7 @@
   {
    "id": "salon",
    "texto": "Era Samuel. ¡Con todo su salón!",
-   "aire": 1.4,
+   "aire": 1.09,
    "plano": "contraplano general",
    "angulo": "desde adentro hacia la calle",
    "emocion": "alegría",
@@ -217,12 +217,12 @@
   },
   {
    "id": "noveka",
-   "texto": "¿Quién anota tanto pedido? El asistente de Noveka. Ella cocina.",
-   "aire": 0.3,
+   "texto": "¿Quién anota tanto pedido? El asistente de Noveka.",
+   "aire": 0.42,
    "plano": "medio",
    "angulo": "detrás del mostrador",
    "emocion": "ritmo",
-   "accion": "Nidia cocina; el celular contesta y marca pedidos.",
+   "accion": "Todos piden a la vez y Nidia no da abasto; el celular contesta y anota mientras ella cocina.",
    "marca": true,
    "anclas": {
     "cel": "Noveka"
@@ -231,7 +231,7 @@
   {
    "id": "bio",
    "texto": "Link en la bio. Ya, sigo.",
-   "aire": 0.5,
+   "aire": 0.1,
    "plano": "primer plano a cámara",
    "angulo": "mostrador",
    "emocion": "complicidad",
@@ -244,7 +244,7 @@
   {
    "id": "eco",
    "texto": "Esa noche quedó una hamburguesa. Y dos clientes.",
-   "aire": 0.8,
+   "aire": 0.63,
    "plano": "general",
    "angulo": "mostrador (igual al inicio)",
    "emocion": "tensión",
@@ -256,7 +256,7 @@
   {
    "id": "corta",
    "texto": "Nidia sacó el cuchillo.",
-   "aire": 1.85,
+   "aire": 1.64,
    "plano": "detalle",
    "angulo": "sobre el mostrador",
    "emocion": "giro",
@@ -268,7 +268,7 @@
   {
    "id": "final",
    "texto": "Y alcanzó para todos.",
-   "aire": 2.0,
+   "aire": 1.22,
    "plano": "general de acera",
    "angulo": "calle",
    "emocion": "calidez",

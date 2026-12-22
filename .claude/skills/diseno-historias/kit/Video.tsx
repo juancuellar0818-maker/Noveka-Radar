@@ -9,7 +9,7 @@ const Y_SUB = 1372; // línea fija, dentro de la zona segura (hasta 1536)
 const Subtitulos: React.FC<{ f: number; grupos: any[] }> = ({ f, grupos }) => {
   const g = grupos.find((x) => f >= x.ini && f < x.fin); if (!g) return null;
   return <div data-qa="subtitulo" style={{ position: "absolute", left: 90, right: 90, top: Y_SUB - 60, height: 120, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, fontFamily: "Archivo Variable", fontStretch: "106%", fontWeight: 900, fontSize: 74, letterSpacing: -1 }}>
-    {g.p.filter((p: any) => f >= p.f - 1).map((p: any, i: number) => { const k = brinca(f, p.f - 1), v = true; return <span key={i} data-qa="palabra" style={{ whiteSpace: "nowrap", opacity: v ? 1 : 0, transform: `translateY(${(1 - k) * 16}px) scale(${0.86 + 0.14 * k})`, color: p.clave ? "#FFD23F" : "#FFFFFF", WebkitTextStroke: `15px ${TINTA}`, paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(20,10,46,.55)" }}>{p.w}</span>; })}
+    {g.p.filter((p: any) => f >= p.f - 1).map((p: any, i: number) => { const k = brinca(f, p.f - 1), v = true; return <span key={i} data-qa="palabra" style={{ whiteSpace: "nowrap", opacity: v ? 1 : 0, transform: `scale(${0.94 + 0.06 * k})`, color: p.clave ? "#FFD23F" : "#FFFFFF", WebkitTextStroke: `15px ${TINTA}`, paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(20,10,46,.55)" }}>{p.w}</span>; })}
   </div>;
 };
 const usarGrano = () => useMemo(() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d")!, im = x.createImageData(256, 256), r = azar(99); for (let i = 0; i < 65536; i++) { const v = r() * 255; im.data.set([v, v, v, 255], i * 4); } x.putImageData(im, 0, 0); return c.toDataURL(); }, []);

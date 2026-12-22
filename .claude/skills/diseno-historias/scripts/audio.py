@@ -97,7 +97,14 @@ s = np.abs(fx).max(1); w = int(.012 * SR); s = np.convolve(s, np.ones(w) / w, 's
 sb = s[::paso_]; cb = np.zeros(len(sb)); a1, r1 = al ** paso_, re_ ** paso_
 for i, z in enumerate(sb): k = a1 if z > v else r1; v = k * v + (1 - k) * z; cb[i] = v
 c = np.interp(np.arange(N), np.arange(len(sb)) * paso_, cb); mus *= (1 / (1 + 1.5 * c))[:, None]
-mz = mus + amb + fx; os.makedirs(out + '/stems', exist_ok=True)
+# voz: pulida, por delante de todo; música y efectos ceden mientras habla
+os.makedirs(out + '/stems', exist_ok=True); voz = np.zeros((N, 2)); fv = out + '/voz/voz.wav'
+if P['conVoz']:
+    fl = 'highpass=f=80,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2'
+    v0 = np.frombuffer(subprocess.run([ff, '-v', 'error', '-i', fv, '-af', fl, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)[:N]
+    v0 = v0 * g(-15) / rms(v0); voz[:len(v0)] = v0[:, None]; w = int(.09 * SR); h = np.convolve((np.abs(voz[:, 0]) > g(-38)).astype(float), np.ones(2 * w) / w, 'same').clip(0, 1); h = np.convolve(h, np.hanning(w) / np.hanning(w).sum(), 'same')
+    mus *= g(-15 * h)[:, None]; amb *= g(-6 * h)[:, None]; fx *= g(-6 * h)[:, None]
+mz = mus + amb + fx + voz
 def escribe(p, x): subprocess.run([ff, '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', p], input=np.clip(x, -1, 1).astype(np.float32).tobytes(), check=True)
 def mide(x):
     e = subprocess.run([ff, '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-filter_complex', 'ebur128=peak=true', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode('utf8', 'ignore'); e = e[e.rfind('Summary:'):]; return [float(re.search(q, e).group(1)) for q in (r'I:\s+(-?[\d.]+)', r'LRA:\s+(-?[\d.]+)', r'Peak:\s+(-?[\d.]+)')]
@@ -105,6 +112,7 @@ def limita(x, techo=.80):
     p = np.abs(x).max(1); w = int(.004 * SR); q = p.reshape(-1) ; from_ = np.maximum.reduce([np.roll(q, k) for k in range(-w, w + 1, 8)]); gn = np.minimum(1, techo / np.maximum(from_, 1e-6)); gn = np.convolve(gn, np.ones(w) / w, 'same'); y = x * gn[:, None]; return np.clip(y, -techo - .02, techo + .02)
 for _ in range(4): I = mide(mz)[0]; mz = limita(mz * g(-14.2 - I))
 escribe(out + '/mezcla.wav', mz)
+if P['conVoz']: escribe(out + '/stems/voz.wav', voz); z = h > .9; print('voz sobre música:', round(20 * np.log10(np.sqrt(np.mean(voz[z] ** 2)) / np.sqrt(np.mean(mus[z] ** 2))), 1), 'dB | voz sobre todo lo demás:', round(20 * np.log10(np.sqrt(np.mean(voz[z] ** 2)) / np.sqrt(np.mean((mus + amb + fx)[z] ** 2))), 1), 'dB')
 for k, x in (('musica', mus), ('efectos', fx), ('ambiente', amb)): escribe(f'{out}/stems/{k}.wav', x)
 fin = f"{out}/{H['id']}.mp4"; subprocess.run([ff, '-v', 'error', '-y', '-i', f"{out}/{H['id']}-mudo.mp4", '-i', out + '/mezcla.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', fin], check=True)
 json.dump([{k: r.get(k) for k in ('id', 'titulo', 'creador', 'licencia', 'atribucion', 'url')} for r in usados.values()] + [{'id': 'sintetizados', 'creador': 'Noveka (scripts/audio.py)', 'licencia': 'propia'}], open(out + '/licencias.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
