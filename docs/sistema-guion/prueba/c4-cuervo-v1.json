@@ -1,0 +1,97 @@
+{
+ "id": "cuervo",
+ "version": "v1",
+ "carril": "datos",
+ "titulo": "La máscara que los cuervos no perdonan",
+ "dur": 38,
+ "lineas": [
+  {
+   "s0": 0,
+   "s1": 3.2,
+   "voz": "Este señor no les ha hecho nada. La máscara sí.",
+   "se_ve": "Un señor con máscara de cavernícola; el cielo se llena de cuervos y le caen gritando",
+   "texto": "¿Por qué a él?",
+   "sonido": "graznidos"
+  },
+  {
+   "s0": 3.2,
+   "s1": 6.5,
+   "voz": "En dos mil seis, unos científicos se la pusieron",
+   "se_ve": "Un científico se pone la máscara",
+   "texto": "2006",
+   "sonido": "tela"
+  },
+  {
+   "s0": 6.5,
+   "s1": 9.8,
+   "voz": "para atrapar siete cuervos en una universidad de Seattle.",
+   "se_ve": "Una red cae sobre siete cuervos",
+   "texto": "7 cuervos",
+   "sonido": "red"
+  },
+  {
+   "s0": 9.8,
+   "s1": 12.8,
+   "voz": "Los marcaron y los soltaron. Sin un rasguño.",
+   "se_ve": "Un anillo en la pata y el cuervo sale volando",
+   "texto": "Libres",
+   "sonido": "aleteo"
+  },
+  {
+   "s0": 12.8,
+   "s1": 16.5,
+   "voz": "Después salieron a caminar con la misma máscara, sin hacer nada.",
+   "se_ve": "El señor camina tranquilo por el campus",
+   "texto": "",
+   "sonido": "pasos"
+  },
+  {
+   "s0": 16.5,
+   "s1": 19,
+   "voz": "Y los cuervos se les vinieron encima.",
+   "se_ve": "Los cuervos bajan en picada",
+   "texto": "",
+   "sonido": "graznidos"
+  },
+  {
+   "s0": 19,
+   "s1": 21.5,
+   "voz": "Con otra máscara, nada.",
+   "se_ve": "Pasa otra máscara; los cuervos ni voltean",
+   "texto": "Otra cara: nada",
+   "sonido": "silencio"
+  },
+  {
+   "s0": 21.5,
+   "s1": 24.8,
+   "voz": "Se la pusieron al revés. La reconocieron igual.",
+   "se_ve": "La máscara boca abajo; un cuervo gira la cabeza para verla",
+   "texto": "Al revés",
+   "sonido": "graznido"
+  },
+  {
+   "s0": 24.8,
+   "s1": 29.5,
+   "voz": "Y empezaron a gritarle cuervos que nunca fueron atrapados. Aprendieron de los otros.",
+   "se_ve": "Un cuervo sin anillo mira a uno con anillo y copia el grito",
+   "texto": "¿Quién les contó?",
+   "sonido": "graznidos que se suman"
+  },
+  {
+   "s0": 29.5,
+   "s1": 33.8,
+   "voz": "Un día le gritaron cuarenta y siete de cincuenta y tres.",
+   "se_ve": "El árbol entero le grita",
+   "texto": "47 de 53",
+   "sonido": "coro"
+  },
+  {
+   "s0": 33.8,
+   "s1": 38,
+   "voz": "Así que pórtate bien, que ellos cuentan lo que les hacen.",
+   "se_ve": "Un cuervo mira a cámara",
+   "texto": "Ya te vieron",
+   "sonido": "un graznido"
+  }
+ ]
+}

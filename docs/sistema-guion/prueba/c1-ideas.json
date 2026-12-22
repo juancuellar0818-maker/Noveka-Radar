@@ -1,0 +1,246 @@
+{
+ "datos": [
+  {
+   "id": "hormigas",
+   "titulo": "Las hormigas no hacen trancón",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "lluvia",
+   "titulo": "Por qué huele rico cuando empieza a llover",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "cubos",
+   "titulo": "El animal que hace popó en cubos",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "yema",
+   "titulo": "Por qué los dedos se arrugan en el agua",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "cuervo",
+   "titulo": "Los cuervos se acuerdan de tu cara",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "anaconda",
+   "titulo": "Por qué el hielo flota y te salva los peces",
+   "pasa": false,
+   "motivo": "poco sorprendente"
+  },
+  {
+   "id": "pulpo",
+   "titulo": "El pulpo tiene tres corazones",
+   "pasa": false,
+   "motivo": "contado mil veces"
+  },
+  {
+   "id": "flamenco",
+   "titulo": "Por qué el flamenco es rosado",
+   "pasa": false,
+   "motivo": "contado mil veces"
+  },
+  {
+   "id": "banano",
+   "titulo": "El banano es una baya y la fresa no",
+   "pasa": false,
+   "motivo": "contado mil veces"
+  },
+  {
+   "id": "miel",
+   "titulo": "La miel no se daña",
+   "pasa": false,
+   "motivo": "contado mil veces y absoluto difícil de probar"
+  },
+  {
+   "id": "qwerty",
+   "titulo": "Por qué el teclado no está en orden",
+   "pasa": false,
+   "motivo": "las fuentes no coinciden"
+  },
+  {
+   "id": "pasto",
+   "titulo": "El olor a pasto cortado es una alarma",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "ascensor",
+   "titulo": "El botón de cerrar puertas que no hace nada",
+   "pasa": false,
+   "motivo": "depende del país y del modelo"
+  },
+  {
+   "id": "lengua",
+   "titulo": "El mapa de sabores de la lengua es falso",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "gallina",
+   "titulo": "La gallina no mueve la cabeza cuando tú la mueves",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "cafe",
+   "titulo": "Por qué el café derramado deja un anillo",
+   "pasa": false,
+   "motivo": "visual quieto, poco giro"
+  },
+  {
+   "id": "cebra",
+   "titulo": "Para qué le sirven las rayas a la cebra",
+   "pasa": false,
+   "motivo": "hipótesis aún en discusión"
+  },
+  {
+   "id": "sombra",
+   "titulo": "La sombra más rápida que la luz",
+   "pasa": false,
+   "motivo": "difícil de mostrar en 30 s"
+  },
+  {
+   "id": "frailejon",
+   "titulo": "Un frailejón crece un centímetro al año",
+   "pasa": false,
+   "motivo": "la cifra varía por especie"
+  },
+  {
+   "id": "chicle",
+   "titulo": "El chicle que tragas no dura siete años",
+   "pasa": false,
+   "motivo": "tema de salud"
+  }
+ ],
+ "historia_noveka": [
+  {
+   "id": "perro",
+   "titulo": "Le cortaron el pelo al perro que no era",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "siempre",
+   "titulo": "Lo de siempre, por favor",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "torta",
+   "titulo": "La torta que decía la instrucción",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "letrero",
+   "titulo": "El letrero de ya vuelvo",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "novias",
+   "titulo": "Dos novias a la misma hora",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "notas",
+   "titulo": "El papá que responde con audios de cuatro minutos",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "cuaderno",
+   "titulo": "El cuaderno de fiados cayó al agua",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "suegra",
+   "titulo": "La suegra que contesta el teléfono del taller",
+   "pasa": true,
+   "motivo": ""
+  },
+  {
+   "id": "domicilio",
+   "titulo": "El domicilio que llegó a la casa del ex",
+   "pasa": false,
+   "motivo": "no se conecta con nada que Noveka haga"
+  },
+  {
+   "id": "moto2",
+   "titulo": "La moto lista que nadie recogió",
+   "pasa": false,
+   "motivo": "otra vez mensajes sin contestar"
+  },
+  {
+   "id": "cita",
+   "titulo": "La clienta que escribió a las once",
+   "pasa": false,
+   "motivo": "la misma historia de siempre"
+  },
+  {
+   "id": "flores",
+   "titulo": "El ramo sin nombre",
+   "pasa": false,
+   "motivo": "ya hay una floristería con esa trama"
+  },
+  {
+   "id": "zapatos",
+   "titulo": "¿Hay en 38?",
+   "pasa": false,
+   "motivo": "ya publicada"
+  },
+  {
+   "id": "mecanico",
+   "titulo": "El cliente que pregunta diez veces",
+   "pasa": false,
+   "motivo": "ya publicada"
+  },
+  {
+   "id": "sastre",
+   "titulo": "El traje para el entierro equivocado",
+   "pasa": false,
+   "motivo": "tema sensible"
+  },
+  {
+   "id": "gafas",
+   "titulo": "Las gafas del señor que no veía el mensaje",
+   "pasa": false,
+   "motivo": "trama rebuscada"
+  },
+  {
+   "id": "reloj",
+   "titulo": "La ficha detrás de la repisa",
+   "pasa": false,
+   "motivo": "ya publicada"
+  },
+  {
+   "id": "parqueadero",
+   "titulo": "El parqueadero lleno que decía hay cupo",
+   "pasa": false,
+   "motivo": "conflicto flojo"
+  },
+  {
+   "id": "menu",
+   "titulo": "El menú viejo que sigue rodando en WhatsApp",
+   "pasa": false,
+   "motivo": "es un tutorial, no una historia"
+  },
+  {
+   "id": "empleado",
+   "titulo": "El nuevo que se inventaba los precios",
+   "pasa": false,
+   "motivo": "se parece a lo de siempre, más débil"
+  }
+ ]
+}

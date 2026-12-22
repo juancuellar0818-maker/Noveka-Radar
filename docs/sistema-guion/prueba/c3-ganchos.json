@@ -1,0 +1,166 @@
+{
+ "cuervo": [
+  {
+   "id": "g1",
+   "palanca": "contradicción",
+   "frase": "Este señor no les ha hecho nada. La máscara sí.",
+   "imagen": "un señor con máscara de cavernícola; tres cuervos le caen gritando",
+   "texto": "¿Por qué a él?",
+   "al_panel": true
+  },
+  {
+   "id": "g2",
+   "palanca": "sorpresa",
+   "frase": "No te pongas esta máscara.",
+   "imagen": "la máscara tirada en el pasto; alrededor aterrizan cuervos, uno por uno",
+   "texto": "En serio, no",
+   "al_panel": true
+  },
+  {
+   "id": "g3",
+   "palanca": "sorpresa",
+   "frase": "Cuarenta y siete cuervos contra un solo señor.",
+   "imagen": "el cielo lleno de cuervos sobre un señor con máscara",
+   "texto": "47 contra 1",
+   "al_panel": true
+  },
+  {
+   "id": "g4",
+   "palanca": "contradicción",
+   "frase": "Este cuervo ni había nacido. Y ya le grita.",
+   "imagen": "un cuervo joven le grita en la cara a un señor con máscara",
+   "texto": "¿Quién le contó?",
+   "al_panel": true
+  },
+  {
+   "id": "g5",
+   "palanca": "curiosidad",
+   "frase": "¿Qué les hizo este señor?",
+   "imagen": "un señor con máscara corre; todo un parque de cuervos detrás",
+   "texto": "Todos contra uno",
+   "al_panel": true
+  },
+  {
+   "id": "g6",
+   "palanca": "identificación",
+   "frase": "¿Y si un pájaro te guardara rencor?",
+   "imagen": "una ventana y un cuervo mirando adentro",
+   "texto": "Te está mirando",
+   "al_panel": false
+  },
+  {
+   "id": "g7",
+   "palanca": "dilema",
+   "frase": "¿Te pondrías esta máscara por un minuto?",
+   "imagen": "una mano ofrece la máscara",
+   "texto": "Un minuto",
+   "al_panel": false
+  },
+  {
+   "id": "g8",
+   "palanca": "curiosidad",
+   "frase": "Los cuervos reconocen caras.",
+   "imagen": "un cuervo de frente",
+   "texto": "Caras",
+   "al_panel": false
+  },
+  {
+   "id": "g9",
+   "palanca": "identificación",
+   "frase": "Tú no reconoces a un cuervo. Él a ti sí.",
+   "imagen": "diez cuervos iguales",
+   "texto": "¿Cuál es?",
+   "al_panel": false
+  },
+  {
+   "id": "g10",
+   "palanca": "dilema",
+   "frase": "Atrapar siete cuervos fue el error.",
+   "imagen": "una red cae",
+   "texto": "Siete",
+   "al_panel": false
+  }
+ ],
+ "perro": [
+  {
+   "id": "p1",
+   "palanca": "contradicción",
+   "frase": "Quedó divino. Ese no es mi perro.",
+   "imagen": "una peluquera entrega un perro rapado; la señora no lo recibe",
+   "texto": "Ese no es",
+   "al_panel": true
+  },
+  {
+   "id": "p2",
+   "palanca": "dilema",
+   "frase": "Hay dos Tobys. Y ya rapé uno.",
+   "imagen": "una peluquera con la máquina en la mano entre dos perros, uno a medio rapar",
+   "texto": "Dos Tobys",
+   "al_panel": true
+  },
+  {
+   "id": "p3",
+   "palanca": "dilema",
+   "frase": "¿Cuál de los dos era el de rapar?",
+   "imagen": "dos perros peludos idénticos en la mesa miran la máquina prendida",
+   "texto": "¿Izquierda o derecha?",
+   "al_panel": true
+  },
+  {
+   "id": "p4",
+   "palanca": "sorpresa",
+   "frase": "Yo solo venía por las uñas.",
+   "imagen": "un perro completamente rapado mira a cámara",
+   "texto": "Solo las uñas",
+   "al_panel": true
+  },
+  {
+   "id": "p5",
+   "palanca": "curiosidad",
+   "frase": "Toby no venía a que lo raparan.",
+   "imagen": "un montón de pelo en el piso y un perro flaquito saliendo de adentro",
+   "texto": "Ups",
+   "al_panel": true
+  },
+  {
+   "id": "p6",
+   "palanca": "identificación",
+   "frase": "Le dije: solo las puntas.",
+   "imagen": "un perro rapado",
+   "texto": "Las puntas",
+   "al_panel": false
+  },
+  {
+   "id": "p7",
+   "palanca": "identificación",
+   "frase": "¿Te han cortado de más?",
+   "imagen": "espejo",
+   "texto": "De más",
+   "al_panel": false
+  },
+  {
+   "id": "p8",
+   "palanca": "sorpresa",
+   "frase": "Ese montón de pelo era un perro.",
+   "imagen": "pelo en el piso",
+   "texto": "Era Toby",
+   "al_panel": false
+  },
+  {
+   "id": "p9",
+   "palanca": "contradicción",
+   "frase": "El trabajo quedó perfecto. En el perro que no era.",
+   "imagen": "perro rapado con moño",
+   "texto": "Perfecto",
+   "al_panel": false
+  },
+  {
+   "id": "p10",
+   "palanca": "curiosidad",
+   "frase": "Van a llegar dos dueños. Hay un problema.",
+   "imagen": "reloj y dos perros",
+   "texto": "Dos dueños",
+   "al_panel": false
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "cuervo",
+ "version": "v3",
+ "carril": "datos",
+ "titulo": "La máscara que los cuervos no perdonan",
+ "dur": 32.6,
+ "cambios": [
+  "Causa de la salida en 9-12 s: el ataque ya se había visto en el gancho. Esa escena ahora trae un dato nuevo: el salto de casi siete años.",
+  "El plano de 5 segundos del cuervo que aprende se parte en dos."
+ ],
+ "lineas": [
+  {
+   "s0": 0,
+   "s1": 3,
+   "voz": "Este señor no les ha hecho nada. La máscara sí.",
+   "se_ve": "Un señor con máscara de cavernícola; el cielo lleno de cuervos que le caen gritando",
+   "texto": "¿Por qué a él?",
+   "sonido": "graznidos"
+  },
+  {
+   "s0": 3,
+   "s1": 6.4,
+   "voz": "Con ella, unos científicos de Seattle atraparon siete cuervos.",
+   "se_ve": "Alguien con la misma máscara lanza una red sobre siete cuervos",
+   "texto": "7 cuervos",
+   "sonido": "red"
+  },
+  {
+   "s0": 6.4,
+   "s1": 8.4,
+   "voz": "Los soltaron sin un rasguño.",
+   "se_ve": "Los sueltan con un anillo en la pata; uno, ya volando, se voltea a mirar la máscara",
+   "texto": "",
+   "sonido": "aleteo y un segundo de silencio"
+  },
+  {
+   "s0": 8.4,
+   "s1": 12.2,
+   "voz": "Casi siete años después la ven, y todavía le gritan.",
+   "se_ve": "Los árboles cambian de color varias veces; el mismo señor pasa con la máscara y canas, y un cuervo viejo con anillo lo señala",
+   "texto": "7 años",
+   "sonido": "viento, un graznido ronco"
+  },
+  {
+   "s0": 12.2,
+   "s1": 14.2,
+   "voz": "Con otra máscara, nada.",
+   "se_ve": "Pasa otra máscara; los cuervos siguen comiendo",
+   "texto": "Otra cara",
+   "sonido": "silencio"
+  },
+  {
+   "s0": 14.2,
+   "s1": 17.2,
+   "voz": "¿Y si se la ponen al revés? Igual la reconocen.",
+   "se_ve": "La máscara boca abajo; un cuervo gira la cabeza hasta quedar él también boca abajo, y grita",
+   "texto": "Al revés",
+   "sonido": "pausa y graznido"
+  },
+  {
+   "s0": 17.2,
+   "s1": 20,
+   "voz": "Mira a este: nunca lo atraparon, y también le grita.",
+   "se_ve": "Un cuervo sin anillo grita desde una rama",
+   "texto": "Sin anillo",
+   "sonido": "un graznido"
+  },
+  {
+   "s0": 20,
+   "s1": 22.4,
+   "voz": "Lo aprendió de los otros.",
+   "se_ve": "Se ve antes: mira al del anillo y copia el gesto, como un alumno",
+   "texto": "",
+   "sonido": "dos graznidos iguales"
+  },
+  {
+   "s0": 22.4,
+   "s1": 26.2,
+   "voz": "Un día, de cincuenta y tres cuervos, le gritaron cuarenta y siete.",
+   "se_ve": "Se abre el plano: el árbol entero le grita; contador hasta 47",
+   "texto": "47 de 53",
+   "sonido": "coro que crece"
+  },
+  {
+   "s0": 26.2,
+   "s1": 30.2,
+   "voz": "Y hay unos que le gritan sin haber nacido cuando todo empezó.",
+   "se_ve": "Un pichón en el nido, con la cáscara en la cabeza, le grita a la máscara",
+   "texto": "",
+   "sonido": "un graznido chiquito"
+  },
+  {
+   "s0": 30.2,
+   "s1": 32.6,
+   "voz": "",
+   "se_ve": "Otro señor recoge la máscara del pasto y se la pone; el cielo se oscurece (igual al primer cuadro)",
+   "texto": "No lo hagas",
+   "sonido": "silencio y aleteo"
+  }
+ ]
+}

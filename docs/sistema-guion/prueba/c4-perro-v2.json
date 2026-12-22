@@ -1,0 +1,102 @@
+{
+ "id": "perro",
+ "version": "v2",
+ "carril": "historia_noveka",
+ "titulo": "Los dos Tobys",
+ "dur": 33.6,
+ "cambios": [
+  "Causa de la salida en 15-18 s: tres disfraces eran el mismo chiste. Queda uno mejor (devolverle el pelo) y el saco sirve para la escena siguiente.",
+  "Causa de la salida en 27-30 s: Noveka entraba a explicar cuando la historia ya había terminado. Ahora vuelve el problema (tres Lunas) y Noveka es la razón por la que esta vez sale bien.",
+  "El final responde la primera frase."
+ ],
+ "lineas": [
+  {
+   "s0": 0,
+   "s1": 3,
+   "voz": "¡Quedó divino! Ese no es mi perro.",
+   "se_ve": "Nidia, peluquera canina, entrega un perro rapado con moño; la señora ni estira los brazos",
+   "texto": "Ese no es",
+   "sonido": "campanita, silencio incómodo"
+  },
+  {
+   "s0": 3,
+   "s1": 7,
+   "voz": "Había dos Tobys. Uno venía a raparse. El otro, solo por las uñas.",
+   "se_ve": "Dos perros peludos idénticos, cada uno con un papelito que dice Toby",
+   "texto": "Toby y Toby",
+   "sonido": "pop, pop"
+  },
+  {
+   "s0": 7,
+   "s1": 9,
+   "voz": "Adivina a cuál rapó.",
+   "se_ve": "La máquina se apaga; una montaña de pelo; el Toby peludo estornuda",
+   "texto": "",
+   "sonido": "máquina que se apaga, estornudo"
+  },
+  {
+   "s0": 9,
+   "s1": 12,
+   "voz": "Y el dueño del otro ya viene en camino.",
+   "se_ve": "Por la vitrina se ve un señor cruzando la calle, contento, con la correa en la mano",
+   "texto": "Ya viene",
+   "sonido": "pasos que se acercan"
+  },
+  {
+   "s0": 12,
+   "s1": 15,
+   "voz": "Nidia intentó devolverle el pelo.",
+   "se_ve": "Le pega mechones a manotadas; el perro queda como un tapete mal cortado",
+   "texto": "",
+   "sonido": "palmadas, mechón que cae"
+  },
+  {
+   "s0": 15,
+   "s1": 17.2,
+   "voz": "Mejor le puso un saco.",
+   "se_ve": "El perro sale con un saco de lana hasta las orejas",
+   "texto": "",
+   "sonido": "música que se corta"
+  },
+  {
+   "s0": 17.2,
+   "s1": 19.4,
+   "voz": "¿Y ese saco?",
+   "se_ve": "El dueño en la puerta, mirando al perro",
+   "texto": "",
+   "sonido": "campanita"
+  },
+  {
+   "s0": 19.4,
+   "s1": 23.4,
+   "voz": "¿Toby tenía ojos?",
+   "se_ve": "Le baja el saco: por primera vez se le ve la cara, con ojos enormes; mueve la cola y el señor se derrite",
+   "texto": "",
+   "sonido": "silencio y luego un piano suave"
+  },
+  {
+   "s0": 23.4,
+   "s1": 25.8,
+   "voz": "Hoy entraron tres Lunas. Iguales.",
+   "se_ve": "Tres perras idénticas en la puerta; a Nidia se le cae la peinilla",
+   "texto": "Luna, Luna, Luna",
+   "sonido": "tres campanitas"
+  },
+  {
+   "s0": 25.8,
+   "s1": 30.4,
+   "voz": "Pero el asistente de Noveka ya les había pedido foto y qué se iban a hacer.",
+   "se_ve": "Nidia mira tres fichas en el celular, cada una con su foto y una mancha distinta, y respira",
+   "texto": "Luna 2: solo uñas",
+   "sonido": "tres mensajes"
+  },
+  {
+   "s0": 30.4,
+   "s1": 33.6,
+   "voz": "¡Quedó divina! Esa sí es mi perra.",
+   "se_ve": "La misma escena del comienzo, ahora la señora abraza a su perra",
+   "texto": "Esa sí",
+   "sonido": "campanita y risa"
+  }
+ ]
+}

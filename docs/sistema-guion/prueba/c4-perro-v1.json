@@ -1,0 +1,81 @@
+{
+ "id": "perro",
+ "version": "v1",
+ "carril": "historia_noveka",
+ "titulo": "Los dos Tobys",
+ "dur": 36,
+ "lineas": [
+  {
+   "s0": 0,
+   "s1": 3.2,
+   "voz": "Quedó divino. Ese no es mi perro.",
+   "se_ve": "Nidia, peluquera canina, entrega un perro rapado; la señora no lo recibe",
+   "texto": "Ese no es",
+   "sonido": "campanita y silencio"
+  },
+  {
+   "s0": 3.2,
+   "s1": 8.2,
+   "voz": "Había dos Tobys. Uno venía a que lo raparan. El otro, solo por las uñas.",
+   "se_ve": "Dos perros peludos idénticos, cada uno con un papelito que dice Toby",
+   "texto": "Toby y Toby",
+   "sonido": "pop pop"
+  },
+  {
+   "s0": 8.2,
+   "s1": 10.4,
+   "voz": "Adivina a cuál rapó.",
+   "se_ve": "El Toby rapado tiembla; el otro sigue peludo",
+   "texto": "",
+   "sonido": "máquina que se apaga"
+  },
+  {
+   "s0": 10.4,
+   "s1": 14,
+   "voz": "Y el dueño del otro Toby llega en diez minutos.",
+   "se_ve": "Reloj; un señor camina hacia el local",
+   "texto": "10 min",
+   "sonido": "tictac"
+  },
+  {
+   "s0": 14,
+   "s1": 18.4,
+   "voz": "Nidia intentó todo: un saco, un gorro, un moño.",
+   "se_ve": "El perro con saco, con gorro, con moño, cada vez peor",
+   "texto": "",
+   "sonido": "tres golpes"
+  },
+  {
+   "s0": 18.4,
+   "s1": 21,
+   "voz": "¿Y ese saco?",
+   "se_ve": "El dueño en la puerta mira al perro con saco",
+   "texto": "",
+   "sonido": "timbre"
+  },
+  {
+   "s0": 21,
+   "s1": 24.5,
+   "voz": "¿Toby tenía ojos?",
+   "se_ve": "Le quita el saco; el perro, sin pelo en la cara, lo mira con unos ojos enormes y mueve la cola",
+   "texto": "",
+   "sonido": "música tierna"
+  },
+  {
+   "s0": 24.5,
+   "s1": 31.5,
+   "voz": "Desde ese día, cuando piden cita por WhatsApp, el asistente de Noveka pide la foto y qué le van a hacer.",
+   "se_ve": "Celular: foto del perro, Toby, solo uñas",
+   "texto": "Foto + servicio",
+   "sonido": "mensaje"
+  },
+  {
+   "s0": 31.5,
+   "s1": 36,
+   "voz": "Y menos mal. Hoy llegaron tres Lunas.",
+   "se_ve": "Tres perras iguales entran; Nidia mira las fichas con foto y sonríe",
+   "texto": "Luna, Luna, Luna",
+   "sonido": "campanita"
+  }
+ ]
+}
