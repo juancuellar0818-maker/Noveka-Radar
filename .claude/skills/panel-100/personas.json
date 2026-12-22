@@ -1,0 +1,2930 @@
+{
+ "_nota": "100 perfiles fijos. TODO es supuesto: no hay datos de audiencia de Zernio. No regenerar: cambiarlos rompe la comparación entre rondas.",
+ "version": 1,
+ "generado": "2026-12-21",
+ "semilla": 20261221,
+ "lotes": [
+  [
+   "P026",
+   "P084",
+   "P089",
+   "P045",
+   "P002",
+   "P032",
+   "P049",
+   "P004",
+   "P056",
+   "P097"
+  ],
+  [
+   "P044",
+   "P051",
+   "P092",
+   "P023",
+   "P006",
+   "P027",
+   "P058",
+   "P087",
+   "P079",
+   "P024"
+  ],
+  [
+   "P042",
+   "P047",
+   "P039",
+   "P095",
+   "P028",
+   "P100",
+   "P070",
+   "P007",
+   "P001",
+   "P096"
+  ],
+  [
+   "P014",
+   "P085",
+   "P021",
+   "P020",
+   "P011",
+   "P071",
+   "P064",
+   "P066",
+   "P055",
+   "P008"
+  ],
+  [
+   "P073",
+   "P083",
+   "P054",
+   "P046",
+   "P041",
+   "P017",
+   "P015",
+   "P040",
+   "P029",
+   "P025"
+  ],
+  [
+   "P016",
+   "P072",
+   "P075",
+   "P067",
+   "P033",
+   "P048",
+   "P037",
+   "P074",
+   "P057",
+   "P068"
+  ],
+  [
+   "P012",
+   "P060",
+   "P003",
+   "P065",
+   "P052",
+   "P078",
+   "P009",
+   "P034",
+   "P031",
+   "P069"
+  ],
+  [
+   "P077",
+   "P053",
+   "P062",
+   "P063",
+   "P098",
+   "P061",
+   "P050",
+   "P076",
+   "P090",
+   "P019"
+  ],
+  [
+   "P038",
+   "P094",
+   "P091",
+   "P036",
+   "P080",
+   "P043",
+   "P018",
+   "P086",
+   "P010",
+   "P088"
+  ],
+  [
+   "P013",
+   "P059",
+   "P005",
+   "P022",
+   "P035",
+   "P093",
+   "P081",
+   "P082",
+   "P099",
+   "P030"
+  ]
+ ],
+ "personas": [
+  {
+   "id": "P001",
+   "edad": 28,
+   "ciudad": "Barranquilla",
+   "ocupacion": "tiene panadería de barrio",
+   "negocio": true,
+   "gustos": [
+    "animales",
+    "recetas",
+    "historias reales"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 14,
+   "conoce_ia": 38,
+   "escepticismo_anuncios": 49,
+   "exigencia": 25,
+   "plataforma": "TikTok",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P002",
+   "edad": 24,
+   "ciudad": "Cali",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "recetas",
+    "terror"
+   ],
+   "humor": "memes",
+   "paciencia": 56,
+   "conoce_ia": 9,
+   "escepticismo_anuncios": 70,
+   "exigencia": 52,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P003",
+   "edad": 24,
+   "ciudad": "Cali",
+   "ocupacion": "mesero o mesera",
+   "negocio": false,
+   "gustos": [
+    "tecnología",
+    "anime",
+    "historias reales"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 27,
+   "conoce_ia": 23,
+   "escepticismo_anuncios": 71,
+   "exigencia": 47,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P004",
+   "edad": 36,
+   "ciudad": "Palmira",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "datos curiosos",
+    "maquillaje",
+    "comida"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 25,
+   "conoce_ia": 8,
+   "escepticismo_anuncios": 53,
+   "exigencia": 98,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P005",
+   "edad": 31,
+   "ciudad": "Medellín",
+   "ocupacion": "operario de fábrica",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "ofertas",
+    "humor"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 61,
+   "conoce_ia": 67,
+   "escepticismo_anuncios": 75,
+   "exigencia": 48,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "facil"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P006",
+   "edad": 23,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "mesero o mesera",
+   "negocio": false,
+   "gustos": [
+    "chismes de famosos",
+    "series",
+    "religión"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 62,
+   "conoce_ia": 58,
+   "escepticismo_anuncios": 61,
+   "exigencia": 52,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P007",
+   "edad": 37,
+   "ciudad": "Cali",
+   "ocupacion": "asesor comercial",
+   "negocio": false,
+   "gustos": [
+    "crianza",
+    "humor",
+    "ofertas"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 44,
+   "conoce_ia": 31,
+   "escepticismo_anuncios": 43,
+   "exigencia": 85,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P008",
+   "edad": 28,
+   "ciudad": "Barranquilla",
+   "ocupacion": "tiene salón de uñas",
+   "negocio": true,
+   "gustos": [
+    "chismes de famosos",
+    "historias reales",
+    "crianza"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 59,
+   "conoce_ia": 47,
+   "escepticismo_anuncios": 54,
+   "exigencia": 63,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P009",
+   "edad": 44,
+   "ciudad": "Bogotá",
+   "ocupacion": "operario de fábrica",
+   "negocio": false,
+   "gustos": [
+    "chismes de famosos",
+    "tecnología",
+    "maquillaje"
+   ],
+   "humor": "memes",
+   "paciencia": 24,
+   "conoce_ia": 18,
+   "escepticismo_anuncios": 40,
+   "exigencia": 68,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P010",
+   "edad": 31,
+   "ciudad": "Bogotá",
+   "ocupacion": "tiene estudio de fotografía",
+   "negocio": true,
+   "gustos": [
+    "series",
+    "noticias",
+    "anime"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 58,
+   "conoce_ia": 59,
+   "escepticismo_anuncios": 60,
+   "exigencia": 45,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P011",
+   "edad": 28,
+   "ciudad": "Ibagué",
+   "ocupacion": "auxiliar contable",
+   "negocio": false,
+   "gustos": [
+    "reguetón",
+    "gimnasio",
+    "crianza"
+   ],
+   "humor": "memes",
+   "paciencia": 43,
+   "conoce_ia": 24,
+   "escepticismo_anuncios": 58,
+   "exigencia": 53,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P012",
+   "edad": 38,
+   "ciudad": "Bogotá",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "carros y motos",
+    "viajes baratos"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 41,
+   "conoce_ia": 65,
+   "escepticismo_anuncios": 40,
+   "exigencia": 32,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P013",
+   "edad": 45,
+   "ciudad": "Cali",
+   "ocupacion": "operario de fábrica",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "maquillaje",
+    "chismes de famosos"
+   ],
+   "humor": "memes",
+   "paciencia": 37,
+   "conoce_ia": 48,
+   "escepticismo_anuncios": 79,
+   "exigencia": 37,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P014",
+   "edad": 35,
+   "ciudad": "Pereira",
+   "ocupacion": "asesor comercial",
+   "negocio": false,
+   "gustos": [
+    "tecnología",
+    "crianza",
+    "ofertas"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 30,
+   "conoce_ia": 27,
+   "escepticismo_anuncios": 86,
+   "exigencia": 30,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P015",
+   "edad": 28,
+   "ciudad": "Medellín",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "viajes baratos",
+    "religión"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 15,
+   "conoce_ia": 41,
+   "escepticismo_anuncios": 39,
+   "exigencia": 65,
+   "plataforma": "TikTok",
+   "hora": "madrugada en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "a_veces",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P016",
+   "edad": 36,
+   "ciudad": "Barranquilla",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "manualidades",
+    "terror"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 43,
+   "conoce_ia": 0,
+   "escepticismo_anuncios": 37,
+   "exigencia": 31,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P017",
+   "edad": 24,
+   "ciudad": "Bogotá",
+   "ocupacion": "cajera o cajero de supermercado",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "historias reales",
+    "comida"
+   ],
+   "humor": "memes",
+   "paciencia": 55,
+   "conoce_ia": 33,
+   "escepticismo_anuncios": 98,
+   "exigencia": 61,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P018",
+   "edad": 37,
+   "ciudad": "pueblo del Cauca",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "manualidades",
+    "series",
+    "gimnasio"
+   ],
+   "humor": "memes",
+   "paciencia": 37,
+   "conoce_ia": 0,
+   "escepticismo_anuncios": 54,
+   "exigencia": 71,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "seguido",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P019",
+   "edad": 43,
+   "ciudad": "Cartagena",
+   "ocupacion": "tiene tienda de ropa por Instagram",
+   "negocio": true,
+   "gustos": [
+    "terror",
+    "crianza",
+    "religión"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 45,
+   "conoce_ia": 7,
+   "escepticismo_anuncios": 63,
+   "exigencia": 58,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P020",
+   "edad": 21,
+   "ciudad": "pueblo del Cauca",
+   "ocupacion": "estudia en el SENA",
+   "negocio": false,
+   "gustos": [
+    "reguetón",
+    "anime",
+    "humor"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 52,
+   "conoce_ia": 16,
+   "escepticismo_anuncios": 77,
+   "exigencia": 50,
+   "plataforma": "Instagram",
+   "hora": "madrugada en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P021",
+   "edad": 39,
+   "ciudad": "Bogotá",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "datos curiosos",
+    "terror",
+    "ofertas"
+   ],
+   "humor": "memes",
+   "paciencia": 23,
+   "conoce_ia": 23,
+   "escepticismo_anuncios": 67,
+   "exigencia": 46,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P022",
+   "edad": 37,
+   "ciudad": "Medellín",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "plantas",
+    "anime"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 41,
+   "conoce_ia": 28,
+   "escepticismo_anuncios": 66,
+   "exigencia": 48,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P023",
+   "edad": 27,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "operario de fábrica",
+   "negocio": false,
+   "gustos": [
+    "terror",
+    "anime",
+    "carros y motos"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 48,
+   "conoce_ia": 38,
+   "escepticismo_anuncios": 72,
+   "exigencia": 51,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P024",
+   "edad": 39,
+   "ciudad": "Popayán",
+   "ocupacion": "tiene consultorio odontológico",
+   "negocio": true,
+   "gustos": [
+    "historias reales",
+    "crianza",
+    "gimnasio"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 37,
+   "conoce_ia": 58,
+   "escepticismo_anuncios": 46,
+   "exigencia": 70,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P025",
+   "edad": 35,
+   "ciudad": "Medellín",
+   "ocupacion": "tiene consultorio odontológico",
+   "negocio": true,
+   "gustos": [
+    "animales",
+    "chismes de famosos",
+    "historias reales"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 31,
+   "conoce_ia": 10,
+   "escepticismo_anuncios": 66,
+   "exigencia": 61,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P026",
+   "edad": 30,
+   "ciudad": "Ibagué",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "terror",
+    "maquillaje"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 57,
+   "conoce_ia": 83,
+   "escepticismo_anuncios": 58,
+   "exigencia": 16,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "facil"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P027",
+   "edad": 31,
+   "ciudad": "Popayán",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "noticias",
+    "videojuegos"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 28,
+   "conoce_ia": 26,
+   "escepticismo_anuncios": 48,
+   "exigencia": 62,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P028",
+   "edad": 21,
+   "ciudad": "Cali",
+   "ocupacion": "cajera o cajero de supermercado",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "series",
+    "carros y motos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 8,
+   "conoce_ia": 41,
+   "escepticismo_anuncios": 35,
+   "exigencia": 52,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P029",
+   "edad": 31,
+   "ciudad": "Medellín",
+   "ocupacion": "tiene ferretería",
+   "negocio": true,
+   "gustos": [
+    "viajes baratos",
+    "historias reales",
+    "manualidades"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 43,
+   "conoce_ia": 49,
+   "escepticismo_anuncios": 78,
+   "exigencia": 35,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P030",
+   "edad": 27,
+   "ciudad": "Cali",
+   "ocupacion": "tiene minimercado",
+   "negocio": true,
+   "gustos": [
+    "salsa",
+    "recetas",
+    "humor"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 43,
+   "conoce_ia": 39,
+   "escepticismo_anuncios": 49,
+   "exigencia": 51,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "seguido",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P031",
+   "edad": 30,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "tiene venta de postres desde la casa",
+   "negocio": true,
+   "gustos": [
+    "anime",
+    "chismes de famosos",
+    "terror"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 38,
+   "conoce_ia": 43,
+   "escepticismo_anuncios": 36,
+   "exigencia": 42,
+   "plataforma": "TikTok",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P032",
+   "edad": 16,
+   "ciudad": "Medellín",
+   "ocupacion": "auxiliar de bodega",
+   "negocio": false,
+   "gustos": [
+    "carros y motos",
+    "videojuegos",
+    "anime"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 11,
+   "conoce_ia": 46,
+   "escepticismo_anuncios": 43,
+   "exigencia": 62,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P033",
+   "edad": 40,
+   "ciudad": "Barranquilla",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "historias reales",
+    "tecnología"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 32,
+   "conoce_ia": 45,
+   "escepticismo_anuncios": 71,
+   "exigencia": 54,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "a_veces",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P034",
+   "edad": 22,
+   "ciudad": "Ibagué",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "carros y motos",
+    "reguetón",
+    "salsa"
+   ],
+   "humor": "memes",
+   "paciencia": 42,
+   "conoce_ia": 43,
+   "escepticismo_anuncios": 67,
+   "exigencia": 74,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P035",
+   "edad": 34,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "técnico de mantenimiento",
+   "negocio": false,
+   "gustos": [
+    "datos curiosos",
+    "comida",
+    "manualidades"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 52,
+   "conoce_ia": 36,
+   "escepticismo_anuncios": 67,
+   "exigencia": 56,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "seguido",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P036",
+   "edad": 42,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "noticias",
+    "datos curiosos"
+   ],
+   "humor": "memes",
+   "paciencia": 52,
+   "conoce_ia": 24,
+   "escepticismo_anuncios": 58,
+   "exigencia": 48,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P037",
+   "edad": 31,
+   "ciudad": "Popayán",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "maquillaje",
+    "humor",
+    "ofertas"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 35,
+   "conoce_ia": 37,
+   "escepticismo_anuncios": 38,
+   "exigencia": 67,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P038",
+   "edad": 39,
+   "ciudad": "Bogotá",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "gimnasio",
+    "ofertas",
+    "animales"
+   ],
+   "humor": "memes",
+   "paciencia": 36,
+   "conoce_ia": 19,
+   "escepticismo_anuncios": 55,
+   "exigencia": 34,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P039",
+   "edad": 35,
+   "ciudad": "Cali",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "reguetón",
+    "animales"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 52,
+   "conoce_ia": 68,
+   "escepticismo_anuncios": 55,
+   "exigencia": 45,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "seguido",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P040",
+   "edad": 16,
+   "ciudad": "Cali",
+   "ocupacion": "domiciliario",
+   "negocio": false,
+   "gustos": [
+    "datos curiosos",
+    "animales",
+    "carros y motos"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 28,
+   "conoce_ia": 57,
+   "escepticismo_anuncios": 64,
+   "exigencia": 77,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P041",
+   "edad": 23,
+   "ciudad": "Palmira",
+   "ocupacion": "busca trabajo",
+   "negocio": false,
+   "gustos": [
+    "chismes de famosos",
+    "fútbol",
+    "historias reales"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 41,
+   "conoce_ia": 41,
+   "escepticismo_anuncios": 52,
+   "exigencia": 53,
+   "plataforma": "TikTok",
+   "hora": "madrugada en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P042",
+   "edad": 29,
+   "ciudad": "Palmira",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "plantas",
+    "recetas"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 28,
+   "conoce_ia": 34,
+   "escepticismo_anuncios": 63,
+   "exigencia": 22,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P043",
+   "edad": 41,
+   "ciudad": "Popayán",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "crianza",
+    "religión"
+   ],
+   "humor": "memes",
+   "paciencia": 29,
+   "conoce_ia": 51,
+   "escepticismo_anuncios": 67,
+   "exigencia": 58,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P044",
+   "edad": 31,
+   "ciudad": "Cartagena",
+   "ocupacion": "cuida la casa y a los hijos",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "videojuegos",
+    "anime"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 67,
+   "conoce_ia": 6,
+   "escepticismo_anuncios": 74,
+   "exigencia": 20,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P045",
+   "edad": 25,
+   "ciudad": "Popayán",
+   "ocupacion": "vendedor en almacén",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "viajes baratos",
+    "gimnasio"
+   ],
+   "humor": "memes",
+   "paciencia": 41,
+   "conoce_ia": 30,
+   "escepticismo_anuncios": 65,
+   "exigencia": 51,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P046",
+   "edad": 32,
+   "ciudad": "Medellín",
+   "ocupacion": "vendedor en almacén",
+   "negocio": false,
+   "gustos": [
+    "viajes baratos",
+    "humor",
+    "fútbol"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 35,
+   "conoce_ia": 8,
+   "escepticismo_anuncios": 62,
+   "exigencia": 49,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P047",
+   "edad": 16,
+   "ciudad": "Bogotá",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "historias reales",
+    "carros y motos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 29,
+   "conoce_ia": 50,
+   "escepticismo_anuncios": 40,
+   "exigencia": 44,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P048",
+   "edad": 16,
+   "ciudad": "Jamundí",
+   "ocupacion": "busca trabajo",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "humor",
+    "comida"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 2,
+   "conoce_ia": 50,
+   "escepticismo_anuncios": 78,
+   "exigencia": 60,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P049",
+   "edad": 33,
+   "ciudad": "Medellín",
+   "ocupacion": "auxiliar contable",
+   "negocio": false,
+   "gustos": [
+    "gimnasio",
+    "viajes baratos",
+    "chismes de famosos"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 53,
+   "conoce_ia": 20,
+   "escepticismo_anuncios": 96,
+   "exigencia": 62,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P050",
+   "edad": 45,
+   "ciudad": "Cali",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "religión",
+    "comida"
+   ],
+   "humor": "memes",
+   "paciencia": 30,
+   "conoce_ia": 56,
+   "escepticismo_anuncios": 62,
+   "exigencia": 69,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P051",
+   "edad": 32,
+   "ciudad": "Cali",
+   "ocupacion": "operario de fábrica",
+   "negocio": false,
+   "gustos": [
+    "fútbol",
+    "tecnología",
+    "viajes baratos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 11,
+   "conoce_ia": 85,
+   "escepticismo_anuncios": 84,
+   "exigencia": 44,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P052",
+   "edad": 28,
+   "ciudad": "Medellín",
+   "ocupacion": "cuida la casa y a los hijos",
+   "negocio": false,
+   "gustos": [
+    "videojuegos",
+    "humor",
+    "noticias"
+   ],
+   "humor": "memes",
+   "paciencia": 22,
+   "conoce_ia": 63,
+   "escepticismo_anuncios": 64,
+   "exigencia": 54,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P053",
+   "edad": 49,
+   "ciudad": "Bogotá",
+   "ocupacion": "asesor comercial",
+   "negocio": false,
+   "gustos": [
+    "ofertas",
+    "comida",
+    "animales"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 51,
+   "conoce_ia": 49,
+   "escepticismo_anuncios": 40,
+   "exigencia": 43,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P054",
+   "edad": 34,
+   "ciudad": "Popayán",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "fútbol",
+    "animales",
+    "series"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 56,
+   "conoce_ia": 40,
+   "escepticismo_anuncios": 74,
+   "exigencia": 46,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "seguido",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P055",
+   "edad": 29,
+   "ciudad": "Bogotá",
+   "ocupacion": "tiene floristería",
+   "negocio": true,
+   "gustos": [
+    "plantas",
+    "maquillaje",
+    "crianza"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 35,
+   "conoce_ia": 31,
+   "escepticismo_anuncios": 70,
+   "exigencia": 34,
+   "plataforma": "TikTok",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P056",
+   "edad": 37,
+   "ciudad": "Bogotá",
+   "ocupacion": "tiene tienda de ropa por Instagram",
+   "negocio": true,
+   "gustos": [
+    "crianza",
+    "viajes baratos",
+    "chismes de famosos"
+   ],
+   "humor": "memes",
+   "paciencia": 51,
+   "conoce_ia": 30,
+   "escepticismo_anuncios": 60,
+   "exigencia": 23,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P057",
+   "edad": 33,
+   "ciudad": "Cali",
+   "ocupacion": "tiene floristería",
+   "negocio": true,
+   "gustos": [
+    "religión",
+    "fútbol",
+    "ofertas"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 73,
+   "conoce_ia": 33,
+   "escepticismo_anuncios": 100,
+   "exigencia": 39,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P058",
+   "edad": 43,
+   "ciudad": "Bogotá",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "animales",
+    "tecnología"
+   ],
+   "humor": "memes",
+   "paciencia": 42,
+   "conoce_ia": 56,
+   "escepticismo_anuncios": 54,
+   "exigencia": 62,
+   "plataforma": "Instagram",
+   "hora": "madrugada en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P059",
+   "edad": 23,
+   "ciudad": "Cali",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "salsa",
+    "datos curiosos",
+    "manualidades"
+   ],
+   "humor": "memes",
+   "paciencia": 22,
+   "conoce_ia": 64,
+   "escepticismo_anuncios": 59,
+   "exigencia": 37,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P060",
+   "edad": 21,
+   "ciudad": "Bogotá",
+   "ocupacion": "estudia en la universidad",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "plantas",
+    "animales"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 54,
+   "conoce_ia": 8,
+   "escepticismo_anuncios": 64,
+   "exigencia": 43,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P061",
+   "edad": 27,
+   "ciudad": "Pereira",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "ofertas",
+    "tecnología"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 27,
+   "conoce_ia": 63,
+   "escepticismo_anuncios": 90,
+   "exigencia": 58,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P062",
+   "edad": 16,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "estudia en la universidad",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "videojuegos",
+    "recetas"
+   ],
+   "humor": "memes",
+   "paciencia": 56,
+   "conoce_ia": 59,
+   "escepticismo_anuncios": 56,
+   "exigencia": 47,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P063",
+   "edad": 18,
+   "ciudad": "Cali",
+   "ocupacion": "estudia en el SENA",
+   "negocio": false,
+   "gustos": [
+    "crianza",
+    "noticias",
+    "datos curiosos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 39,
+   "conoce_ia": 39,
+   "escepticismo_anuncios": 66,
+   "exigencia": 48,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P064",
+   "edad": 29,
+   "ciudad": "Cali",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "crianza",
+    "tecnología",
+    "humor"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 56,
+   "conoce_ia": 45,
+   "escepticismo_anuncios": 65,
+   "exigencia": 64,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P065",
+   "edad": 17,
+   "ciudad": "Cali",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "historias reales",
+    "recetas",
+    "reguetón"
+   ],
+   "humor": "memes",
+   "paciencia": 38,
+   "conoce_ia": 87,
+   "escepticismo_anuncios": 82,
+   "exigencia": 48,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P066",
+   "edad": 29,
+   "ciudad": "Barranquilla",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "series",
+    "historias reales",
+    "terror"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 38,
+   "conoce_ia": 11,
+   "escepticismo_anuncios": 83,
+   "exigencia": 78,
+   "plataforma": "Instagram",
+   "hora": "madrugada en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P067",
+   "edad": 46,
+   "ciudad": "Bogotá",
+   "ocupacion": "enfermera o enfermero",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "animales",
+    "chismes de famosos"
+   ],
+   "humor": "memes",
+   "paciencia": 52,
+   "conoce_ia": 35,
+   "escepticismo_anuncios": 63,
+   "exigencia": 48,
+   "plataforma": "TikTok",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P068",
+   "edad": 42,
+   "ciudad": "Medellín",
+   "ocupacion": "tiene barbería",
+   "negocio": true,
+   "gustos": [
+    "comida",
+    "chismes de famosos",
+    "videojuegos"
+   ],
+   "humor": "memes",
+   "paciencia": 25,
+   "conoce_ia": 35,
+   "escepticismo_anuncios": 95,
+   "exigencia": 59,
+   "plataforma": "Instagram",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P069",
+   "edad": 21,
+   "ciudad": "pueblo del Cauca",
+   "ocupacion": "tiene veterinaria",
+   "negocio": true,
+   "gustos": [
+    "humor",
+    "plantas",
+    "carros y motos"
+   ],
+   "humor": "memes",
+   "paciencia": 53,
+   "conoce_ia": 43,
+   "escepticismo_anuncios": 75,
+   "exigencia": 58,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "seguido",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P070",
+   "edad": 35,
+   "ciudad": "Barranquilla",
+   "ocupacion": "asesor comercial",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "gimnasio",
+    "fútbol"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 56,
+   "conoce_ia": 29,
+   "escepticismo_anuncios": 61,
+   "exigencia": 62,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P071",
+   "edad": 27,
+   "ciudad": "Medellín",
+   "ocupacion": "técnico de mantenimiento",
+   "negocio": false,
+   "gustos": [
+    "salsa",
+    "gimnasio",
+    "carros y motos"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 20,
+   "conoce_ia": 54,
+   "escepticismo_anuncios": 80,
+   "exigencia": 61,
+   "plataforma": "TikTok",
+   "hora": "madrugada en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P072",
+   "edad": 40,
+   "ciudad": "Bogotá",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "noticias",
+    "humor",
+    "manualidades"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 26,
+   "conoce_ia": 35,
+   "escepticismo_anuncios": 67,
+   "exigencia": 43,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P073",
+   "edad": 33,
+   "ciudad": "Cali",
+   "ocupacion": "vendedor en almacén",
+   "negocio": false,
+   "gustos": [
+    "humor",
+    "maquillaje",
+    "historias reales"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 23,
+   "conoce_ia": 21,
+   "escepticismo_anuncios": 67,
+   "exigencia": 30,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P074",
+   "edad": 32,
+   "ciudad": "Barranquilla",
+   "ocupacion": "vendedor en almacén",
+   "negocio": false,
+   "gustos": [
+    "plantas",
+    "series",
+    "carros y motos"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 21,
+   "conoce_ia": 45,
+   "escepticismo_anuncios": 82,
+   "exigencia": 76,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P075",
+   "edad": 37,
+   "ciudad": "Medellín",
+   "ocupacion": "asesor comercial",
+   "negocio": false,
+   "gustos": [
+    "noticias",
+    "videojuegos",
+    "gimnasio"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 65,
+   "conoce_ia": 13,
+   "escepticismo_anuncios": 80,
+   "exigencia": 46,
+   "plataforma": "TikTok",
+   "hora": "madrugada en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P076",
+   "edad": 25,
+   "ciudad": "Pereira",
+   "ocupacion": "docente de colegio",
+   "negocio": false,
+   "gustos": [
+    "maquillaje",
+    "animales",
+    "videojuegos"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 19,
+   "conoce_ia": 34,
+   "escepticismo_anuncios": 40,
+   "exigencia": 73,
+   "plataforma": "Instagram",
+   "hora": "madrugada en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P077",
+   "edad": 31,
+   "ciudad": "Neiva",
+   "ocupacion": "auxiliar contable",
+   "negocio": false,
+   "gustos": [
+    "anime",
+    "ofertas",
+    "fútbol"
+   ],
+   "humor": "memes",
+   "paciencia": 50,
+   "conoce_ia": 23,
+   "escepticismo_anuncios": 56,
+   "exigencia": 32,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P078",
+   "edad": 22,
+   "ciudad": "Bogotá",
+   "ocupacion": "domiciliario",
+   "negocio": false,
+   "gustos": [
+    "crianza",
+    "reguetón",
+    "videojuegos"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 13,
+   "conoce_ia": 44,
+   "escepticismo_anuncios": 44,
+   "exigencia": 59,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P079",
+   "edad": 41,
+   "ciudad": "Cali",
+   "ocupacion": "tiene barbería",
+   "negocio": true,
+   "gustos": [
+    "animales",
+    "humor",
+    "fútbol"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 32,
+   "conoce_ia": 23,
+   "escepticismo_anuncios": 65,
+   "exigencia": 24,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P080",
+   "edad": 19,
+   "ciudad": "Cali",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "tecnología",
+    "datos curiosos",
+    "religión"
+   ],
+   "humor": "memes",
+   "paciencia": 12,
+   "conoce_ia": 0,
+   "escepticismo_anuncios": 59,
+   "exigencia": 55,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P081",
+   "edad": 23,
+   "ciudad": "Medellín",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "manualidades",
+    "fútbol"
+   ],
+   "humor": "memes",
+   "paciencia": 20,
+   "conoce_ia": 46,
+   "escepticismo_anuncios": 83,
+   "exigencia": 72,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P082",
+   "edad": 16,
+   "ciudad": "Cali",
+   "ocupacion": "cajera o cajero de supermercado",
+   "negocio": false,
+   "gustos": [
+    "reguetón",
+    "datos curiosos",
+    "fútbol"
+   ],
+   "humor": "memes",
+   "paciencia": 0,
+   "conoce_ia": 49,
+   "escepticismo_anuncios": 38,
+   "exigencia": 72,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P083",
+   "edad": 26,
+   "ciudad": "Medellín",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "recetas",
+    "reguetón",
+    "series"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 39,
+   "conoce_ia": 6,
+   "escepticismo_anuncios": 64,
+   "exigencia": 43,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P084",
+   "edad": 16,
+   "ciudad": "Medellín",
+   "ocupacion": "auxiliar de bodega",
+   "negocio": false,
+   "gustos": [
+    "historias reales",
+    "religión",
+    "humor"
+   ],
+   "humor": "memes",
+   "paciencia": 74,
+   "conoce_ia": 24,
+   "escepticismo_anuncios": 44,
+   "exigencia": 44,
+   "plataforma": "Instagram",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P085",
+   "edad": 29,
+   "ciudad": "Barranquilla",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "manualidades",
+    "recetas",
+    "animales"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 46,
+   "conoce_ia": 56,
+   "escepticismo_anuncios": 73,
+   "exigencia": 43,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P086",
+   "edad": 28,
+   "ciudad": "Cartagena",
+   "ocupacion": "independiente que hace arreglos",
+   "negocio": false,
+   "gustos": [
+    "animales",
+    "reguetón",
+    "recetas"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 51,
+   "conoce_ia": 64,
+   "escepticismo_anuncios": 71,
+   "exigencia": 72,
+   "plataforma": "Instagram",
+   "hora": "madrugada en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P087",
+   "edad": 35,
+   "ciudad": "pueblo del Valle",
+   "ocupacion": "vendedor en almacén",
+   "negocio": false,
+   "gustos": [
+    "comida",
+    "anime",
+    "humor"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 35,
+   "conoce_ia": 40,
+   "escepticismo_anuncios": 82,
+   "exigencia": 92,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P088",
+   "edad": 30,
+   "ciudad": "Cali",
+   "ocupacion": "tiene papelería",
+   "negocio": true,
+   "gustos": [
+    "recetas",
+    "fútbol",
+    "series"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 47,
+   "conoce_ia": 59,
+   "escepticismo_anuncios": 46,
+   "exigencia": 51,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P089",
+   "edad": 23,
+   "ciudad": "Cali",
+   "ocupacion": "trabaja en un call center",
+   "negocio": false,
+   "gustos": [
+    "salsa",
+    "noticias",
+    "carros y motos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 22,
+   "conoce_ia": 30,
+   "escepticismo_anuncios": 89,
+   "exigencia": 44,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "seguido",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P090",
+   "edad": 25,
+   "ciudad": "Barranquilla",
+   "ocupacion": "tiene tienda de ropa por Instagram",
+   "negocio": true,
+   "gustos": [
+    "crianza",
+    "maquillaje",
+    "anime"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 25,
+   "conoce_ia": 22,
+   "escepticismo_anuncios": 80,
+   "exigencia": 43,
+   "plataforma": "Instagram",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P091",
+   "edad": 29,
+   "ciudad": "Barranquilla",
+   "ocupacion": "conductor",
+   "negocio": false,
+   "gustos": [
+    "recetas",
+    "maquillaje",
+    "plantas"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 43,
+   "conoce_ia": 42,
+   "escepticismo_anuncios": 59,
+   "exigencia": 47,
+   "plataforma": "TikTok",
+   "hora": "pausa en el trabajo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P092",
+   "edad": 43,
+   "ciudad": "Bogotá",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "recetas",
+    "manualidades",
+    "crianza"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 4,
+   "conoce_ia": 54,
+   "escepticismo_anuncios": 46,
+   "exigencia": 44,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P093",
+   "edad": 16,
+   "ciudad": "Medellín",
+   "ocupacion": "cajera o cajero de supermercado",
+   "negocio": false,
+   "gustos": [
+    "humor",
+    "anime",
+    "series"
+   ],
+   "humor": "memes",
+   "paciencia": 5,
+   "conoce_ia": 15,
+   "escepticismo_anuncios": 71,
+   "exigencia": 57,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "seguido",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P094",
+   "edad": 34,
+   "ciudad": "Bogotá",
+   "ocupacion": "vigilante",
+   "negocio": false,
+   "gustos": [
+    "religión",
+    "maquillaje",
+    "chismes de famosos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 39,
+   "conoce_ia": 46,
+   "escepticismo_anuncios": 34,
+   "exigencia": 41,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P095",
+   "edad": 29,
+   "ciudad": "Jamundí",
+   "ocupacion": "auxiliar contable",
+   "negocio": false,
+   "gustos": [
+    "datos curiosos",
+    "anime",
+    "carros y motos"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 37,
+   "conoce_ia": 44,
+   "escepticismo_anuncios": 98,
+   "exigencia": 50,
+   "plataforma": "TikTok",
+   "hora": "noche en la cama",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P096",
+   "edad": 43,
+   "ciudad": "Medellín",
+   "ocupacion": "tiene veterinaria",
+   "negocio": true,
+   "gustos": [
+    "humor",
+    "salsa",
+    "datos curiosos"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 41,
+   "conoce_ia": 48,
+   "escepticismo_anuncios": 61,
+   "exigencia": 65,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": false,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "rara_vez",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P097",
+   "edad": 29,
+   "ciudad": "Cali",
+   "ocupacion": "tiene restaurante de almuerzos",
+   "negocio": true,
+   "gustos": [
+    "viajes baratos",
+    "carros y motos",
+    "humor"
+   ],
+   "humor": "sarcástico",
+   "paciencia": 42,
+   "conoce_ia": 58,
+   "escepticismo_anuncios": 66,
+   "exigencia": 73,
+   "plataforma": "TikTok",
+   "hora": "tarde en la casa",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P098",
+   "edad": 30,
+   "ciudad": "Cali",
+   "ocupacion": "administradora de edificio",
+   "negocio": false,
+   "gustos": [
+    "gimnasio",
+    "ofertas",
+    "maquillaje"
+   ],
+   "humor": "memes",
+   "paciencia": 36,
+   "conoce_ia": 27,
+   "escepticismo_anuncios": 52,
+   "exigencia": 54,
+   "plataforma": "Instagram",
+   "hora": "bus en la mañana",
+   "sonido": true,
+   "habitos": {
+    "like": "a_veces",
+    "comenta": "nunca",
+    "guarda": "casi_nunca",
+    "comparte": "casi_nunca",
+    "sigue": "a_veces"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P099",
+   "edad": 44,
+   "ciudad": "Palmira",
+   "ocupacion": "tiene taller de motos",
+   "negocio": true,
+   "gustos": [
+    "carros y motos",
+    "tecnología",
+    "humor"
+   ],
+   "humor": "casi no se ríe",
+   "paciencia": 29,
+   "conoce_ia": 24,
+   "escepticismo_anuncios": 78,
+   "exigencia": 49,
+   "plataforma": "TikTok",
+   "hora": "almuerzo",
+   "sonido": true,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "a_veces",
+    "guarda": "a_veces",
+    "comparte": "a_veces",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  },
+  {
+   "id": "P100",
+   "edad": 38,
+   "ciudad": "Pereira",
+   "ocupacion": "técnico de mantenimiento",
+   "negocio": false,
+   "gustos": [
+    "crianza",
+    "gimnasio",
+    "tecnología"
+   ],
+   "humor": "simple y físico",
+   "paciencia": 50,
+   "conoce_ia": 25,
+   "escepticismo_anuncios": 52,
+   "exigencia": 61,
+   "plataforma": "Instagram",
+   "hora": "noche en la cama",
+   "sonido": false,
+   "habitos": {
+    "like": "casi_nunca",
+    "comenta": "rara_vez",
+    "guarda": "a_veces",
+    "comparte": "casi_nunca",
+    "sigue": "casi_nunca"
+   },
+   "origen": "supuesto"
+  }
+ ]
+}

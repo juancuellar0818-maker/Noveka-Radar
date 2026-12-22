@@ -1,0 +1,148 @@
+{
+ "_nota": "regla = las skills la aplican; hipotesis = se prueba; retirada = los datos la contradijeron o no la sostienen. Nada cambia de estado sin el OK de Juan José: tools/audiencia/ciclo.mjs solo propone. No se borra ninguna fila.",
+ "filas": [
+  {
+   "id": "g1",
+   "skill": "guion",
+   "estado": "regla",
+   "aprendizaje": "Lo que más se puede mejorar está en los primeros 3 s",
+   "evidencia": "Queda 75 % a 1 s, 46 % a 3 s, 14 % a 15 s en TikTok",
+   "casos": 30,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g2",
+   "skill": "diseno",
+   "estado": "regla",
+   "aprendizaje": "El primer cuadro se ve claro desde 0,0 s; nada de casi negro ni fundido",
+   "evidencia": "Ret. a 1 s 67 % contra 76 %; salto IG 49 % contra 38 %; p=0,03. Mezclado con la plantilla vieja",
+   "casos": 30,
+   "confianza": "media",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g3",
+   "skill": "guion",
+   "estado": "regla",
+   "aprendizaje": "No repetir la secuencia mensaje sin contestar, cliente perdido, asistente",
+   "evidencia": "29 de 30 videos de marca la usan; es conteo, no prueba de que rinda mal",
+   "casos": 30,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g4",
+   "skill": "guion",
+   "estado": "regla",
+   "aprendizaje": "Duración corta por defecto; cada segundo se justifica",
+   "evidencia": "Duración contra % completo: rho -0,73",
+   "casos": 30,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g5",
+   "skill": "guion",
+   "estado": "hipotesis",
+   "aprendizaje": "Abrir con un objeto o pedido concreto que ya va mal",
+   "evidencia": "Los 7 mejores ganchos lo cumplen; juguetería y floristería también y quedaron a la mitad",
+   "casos": 30,
+   "confianza": "baja",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g6",
+   "skill": "guion",
+   "estado": "hipotesis",
+   "aprendizaje": "No abrir con la hora",
+   "evidencia": "Puntaje de gancho 0,33 menor, p=0,27",
+   "casos": 24,
+   "confianza": "baja",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "g7",
+   "skill": "guion",
+   "estado": "hipotesis",
+   "aprendizaje": "Mostrar la idea de la marca antes del segundo 10",
+   "evidencia": "El asistente entra en 14,6 s, con 15 % de la gente; su entrada no acelera la fuga",
+   "casos": 29,
+   "confianza": "media",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "m1",
+   "skill": "marketing",
+   "estado": "regla",
+   "aprendizaje": "No decidir por vistas de TikTok",
+   "evidencia": "Vistas contra retención, completo, tiempo visto y me gusta: rho 0,03 a 0,14",
+   "casos": 21,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "m2",
+   "skill": "marketing",
+   "estado": "regla",
+   "aprendizaje": "Comparar dentro del mismo tramo de fechas y a la misma edad",
+   "evidencia": "TikTok pasó de ~410 a ~150 vistas el 17 dic en todos los estilos",
+   "casos": 29,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "m3",
+   "skill": "marketing",
+   "estado": "retirada",
+   "aprendizaje": "Todo video lleva palabra de CTA",
+   "evidencia": "36 de 45 comentarios con palabra vienen de una sola cuenta por red",
+   "casos": 45,
+   "confianza": "alta",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "m4",
+   "skill": "marketing",
+   "estado": "retirada",
+   "aprendizaje": "Instagram rinde más las noches de fin de semana",
+   "evidencia": "No se repitió el fin de semana siguiente (264 y 135 vistas)",
+   "casos": 5,
+   "confianza": "media",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "m5",
+   "skill": "marketing",
+   "estado": "hipotesis",
+   "aprendizaje": "Los datos curiosos traen más alcance y seguidores en TikTok",
+   "evidencia": "Un video: 3.254 vistas y 10 seguidores en 7 h; 24 vistas en Instagram",
+   "casos": 1,
+   "confianza": "baja",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  },
+  {
+   "id": "d1",
+   "skill": "diseno",
+   "estado": "hipotesis",
+   "aprendizaje": "Anuncio 3D aguanta más que la historia 2D",
+   "evidencia": "Ret. 3 s 51 % contra 46 %, p=0,16 y horas distintas",
+   "casos": 20,
+   "confianza": "baja",
+   "fecha": "2026-12-21",
+   "fuente": "docs/sistema-guion/AUTOPSIA-2026-12-21.md"
+  }
+ ]
+}
