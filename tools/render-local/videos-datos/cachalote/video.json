@@ -1,0 +1,463 @@
+{
+ "id": "cachalote",
+ "titulo": "Los cachalotes que duermen en vertical",
+ "estado": "borrador",
+ "semilla": 71,
+ "bpm": 143.55,
+ "musica": "musica/curioso/villa-penthouse",
+ "pregunta_abierta": "¿Cómo duermen parados sin salir a flote?",
+ "claves": [
+  "muertos",
+  "siesta",
+  "cachalotes",
+  "bus",
+  "parados",
+  "aleta",
+  "problema",
+  "aceite",
+  "flota",
+  "pulmones",
+  "expande",
+  "truco",
+  "burbujas",
+  "ocho",
+  "chile",
+  "movieron",
+  "tocó",
+  "duermen",
+  "cerebro",
+  "dos",
+  "intentes"
+ ],
+ "claves_color": {
+  "cachalotes": "#8FF3FF",
+  "siesta": "#FFF3B0",
+  "bus": "#FF9A5A",
+  "aceite": "#FFC93C",
+  "flota": "#FFC93C",
+  "pulmones": "#FF9EB4",
+  "burbujas": "#BFF3FF",
+  "ocho": "#8FF3FF",
+  "chile": "#FFC93C",
+  "cerebro": "#FF9BB0",
+  "dos": "#FFC93C",
+  "muertos": "#FF7A66",
+  "parados": "#D9F942",
+  "aleta": "#D9F942",
+  "problema": "#FFC93C",
+  "expande": "#8FF3FF",
+  "movieron": "#FFF3B0",
+  "toco": "#FFE08A",
+  "duermen": "#FFF3B0",
+  "truco": "#D9F942",
+  "intentes": "#FFF3B0"
+ },
+ "fuentes": [
+  {
+   "dato": "Descansan en vertical, quietos y en grupo, bajo la superficie",
+   "refs": [
+    "https://doi.org/10.1016/j.cub.2007.11.003",
+    "https://www.longitude181.org/wp-content/uploads/2016/06/BD_RAPPORT-ECO-VOLONTARIAT-SEMAINE2_MARS_2404.pdf"
+   ],
+   "nota": "Longitude 181 (isla Mauricio, 2016) es un equipo independiente: vio media docena, cabeza arriba, a unos 10 m, y uno soltó un hilo de burbujas."
+  },
+  {
+   "dato": "Largo como un bus: unos 12 m la hembra",
+   "refs": [
+    "https://www.fisheries.noaa.gov/species/sperm-whale",
+    "https://en.wikipedia.org/wiki/Sperm_whale"
+   ],
+   "nota": "El macho llega a unos 16 m. El bus dibujado mide 12 m."
+  },
+  {
+   "dato": "El aceite de la cabeza (espermaceti) es más liviano que el agua",
+   "refs": [
+    "https://news.mongabay.com/short-article/2026/09/sperm-whales-blow-bubbles-to-stay-afloat-while-resting-research-shows/",
+    "https://doi.org/10.1242/jeb.251920"
+   ]
+  },
+  {
+   "dato": "Al subir, el gas se expande y los empuja; soltar burbujas lo compensa",
+   "refs": [
+    "https://doi.org/10.1242/jeb.251920",
+    "https://news.st-andrews.ac.uk/archive/sperm-whales-blow-bubbles-to-achieve-restful-vertical-sleep/"
+   ],
+   "nota": "Un solo estudio, de julio de 2026: 42 machos marcados en Noruega, 17 con descansos. El efecto sale de una simulación con los datos de las marcas."
+  },
+  {
+   "dato": "Unas ocho veces por descanso",
+   "refs": [
+    "https://www.discovermagazine.com/sleeping-sperm-whales-release-bubbles-up-to-36-times-to-keep-from-floating-to-the-surface-49445",
+    "https://doi.org/10.1242/jeb.251920"
+   ],
+   "nota": "Promedio de los descansos que empiezan de cabeza. El comunicado da 11 para los que descansan cerca de la superficie."
+  },
+  {
+   "dato": "Chile: un barco se acercó y no reaccionaron hasta que tocó a uno",
+   "refs": [
+    "https://news.st-andrews.ac.uk/archive/drifting-off-to-sleep/",
+    "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd"
+   ]
+  },
+  {
+   "dato": "Nadie ha medido la actividad del cerebro en ese estado",
+   "refs": [
+    "https://news.mongabay.com/short-article/2026/09/sperm-whales-blow-bubbles-to-stay-afloat-while-resting-research-shows/",
+    "https://www.eurekalert.org/news-releases/1134562"
+   ]
+  },
+  {
+   "dato": "Menos de dos horas al día",
+   "refs": [
+    "https://doi.org/10.1016/j.cub.2007.11.003",
+    "https://news.st-andrews.ac.uk/archive/drifting-off-to-sleep/"
+   ],
+   "nota": "Cálculo propio: 7,1 % del tiempo registrado en 59 animales, por 24 h, da 1,7 h."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "frase": "No están muertos: así hacen la siesta los cachalotes.",
+   "ilustracion": "Seis cachalotes colgados en vertical bajo el agua y un buzo diminuto",
+   "animacion": "Se mecen quietos; la cámara se acerca a uno y le salen zetas",
+   "camara": "se acerca",
+   "transicion": "corte",
+   "anclas": {
+    "muertos": "muertos",
+    "siesta": "siesta"
+   },
+   "sfx": [
+    [
+     "burbujas",
+     "ini",
+     -20
+    ],
+    [
+     "impacto",
+     "muertos",
+     -15
+    ],
+    [
+     "whoosh",
+     "siesta",
+     -14,
+     -4
+    ],
+    [
+     "brillo",
+     "siesta",
+     -17,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "largo",
+   "frase": "Largos como un bus, parados y sin mover una aleta.",
+   "ilustracion": "Un cachalote en vertical y un bus parado de punta, del mismo largo",
+   "animacion": "El bus sube desde abajo; se traza la medida y un aro marca la aleta quieta",
+   "camara": "se acerca a la aleta",
+   "transicion": "corte",
+   "anclas": {
+    "bus": "bus",
+    "parados": "parados",
+    "aleta": "aleta"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "bus",
+     -13,
+     -6
+    ],
+    [
+     "impacto",
+     "bus",
+     -14,
+     2
+    ],
+    [
+     "tick",
+     "parados",
+     -14
+    ],
+    [
+     "pop",
+     "aleta",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "aceite",
+   "frase": "Pero dormir así tiene un problema: su cabeza va llena de un aceite que flota,",
+   "ilustracion": "Corte de la cabeza: cráneo y tanque de aceite dorado",
+   "animacion": "El tanque se llena y la cabeza jala hacia arriba",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "problema": "problema",
+    "cabeza": "cabeza",
+    "llena": "llena",
+    "aceite": "aceite",
+    "flota": "flota"
+   },
+   "sfx": [
+    [
+     "zoom",
+     "problema",
+     -17,
+     -4
+    ],
+    [
+     "pop",
+     "cabeza",
+     -14
+    ],
+    [
+     "riser",
+     "llena",
+     -20
+    ],
+    [
+     "whoosh",
+     "flota",
+     -13
+    ],
+    [
+     "pop",
+     "flota",
+     -14,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "aire",
+   "frase": "y al subir, el aire de los pulmones se expande y los empuja más.",
+   "ilustracion": "El cachalote sube hacia la superficie, con los pulmones a la vista",
+   "animacion": "Los pulmones se inflan, las burbujas crecen al subir y lo empujan flechas",
+   "camara": "lo sigue",
+   "transicion": "corte",
+   "anclas": {
+    "subir": "subir",
+    "aire": "aire",
+    "pulmones": "pulmones",
+    "expande": "expande",
+    "empuja": "empuja"
+   },
+   "sfx": [
+    [
+     "burbujas",
+     "subir",
+     -17
+    ],
+    [
+     "pop",
+     "pulmones",
+     -14
+    ],
+    [
+     "reverso",
+     "expande",
+     -17,
+     -6
+    ],
+    [
+     "whip",
+     "empuja",
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "truco",
+   "frase": "¿El truco? Se supo este año: sueltan burbujas, unas ocho veces por siesta.",
+   "ilustracion": "La punta de la cabeza de cerca y luego el cuerpo entero",
+   "animacion": "Suelta una burbuja grande por el orificio, baja un poco y repite hasta ocho",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "ano": "año",
+    "sueltan": "sueltan",
+    "burbujas": "burbujas",
+    "unas": "unas",
+    "ocho": "ocho",
+    "siesta": "siesta"
+   },
+   "sfx": [
+    [
+     "tick",
+     "truco",
+     -14
+    ],
+    [
+     "burbujas",
+     "sueltan",
+     -9
+    ],
+    [
+     "contador",
+     "unas",
+     -20
+    ],
+    [
+     "burbujas",
+     "ocho",
+     -14
+    ],
+    [
+     "cierre",
+     "siesta",
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "barco",
+   "frase": "En Chile, un barco se acercó a un grupo y ni se movieron, hasta que tocó a uno.",
+   "ilustracion": "Tres cachalotes bajo la superficie al atardecer y una lancha que llega",
+   "animacion": "La lancha pasa y nadie reacciona; roza a uno y todos abren los ojos",
+   "camara": "se acerca al golpe",
+   "transicion": "corte",
+   "anclas": {
+    "chile": "Chile",
+    "barco": "barco",
+    "grupo": "grupo",
+    "movieron": "movieron",
+    "hasta": "hasta",
+    "toco": "tocó"
+   },
+   "sfx": [
+    [
+     "agua",
+     "barco",
+     -15
+    ],
+    [
+     "whoosh",
+     "acercó",
+     -17
+    ],
+    [
+     "impacto",
+     "tocó",
+     -10
+    ],
+    [
+     "chapuzon",
+     "tocó",
+     -14,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "medir",
+   "frase": "¿Duermen de verdad? Eso parece, pero nadie les ha medido el cerebro allá abajo.",
+   "ilustracion": "El ojo cerrado de cerca; después el cráneo con el cerebro",
+   "animacion": "Aparecen los cables del aparato y la pantalla termina en un signo de pregunta",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "verdad": "verdad",
+    "eso": "Eso",
+    "pero": "pero",
+    "nadie": "nadie",
+    "medido": "medido",
+    "cerebro": "cerebro"
+   },
+   "sfx": [
+    [
+     "reverso",
+     "Duermen",
+     -19
+    ],
+    [
+     "tick",
+     "Eso",
+     -14
+    ],
+    [
+     "whoosh",
+     "nadie",
+     -15
+    ],
+    [
+     "tick",
+     "medido",
+     -13
+    ],
+    [
+     "pop",
+     "cerebro",
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "horas",
+   "frase": "Y descansan así menos de dos horas al día.",
+   "ilustracion": "Un reloj de 24 horas alrededor del cachalote dormido",
+   "animacion": "La aguja da la vuelta y solo se enciende una tajada pequeña",
+   "camara": "empuje",
+   "transicion": "corte",
+   "anclas": {
+    "menos": "menos",
+    "dos": "dos",
+    "dia": "día"
+   },
+   "sfx": [
+    [
+     "contador",
+     "ini",
+     -19,
+     2
+    ],
+    [
+     "impacto",
+     "dos",
+     -13
+    ],
+    [
+     "tick",
+     "día",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "cierre",
+   "frase": "Tú no lo intentes.",
+   "ilustracion": "El ojo del cachalote de cerca y otra vez el grupo",
+   "animacion": "Abre un ojo, mira a cámara, lo cierra y la cámara vuelve al primer cuadro",
+   "camara": "aterriza en el cuadro 0",
+   "transicion": "corte",
+   "anclas": {
+    "no": "no",
+    "intentes": "intentes"
+   },
+   "sfx": [
+    [
+     "pop",
+     "ini",
+     -14,
+     3
+    ],
+    [
+     "whoosh",
+     "intentes",
+     -14,
+     6
+    ],
+    [
+     "burbujas",
+     "intentes",
+     -18,
+     8
+    ]
+   ]
+  }
+ ]
+}
