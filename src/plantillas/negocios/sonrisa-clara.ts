@@ -16,6 +16,7 @@ export const sonrisaClara: BusinessData = {
       "Le explicamos cada paso antes de empezar, con el valor por escrito. Agende su valoración por WhatsApp en un par de mensajes.",
     primaryCta: "Agendar valoración",
     secondaryCta: "Ver servicios",
+    image: { src: "/ejemplos/arte/sonrisa-clara.webp", alt: "Ilustración de un diente blanco sobre fondo verde" },
   },
   valueProposition: {
     title: "Lo que cambia cuando viene a consulta",
@@ -34,6 +35,40 @@ export const sonrisaClara: BusinessData = {
       { name: "Resinas", description: "Arreglo de caries y desgastes con material del color del diente.", price: "Desde $XX.XXX (ejemplo)" },
       { name: "Blanqueamiento", description: "En consultorio, con valoración previa de sensibilidad.", price: "Desde $XXX.XXX (ejemplo)" },
       { name: "Ortodoncia", description: "Brackets o alineadores, con controles mensuales.", price: "Se cotiza en valoración" },
+    ],
+  },
+  plans: {
+    title: "Planes para cuidar su sonrisa todo el año",
+    intro: "Usted escoge cuántas veces quiere venir. Las urgencias se atienden aparte.",
+    items: [
+      {
+        name: "Plan familiar",
+        description: "Para cuatro personas de la misma casa.",
+        price: 129000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Dos limpiezas al año por persona", "Valoraciones sin costo adicional", "Control para los niños cada 4 meses"],
+        cta: "Pedir el familiar",
+      },
+      {
+        name: "Plan completo",
+        description: "Para quien quiere mantener sus dientes al día.",
+        price: 49000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Tres limpiezas al año", "Valoraciones sin costo adicional", "Radiografía anual incluida", "Recordatorio de citas por WhatsApp"],
+        cta: "Pedir el completo",
+        featured: true,
+      },
+      {
+        name: "Plan básico",
+        description: "Para quien solo necesita su control.",
+        price: 29000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Una limpieza al año", "Dos valoraciones al año"],
+        cta: "Pedir el básico",
+      },
     ],
   },
   testimonials: {

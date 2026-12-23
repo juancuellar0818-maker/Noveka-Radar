@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     url: "/",
     title: "Noveka | Web, WhatsApp con IA y CRM para negocios en Colombia",
     description:
-      "Web de alta conversión, asistente de WhatsApp con IA y CRM para negocios locales en Colombia.",
+      "Tu negocio contesta aunque ya hayas cerrado: página web, asistente de WhatsApp con IA y CRM para negocios locales en Colombia.",
   },
   twitter: { card: "summary_large_image" },
-  title: "Noveka | Arquitectura Web, Automatización con IA y CRM en Colombia",
+  title: "Noveka | Web, WhatsApp con IA y CRM para negocios en Colombia",
   description:
-    "Infraestructura digital, agentes IA en WhatsApp, CRM B2B y automatización comercial para empresas en Colombia.",
+    "Página web, asistente de WhatsApp con IA que responde y agenda, y CRM para negocios locales en Cali y toda Colombia.",
 };
 
 export default function RootLayout({

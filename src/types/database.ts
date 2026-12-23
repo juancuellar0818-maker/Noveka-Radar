@@ -162,9 +162,9 @@ export const PIPELINE_STAGES: LeadStage[] = [
 ];
 
 export const PACKAGE_VALUES: Record<RecommendedPackage, number> = {
-  Básico: 1500000,
+  Básico: 1490000,
   Avanzado: 3000000,
-  Premium: 5000000,
+  Premium: 4990000,
 };
 
 export const COLOMBIAN_CITIES = [

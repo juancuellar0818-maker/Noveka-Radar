@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { cormorant, manrope } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 3 · Oscuro premium: negro cálido, dorado, serif de alto contraste, filetes finos, luz suave. Sin vidrio ni blur. */
@@ -51,9 +52,8 @@ export function OscuroPremium({ data }: TemplateProps) {
           <h2 data-reveal>{data.valueProposition.title}</h2>
           <p className="dk-intro" data-reveal>{data.valueProposition.intro}</p>
           <div className="dk-grid">
-            {data.valueProposition.points.map((p, i) => (
+            {data.valueProposition.points.map((p) => (
               <article key={p.title} className="dk-card" data-reveal>
-                <span className="dk-n">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.title}</h3><p>{p.text}</p>
               </article>
             ))}
@@ -81,6 +81,8 @@ export function OscuroPremium({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="dk-sec dk-planes" />
 
         <section id={ID.proof} className="dk-sec">
           <h2 data-reveal>{data.testimonials.title}</h2>
@@ -145,7 +147,7 @@ const CSS = `
 .dk-ghost:hover{border-color:var(--brand);color:var(--brand)}
 .dk-hero{position:relative;padding:clamp(72px,14vw,176px) clamp(20px,6vw,72px) clamp(56px,9vw,110px);max-width:1180px;margin:0 auto;overflow:hidden}
 .dk-glow{position:absolute;right:-10%;top:-10%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 20%,transparent),transparent);pointer-events:none}
-.dk-eyebrow{color:var(--brand);font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 26px;position:relative}
+.dk-eyebrow{color:var(--brand);font-size:16px;margin:0 0 26px;position:relative}
 .dk-hero h1{font-size:clamp(46px,9vw,118px);letter-spacing:-.02em;max-width:14ch;position:relative}
 .dk-lead{color:var(--muted);font-size:clamp(17px,2vw,21px);max-width:50ch;margin:30px 0 42px;position:relative}
 .dk-actions{display:flex;gap:16px;flex-wrap:wrap;position:relative}
@@ -155,7 +157,6 @@ const CSS = `
 .dk-intro{color:var(--muted);max-width:56ch;margin:14px 0 0}
 .dk-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .dk-card{background:var(--bg2);padding:32px 28px;transition:background .5s}.dk-card:hover{background:var(--bg3,#1E1912)}
-.dk-n{color:var(--brand);font-family:var(--f-corm),serif;font-size:20px}
 .dk-card h3{font-size:30px;margin:10px 0 10px}.dk-card p{margin:0;color:var(--muted)}
 .dk-menu{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:56px}
 .dk-menu li{padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
@@ -209,4 +210,6 @@ const CSS = `
   .dk-contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
   .dk-contact .dk-info{grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;border-left:1px solid var(--line);padding-left:clamp(24px,4vw,56px)}
 }
+/* Planes */
+.dk-planes{--pl-line:var(--line);--pl-r:0px;--pl-br:0px;--pl-muted:var(--muted);--pl-num:var(--f-corm),Georgia,serif;--pl-numw:500;--pl-tag:var(--ink);--pl-ontag:var(--bg);--pl-gap:0px;--pl-btn:var(--bg);--pl-onbtn:var(--ink)}@media(min-width:900px){.dk-planes .tpl-pl:first-child{border-right:0}.dk-planes .tpl-pl:last-child{border-left:0}}
 `;

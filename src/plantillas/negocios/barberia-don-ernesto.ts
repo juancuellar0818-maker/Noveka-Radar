@@ -16,6 +16,7 @@ export const barberiaDonErnesto: BusinessData = {
       "Atención con cita, toalla caliente y navaja. Separe su turno por WhatsApp y llegue directo a la silla.",
     primaryCta: "Separar turno",
     secondaryCta: "Ver servicios",
+    image: { src: "/ejemplos/arte/barberia-don-ernesto.webp", alt: "Ilustración de un poste de barbería con bordes dorados" },
   },
   valueProposition: {
     title: "La experiencia",
@@ -34,6 +35,40 @@ export const barberiaDonErnesto: BusinessData = {
       { name: "Barba completa", description: "Perfilado, toalla caliente y navaja.", price: "$XX.XXX (ejemplo)" },
       { name: "Corte y barba", description: "El servicio completo, con bebida de cortesía.", price: "$XX.XXX (ejemplo)" },
       { name: "Afeitado tradicional", description: "Espuma, navaja y aceite para después.", price: "$XX.XXX (ejemplo)" },
+    ],
+  },
+  plans: {
+    title: "Mensualidad",
+    intro: "Un solo pago al mes y su silla separada. Puede cancelar cuando quiera.",
+    items: [
+      {
+        name: "El socio",
+        description: "Corte y barba cada semana.",
+        price: 199000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Cuatro servicios completos al mes", "Toalla caliente y navaja", "Horario fijo reservado", "Bebida de cortesía"],
+        cta: "Ser socio",
+      },
+      {
+        name: "El de siempre",
+        description: "Impecable cada quince días.",
+        price: 119000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Dos cortes con barba al mes", "Toalla caliente y navaja", "Siempre con el mismo barbero"],
+        cta: "Tomar este plan",
+        featured: true,
+      },
+      {
+        name: "El puntual",
+        description: "Un corte al mes, sin fila.",
+        price: 49000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Un corte clásico al mes", "Turno confirmado por WhatsApp"],
+        cta: "Tomar este plan",
+      },
     ],
   },
   testimonials: {

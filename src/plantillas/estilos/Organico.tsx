@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { fraunces, karla } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 5 · Orgánico / artesanal: tierra y salvia, formas de piedra, ondas, grano de papel y trazo manual. */
@@ -85,6 +86,8 @@ export function Organico({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="og-sec og-warm og-planes" />
 
         <section id={ID.proof} className="og-sec og-sage">
           <h2 data-reveal>{data.testimonials.title}</h2>
@@ -218,4 +221,6 @@ const CSS = `
   .og-cbox>.og-info{grid-column:2;grid-row:1/4;grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;border-left:2px dashed rgba(255,255,255,.5);padding-left:clamp(24px,4vw,56px)}
   .og-cbox>a{justify-self:start}
 }
+/* Planes */
+.og-planes{--pl-bg:var(--card,#FFF9EE);--pl-line:var(--ink);--pl-bw:2px;--pl-r:30px;--pl-br:999px 999px 999px 24px;--pl-muted:var(--muted);--pl-num:var(--f-fraunces),Georgia,serif;--pl-btn:var(--cream);--pl-onbtn:var(--ink)}.og-planes .tpl-pl:first-child{border-radius:60px 24px 24px 24px}.og-planes .tpl-pl:last-child{border-radius:24px 60px 24px 24px}
 `;

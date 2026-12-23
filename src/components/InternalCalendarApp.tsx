@@ -43,6 +43,7 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase";
 import { buildWhatsAppUrl } from "@/lib/formatters";
+import { ASESORIA_LABEL, PLANES, planLabel } from "@/lib/planes";
 import { NovekaLogo } from "./NovekaLogo";
 import { useToast } from "./ToastProvider";
 
@@ -65,10 +66,8 @@ const TIME_SLOTS = [
 const DURATION_OPTIONS = [15, 30, 45, 60, 90, 120];
 
 const PLAN_OPTIONS = [
-  "Plan Noveka Básico ($1.500.000 COP)",
-  "Plan Noveka Avanzado ($2.8M - $3.5M COP)",
-  "Plan Noveka Premium ($5.000.000+ COP)",
-  "Diagnóstico ROI / Asesoría a Medida",
+  ...[...PLANES].reverse().map(planLabel),
+  ASESORIA_LABEL,
   "Sesión Interna / Seguimiento",
 ];
 

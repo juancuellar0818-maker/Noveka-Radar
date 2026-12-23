@@ -727,9 +727,9 @@ export function LeadDrawer({
                 }
                 className="w-full liquid-input rounded-xl px-3 py-2 text-xs font-medium"
               >
-                <option value="Básico">Básico ($1.500.000)</option>
+                <option value="Básico">Básico ($1.490.000)</option>
                 <option value="Avanzado">Avanzado ($3.000.000)</option>
-                <option value="Premium">Premium ($5.000.000)</option>
+                <option value="Premium">Premium ($4.990.000)</option>
               </select>
             </div>
 

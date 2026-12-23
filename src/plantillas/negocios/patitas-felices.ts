@@ -16,6 +16,7 @@ export const patitasFelices: BusinessData = {
       "Consulta, vacunas, peluquería y domicilio de concentrado. Pida su cita o su pedido por WhatsApp.",
     primaryCta: "Pedir cita",
     secondaryCta: "Ver servicios",
+    image: { src: "/ejemplos/arte/patitas-felices.webp", alt: "Ilustración de un perro con collar rojo y la lengua afuera" },
   },
   valueProposition: {
     title: "¿Por qué Patitas?",
@@ -34,6 +35,40 @@ export const patitasFelices: BusinessData = {
       { name: "Vacunación", description: "Plan de vacunas para perros y gatos.", price: "Según plan" },
       { name: "Baño y peluquería", description: "Baño, corte, uñas y limpieza de oídos.", price: "Desde $XX.XXX (ejemplo)" },
       { name: "Concentrado a domicilio", description: "Las marcas que tu mascota ya come.", price: "Según marca" },
+    ],
+  },
+  plans: {
+    title: "Planes de salud para tu peludo",
+    intro: "Pagas mes a mes y nosotros te avisamos qué toca.",
+    items: [
+      {
+        name: "Consentido",
+        description: "Salud, baño y peluquería.",
+        price: 149000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Todo lo del plan Al día", "Un baño con corte cada mes", "Concentrado a domicilio sin costo de envío"],
+        cta: "Quiero el Consentido",
+      },
+      {
+        name: "Al día",
+        description: "Todo lo que necesita para estar sano.",
+        price: 69000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Consultas cuando las necesite", "Vacunas del año", "Desparasitación cada 3 meses", "Te recordamos cada fecha"],
+        cta: "Quiero Al día",
+        featured: true,
+      },
+      {
+        name: "Cachorro",
+        description: "Para sus primeros meses en casa.",
+        price: 39000,
+        period: "al mes",
+        unit: { count: 30, name: "día" },
+        features: ["Una consulta al mes", "Carné y plan de vacunas"],
+        cta: "Quiero Cachorro",
+      },
     ],
   },
   testimonials: {

@@ -7,6 +7,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { cormorant, manrope } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Pone en cursiva serif las dos últimas palabras de un título (el sello del estilo). */
@@ -167,6 +168,8 @@ export function LiquidGlass({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="lg-sec lg-planes" />
 
         {/* Opiniones */}
         <section id={ID.proof} className="lg-sec">
@@ -426,4 +429,6 @@ const CSS = `
   .lg-strip-track{animation:none}
   .lg-btn,.lg-card,.lg-gal img{transition:none}
 }
+/* Planes */
+.lg-planes{--pl-bg:linear-gradient(160deg,var(--glass-hi),var(--glass));--pl-line:var(--line);--pl-r:26px;--pl-muted:var(--muted);--pl-tick:var(--accent);--pl-tag:var(--ink);--pl-ontag:var(--bg);--pl-btn:var(--bg);--pl-onbtn:var(--ink)}
 `;

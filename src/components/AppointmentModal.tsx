@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import {
   X,
-  Sparkles,
   ArrowRight,
   Check,
   Calendar,
@@ -15,6 +14,7 @@ import {
 import { getSupabaseClient } from "@/lib/supabase";
 import { AppointmentInsert } from "@/types/database";
 import { getUtm } from "@/lib/utm";
+import { ASESORIA_LABEL, PLANES, planLabel } from "@/lib/planes";
 import { useToast } from "./ToastProvider";
 
 interface AppointmentModalProps {
@@ -23,12 +23,7 @@ interface AppointmentModalProps {
   onClose: () => void;
 }
 
-const PLAN_OPTIONS = [
-  "Plan Noveka Básico ($1.500.000 COP)",
-  "Plan Noveka Avanzado ($2.8M - $3.5M COP)",
-  "Plan Noveka Premium ($5.000.000+ COP)",
-  "Diagnóstico ROI / Asesoría a Medida",
-];
+const PLAN_OPTIONS = [...PLANES].reverse().map(planLabel).concat(ASESORIA_LABEL);
 
 const TIME_SLOTS = [
   "09:00 AM",
@@ -200,12 +195,12 @@ export function AppointmentModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
-      <div className="liquid-glass-elevated rounded-3xl max-w-lg w-full p-6 sm:p-7 relative border border-blue-500/30 shadow-2xl animate-modal-pop my-6">
+    <div className="fixed inset-0 z-50 flex justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+      <div className="liquid-glass-elevated rounded-3xl max-w-lg w-full p-6 sm:p-7 relative border border-blue-500/30 shadow-2xl animate-modal-pop my-auto">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="absolute top-3 right-3 h-11 w-11 flex items-center justify-center rounded-xl text-[#94A3B8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           aria-label="Cerrar modal"
         >
           <X className="w-5 h-5" />
@@ -213,21 +208,12 @@ export function AppointmentModal({
 
         {!submittedRecord ? (
           <>
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-[#60A5FA]">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#60A5FA]">
-                Implementación Noveka
-              </span>
-            </div>
-
-            <h3 className="text-2xl font-bold text-[#F8FAFC] mb-1">
-              Agenda tu Demo Personalizada
+            <h3 className="text-2xl font-bold text-[#F8FAFC] !mb-1">
+              Agenda una llamada
             </h3>
-            <p className="text-xs text-[#94A3B8] mb-5 leading-relaxed">
-              Reserva tu espacio de diagnóstico. Tu cita queda registrada al
-              instante en la agenda de Noveka para confirmarte por WhatsApp.
+            <p className="text-sm text-[#94A3B8] !mb-5 leading-relaxed">
+              Dura 30 minutos. Elige el día y la hora, y te confirmamos por
+              WhatsApp.
             </p>
 
             {errorMsg && (
@@ -240,8 +226,8 @@ export function AppointmentModal({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Nombre de tu Negocio *
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                    Nombre de tu negocio *
                   </label>
                   <input
                     type="text"
@@ -249,12 +235,12 @@ export function AppointmentModal({
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Ej. Clínica Dental Sonrisa"
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Tu Nombre *
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                    Tu nombre *
                   </label>
                   <input
                     type="text"
@@ -262,15 +248,15 @@ export function AppointmentModal({
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Ej. Andrés Gómez"
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Correo Electrónico *
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                    Correo electrónico *
                   </label>
                   <input
                     type="email"
@@ -278,12 +264,12 @@ export function AppointmentModal({
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
                     placeholder="tu@empresa.com"
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    WhatsApp de Contacto *
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                    WhatsApp de contacto *
                   </label>
                   <input
                     type="tel"
@@ -291,14 +277,14 @@ export function AppointmentModal({
                     value={clientPhone}
                     onChange={(e) => setClientPhone(e.target.value)}
                     placeholder="Ej. 315 000 0000"
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
                     Ciudad *
                   </label>
                   <input
@@ -307,17 +293,17 @@ export function AppointmentModal({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Ej. Cali, Bogotá, Medellín..."
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Plan de Interés
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
+                    Plan de interés
                   </label>
                   <select
                     value={planSelected}
                     onChange={(e) => setPlanSelected(e.target.value)}
-                    className="w-full liquid-input px-3 py-2.5 rounded-xl text-sm cursor-pointer"
+                    className="w-full liquid-input px-3 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm cursor-pointer"
                   >
                     {PLAN_OPTIONS.map((opt) => (
                       <option key={opt} value={opt} className="bg-[#0B0F17]">
@@ -330,9 +316,9 @@ export function AppointmentModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center gap-1.5">
+                  <label className="block text-sm font-medium text-slate-300 mb-1 flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#60A5FA]" />
-                    <span>Fecha Preferida *</span>
+                    <span>Fecha preferida *</span>
                   </label>
                   <input
                     type="date"
@@ -340,19 +326,19 @@ export function AppointmentModal({
                     min={getTodayISO()}
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center gap-1.5">
+                  <label className="block text-sm font-medium text-slate-300 mb-1 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
-                    <span>Hora (Colombia COT) *</span>
+                    <span>Hora de Colombia *</span>
                   </label>
                   <select
                     required
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
-                    className="w-full liquid-input px-3.5 py-2.5 rounded-xl text-sm cursor-pointer"
+                    className="w-full liquid-input px-3.5 py-2.5 min-h-[44px] rounded-xl text-base sm:text-sm cursor-pointer"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot} className="bg-[#0B0F17]">
@@ -364,7 +350,7 @@ export function AppointmentModal({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-slate-300 mb-1">
                   Notas o qué te gustaría automatizar (opcional)
                 </label>
                 <textarea
@@ -384,11 +370,11 @@ export function AppointmentModal({
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Registrando Cita en Noveka...</span>
+                    <span>Agendando...</span>
                   </>
                 ) : (
                   <>
-                    <span>Confirmar Cita y Solicitar Demo</span>
+                    <span>Agendar llamada</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -403,14 +389,14 @@ export function AppointmentModal({
 
             <div className="space-y-1">
               <h4 className="text-xl font-bold text-[#F8FAFC]">
-                ¡Cita Agendada en Noveka!
+                Llamada agendada
               </h4>
-              <p className="text-xs text-[#94A3B8] leading-relaxed max-w-sm mx-auto">
+              <p className="text-xs text-[#94A3B8] leading-relaxed max-w-sm !mx-auto">
                 Gracias{" "}
                 <strong className="text-white">
                   {submittedRecord.clientName}
                 </strong>
-                . Registramos la sesión estratégica para{" "}
+                . Quedó registrada la llamada para{" "}
                 <strong className="text-white">
                   {submittedRecord.businessName}
                 </strong>{" "}
@@ -442,8 +428,7 @@ export function AppointmentModal({
             </div>
 
             <p className="text-[11px] text-[#94A3B8]">
-              Un especialista de Noveka confirmará tu sesión vía WhatsApp en
-              breve.
+              Te confirmamos por WhatsApp.
             </p>
 
             <button

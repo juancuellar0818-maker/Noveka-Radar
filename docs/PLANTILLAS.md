@@ -24,7 +24,7 @@ Mezcla del `oscuro-premium` (serif de alto contraste, acento champaña, sobrieda
 - Escritorio a todo el ancho con `--gut` (sin zonas muertas). El bento se acomoda a 2, 3, 4 o 5 puntos sin dejar huecos.
 - Fotos reales: `hero.image` va en el marco de vidrio; `gallery` arma un mosaico (la primera foto grande). Sin foto, el hero dibuja anillos de vidrio con las iniciales.
 - Color de marca: botones con `--brand`; los textos de acento usan `--accent` (la marca mezclada con blanco) para que una marca oscura también se lea sobre el fondo azul noche.
-- Miniaturas de la landing: `public/ejemplos/liquid-glass-desktop.webp` (960×600) y `-movil.webp` (260×563).
+- Miniaturas de la landing: `public/ejemplos/liquid-glass-desktop.webp` y `-movil.webp` (ver "Ilustraciones y capturas").
 
 ## Personalizar: paletas y logo (vista de cliente)
 En `/ejemplos/[slug]` y `/demo/[slug]` la barra inferior tiene el botón **Personalizar**, que abre un panel ("Hazla tuya") con:
@@ -47,6 +47,18 @@ src/components/plantillas/   galería, vista previa, diálogo "Usar como base", 
 Regla: el estilo nunca trae textos del negocio y el archivo de datos nunca trae estilos.
 
 Cada plantilla incluye: hero, propuesta de valor, servicios, prueba social (etiqueta EJEMPLO), preguntas frecuentes (`<details>`), contacto con botón de WhatsApp (`wa.me`, sin API) y pie de página. Foco visible, objetivos táctiles de 44 px, `prefers-reduced-motion` respetado.
+
+## Tabla de planes (opcional)
+`src/plantillas/comun/Planes.tsx` dibuja la tabla si el negocio trae `plans`; si no, no aparece nada. Los 6 negocios de ejemplo la traen con la nota "Planes y precios de ejemplo". Las demos de prospectos (`/demo`) no la traen: no se inventan precios de un negocio real.
+- Orden: del plan más completo al más sencillo. El recomendado (`featured`) va en el centro, más grande.
+- Precios terminados en 9 y, debajo, el valor por día, semana, persona o sesión. El precio total siempre se ve junto a él.
+- La etiqueta es "El que recomendamos". "El más vendido" solo se usa si el cliente tiene ventas que lo respalden.
+- No se usan planes "señuelo" (un plan malo puesto para empujar otro).
+- Cada estilo le da su aspecto con las variables `--pl-*`.
+
+## Ilustraciones y capturas
+- `public/ejemplos/arte/<negocio>.webp`: ilustración 3D propia de cada negocio de ejemplo. Las escenas están en `tools/arte-plantillas/escenas.glsl` y se dibujan con `node tools/arte-plantillas/render.mjs` (local, sin APIs).
+- `public/ejemplos/<estilo>-desktop.webp` (1440×900) y `-movil.webp` (520 px de ancho): capturas de la portada. Tras cambiar una plantilla, con el sitio corriendo: `node tools/arte-plantillas/miniaturas.mjs http://localhost:3000`. Ambos scripts necesitan Playwright e ImageMagick.
 
 ## Clonar para un cliente nuevo
 1. Copiar `negocios/sonrisa-clara.ts` a `negocios/<cliente>.ts`.

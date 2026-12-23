@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           NOVEKA
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 800, marginTop: 24, lineHeight: 1.08 }}>
-          Tu negocio, una máquina de ventas 24/7
+          Tu negocio contesta aunque ya hayas cerrado
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#94A3B8", marginTop: 28 }}>
           Web + asistente de WhatsApp con IA + CRM · Cali, Colombia

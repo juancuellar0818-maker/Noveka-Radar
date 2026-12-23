@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { newsreader, workSans } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 2 · Editorial / revista: papel crema, serif grande, filetes, columnas y numeración como en una revista. */
@@ -88,6 +89,8 @@ export function Editorial({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="ed-sec ed-planes" />
 
         <section id={ID.proof} className="ed-sec ed-tinted">
           <header className="ed-sechead"><span>III</span><h2 data-reveal>{data.testimonials.title}</h2></header>
@@ -223,4 +226,6 @@ const CSS = `
   .ed-contact .ed-info{grid-template-columns:1fr;margin-top:0!important;border-top:0;border-left:1px solid var(--rule);padding:0 0 0 36px}
   .ed-pull{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
 }
+/* Planes */
+.ed-planes{--pl-line:var(--rule);--pl-r:0px;--pl-br:0px;--pl-muted:var(--muted);--pl-numw:700;--pl-gap:0px}.ed-planes h2{font-size:clamp(30px,5vw,56px);letter-spacing:-.02em}.ed-planes a{font-family:var(--f-work),sans-serif;font-size:16px}.ed-planes li,.ed-planes .tpl-pl-tag{font-family:var(--f-work),sans-serif;font-size:15.5px}@media(min-width:900px){.ed-planes .tpl-pl:first-child{border-right:0}.ed-planes .tpl-pl:last-child{border-left:0}}
 `;

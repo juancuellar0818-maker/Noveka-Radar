@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { bricolage, nunito } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 4 · Colorido / juvenil: colores planos y vivos, bordes gruesos, sombras duras, formas redondeadas, rebote. */
@@ -84,6 +85,8 @@ export function Juvenil({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="jv-sec jv-planes" />
 
         <section id={ID.proof} className="jv-sec">
           <h2 data-reveal>{data.testimonials.title}</h2>
@@ -224,4 +227,6 @@ const CSS = `
   .jv-cbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
   .jv-cbox .jv-info{margin:0;padding-left:clamp(24px,4vw,56px);border-left:3px dashed var(--ink)}
 }
+/* Planes */
+.jv-planes{--pl-bg:#fff;--pl-line:var(--ink);--pl-bw:3px;--pl-r:28px;--pl-shadow:6px 6px 0 var(--ink);--pl-num:var(--f-brico),sans-serif;--pl-numw:800;--pl-topline:var(--ink);--pl-tag:var(--ink);--pl-ontag:var(--y,#FFD23F);--pl-gap:26px;--pl-btn:#fff;--pl-onbtn:var(--ink)}.jv-planes .tpl-pl-top>a{border-color:var(--ink)}
 `;

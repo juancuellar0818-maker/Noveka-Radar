@@ -60,6 +60,21 @@ export interface SocialLink {
   href: string;
 }
 
+export interface PlanItem {
+  name: string;
+  description: string;
+  /** Precio total en pesos, solo número. */
+  price: number;
+  /** Cómo se cobra, ej. "al mes" o "por 6 sesiones". Siempre visible junto al precio. */
+  period: string;
+  /** Muestra además el precio por unidad (precio / count), ej. { count: 30, name: "día" }. */
+  unit?: { count: number; name: string };
+  features: string[];
+  cta: string;
+  /** El plan que el negocio recomienda. Va en el centro y más grande. */
+  featured?: boolean;
+}
+
 export interface BusinessData {
   /** Identificador en minúsculas y con guiones, ej. "sonrisa-clara". */
   slug: string;
@@ -98,6 +113,17 @@ export interface BusinessData {
     title: string;
     intro: string;
     items: ServiceItem[];
+  };
+  /**
+   * Tabla de planes (opcional). Tres planes reales del negocio, del más completo al más sencillo,
+   * con el recomendado en el centro. No inventar planes, descuentos ni precios "antes".
+   */
+  plans?: {
+    title: string;
+    intro: string;
+    /** Etiqueta del recomendado. "El más vendido" solo si el negocio tiene el dato. */
+    featuredLabel?: string;
+    items: PlanItem[];
   };
   testimonials: {
     title: string;

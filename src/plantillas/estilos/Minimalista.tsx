@@ -6,6 +6,7 @@ import { useReveal } from "../comun/useReveal";
 import { WhatsAppIcon } from "../comun/WhatsAppIcon";
 import { Foto, Galeria } from "../comun/Foto";
 import { dmSans } from "../fonts";
+import { Planes } from "../comun/Planes";
 import { LogoImg } from "../comun/LogoImg";
 
 /** Estilo 1 · Minimalista claro: blanco, mucho aire, una sola línea de acento, tipografía sans ligera. */
@@ -54,15 +55,14 @@ export function Minimalista({ data }: TemplateProps) {
         <section id={ID.value} className="min-sec">
           <h2 data-reveal>{data.valueProposition.title}</h2>
           <p className="min-intro" data-reveal>{data.valueProposition.intro}</p>
-          <ol className="min-points">
-            {data.valueProposition.points.map((p, i) => (
+          <ul className="min-points">
+            {data.valueProposition.points.map((p) => (
               <li key={p.title} data-reveal>
-                <span className="min-num" aria-hidden="true">0{i + 1}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         {data.gallery && data.gallery.items.length > 0 && (
@@ -85,6 +85,8 @@ export function Minimalista({ data }: TemplateProps) {
             ))}
           </ul>
         </section>
+
+        <Planes data={data} className="min-sec min-alt min-planes" />
 
         <section id={ID.proof} className="min-sec min-proof">
           <h2 data-reveal>{data.testimonials.title}</h2>
@@ -160,7 +162,7 @@ const CSS = `
 .min-link:hover{border-color:var(--brand)}
 .min-demo{margin:0;padding:10px clamp(20px,6vw,72px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:#F4F7F6}
 .min-hero{padding:clamp(64px,14vw,168px) clamp(20px,6vw,72px) clamp(56px,10vw,120px);max-width:1100px;margin:0 auto}
-.min-eyebrow{color:var(--brand);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 24px;font-weight:500}
+.min-eyebrow{color:var(--brand);font-size:17px;margin:0 0 24px;font-weight:500}
 .min-hero h1{font-size:clamp(38px,7.2vw,84px);max-width:16ch;font-weight:400}
 .min-lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:52ch;margin:28px 0 40px}
 .min-actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
@@ -168,7 +170,6 @@ const CSS = `
 .min-sec h2{font-size:clamp(28px,4vw,44px);font-weight:400}
 .min-intro{color:var(--muted);margin:14px 0 0;max-width:56ch}
 .min-points{list-style:none;padding:0;margin:48px 0 0;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.min-num{font-size:13px;color:var(--brand);letter-spacing:.1em}
 .min-points h3{font-size:21px;margin:10px 0 8px}
 .min-points p{margin:0;color:var(--muted)}
 .min-list{list-style:none;padding:0;margin:40px 0 0}
@@ -231,4 +232,6 @@ const CSS = `
   .min-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:72px;align-items:center}
   .min-contact .min-info{margin:0}
 }
+/* Planes */
+.min-planes{--pl-bg:#fff;--pl-line:var(--line);--pl-r:20px;--pl-muted:var(--muted);--pl-numw:400}
 `;

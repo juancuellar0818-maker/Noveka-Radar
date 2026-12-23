@@ -6,7 +6,7 @@ Guía de trabajo para Claude en este repositorio. La arquitectura detallada est�
 
 Agencia en Cali, Colombia: desarrollo web, automatización con IA, chatbots y CRM para negocios locales. Este repo es la plataforma `noveka-crm-radar`:
 
-- `/` landing pública (`NovekaLandingPage`, `AppointmentModal` para agendar citas).
+- `/` landing pública (`NovekaLandingPage` y `src/components/landing/`, `AppointmentModal` para agendar citas). Los planes y precios se editan solo en `src/lib/planes.ts`; el agente de chats (`src/lib/agent/knowledge.ts` y n8n) tiene su propia copia.
 - `/aliados` portal privado: Radar B2B + CRM de leads, Mi Calendario, Estudio de Video, Plantillas web (`/aliados/plantillas`).
 
 ## Stack

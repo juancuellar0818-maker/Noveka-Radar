@@ -16,6 +16,7 @@ export const auraEstetica: BusinessData = {
       "Valoración antes de cada tratamiento, profesionales con tarjeta profesional y un espacio tranquilo. Agenda por WhatsApp y te confirmamos el mismo día.",
     primaryCta: "Agendar valoración",
     secondaryCta: "Ver tratamientos",
+    image: { src: "/ejemplos/arte/aura-estetica.webp", alt: "Ilustración de piedras pulidas en equilibrio con una esfera dorada" },
     navCta: "Agendar",
   },
   valueProposition: {
@@ -38,6 +39,40 @@ export const auraEstetica: BusinessData = {
       { name: "Masaje relajante", description: "Una hora para soltar la espalda y el cuello.", price: "Desde $XX.XXX (ejemplo)" },
       { name: "Drenaje linfático", description: "Técnica manual, ideal después de cirugías con orden médica.", price: "Desde $XX.XXX (ejemplo)" },
       { name: "Valoración", description: "Diagnóstico de piel y plan de tratamiento por escrito.", price: "$XX.XXX (ejemplo)" },
+    ],
+  },
+  plans: {
+    title: "Paquetes de sesiones",
+    intro: "Se definen en la valoración, según lo que tu piel necesite.",
+    items: [
+      {
+        name: "Rostro y cuerpo",
+        description: "Un trabajo completo durante tres meses.",
+        price: 1490000,
+        period: "por 12 sesiones",
+        unit: { count: 12, name: "sesión" },
+        features: ["Seis sesiones faciales", "Seis drenajes o masajes", "Seguimiento por WhatsApp", "Control final con fotos"],
+        cta: "Preguntar por este",
+      },
+      {
+        name: "Piel en calma",
+        description: "Limpieza, hidratación y seguimiento.",
+        price: 690000,
+        period: "por 6 sesiones",
+        unit: { count: 6, name: "sesión" },
+        features: ["Dos limpiezas profundas", "Cuatro hidrataciones", "Rutina para la casa por escrito", "Seguimiento por WhatsApp"],
+        cta: "Preguntar por este",
+        featured: true,
+      },
+      {
+        name: "Primer paso",
+        description: "Para conocer cómo responde tu piel.",
+        price: 290000,
+        period: "por 2 sesiones",
+        unit: { count: 2, name: "sesión" },
+        features: ["Valoración", "Limpieza profunda", "Hidratación intensiva"],
+        cta: "Preguntar por este",
+      },
     ],
   },
   testimonials: {

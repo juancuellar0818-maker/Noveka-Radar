@@ -16,6 +16,7 @@ export const fogonDelPenon: BusinessData = {
       "Sancocho de gallina, aborrajados y champús hechos como en la casa de la abuela. Reserve su mesa o pida a domicilio por WhatsApp.",
     primaryCta: "Reservar mesa",
     secondaryCta: "Ver la carta",
+    image: { src: "/ejemplos/arte/fogon-del-penon.webp", alt: "Ilustración de una olla de barro con sancocho, mazorca y yuca" },
   },
   valueProposition: {
     title: "Por qué volver",
@@ -34,6 +35,40 @@ export const fogonDelPenon: BusinessData = {
       { name: "Aborrajados", description: "Maduro con queso, apanado y frito al momento.", price: "$XX.XXX (ejemplo)" },
       { name: "Arroz atollado", description: "Con cerdo, chorizo y papa amarilla.", price: "$XX.XXX (ejemplo)" },
       { name: "Champús", description: "Maíz, lulo, piña y canela. Bien frío.", price: "$X.XXX (ejemplo)" },
+    ],
+  },
+  plans: {
+    title: "Menús para grupos",
+    intro: "Para celebrar en la mesa larga. Se reserva con dos días de anticipación.",
+    items: [
+      {
+        name: "Banquete de la casa",
+        description: "Para celebraciones de 20 personas.",
+        price: 1490000,
+        period: "por 20 personas",
+        unit: { count: 20, name: "persona" },
+        features: ["Tres entradas al centro", "Sancocho, arroz atollado y lechona", "Postre y café", "Mesa decorada"],
+        cta: "Reservar banquete",
+      },
+      {
+        name: "Almuerzo largo",
+        description: "Para una familia o un equipo de 10.",
+        price: 590000,
+        period: "por 10 personas",
+        unit: { count: 10, name: "persona" },
+        features: ["Aborrajados para empezar", "Dos platos fuertes al centro", "Jarras de champús", "Café de la región"],
+        cta: "Reservar almuerzo",
+        featured: true,
+      },
+      {
+        name: "Mesa de cuatro",
+        description: "Para compartir sin escoger.",
+        price: 199000,
+        period: "por 4 personas",
+        unit: { count: 4, name: "persona" },
+        features: ["Una entrada", "Dos platos para compartir", "Bebida de la casa"],
+        cta: "Reservar mesa",
+      },
     ],
   },
   testimonials: {

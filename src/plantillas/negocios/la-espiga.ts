@@ -16,6 +16,7 @@ export const laEspiga: BusinessData = {
       "Pandebono, pan de masa madre y café de origen caucano. Separe su pedido por WhatsApp y páselo a recoger calientico.",
     primaryCta: "Hacer un pedido",
     secondaryCta: "Ver qué hay hoy",
+    image: { src: "/ejemplos/arte/la-espiga.webp", alt: "Ilustración de un pan de masa madre y dos pandebonos" },
   },
   valueProposition: {
     title: "Cómo trabajamos",
@@ -34,6 +35,40 @@ export const laEspiga: BusinessData = {
       { name: "Pan de masa madre", description: "Corteza crocante y miga húmeda. Por encargo.", price: "$XX.XXX (ejemplo)" },
       { name: "Café filtrado", description: "Grano del Cauca, preparado en V60 o prensa.", price: "$X.XXX (ejemplo)" },
       { name: "Tortas por encargo", description: "Zanahoria, naranja o chocolate. Pida con un día.", price: "Se cotiza" },
+    ],
+  },
+  plans: {
+    title: "Pan en su puerta cada semana",
+    intro: "Usted escoge el día y nosotros horneamos esa mañana. Puede pausar cuando viaje.",
+    items: [
+      {
+        name: "Canasta de familia",
+        description: "Para una casa donde se desayuna en grupo.",
+        price: 189000,
+        period: "al mes",
+        unit: { count: 4, name: "semana" },
+        features: ["Dos panes de masa madre por semana", "Docena de pandebonos", "Una libra de café al mes"],
+        cta: "Pedir la de familia",
+      },
+      {
+        name: "Canasta de la semana",
+        description: "Pan fresco para dos o tres personas.",
+        price: 99000,
+        period: "al mes",
+        unit: { count: 4, name: "semana" },
+        features: ["Un pan de masa madre por semana", "Seis pandebonos", "Domicilio incluido en el barrio"],
+        cta: "Pedir la semanal",
+        featured: true,
+      },
+      {
+        name: "Canasta pequeña",
+        description: "Para probar o para una sola persona.",
+        price: 59000,
+        period: "al mes",
+        unit: { count: 4, name: "semana" },
+        features: ["Medio pan de masa madre por semana", "Se recoge en la panadería"],
+        cta: "Pedir la pequeña",
+      },
     ],
   },
   testimonials: {
