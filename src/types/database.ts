@@ -162,8 +162,8 @@ export const PIPELINE_STAGES: LeadStage[] = [
 ];
 
 export const PACKAGE_VALUES: Record<RecommendedPackage, number> = {
-  Básico: 1490000,
-  Avanzado: 3000000,
+  Básico: 990000,
+  Avanzado: 2490000,
   Premium: 4990000,
 };
 

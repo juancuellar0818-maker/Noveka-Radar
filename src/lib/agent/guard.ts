@@ -80,7 +80,7 @@ export function classifyInput(raw: string): InputVerdict {
 
 // ───────────── Salida ─────────────
 
-const ALLOWED_AMOUNTS = new Set([1_500_000, 2_800_000, 3_500_000, 5_000_000]);
+const ALLOWED_AMOUNTS = new Set([990_000, 2_490_000, 4_990_000]);
 const ALLOWED_HOSTS = ["noveka-ai.vercel.app", "wa.me"];
 const NOVEKA_PHONE_DIGITS = "3178638976";
 

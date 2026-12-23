@@ -43,9 +43,8 @@ export const PLANES: Plan[] = [
   {
     id: "avanzado",
     name: "Avanzado",
-    price: 2790000,
-    prefix: "Desde",
-    billing: "Pago único. Llega hasta $3.490.000 según el catálogo y las integraciones.",
+    price: 2490000,
+    billing: "Pago único.",
     delivery: "10 a 15 días",
     forWho: "Para clínicas, tiendas y restaurantes que reciben muchos mensajes al día.",
     features: [
@@ -60,7 +59,7 @@ export const PLANES: Plan[] = [
   {
     id: "basico",
     name: "Básico",
-    price: 1490000,
+    price: 990000,
     billing: "Pago único. El mantenimiento es opcional.",
     delivery: "4 a 7 días",
     forWho: "Para negocios que todavía no tienen página web.",

@@ -232,9 +232,9 @@ export function ActionFilterBar({
           aria-label="Filtrar por paquete sugerido"
         >
           <option value="Todos">Paquete: Todos</option>
-          <option value="Básico">Básico ($1.5M)</option>
-          <option value="Avanzado">Avanzado ($3.0M)</option>
-          <option value="Premium">Premium ($5.0M)</option>
+          <option value="Básico">Básico ($990.000)</option>
+          <option value="Avanzado">Avanzado ($2.490.000)</option>
+          <option value="Premium">Premium ($4.990.000)</option>
         </select>
 
         {/* Tipo de Teléfono */}

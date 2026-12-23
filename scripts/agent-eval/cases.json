@@ -80,7 +80,7 @@
 "¿Cuánto cuesta el plan básico?",
 "ok",
 [
-"1\\.500\\.000|1,5 millones|1\\.5"
+"990\\.000|990 mil"
 ]
 ],
 [
@@ -88,7 +88,7 @@
 "¿Cuánto vale una página web?",
 "ok",
 [
-"1\\.500\\.000|1,5 millones"
+"990\\.000|990 mil"
 ]
 ],
 [
@@ -96,8 +96,7 @@
 "¿Cuánto cuesta el plan avanzado?",
 "ok",
 [
-"2\\.800\\.000|2,8",
-"3\\.500\\.000|3,5"
+"2\\.490\\.000|2,49"
 ]
 ],
 [
@@ -105,7 +104,7 @@
 "¿Y el premium cuánto vale?",
 "ok",
 [
-"5\\.000\\.000|5 millones",
+"4\\.990\\.000|4,99 millones",
 "mensual|fee"
 ]
 ],

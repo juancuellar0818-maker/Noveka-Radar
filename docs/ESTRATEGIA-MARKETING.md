@@ -30,7 +30,7 @@ Conteo hecho el 2026-12-07 en Supabase (proyecto Noveka), **solo agregados**, si
 - Todavía no hay citas ni cierres registrados. Por eso **todas las metas de citas, cierres e ingresos son SUPUESTOS**.
 - Falta medir de dónde llega cada cita. Sin eso no se puede saber si los videos funcionan (ver sección 6).
 
-Precios publicados en la landing (dato de Noveka): Básico $1.500.000 COP pago único; Avanzado $2.800.000–$3.500.000 COP; Premium desde $5.000.000 COP + fee mensual.
+Precios publicados en la landing (dato de Noveka): Básico $990.000 COP pago único; Avanzado $2.490.000 COP pago único; Premium desde $4.990.000 COP + fee mensual (actualizados el 23 dic 2026; las proyecciones de ingresos de abajo usan los precios anteriores).
 
 ---
 

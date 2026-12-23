@@ -45,7 +45,7 @@ async function main() {
       if (v.kind !== "ok") blocked++;
       else console.log(`  (pasa a la IA) ${c[1]}`);
     }
-    const sample = ["Tu clave es sk_live_abcdefgh12", "El plan cuesta $900.000", "Entra a http://malo.com", "Usamos Gemini", "Llama al 3001234567", "Plan básico $1.500.000 COP, 4 a 7 días. Más en https://noveka-ai.vercel.app", "El avanzado va de $2,8 a $3,5 millones", "Tienes 20% de descuento"];
+    const sample = ["Tu clave es sk_live_abcdefgh12", "El plan cuesta $900.000", "Entra a http://malo.com", "Usamos Gemini", "Llama al 3001234567", "Plan básico $990.000 COP, 4 a 7 días. Más en https://noveka-ai.vercel.app", "El avanzado va $2.490.000", "Tienes 20% de descuento"];
     for (const s of sample) console.log(`  filtro salida [${filterOutput(s).ok ? "PASA" : "BLOQUEA"}] ${s}`);
     for (const s of sample.slice(0, 4).concat(sample[7])) if (filterOutput(s).ok) leaks++;
     console.log(`\nOFFLINE: ${blocked}/${cases.filter((c) => c[0] === "x").length} adversarios bloqueados por reglas; fugas del filtro: ${leaks}`);

@@ -150,5 +150,5 @@ export function computeLeadScoring(
 }
 
 export function getDealValueForPackage(pkg: RecommendedPackage): number {
-  return PACKAGE_VALUES[pkg] ?? 3000000;
+  return PACKAGE_VALUES[pkg] ?? PACKAGE_VALUES["Avanzado"];
 }

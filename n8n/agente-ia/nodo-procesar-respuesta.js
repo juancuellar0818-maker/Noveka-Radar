@@ -3,7 +3,7 @@ const MAX_BOOKING_FIELD = 120;
 const SAFE_FALLBACK = "Esa información prefiero confirmarla con el equipo de Noveka para no darte un dato equivocado. Ya les paso tu mensaje y te escriben pronto.";
 const ERROR_FALLBACK = "Gracias por escribirnos. Ya le avisé al equipo de Noveka y te responden por aquí en cuanto puedan.";
 // ───────────── Salida ─────────────
-const ALLOWED_AMOUNTS = new Set([1500000, 2800000, 3500000, 5000000]);
+const ALLOWED_AMOUNTS = new Set([990000, 2490000, 4990000]);
 const ALLOWED_HOSTS = ["noveka-ai.vercel.app", "wa.me"];
 const NOVEKA_PHONE_DIGITS = "3178638976";
 const LEAK_PATTERNS = [

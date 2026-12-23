@@ -468,7 +468,7 @@ export function NovekaCrmApp({
         score_total: computed.score_total,
         priority_tier: computed.priority_tier,
         recommended_package: payload.recommended_package ?? "Avanzado",
-        estimated_deal_value: payload.estimated_deal_value ?? 3000000,
+        estimated_deal_value: payload.estimated_deal_value ?? PACKAGE_VALUES["Avanzado"],
         ai_hook: payload.ai_hook ?? null,
         stage: payload.stage ?? "Nuevo",
         assigned_to: advisorId || null,

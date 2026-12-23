@@ -212,8 +212,8 @@ export function NewLeadModal({
                 }
                 className="w-full liquid-input rounded-xl px-3.5 py-2 text-sm"
               >
-                <option value="Básico">Básico ($1.490.000 COP)</option>
-                <option value="Avanzado">Avanzado ($3.000.000 COP)</option>
+                <option value="Básico">Básico ($990.000 COP)</option>
+                <option value="Avanzado">Avanzado ($2.490.000 COP)</option>
                 <option value="Premium">Premium ($4.990.000 COP)</option>
               </select>
             </div>
