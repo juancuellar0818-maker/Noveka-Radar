@@ -1,0 +1,78 @@
+// El set: la portería del edificio Los Samanes. Metros. Fondo en z=-2.4 (ascensor); la puerta de vidrio a la calle en z=3.2.
+import React from "react";
+import { azar, lim, vive } from "@kit/base";
+import { Ci, Escena, Forma, Lin, Luz, mz, P, R, TINTA, Tx, V3 } from "@kit/mundo";
+import { F } from "./reparto";
+import { Citofono, Cuaderno, Matera, Pocillo } from "./cosas";
+export type Hora = "noche" | "solo" | "fiesta";
+export const LUZ: Record<Hora, Luz> = {
+  noche: { amb: [0.8, 0.72, 0.86], focos: [{ p: [0, 2.5, 0.4], c: [0.34, 0.25, 0.08], r: 2.6 }, { p: [-1.5, 1.4, -0.8], c: [0.2, 0.14, 0.04], r: 1.3 }], sombra: [0.2, 0.35], sombraOp: 0.4 },
+  solo: { amb: [0.42, 0.42, 0.78], focos: [{ p: [-1.5, 1.4, -0.7], c: [0.62, 0.44, 0.14], r: 1.1 }, { p: [1.7, 1.2, -0.6], c: [0.34, 0.24, 0.1], r: 1.0 }, { p: [0, 2.6, 0.2], c: [0.2, 0.17, 0.12], r: 1.6 }], sombra: [0.35, 0.3], sombraOp: 0.5 },
+  fiesta: { amb: [0.92, 0.8, 0.76], focos: [{ p: [0, 2.3, 0.6], c: [0.36, 0.25, 0.06], r: 2.8 }, { p: [1.25, 1.4, -2.2], c: [0.3, 0.22, 0.06], r: 1.5 }], sombra: [0.1, 0.4], sombraOp: 0.38 },
+};
+export const luzEntre = (a: Hora, b: Hora, k: number): Luz => { const A = LUZ[a], B = LUZ[b], q = lim(k), m = (x: number, y: number) => x + (y - x) * q, es = (G: Luz["focos"], w: number) => G.map((x) => ({ ...x, c: x.c.map((v) => v * w) as V3 })); return { amb: A.amb.map((v, i) => m(v, B.amb[i])) as V3, focos: [...es(A.focos, 1 - q), ...es(B.focos, q)], sombra: [m(A.sombra[0], B.sombra[0]), m(A.sombra[1], B.sombra[1])], sombraOp: m(A.sombraOp, B.sombraOp) }; };
+const FX: V3 = [1, 0, 0], FY: V3 = [0, 1, 0], BX: V3 = [-1, 0, 0], PZ: V3 = [0, 0, -1], X = 2.4, ZB = -2.4, ZP = 3.2, H = 2.9;
+export type Op = { f: number; hora: Hora; asc?: number; piso?: string; puerta?: number; reloj?: number; pocillo?: boolean; carro?: number };
+/** Guirnalda de pino con bombillos entre dos puntos. */
+const guirnalda = (E: Escena, a: V3, b: V3, n: number, comba: number, f: number, z?: number) => {
+  const q = (k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - comba * 4 * k * (1 - k), a[2] + (b[2] - a[2]) * k], L = E.poli(Array.from({ length: 21 }, (_, i) => q(i / 20)), false); if (!L) return; const s0 = E.px(q(0.5)).s / 500, c = ["#FF5A7A", "#FFD23F", "#3BC4B0", "#FF8A2E", "#7FB8FF"];
+  E.poner(z ?? (a[2] + b[2]) / 2, q(0.5), <g><path d={L} fill="none" stroke={TINTA} strokeWidth={62 * s0} strokeLinecap="round" /><path d={L} fill="none" stroke={E.lit("#1F8F5A", q(0.5))} strokeWidth={44 * s0} strokeLinecap="round" strokeDasharray={`${16 * s0} ${7 * s0}`} />{Array.from({ length: n }, (_, i) => { const p = E.px(q((i + 0.5) / n)); if (p.z < 0.4) return null; const k = p.s / 500, v = 0.55 + 0.45 * Math.sin(f / 13 + i * 2.1); return <g key={i} transform={`translate(${p.x} ${p.y}) scale(${k})`}><circle r={54} fill={c[i % 5]} opacity={0.26 * v} /><circle r={18} fill={mz(c[i % 5], "#FFFFFF", 0.35 * v)} stroke={TINTA} strokeWidth={7} /></g>; })}</g>);
+};
+const arbol = (E: Escena, x: number, z: number, f: number) => {
+  E.sombra(z - 0.02, [x, 0, z], 0.42, 0.8); const L = (c: string) => E.lit(c, [x, 0.9, z], 1.08), r = azar(6), c = ["#FF5A7A", "#FFD23F", "#3BC4B0", "#FF8A2E", "#FFFFFF"];
+  E.ficha(z, [x, 0, z], <g><F d="M-36 0V-120H36V0Z" f={L("#8A4A2A")} /><F d="M-70 0L-58 -70H58L70 0Z" f={L("#E8354A")} />{[[0, 250, 330], [1, 200, 290], [2, 146, 250]].map(([i, w, h]) => { const y = -110 - i * 210; return <F key={i} d={`M0 ${y - h}Q${w * 0.35} ${y - h * 0.42} ${w} ${y}Q${w * 0.78} ${y + 26} ${w * 0.6} ${y}Q${w * 0.4} ${y + 34} ${w * 0.2} ${y + 4}Q0 ${y + 36} ${-w * 0.2} ${y + 4}Q${-w * 0.4} ${y + 34} ${-w * 0.6} ${y}Q${-w * 0.78} ${y + 26} ${-w} ${y}Q${-w * 0.35} ${y - h * 0.42} 0 ${y - h}Z`} f={L(["#1B7A4E", "#239460", "#2FAE70"][i])} />; })}
+    {Array.from({ length: 24 }, (_, i) => { const k = r(), y = -140 - k * 580, w = (1 - k) * 170 + 14, xx = (r() * 2 - 1) * w, v = 0.5 + 0.5 * Math.sin(f / 12 + i * 1.9); return i % 3 ? <g key={i}><circle cx={xx} cy={y} r={26} fill={c[i % 5]} opacity={0.3 * v} /><circle cx={xx} cy={y} r={9} fill={mz(c[i % 5], "#FFFFFF", v * 0.6)} /></g> : <circle key={i} cx={xx} cy={y} r={20} fill={L(c[i % 5])} stroke={TINTA} strokeWidth={8} />; })}
+    <circle cy={-800} r={90 + vive(f, 8, 40)} fill="#FFD98A" opacity={0.28} /><path d="M0 -870L20 -822L72 -818L32 -784L46 -734L0 -762L-46 -734L-32 -784L-72 -818L-20 -822Z" fill="#FFD23F" stroke={TINTA} strokeWidth={11} strokeLinejoin="round" /></g>, 1);
+};
+const caja3 = (E: Escena, f: number, o: Op) => { // puesto del celador
+  E.sombra(-0.5, [-1.15, 0, -0.5], 0.7, 0.4);
+  const fr = [R(0.06, 0.08, 1.08, 0.52, "#C8803F", { r: 0.03 }), Tx("PORTERÍA", 0.6, 0.27, 0.17, "#FFF1D6", { borde: TINTA, bw: 0.035, ancho: 104 })], at = [R(0.06, 0.05, 1.08, 0.6, "#6E3A22"), Lin([[0.08, 0.36], [1.12, 0.36]], "#C8803F", 0.03), R(0.2, 0.4, 0.2, 0.2, "#FFC531", { sw: 0.014 }), R(0.5, 0.4, 0.3, 0.14, "#2F8BE6", { sw: 0.014 }), R(0.7, 0.07, 0.3, 0.22, "#E8354A", { sw: 0.014 })];
+  E.caja(-0.35, [-1.75, 0, -0.95], [1.2, 0.72, 0.6], "#A8623A", { fr, at }); E.caja(-0.34, [-1.8, 0.72, -1.0], [1.3, 0.06, 0.7], "#D9954E", { techo: "#F0B26A" });
+  guirnalda(E, [-1.78, 0.7, -0.28], [-0.52, 0.7, -0.28], 7, 0.05, f, -0.3 + (E.dir < 0 ? -0.5 : 0));
+  const z = -0.6, l = (c: string) => E.lit(c, [-1.2, 0.9, -0.5], 1.05), s = 0.02 * E.dir;
+  E.ficha(-0.33 + s, [-1.62, 0.78, z], <Citofono L={l} />, 0.85); E.ficha(-0.33 + s * 1.1, [-0.98, 0.78, z + 0.1], <Cuaderno L={l} />, 0.8); if (o.pocillo !== false) E.ficha(-0.33 + s * 1.2, [-0.64, 0.78, z + 0.1], <Pocillo L={l} f={f} />, 0.62);
+};
+const fondo = (E: Escena, f: number, o: Op) => {
+  const a = lim(o.asc ?? 0), ex = 0.75, ew = 1.0, eh = 2.02, cas: Forma[] = [], m = "#FFF1D6";
+  // cabina del ascensor
+  E.plano(-3.7, [ex - 0.1, 0, -3.7], FX, FY, [R(0, 0, 1.2, 2.2, "#FFE3A0", { f2: "#FFC46A", nl: a > 0.02 }), Lin([[0.1, 0.8], [1.1, 0.8]], "#C98A3A", 0.05), ...[0.35, 0.85].map((x) => Lin([[x, 0], [x, 2.2]], "#E8A850", 0.02))]);
+  for (const s of [0, 1]) E.plano(-3.6, [ex + s * ew, 0, s ? -3.7 : -2.42], [0, 0, s ? 1 : -1], FY, [R(0, 0, 1.28, 2.2, "#F0B860", { nl: a > 0.02 })], { dos: true });
+  E.plano(-3.65, [ex, 0, -2.4], FX, PZ, [R(0, 0, ew, 1.3, "#A8623A")], { dos: true }); E.plano(-3.64, [ex, 2.1, -2.4], FX, PZ, [R(0, 0, ew, 1.3, "#FFF6D8", { nl: true })], { dos: true });
+  const hoja = (x: number) => E.plano(-2.42, [x, 0, -2.44], FX, FY, [R(0, 0, ew / 2, eh, "#C3CBE4", { f2: "#9AA6CC", tr: "#7E8AB8", trk: 0.5 }), Lin([[0.1, 0.25], [0.1, 1.8]], "#E9EEFB", 0.03), Lin([[0.4, 0.2], [0.4, 1.7]], "#8E98C0", 0.02)]); if (a < 0.98) { hoja(ex - a * 0.49); hoja(ex + ew / 2 + a * 0.49); }
+  // muro con hueco
+  const F0: Forma[] = [R(-X, 0, X * 2, H, "#3FA59C", { f2: "#2B8088", hoyo: [[ex, 0, ew, eh]] })]; const r = azar(3); for (let i = 0; i < 26; i++) { const x = -X + r() * X * 2, y = 1.1 + r() * 1.7; if (x < ex - 0.25 || x > ex + ew + 0.1) F0.push(P([[x, y], [x + 0.04, y + 0.06], [x, y + 0.12], [x - 0.04, y + 0.06]], "#5CBDB2", { s: false })); }
+  F0.push(R(-X, 0, X + ex - 0.1, 0.78, "#8A4A2A", { tr: "#5E2E1E", trk: 0.6 }), R(ex + ew + 0.1, 0, X - ex - ew - 0.1, 0.78, "#8A4A2A"), R(-X, 0.78, X + ex - 0.1, 0.06, m), R(ex + ew + 0.1, 0.78, X - ex - ew - 0.1, 0.06, m)); for (let i = 0; i < 7; i++) F0.push(R(-X + 0.08 + i * 0.44, 0.12, 0.34, 0.54, "#A8623A", { sw: 0.014 }));
+  // marco del ascensor, tablero de pisos y botón
+  F0.push(R(ex - 0.1, 0, 0.1, eh + 0.1, "#FFC93C"), R(ex + ew, 0, 0.1, eh + 0.1, "#FFC93C"), R(ex - 0.1, eh, ew + 0.2, 0.1, "#FFC93C"), R(ex + 0.22, eh + 0.18, 0.56, 0.3, "#241A3E", { r: 0.05 }), Tx(o.piso ?? "5", ex + 0.5, eh + 0.24, 0.24, "#FF6A4A", { nl: true }), P([[ex + 0.3, eh + 0.38], [ex + 0.4, eh + 0.38], [ex + 0.35, eh + 0.28]], o.piso ? "#FF6A4A" : "#5A3A5A", { nl: true, s: false }), R(ex - 0.32, 1.0, 0.14, 0.24, "#C9CEE4", { r: 0.03, sw: 0.014 }), Ci(ex - 0.25, 1.12, 0.04, o.piso ? "#FFD23F" : "#E8354A", { nl: true, sw: 0.012 }));
+  // casilleros del correo, nombre del edificio y reloj
+  F0.push(R(-1.86, 1.02, 1.34, 0.82, "#6E3A22", { r: 0.03 })); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) cas.push(R(-1.81 + i * 0.21, 1.07 + j * 0.185, 0.19, 0.165, (i + j) % 5 === 0 ? "#F0C070" : "#D9954E", { sw: 0.012 }), Ci(-1.65 + i * 0.21, 1.13 + j * 0.185, 0.014, "#FFF1D6", { s: false }), ...((i * 3 + j) % 7 === 0 ? [P([[-1.79 + i * 0.21, 1.17 + j * 0.185], [-1.67 + i * 0.21, 1.19 + j * 0.185], [-1.67 + i * 0.21, 1.25 + j * 0.185], [-1.79 + i * 0.21, 1.23 + j * 0.185]], "#FFFFFF", { sw: 0.01 })] : []));
+  const t = ((o.reloj ?? 8) / 12) * 6.283, mi = ((o.reloj ?? 8) % 1) * 6.283, cx = 0.12, cy = 1.98; F0.push(...cas, Tx("LOS SAMANES", -1.19, 2.12, 0.24, "#FFC93C", { borde: TINTA, bw: 0.05, ancho: 104 }), Ci(cx, cy, 0.29, "#E8354A", { sw: 0.026 }), Ci(cx, cy, 0.22, "#FFFDF4", { sw: 0.018 }), ...[0, 1, 2, 3].map((k) => { const q = k * 1.5708; return Lin([[cx + Math.sin(q) * 0.17, cy + Math.cos(q) * 0.17], [cx + Math.sin(q) * 0.2, cy + Math.cos(q) * 0.2]], TINTA, 0.02); }), Lin([[cx, cy], [cx + Math.sin(t) * 0.1, cy + Math.cos(t) * 0.1]], TINTA, 0.032), Lin([[cx, cy], [cx + Math.sin(mi) * 0.165, cy + Math.cos(mi) * 0.165]], TINTA, 0.022), Ci(cx, cy, 0.02, "#E8354A", { sw: 0.01 }));
+  E.plano(ZB, [0, 0, ZB], FX, FY, F0); guirnalda(E, [ex - 0.12, 0.9, -2.34], [ex + ew / 2, 2.12, -2.34], 5, -0.32, f); guirnalda(E, [ex + ew / 2, 2.12, -2.34], [ex + ew + 0.12, 0.9, -2.34], 5, -0.32, f);
+};
+const calle = (E: Escena, f: number, o: Op) => { // lo que se ve por el vidrio
+  const p = lim(o.puerta ?? 0), y = E.px([0, 1.4, 60]).y, r = azar(12);
+  E.poner(200, [0, 0, 0], <g><defs><linearGradient id="cie" gradientUnits="userSpaceOnUse" x1="0" y1={y - 1000} x2="0" y2={y + 60}><stop offset="0" stopColor="#141048" /><stop offset=".6" stopColor="#3E2A8C" /><stop offset="1" stopColor="#B0528E" /></linearGradient></defs><rect x={-60} y={-60} width={1200} height={2040} fill="url(#cie)" />{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={r() * 1080} cy={y - 150 - r() * 800} r={2 + r() * 3} fill="#FFF3D6" opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 24 + i))} />)}</g>, 0);
+  E.plano(100, [0, -0.05, 0], FX, PZ, [R(-12, -14, 24, 11, "#5A4A9A", { s: false }), R(-12, -5, 24, 1.8, "#9A86B8", { s: "#4A3A7A" }), ...Array.from({ length: 6 }, (_, i) => R(-5 + i * 2, -7.2, 1, 0.16, "#FFD98A", { s: false }))], { dos: true, bl: 0 });
+  [[-5.4, 2.6, 3.2, "#E87C9A"], [-2.7, 2.7, 4.1, "#5AB0E8"], [0.1, 2.5, 3.4, "#FFB84A"], [2.7, 2.7, 4.3, "#7ED08A"]].forEach(([x, w, h, c]: any, i) => { const n = 3; E.plano(12, [x + w, 0, 12], BX, FY, [R(0, 0, w, h, mz(c, "#3A2880", 0.25)), R(0, 0, w, 0.5, mz(c, "#1E1250", 0.55)), R(w / 2 - 0.35, 0, 0.7, 1.7, mz(c, "#1E1250", 0.6)), ...Array.from({ length: n * 2 }, (_, k) => R(0.22 + (k % n) * (w / n), k < n ? 1.95 : 1.95 + (h - 2) * 0.52, 0.5, 0.62, (k + i) % 4 ? "#FFD36B" : "#4A409A", { nl: true, sw: 0.03 })), ...Array.from({ length: 12 }, (_, k) => Ci((k + 0.5) * w / 12, h - 0.12 - 0.1 * Math.sin((k / 11) * 9.4) ** 2, 0.075, ["#FF5A7A", "#FFD23F", "#3BC4B0", "#FFFFFF"][(k + Math.floor(f / 12)) % 4], { nl: true, sw: 0.015 }))]); });
+  if (o.carro !== undefined) { const L = (c: string) => E.lit(c, [0, 0.5, 5], 1.0); E.ficha(6, [o.carro, 0, 6], <g transform={`translate(0 ${vive(f, 3, 7)})`}><F d="M-500 -80V-230Q-490 -290 -400 -300L-300 -310L-200 -440Q-180 -470 -130 -470H140Q190 -470 220 -430L310 -310L450 -285Q500 -275 500 -215V-80Z" f={L("#E8354A")} w={18} /><F d="M-236 -310L-160 -424H-12V-310ZM26 -310V-424H136L222 -310Z" f={L("#BDE8F7")} /><path d="M452 -250h44v40h-44Z" fill="#FFF1A0" stroke={TINTA} strokeWidth={9} /><path d="M496 -260L1100 -330V-60L496 -200Z" fill="#FFF1A0" opacity={0.22} />{[-290, 290].map((x) => <g key={x} transform={`translate(${x} -84)`}><circle r={90} fill={L("#2A2140")} stroke={TINTA} strokeWidth={16} /><circle r={42} fill={L("#D9DEEE")} stroke={TINTA} strokeWidth={9} /></g>)}</g>, 1.0); }
+  // muro del frente con puertas de vidrio corredizas (visto desde adentro)
+  const vid = (w: number): Forma[] => [R(0, 0, w, 2.2, "#BFE6FF", { o: 0.2, s: false, nl: true }), P([[w * 0.15, 0.3], [w * 0.6, 1.9], [w * 0.8, 1.9], [w * 0.35, 0.3]], "#FFFFFF", { s: false, o: 0.16, nl: true }), R(0, 0, 0.07, 2.2, "#FFC93C"), R(w - 0.07, 0, 0.07, 2.2, "#FFC93C"), R(0, 0, w, 0.09, "#FFC93C"), R(0, 2.12, w, 0.08, "#FFC93C")];
+  E.plano(ZP + 0.02, [X, 0, ZP + 0.02], BX, FY, [R(0, 0, X * 2, H, "#2F8F8C", { f2: "#256F7A", hoyo: [[X - 1.0, 0, 2.0, 2.2]] }), R(0, 0, X - 1.06, 0.78, "#8A4A2A"), R(X + 1.06, 0, X - 1.06, 0.78, "#8A4A2A"), R(0, 0.78, X - 1.06, 0.06, "#FFF1D6"), R(X + 1.06, 0.78, X - 1.06, 0.06, "#FFF1D6"), R(X - 1.08, 0, 0.08, 2.28, "#6E3A22"), R(X + 1.0, 0, 0.08, 2.28, "#6E3A22"), R(X - 1.08, 2.2, 2.16, 0.1, "#6E3A22"), Tx("FELICES FIESTAS", X, 2.42, 0.2, "#FFC93C", { borde: TINTA, bw: 0.045 })]);
+  E.plano(ZP + 0.05, [1.0 + p * 0.92, 0, ZP + 0.05], BX, FY, vid(1.0)); E.plano(ZP + 0.05, [-p * 0.92, 0, ZP + 0.05], BX, FY, vid(1.0));
+  [0.52 + p * 0.92, -0.52 - p * 0.92].forEach((x) => E.ficha(ZP - 0.02, [x, 1.5, ZP], <g>{Array.from({ length: 12 }, (_, i) => <circle key={i} cx={Math.cos(i * 0.5236) * 84} cy={Math.sin(i * 0.5236) * 84} r={36} fill={E.lit(i % 2 ? "#1F8F5A" : "#2FAE70", [0, 1.5, 3])} stroke={TINTA} strokeWidth={9} />)}{[0, 3, 5, 8, 10].map((i) => <circle key={i} cx={Math.cos(i * 0.5236) * 84} cy={Math.sin(i * 0.5236) * 84} r={14} fill="#FF5A7A" stroke={TINTA} strokeWidth={6} />)}<F d="M0 86Q-60 40 -70 100Q-60 130 0 96Q60 130 70 100Q60 40 0 86Z" f={E.lit("#E8354A", [0, 1.5, 3])} w={9} /></g>, 0.75));
+};
+export const porteria = (E: Escena, o: Op) => {
+  const { f } = o, frente = E.dir > 0, bal: Forma[] = [], z0 = frente ? ZB : ZP, Z = -150 * E.dir, lz = frente ? 11.4 : ZP - ZB;
+  for (let j = 0; j < 20; j++) for (let i = 0; i < 9; i++) bal.push(R(-X + i * 0.54, 2.4 - (j + 1) * 0.54 + 0.0, 0.54, 0.54, (i + j) % 2 ? "#F6E2C0" : "#D98A6A", { s: "#8A4A4A", sw: 0.012 }));
+  if (!frente) calle(E, f, o);
+  E.plano(frente ? Z : 90, [0, 0, 0], FX, PZ, frente ? bal : bal.filter((q: any) => q.y > -3.4), { dos: true, bl: 0 });
+  E.plano(frente ? Z + 0.1 : 89.9, [0, 0.004, 0], FX, PZ, [Ci(0.1, -0.7, 1.3, "#FFD98A", { ry: 0.9, halo: true, nl: true, o: o.hora === "solo" ? 0.42 : 0.3 })], { dos: true, bl: 0 });
+  E.plano(frente ? Z + 0.2 : 89.8, [0, H, 0], FX, PZ, [R(-X, frente ? -9 : -ZP, X * 2, frente ? 11.4 : ZP + 2.4, "#C9B8A0", { f2: "#A898A0" }), ...(frente ? [-7, -5, -3, -1, 1] : [-3, -1, 1]).map((y) => R(-X, y, X * 2, 0.16, "#8A4A2A"))], { dos: true, bl: 0 });
+  for (const s of [-1, 1]) E.plano(frente ? Z + 0.3 : 89.7, [s * X, 0, s < 0 ? lz + ZB : ZB], [0, 0, s < 0 ? -1 : 1], FY, [R(0, 0, lz, H, "#369A94", { f2: "#256F7A" }), R(0, 0, lz, 0.78, "#8A4A2A"), R(0, 0.78, lz, 0.06, "#FFF1D6"), ...[1.2, 3.4].map((x) => R(s < 0 ? lz - x - 0.7 : x, 1.25, 0.7, 0.8, "#FFC93C")), ...[1.2, 3.4].map((x, i) => R((s < 0 ? lz - x - 0.7 : x) + 0.07, 1.32, 0.56, 0.66, ["#FF8A6A", "#7FB8FF", "#FFD98A"][i]))], { dos: true });
+  if (frente) { fondo(E, f, o); arbol(E, 1.98, -0.9, f); guirnalda(E, [-X, 2.86, -1.6], [0, 2.86, -1.6], 9, 0.16, f); guirnalda(E, [0, 2.86, -1.6], [X, 2.86, -1.6], 9, 0.16, f); }
+  else guirnalda(E, [X, 2.88, 2.6], [-X, 2.88, 2.6], 16, 0.14, f);
+  caja3(E, f, o);
+  // lámpara de techo
+  const lx = vive(f, 0.02, 110), on = o.hora !== "solo"; E.plano(-0.2, [lx, H, -0.2], FX, FY, [Lin([[0, 0], [0, -0.3]], TINTA, 0.025), P([[-0.3, -0.5], [-0.1, -0.28], [0.1, -0.28], [0.3, -0.5]], "#E8354A"), Ci(0, -0.52, 0.1, on ? "#FFF6D0" : "#FFE0A0", { nl: true }), Ci(0, -0.52, 0.8, "#FFD98A", { halo: true, nl: true, o: on ? 0.42 : 0.3 })], { dos: true }); void z0;
+};
+void React; void Matera;

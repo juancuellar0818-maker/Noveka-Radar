@@ -1,0 +1,292 @@
+{
+ "id": "sillas-porteria",
+ "titulo": "Las sillas de la portería",
+ "estado": "aprobado",
+ "modo": "a",
+ "nicho": "Nochebuena",
+ "semilla": 24,
+ "claves": [
+  "celador",
+  "sillas",
+  "sillita",
+  "dos",
+  "minuta",
+  "mesa",
+  "hija",
+  "turno",
+  "once",
+  "última",
+  "solo",
+  "ascensor",
+  "edificio",
+  "vacías",
+  "volvió",
+  "papi",
+  "ocupadas",
+  "nochebuena"
+ ],
+ "musica": [
+  {
+   "acto": "gag",
+   "id": "musica/divertido/goblin-tinker-soldier-spy",
+   "desde": "gancho",
+   "segundo": 0.1,
+   "db": 0
+  },
+  {
+   "acto": "llamada",
+   "id": "musica/emotivo/dream-culture",
+   "desde": "hija",
+   "en": "papi",
+   "mas": -6,
+   "db": 1,
+   "entra": 0.4,
+   "funde": 0.6
+  },
+  {
+   "acto": "afan",
+   "id": "musica/divertido/goblin-tinker-soldier-spy",
+   "desde": "corre",
+   "segundo": 0.1,
+   "db": -1,
+   "entra": 0.1,
+   "funde": 0.5
+  },
+  {
+   "acto": "solo",
+   "id": "musica/emotivo/dream-culture",
+   "desde": "solo",
+   "segundo": 8,
+   "db": 1,
+   "entra": 0.5,
+   "silencio": 0.5,
+   "funde": 0.4
+  },
+  {
+   "acto": "llegan",
+   "id": "musica/calido/esperanza",
+   "desde": "llegan",
+   "segundo": 0.25,
+   "db": 2
+  }
+ ],
+ "tomas": [
+  {
+   "id": "gancho",
+   "texto": "En Nochebuena, al celador le quitaron las sillas.",
+   "aire": 0.1,
+   "plano": "medio → primer plano",
+   "angulo": "frente al puesto",
+   "emocion": "desconcierto",
+   "accion": "Doña Carmen y el del quinto cruzan con las sillas; la cámara se acerca a Don Hernán.",
+   "anclas": {
+    "quitaron": "quitaron",
+    "sillas": "sillas"
+   }
+  },
+  {
+   "id": "carmen",
+   "texto": "Primero bajó doña Carmen. ¿Me presta una sillita?",
+   "aire": 0.1,
+   "plano": "medio de dos",
+   "angulo": "cliente (derecha)",
+   "emocion": "ternura pícara",
+   "accion": "Doña Carmen junta los dedos: una chiquita. Él dice que sí.",
+   "anclas": {
+    "me": "me",
+    "sillita": "sillita"
+   }
+  },
+  {
+   "id": "quinto",
+   "texto": "Después, el del quinto se llevó dos.",
+   "aire": 0.12,
+   "plano": "general",
+   "angulo": "hacia el ascensor",
+   "emocion": "descaro",
+   "accion": "El del quinto camina con dos sillas y se despide desde el ascensor mientras se cierra.",
+   "anclas": {
+    "llevo": "llevó"
+   }
+  },
+  {
+   "id": "minuta",
+   "texto": "Don Hernán lo anotó en la minuta: salen tres sillas.",
+   "aire": 0.05,
+   "plano": "detalle",
+   "angulo": "su mirada",
+   "emocion": "resignación",
+   "accion": "El esfero escribe en la minuta.",
+   "anclas": {
+    "anota": "anotó",
+    "salen": "salen"
+   }
+  },
+  {
+   "id": "mesa",
+   "texto": "Luego se llevaron hasta la mesa.",
+   "aire": 0.12,
+   "plano": "medio",
+   "angulo": "frente al puesto",
+   "emocion": "colmo",
+   "accion": "Dos vecinos cruzan con la mesa y Don Hernán alcanza a salvar el tinto.",
+   "anclas": {
+    "hasta": "hasta"
+   }
+  },
+  {
+   "id": "hija",
+   "texto": "A las diez lo llamó su hija. Papi, ¿ya vienes? No, mi amor. Hoy me tocó turno.",
+   "aire": 0.3,
+   "plano": "videollamada → primer plano",
+   "angulo": "sobre el mostrador",
+   "emocion": "nostalgia",
+   "accion": "Sofi saluda en la pantalla; él sonríe como puede.",
+   "anclas": {
+    "papi": "papi",
+    "no": "no",
+    "hoy": "hoy",
+    "turno": "turno"
+   }
+  },
+  {
+   "id": "corre",
+   "texto": "A las once, el del quinto salió corriendo. Ni dijo para dónde.",
+   "aire": 0.12,
+   "plano": "general → primer plano",
+   "angulo": "desde adentro hacia la calle",
+   "emocion": "intriga",
+   "accion": "El del quinto cruza la puerta corriendo con las llaves del carro.",
+   "anclas": {
+    "salio": "salió",
+    "ni": "ni"
+   }
+  },
+  {
+   "id": "ultima",
+   "texto": "Y doña Carmen volvió por la última silla. La de él.",
+   "aire": 0.2,
+   "plano": "medio de dos → general",
+   "angulo": "cliente (derecha)",
+   "emocion": "colmo",
+   "accion": "Doña Carmen señala la silla de él y se la lleva rodando.",
+   "anclas": {
+    "ultima": "última",
+    "la": "la#2"
+   }
+  },
+  {
+   "id": "solo",
+   "texto": "Se quedó de pie, solo, oyendo la fiesta de arriba.",
+   "aire": 0.5,
+   "plano": "general que se aleja",
+   "angulo": "frente, luz fría",
+   "emocion": "soledad",
+   "accion": "Don Hernán mira al techo; bajan las notas de la fiesta.",
+   "anclas": {
+    "solo": "solo",
+    "arriba": "fiesta"
+   }
+  },
+  {
+   "id": "doce",
+   "texto": "A las doce sonó el ascensor.",
+   "aire": 0.15,
+   "plano": "medio",
+   "angulo": "hacia el ascensor",
+   "emocion": "expectativa",
+   "accion": "El número baja del cinco al uno.",
+   "anclas": {
+    "sono": "sonó"
+   }
+  },
+  {
+   "id": "llegan",
+   "texto": "Eran todas las sillas. Y la mesa. ¡Y el edificio entero!",
+   "aire": 0.3,
+   "plano": "general → primer plano",
+   "angulo": "ascensor y contraplano",
+   "emocion": "sorpresa",
+   "accion": "Se abre el ascensor lleno de luz, vecinos y sillas; él se quiebra.",
+   "anclas": {
+    "sillas": "sillas",
+    "mesa": "mesa",
+    "edificio": "edificio"
+   }
+  },
+  {
+   "id": "vacias",
+   "texto": "Pero dos sillas seguían vacías.",
+   "aire": 0.2,
+   "plano": "general → detalle",
+   "angulo": "mesa puesta",
+   "emocion": "duda",
+   "accion": "La cámara encuentra dos sillas vacías.",
+   "anclas": {
+    "dos": "dos"
+   }
+  },
+  {
+   "id": "vuelve",
+   "texto": "Hasta que volvió el del quinto. Con la esposa y la hija de don Hernán.",
+   "aire": 0.08,
+   "plano": "general → medio",
+   "angulo": "desde adentro hacia la calle",
+   "emocion": "giro",
+   "accion": "Se abre la puerta: el del quinto con Luz y Sofi.",
+   "anclas": {
+    "volvio": "volvió",
+    "con": "con",
+    "hija": "hija"
+   }
+  },
+  {
+   "id": "papi",
+   "texto": "Papi, como tú no ibas, vine yo.",
+   "aire": 0.45,
+   "plano": "primer plano",
+   "angulo": "frente",
+   "emocion": "ternura",
+   "accion": "Sofi le salta a los brazos.",
+   "anclas": {
+    "como": "como",
+    "vine": "vine"
+   }
+  },
+  {
+   "id": "cierre",
+   "texto": "Y en la minuta quedó: doce en punto, vuelven todas las sillas.",
+   "aire": 0.2,
+   "plano": "detalle",
+   "angulo": "su mirada",
+   "emocion": "calma",
+   "accion": "La misma minuta; cae una lágrima en la hoja.",
+   "anclas": {
+    "doce": "doce",
+    "vuelven": "vuelven"
+   }
+  },
+  {
+   "id": "ocupadas",
+   "texto": "Ocupadas.",
+   "aire": 0.5,
+   "plano": "medio en recorrido",
+   "angulo": "a la altura de la mesa",
+   "emocion": "alegría",
+   "accion": "La cámara recorre la mesa llena.",
+   "anclas": {}
+  },
+  {
+   "id": "final",
+   "texto": "Feliz Nochebuena a los que hoy están de turno.",
+   "aire": 1.0,
+   "plano": "general",
+   "angulo": "frente",
+   "emocion": "calidez",
+   "accion": "Don Hernán levanta el pocillo hacia quien mira.",
+   "anclas": {
+    "turno": "turno"
+   }
+  }
+ ]
+}

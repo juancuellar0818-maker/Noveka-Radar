@@ -1,0 +1,812 @@
+{
+ "golpes": [
+  {
+   "toma": "gancho",
+   "en": 0,
+   "s": "s:desliza",
+   "db": -3,
+   "mas": 0,
+   "pan": -0.2
+  },
+  {
+   "toma": "gancho",
+   "en": 3,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "gancho",
+   "en": 12,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "gancho",
+   "en": 21,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "gancho",
+   "en": 30,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "gancho",
+   "en": 39,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "gancho",
+   "en": 22,
+   "s": "s:desliza",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "gancho",
+   "en": "quitaron",
+   "s": "propio/whoosh-03",
+   "db": -6,
+   "mas": 5
+  },
+  {
+   "toma": "gancho",
+   "en": "quitaron",
+   "s": "s:boing",
+   "db": -9,
+   "mas": 15
+  },
+  {
+   "toma": "carmen",
+   "en": 0,
+   "s": "propio/whoosh-01",
+   "db": -13,
+   "mas": 0
+  },
+  {
+   "toma": "carmen",
+   "en": 2,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "carmen",
+   "en": 9,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "carmen",
+   "en": "sillita",
+   "s": "propio/pop-2",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "carmen",
+   "en": "sillita",
+   "s": "s:plop",
+   "db": -8,
+   "mas": 18
+  },
+  {
+   "toma": "quinto",
+   "en": 0,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 8,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 16,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 24,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 30,
+   "s": "s:toc",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 36,
+   "s": "propio/pop-1",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 56,
+   "s": "s:desliza",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "quinto",
+   "en": 74,
+   "s": "s:golpe",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "minuta",
+   "en": 3,
+   "s": "s:papel",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "minuta",
+   "en": 14,
+   "s": "s:papel",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "minuta",
+   "en": 25,
+   "s": "s:papel",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "minuta",
+   "en": "anota",
+   "s": "s:papel",
+   "db": -7,
+   "mas": 8
+  },
+  {
+   "toma": "minuta",
+   "en": "anota",
+   "s": "s:papel",
+   "db": -8,
+   "mas": 20
+  },
+  {
+   "toma": "minuta",
+   "en": "salen",
+   "s": "s:papel",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "minuta",
+   "en": "salen",
+   "s": "propio/ui-check",
+   "db": -9,
+   "mas": 22
+  },
+  {
+   "toma": "mesa",
+   "en": 0,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 7,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 14,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 21,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 28,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 35,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 42,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 49,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 56,
+   "s": "s:paso",
+   "db": -4,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "mesa",
+   "en": 2,
+   "s": "s:desliza",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "mesa",
+   "en": "hasta",
+   "s": "s:toc",
+   "db": -7,
+   "mas": 4
+  },
+  {
+   "toma": "hija",
+   "en": 0,
+   "s": "propio/notificacion-1",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "hija",
+   "en": 13,
+   "s": "propio/notificacion-1",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "hija",
+   "en": "papi",
+   "s": "propio/pop-3",
+   "db": -11,
+   "mas": -3
+  },
+  {
+   "toma": "hija",
+   "en": "turno",
+   "s": "s:triste",
+   "db": -10,
+   "mas": 16
+  },
+  {
+   "toma": "corre",
+   "en": 4,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 9,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 14,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 19,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 24,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 29,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 34,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 39,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 44,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 49,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 54,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 59,
+   "s": "s:paso",
+   "db": -2,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "corre",
+   "en": 18,
+   "s": "s:desliza",
+   "db": -4,
+   "mas": 0
+  },
+  {
+   "toma": "corre",
+   "en": 30,
+   "s": "s:monedas",
+   "db": -10,
+   "mas": 0
+  },
+  {
+   "toma": "corre",
+   "en": 58,
+   "s": "propio/whoosh-05",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "corre",
+   "en": "ni",
+   "s": "s:plop",
+   "db": -9,
+   "mas": 12
+  },
+  {
+   "toma": "ultima",
+   "en": 0,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "ultima",
+   "en": 7,
+   "s": "s:paso",
+   "db": -6,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "ultima",
+   "en": "ultima",
+   "s": "propio/pop-2",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "ultima",
+   "en": "ultima",
+   "s": "s:boing",
+   "db": -9,
+   "mas": 12
+  },
+  {
+   "toma": "ultima",
+   "en": "la",
+   "s": "s:desliza",
+   "db": -3,
+   "mas": -3
+  },
+  {
+   "toma": "ultima",
+   "en": "la",
+   "s": "s:desliza",
+   "db": -6,
+   "mas": 22
+  },
+  {
+   "toma": "solo",
+   "en": 0,
+   "s": "s:clic_luz",
+   "db": -3,
+   "mas": 0
+  },
+  {
+   "toma": "doce",
+   "en": 0,
+   "s": "propio/ui-tap",
+   "db": -10,
+   "mas": 0
+  },
+  {
+   "toma": "doce",
+   "en": 10,
+   "s": "propio/ui-tap",
+   "db": -10,
+   "mas": 0
+  },
+  {
+   "toma": "doce",
+   "en": 20,
+   "s": "propio/ui-tap",
+   "db": -10,
+   "mas": 0
+  },
+  {
+   "toma": "doce",
+   "en": 30,
+   "s": "propio/ui-tap",
+   "db": -10,
+   "mas": 0
+  },
+  {
+   "toma": "doce",
+   "en": "sono",
+   "s": "s:campana",
+   "db": 1,
+   "mas": 1
+  },
+  {
+   "toma": "doce",
+   "en": "sono",
+   "s": "s:desliza",
+   "db": -6,
+   "mas": 15
+  },
+  {
+   "toma": "doce",
+   "en": "sono",
+   "s": "propio/riser-4",
+   "db": -13,
+   "mas": 4
+  },
+  {
+   "toma": "llegan",
+   "en": 0,
+   "s": "propio/brillo",
+   "db": -4,
+   "mas": 0
+  },
+  {
+   "toma": "llegan",
+   "en": 2,
+   "s": "s:desliza",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "llegan",
+   "en": 4,
+   "s": "mixkit/small-group-cheer-and-applause",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "llegan",
+   "en": "mesa",
+   "s": "propio/whoosh-02",
+   "db": -9,
+   "mas": -5
+  },
+  {
+   "toma": "llegan",
+   "en": "edificio",
+   "s": "propio/impacto-1",
+   "db": -12,
+   "mas": -4
+  },
+  {
+   "toma": "vacias",
+   "en": "dos",
+   "s": "propio/whoosh-04",
+   "db": -9,
+   "mas": -2
+  },
+  {
+   "toma": "vacias",
+   "en": "dos",
+   "s": "s:triste",
+   "db": -13,
+   "mas": 22
+  },
+  {
+   "toma": "vuelve",
+   "en": 4,
+   "s": "s:desliza",
+   "db": -3,
+   "mas": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": 8,
+   "s": "s:paso",
+   "db": -3,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": 14,
+   "s": "s:paso",
+   "db": -3,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": 20,
+   "s": "s:paso",
+   "db": -3,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": 26,
+   "s": "s:paso",
+   "db": -3,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": 32,
+   "s": "s:paso",
+   "db": -3,
+   "mas": 0,
+   "pan": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": "con",
+   "s": "propio/whoosh-06",
+   "db": -9,
+   "mas": -6
+  },
+  {
+   "toma": "vuelve",
+   "en": "hija",
+   "s": "propio/brillo",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "vuelve",
+   "en": "hija",
+   "s": "mixkit/happy-child-laughing",
+   "db": -11,
+   "mas": 2
+  },
+  {
+   "toma": "papi",
+   "en": "vine",
+   "s": "propio/whoosh-02",
+   "db": -9,
+   "mas": -4
+  },
+  {
+   "toma": "papi",
+   "en": "vine",
+   "s": "s:corazon",
+   "db": -3,
+   "mas": 6
+  },
+  {
+   "toma": "papi",
+   "en": "vine",
+   "s": "propio/brillo",
+   "db": -9,
+   "mas": 7
+  },
+  {
+   "toma": "cierre",
+   "en": 4,
+   "s": "s:papel",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "cierre",
+   "en": 16,
+   "s": "s:papel",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "cierre",
+   "en": 28,
+   "s": "s:papel",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "cierre",
+   "en": "doce",
+   "s": "s:papel",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "cierre",
+   "en": "vuelven",
+   "s": "s:papel",
+   "db": -7,
+   "mas": 0
+  },
+  {
+   "toma": "cierre",
+   "en": "vuelven",
+   "s": "s:papel",
+   "db": -8,
+   "mas": 18
+  },
+  {
+   "toma": "cierre",
+   "en": "vuelven",
+   "s": "s:plop",
+   "db": -5,
+   "mas": 30
+  },
+  {
+   "toma": "ocupadas",
+   "en": 2,
+   "s": "propio/impacto-1",
+   "db": -12,
+   "mas": 0
+  },
+  {
+   "toma": "ocupadas",
+   "en": 0,
+   "s": "mixkit/small-group-cheer-and-applause",
+   "db": -12,
+   "mas": 0
+  },
+  {
+   "toma": "final",
+   "en": 16,
+   "s": "s:moneda",
+   "db": -6,
+   "mas": 0
+  },
+  {
+   "toma": "final",
+   "en": 19,
+   "s": "s:moneda",
+   "db": -9,
+   "mas": 0
+  },
+  {
+   "toma": "final",
+   "en": 12,
+   "s": "propio/brillo",
+   "db": -8,
+   "mas": 0
+  },
+  {
+   "toma": "final",
+   "en": 14,
+   "s": "mixkit/small-group-cheer-and-applause",
+   "db": -10,
+   "mas": 0
+  }
+ ],
+ "ambientes": [
+  {
+   "de": "gancho",
+   "a": "ultima",
+   "s": "propio/ambiente-noche",
+   "db": -6
+  },
+  {
+   "de": "solo",
+   "a": "doce",
+   "s": "propio/ambiente-noche",
+   "db": 2
+  },
+  {
+   "de": "solo",
+   "a": "solo",
+   "s": "mixkit/restaurant-crowd-talking-ambience",
+   "db": -8
+  },
+  {
+   "de": "llegan",
+   "a": "final",
+   "s": "mixkit/restaurant-crowd-talking-ambience",
+   "db": -6
+  }
+ ]
+}
