@@ -1,0 +1,519 @@
+{
+ "id": "ajolote",
+ "titulo": "Curiosidades del ajolote",
+ "estado": "borrador",
+ "semilla": 83,
+ "bpm": 99,
+ "musica": "musica/curioso/envision",
+ "pregunta_abierta": "Si puede regenerarse, ¿por qué está desapareciendo?",
+ "claves": [
+  "cerebro",
+  "crecer",
+  "desapareciendo",
+  "ajolote",
+  "penachos",
+  "orejas",
+  "branquias",
+  "crías",
+  "larva",
+  "pata",
+  "semanas",
+  "huesos",
+  "músculos",
+  "nervios",
+  "médula",
+  "corazón",
+  "cicatriz",
+  "canales",
+  "Xochimilco",
+  "mil",
+  "treinta",
+  "quince",
+  "uno",
+  "ADN",
+  "lago"
+ ],
+ "claves_color": {
+  "cerebro": "#FF9BB0",
+  "crecer": "#D9F942",
+  "desapareciendo": "#FFC93C",
+  "ajolote": "#FFBCD0",
+  "orejas": "#FFC93C",
+  "branquias": "#FF7A8F",
+  "crias": "#FFF3B0",
+  "larva": "#D9F942",
+  "pata": "#FFBCD0",
+  "semanas": "#D9F942",
+  "huesos": "#FFF3DC",
+  "musculos": "#FF8FA6",
+  "nervios": "#FFE14D",
+  "medula": "#FFE14D",
+  "corazon": "#FF8FA6",
+  "cicatriz": "#D9F942",
+  "xochimilco": "#FFC93C",
+  "canales": "#8FF3FF",
+  "mil": "#D9F942",
+  "treinta": "#FF8FA6",
+  "seis": "#FF8FA6",
+  "quince": "#FFC93C",
+  "uno": "#FF8FA6",
+  "adn": "#D9F942",
+  "lago": "#FFC93C",
+  "penachos": "#FF7A8F"
+ },
+ "fuentes": [
+  {
+   "dato": "Regenera partes del cerebro (telencéfalo)",
+   "refs": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3554517",
+    "https://www.livescience.com/axolotls-can-regenerate-their-brains"
+   ],
+   "nota": "Es un pedazo, no el cerebro entero. Hecho en laboratorio."
+  },
+  {
+   "dato": "Las branquias externas se conservan en adultos que ya se reproducen; casi nunca hace metamorfosis",
+   "refs": [
+    "https://www.frontiersin.org/articles/10.3389/fendo.2019.00237/full",
+    "https://pubmed.ncbi.nlm.nih.gov/29777689/"
+   ],
+   "nota": "«Casi nunca»: con hormona tiroidea sí puede cambiar."
+  },
+  {
+   "dato": "Regenera una pata en semanas si es joven",
+   "refs": [
+    "https://a-z-animals.com/articles/a-young-axolotl-can-regrow-a-whole-leg-in-40-to-50-days-a-lost-toe-tip-takes-about-as-long-and-scientists-may-have-found-a-physical-clue/",
+    "https://www.infobae.com/espana/2025/08/05/esta-es-la-sorprendente-razon-por-la-que-el-ajolote-puede-regenerar-extremidades-e-incluso-partes-de-su-corazon-o-cerebro/"
+   ],
+   "nota": "40 a 50 días en jóvenes; el contador dice 6 semanas aprox. En adultos tarda más."
+  },
+  {
+   "dato": "Repara médula espinal y corazón; el corazón, sin cicatriz",
+   "refs": [
+    "https://www.infobae.com/espana/2025/08/05/esta-es-la-sorprendente-razon-por-la-que-el-ajolote-puede-regenerar-extremidades-e-incluso-partes-de-su-corazon-o-cerebro/",
+    "https://www.gaceta.unam.mx/indagan-como-se-forman-y-regeneran-las-extremidades/"
+   ]
+  },
+  {
+   "dato": "En libertad solo vive en Xochimilco",
+   "refs": [
+    "https://www.yahoo.com/news/articles/scientists-search-dna-endangered-salamander-230934405.html",
+    "https://news.mongabay.com/2024/07/in-mexico-citys-precolonial-canals-scientists-aim-to-save-ancient-salamanders/"
+   ]
+  },
+  {
+   "dato": "6.000 por km² en 1998 y 36 en 2014",
+   "refs": [
+    "https://www.conservation.org/blog/axolotls-are-on-the-brink-can-we-bring-them-back",
+    "https://www.yahoo.com/news/articles/scientists-search-dna-endangered-salamander-230934405.html"
+   ],
+   "nota": "Es densidad, no el total de animales. Dibujo: 360 figuras, cada una vale unos 17; quedan 2."
+  },
+  {
+   "dato": "Último censo: 115 puntos, ninguno atrapado, ADN en el agua",
+   "refs": [
+    "https://es-us.noticias.yahoo.com/censo-ajolote-revela-supervivencia-urge-031136545.html",
+    "https://thoughtcatalog.com/sari-moon/2026/12/scientists-couldnt-net-a-single-axolotl-in-a-survey-of-115-sites-in-mexico-citys-wetlands/"
+   ],
+   "nota": "Primera etapa, septiembre de 2024 a febrero de 2025. El mapa y los puntos del dibujo son un esquema."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "frase": "Si pierde un pedazo de cerebro, le vuelve a crecer. Y aun así, está desapareciendo.",
+   "ilustracion": "Un ajolote de frente con el cerebro a la vista; luego un grupo en el canal",
+   "animacion": "Un pedazo del cerebro se suelta y vuelve a brotar; después los compañeros se borran y quedan siluetas punteadas",
+   "camara": "se acerca al cerebro y corta al grupo",
+   "transicion": "corte",
+   "anclas": {
+    "pierde": "pierde",
+    "vuelve": "vuelve",
+    "crecer": "crecer",
+    "aun": "aun",
+    "desapareciendo": "desapareciendo"
+   },
+   "sfx": [
+    [
+     "pop",
+     "pierde",
+     -12,
+     3
+    ],
+    [
+     "magia",
+     "vuelve",
+     -16
+    ],
+    [
+     "pop",
+     "crecer",
+     -13,
+     8
+    ],
+    [
+     "whoosh",
+     "aun",
+     -14,
+     -3
+    ],
+    [
+     "reverso",
+     "desapareciendo",
+     -16,
+     -4
+    ]
+   ]
+  },
+  {
+   "id": "branquias",
+   "frase": "Es el ajolote, y esos penachos no son orejas: son branquias.",
+   "ilustracion": "El ajolote de lado entra nadando; las branquias de cerca",
+   "animacion": "Los filamentos se mecen y entran puntos de oxígeno",
+   "camara": "corte a las branquias",
+   "transicion": "corte",
+   "anclas": {
+    "ajolote": "ajolote",
+    "penachos": "penachos",
+    "no": "no",
+    "son": "son#2",
+    "branquias": "branquias"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -14
+    ],
+    [
+     "pop",
+     "ajolote",
+     -14
+    ],
+    [
+     "whip",
+     "penachos",
+     -14,
+     -4
+    ],
+    [
+     "tick",
+     "no",
+     -13
+    ],
+    [
+     "burbujas",
+     "branquias",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "larva",
+   "frase": "Casi nunca termina de crecer: puede tener crías siendo todavía una larva.",
+   "ilustracion": "Una salamandra de tierra sobre la orilla y el ajolote abajo; luego sus huevos y crías",
+   "animacion": "La salamandra camina, el ajolote se queda en el agua; los huevos se abren y salen crías",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "termina": "termina",
+    "puede": "puede",
+    "crias": "crías",
+    "todavia": "todavía",
+    "larva": "larva"
+   },
+   "sfx": [
+    [
+     "tick",
+     "ini",
+     -15,
+     6
+    ],
+    [
+     "pop",
+     "termina",
+     -14
+    ],
+    [
+     "whoosh",
+     "puede",
+     -15,
+     -3
+    ],
+    [
+     "pop",
+     "crías",
+     -12
+    ],
+    [
+     "burbujas",
+     "todavía",
+     -15
+    ],
+    [
+     "brillo",
+     "larva",
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "pata",
+   "frase": "¿Pierde una pata? Si es joven, en unas semanas tiene otra, con huesos, músculos y nervios.",
+   "ilustracion": "La pata delantera de cerca, por fuera y por dentro",
+   "animacion": "La pata cae, crece un brote de células y sale la mano de cuatro dedos; se encienden huesos, músculos y nervios",
+   "camara": "se acerca",
+   "transicion": "corte",
+   "anclas": {
+    "pierde": "Pierde",
+    "si": "Si",
+    "joven": "joven",
+    "otra": "otra",
+    "huesos": "huesos",
+    "musculos": "músculos",
+    "nervios": "nervios"
+   },
+   "sfx": [
+    [
+     "whip",
+     "Pierde",
+     -13,
+     2
+    ],
+    [
+     "contador",
+     "joven",
+     -18
+    ],
+    [
+     "impacto",
+     "otra",
+     -13,
+     4
+    ],
+    [
+     "tick",
+     "huesos",
+     -12
+    ],
+    [
+     "tick",
+     "músculos",
+     -12
+    ],
+    [
+     "brillo",
+     "nervios",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "repara",
+   "frase": "También repara la médula y el corazón, sin dejar cicatriz.",
+   "ilustracion": "El ajolote en rayos X con la médula cortada; luego el corazón de cerca",
+   "animacion": "La médula se une y vuelven a pasar señales; la herida del corazón se cierra",
+   "camara": "se acerca y corta al corazón",
+   "transicion": "corte",
+   "anclas": {
+    "repara": "repara",
+    "medula": "médula",
+    "corazon": "corazón",
+    "dejar": "dejar",
+    "cicatriz": "cicatriz"
+   },
+   "sfx": [
+    [
+     "zoom",
+     "ini",
+     -17
+    ],
+    [
+     "pop",
+     "médula",
+     -12,
+     11
+    ],
+    [
+     "impacto",
+     "corazón",
+     -13,
+     -4
+    ],
+    [
+     "magia",
+     "dejar",
+     -18
+    ],
+    [
+     "pop",
+     "cicatriz",
+     -13,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "hogar",
+   "frase": "Pero en libertad solo vive en los canales de Xochimilco, en Ciudad de México.",
+   "ilustracion": "Corte de un canal de Xochimilco con ahuejotes, una trajinera y un ajolote silvestre, oscuro",
+   "animacion": "El ajolote entra, la cámara sale del agua y pasa la trajinera",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "solo": "solo",
+    "vive": "vive",
+    "canales": "canales",
+    "xochimilco": "Xochimilco",
+    "en": "en#3"
+   },
+   "sfx": [
+    [
+     "burbujas",
+     "ini",
+     -16
+    ],
+    [
+     "whoosh",
+     "canales",
+     -14,
+     -6
+    ],
+    [
+     "agua",
+     "canales",
+     -16,
+     4
+    ],
+    [
+     "brillo",
+     "Xochimilco",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "densidad",
+   "frase": "En 1998 había unos seis mil por kilómetro cuadrado. En 2014, treinta y seis.",
+   "ilustracion": "Un cuadro de agua de un kilómetro lleno de ajolotes",
+   "animacion": "Aparecen cientos y luego se borran hasta quedar dos figuras",
+   "camara": "quieta con empuje",
+   "transicion": "corte",
+   "anclas": {
+    "mil": "mil",
+    "e2014": "2014",
+    "seis2": "seis#2"
+   },
+   "sfx": [
+    [
+     "contador",
+     "ini",
+     -17,
+     6
+    ],
+    [
+     "pop",
+     "mil",
+     -13
+    ],
+    [
+     "reverso",
+     "2014",
+     -15,
+     4
+    ],
+    [
+     "impacto",
+     "seis#2",
+     -11,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "censo",
+   "frase": "En el último censo buscaron en ciento quince puntos y no atraparon ni uno. Solo hallaron su ADN en el agua.",
+   "ilustracion": "Mapa de canales con puntos; una red vacía bajo el agua; un frasco con ADN",
+   "animacion": "Se encienden 115 puntos, la red sube vacía y en el frasco aparece el ADN",
+   "camara": "cortes",
+   "transicion": "corte",
+   "anclas": {
+    "buscaron": "buscaron",
+    "puntos": "puntos",
+    "y": "y",
+    "uno": "uno",
+    "solo": "Solo",
+    "adn": "ADN"
+   },
+   "sfx": [
+    [
+     "contador",
+     "buscaron",
+     -18
+    ],
+    [
+     "tick",
+     "puntos",
+     -12
+    ],
+    [
+     "agua",
+     "no",
+     -14
+    ],
+    [
+     "impacto",
+     "uno",
+     -12
+    ],
+    [
+     "whoosh",
+     "Solo",
+     -15
+    ],
+    [
+     "magia",
+     "ADN",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "cierre",
+   "frase": "Él puede reparar su corazón. Su lago, no.",
+   "ilustracion": "El ajolote silvestre de frente con el corazón a la vista; luego solo en el canal",
+   "animacion": "El corazón late; después el agua baja y quedan siluetas punteadas alrededor",
+   "camara": "se aleja",
+   "transicion": "corte",
+   "anclas": {
+    "reparar": "reparar",
+    "corazon": "corazón",
+    "su2": "Su#2",
+    "lago": "lago",
+    "no": "no"
+   },
+   "sfx": [
+    [
+     "pop",
+     "reparar",
+     -13
+    ],
+    [
+     "impacto",
+     "corazón",
+     -15
+    ],
+    [
+     "reverso",
+     "lago",
+     -16,
+     -4
+    ],
+    [
+     "agua",
+     "no",
+     -15
+    ]
+   ]
+  }
+ ]
+}
