@@ -5,6 +5,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/jetbrains-mono/800.css";
 import { Marca, Titulo } from "./interfaz";
 import { C, Lienzo, T } from "./base";
+import { precargar } from "./menu";
 
 /** Pruebas que bloquean, en cada cuadro del render real: texto dentro de la zona segura y etiqueta que toca su objeto. */
 const revisar = (f: number) => {
@@ -22,7 +23,7 @@ export const crear = (ESCENAS: Record<string, React.FC<any>>) => {
   const Video: React.FC<{ plan: any; qa?: string }> = ({ plan, qa }) => {
     const f = useCurrentFrame(); const [h] = useState(() => delayRender("fuentes"));
     useEffect(() => {
-      Promise.all([document.fonts.load(`900 75px "Archivo Variable"`, "ÁÑ¿A"), document.fonts.load(`800 34px "JetBrains Mono"`, "A²")]).then(() => continueRender(h));
+      Promise.all([document.fonts.load(`900 75px "Archivo Variable"`, "ÁÑ¿A"), document.fonts.load(`800 34px "JetBrains Mono"`, "A²"), plan?.escenas.some((e: any) => e.id === "menu") ? precargar() : null]).then(() => continueRender(h));
     }, [h]);
     useLayoutEffect(() => { if (qa === "si") revisar(f); });
     if (!plan) return null;

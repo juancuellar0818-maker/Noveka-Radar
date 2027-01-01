@@ -1,6 +1,6 @@
 ---
 name: diseno-datos
-description: Agente Diseñador de datos curiosos en estilo vectorial con trama de semitono (Noveka). Úsala cuando haya que ilustrar y animar un video vertical de dato curioso de 35 a 45 s con ilustración plana, título palabra por palabra, etiquetas monoespaciadas, contadores, cortes transversales y planos de enfoque. Entrega video.json, ficha visual, storyboard, escenas en SVG hechas desde cero, render local, pruebas que bloquean y calificación ciega contra la referencia. Es entretenimiento puro, sin CTA comercial. No sirve para anuncios ni historias de emprendedores (eso es diseno-noveka).
+description: Agente Diseñador de datos curiosos en estilo vectorial con trama de semitono (Noveka). Úsala cuando haya que ilustrar y animar un video vertical de dato curioso de 35 a 45 s con ilustración plana, título palabra por palabra, etiquetas monoespaciadas, contadores, cortes transversales y planos de enfoque. Entrega video.json, ficha visual, storyboard, escenas en SVG hechas desde cero, render local, pruebas que bloquean y calificación ciega contra la referencia. El dato es entretenimiento puro; cierra con el final "menú" que invita a escribirle a Noveka. No sirve para anuncios ni historias de emprendedores (eso es diseno-noveka).
 ---
 
 # diseno-datos
@@ -10,7 +10,7 @@ Parte de una copia de `diseno-noveka` (está en `references/base-diseno-noveka/`
 ## Reglas fijas
 1. **Se aprende el estilo, no se copia el contenido.** Nada del logo, guion, dibujos ni audio de la referencia.
 2. **Cada video se ilustra desde cero** en su carpeta `tools/render-local/videos-datos/<id>/`. Al `kit/` solo entran técnicas. Si un dibujo parece reutilizable, igual no entra.
-3. Sin CTA comercial. La marca es un "noveka" pequeño y translúcido.
+3. El dato no vende nada. La marca es un "noveka" pequeño y translúcido. La única invitación comercial es el final "menú" (cuarta pared y miniaturas), parte fija de todos los videos para las redes de Noveka desde el 1 ene 2027: `references/final-menu.md`. El canal personal va sin marca y sin ese final.
 4. Cada dato lleva 2 fuentes independientes en `video.json`. Si una cifra es promedio o cálculo propio, se anota.
 5. Sin APIs ni créditos de pago sin un sí explícito de Juan José. La voz gasta cuota: decir cuántos caracteres antes de generarla.
 6. Todo queda en `estado: "borrador"` hasta que él lo apruebe.
@@ -20,12 +20,13 @@ Parte de una copia de `diseno-noveka` (está en `references/base-diseno-noveka/`
 - `tokens.json`: colores por función, tipografías, tamaños, zonas, resortes, curvas, ritmo.
 - `kit/base.tsx`: tiempo, siluetas suaves, `Trama`, `Vol` (sombreado), cámara y capas.
 - `kit/interfaz.tsx`: `Titulo`, `Etiqueta`, `Contador`, `Medida`, `Foco`, `Lupa`, `Globo`, `Destello`, `Marca`.
+- `kit/menu.tsx` y `kit/miniaturas/`: el final "menú" y el catálogo de miniaturas de los videos publicados.
 - `kit/Video.tsx`: arma la composición y corre la revisión de texto en cada cuadro.
 - `scripts/plan.mjs`: `video.json` + voz → tiempos por cuadro. `scripts/revisar.py`: pruebas que bloquean. `scripts/paquete_juez.py`: material del revisor.
 - `references/auditoria-original.md` (mediciones) y `references/rubrica.md` (calificación).
 
 ## Proceso
-1. **Dato y guion.** 35 a 45 s (unos 650 caracteres). Gancho dicho antes de 1,5 s, pregunta abierta que se responde al final, última frase que enlaza con la primera. Auditoría de guion mínimo 85/100 (tabla abajo).
+1. **Dato y guion.** 35 a 45 s (unos 650 caracteres, contando los 120 del final "menú"). Gancho dicho antes de 1,5 s, pregunta abierta que se responde al final, última frase que enlaza con la primera. Auditoría de guion mínimo 85/100 (tabla abajo).
 2. **`video.json`**, el contrato: por escena, `frase`, `ilustracion`, `animacion`, `camara`, `transicion`, `anclas` (palabra que dispara cada acción; `"es#2"` es la segunda vez) y `sfx` `[familia, palabra, volumen]`. Un cambio visual cada 2 a 4 s.
 3. **Ficha visual y storyboard** en `docs/datos/<id>/` antes de renderizar.
 4. **Voz**, con aprobación. Mientras no haya, `plan.mjs` estima los tiempos y todo se reacomoda al llegar la voz.

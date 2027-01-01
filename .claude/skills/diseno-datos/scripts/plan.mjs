@@ -17,7 +17,7 @@ function alPulso(escenas, bpm, fps, max) {
 }
 export function planear(v, voz, tk) {
   const fps = tk.lienzo.fps, real = voz ?? estimar(v.escenas), W = real.words, errores = []; let i = 0;
-  const cf = (s) => Math.round(s * fps), cola = 0.55, cuadros = Math.ceil((real.durationSec + cola) * fps);
+  const cf = (s) => Math.round(s * fps), cola = v.cola_s ?? 0.55, cuadros = Math.ceil((real.durationSec + cola) * fps);
   const claves = new Set(v.claves.map(lim));
   const escenas = v.escenas.map((e) => {
     const toks = partir(e.frase), i0 = i; toks.forEach((t) => { if (!W[i] || lim(W[i].w) !== lim(t)) errores.push(`voz y guion no coinciden en "${t}" / "${W[i]?.w}" (${e.id})`); i++; });

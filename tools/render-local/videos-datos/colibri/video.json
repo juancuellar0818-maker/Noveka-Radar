@@ -1,0 +1,485 @@
+{
+ "id": "colibri",
+ "titulo": "El colibrí que se apaga de noche",
+ "estado": "borrador",
+ "semilla": 31,
+ "bpm": 90.0,
+ "musica": "musica/curioso/andreas-theme",
+ "cola_s": 1.5,
+ "pregunta_abierta": "Si parece muerto, ¿cómo sale volando mañana?",
+ "claves": [
+  "muerto",
+  "volando",
+  "colibrí",
+  "corazón",
+  "mil",
+  "néctar",
+  "noche",
+  "frío",
+  "apaga",
+  "cien",
+  "enfría",
+  "tres",
+  "nevera",
+  "fría",
+  "tiembla",
+  "media",
+  "hora",
+  "energía",
+  "viendo",
+  "videos",
+  "negocio",
+  "escoge",
+  "Noveka"
+ ],
+ "claves_color": {
+  "muerto": "#8FD8FF",
+  "volando": "#FFC93C",
+  "colibri": "#1FE3B5",
+  "corazon": "#FF8FA6",
+  "mil": "#FF8FA6",
+  "nectar": "#FFC93C",
+  "noche": "#A9B8FF",
+  "frio": "#8FD8FF",
+  "apaga": "#8FD8FF",
+  "cien": "#8FC4FF",
+  "enfria": "#8FC4FF",
+  "tres": "#8FD8FF",
+  "nevera": "#CFE8FF",
+  "fria": "#8FD8FF",
+  "tiembla": "#FFC93C",
+  "media": "#FFC93C",
+  "hora": "#FFC93C",
+  "energia": "#D9F942",
+  "viendo": "#FFC93C",
+  "videos": "#D9F942",
+  "negocio": "#D9F942",
+  "escoge": "#D9F942",
+  "noveka": "#6FB0FF"
+ },
+ "fuentes": [
+  {
+   "dato": "Un colibrí de Perú bajó a 3,26 °C, lo más frío medido en un ave",
+   "refs": [
+    "https://doi.org/10.1098/rsbl.2020.0428",
+    "https://www.scientificamerican.com/podcast/episode/high-elevation-hummingbirds-evolved-a-temperature-trick/"
+   ],
+   "nota": "Fue UN individuo de Metallura phoebe, a unos 3.800 m, en 2020. Scientific American entrevista a un autor (38 °F). El segundo enlace comenta el mismo estudio; el torpor profundo sí lo midió otro equipo."
+  },
+  {
+   "dato": "El torpor nocturno baja mucho la temperatura",
+   "refs": [
+    "https://doi.org/10.1098/rsbl.2020.0428",
+    "https://news.cornell.edu/stories/2022/02/hummingbirds-exert-fine-control-over-body-heat"
+   ],
+   "nota": "Dos equipos distintos: Andes (2020) y Arizona (2022)."
+  },
+  {
+   "dato": "El corazón puede pasar de mil latidos por minuto",
+   "refs": [
+    "https://dnr.state.mn.us/mcvmagazine/issues/2022/may-jun/hummingbird.html",
+    "https://sora.unm.edu/sites/default/files/journals/auk/v084n01/p0034-p0048.pdf"
+   ],
+   "nota": "Medido en otras especies de colibrí; por eso dice «puede»."
+  },
+  {
+   "dato": "En torpor baja a menos de cien latidos",
+   "refs": [
+    "https://www.snexplores.org/article/hummingbirds-black-metaltail-survives-cold-torpor",
+    "https://pressreader.com/south-africa/cape-argus/20200916/281728386938287"
+   ],
+   "nota": "Una dice 40 y la otra 50 a 80: «menos de cien» cubre las dos. Leídas en el extracto del buscador."
+  },
+  {
+   "dato": "Se calienta vibrando los músculos y tarda hasta media hora",
+   "refs": [
+    "https://news.cornell.edu/stories/2022/02/hummingbirds-exert-fine-control-over-body-heat",
+    "https://www.americanscientist.org/node/4906"
+   ],
+   "nota": "American Scientist: 20 a 30 minutos."
+  },
+  {
+   "dato": "Nevera",
+   "refs": [],
+   "nota": "Comparación propia: una nevera de casa trabaja cerca de 4 °C."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "frase": "Parece muerto. Pero mañana va a salir volando.",
+   "ilustracion": "Un colibrí escarchado en una rama, de noche; luego el mismo volando al amanecer",
+   "animacion": "No se mueve ni con la nieve; corte a vuelo",
+   "camara": "se acerca y corta",
+   "transicion": "corte",
+   "anclas": {
+    "muerto": "muerto",
+    "pero": "Pero",
+    "manana": "mañana",
+    "volando": "volando"
+   },
+   "sfx": [
+    [
+     "brillo",
+     "ini",
+     -17
+    ],
+    [
+     "tick",
+     "muerto",
+     -13
+    ],
+    [
+     "whoosh",
+     "mañana",
+     -12,
+     -3
+    ],
+    [
+     "pop",
+     "volando",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "dia",
+   "frase": "Es un colibrí de los Andes. De día, su corazón puede pasar de mil latidos por minuto.",
+   "ilustracion": "El colibrí entre cantutas y su corazón por dentro",
+   "animacion": "El corazón late muy rápido y sube el contador",
+   "camara": "se acerca al pecho",
+   "transicion": "corte",
+   "anclas": {
+    "colibri": "colibrí",
+    "corazon": "corazón",
+    "mil": "mil"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -14
+    ],
+    [
+     "pop",
+     "colibrí",
+     -14
+    ],
+    [
+     "zoom",
+     "corazón",
+     -17,
+     -5
+    ],
+    [
+     "contador",
+     "puede",
+     -18
+    ],
+    [
+     "impacto",
+     "mil",
+     -13,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "noche",
+   "frase": "Para aguantar ese ritmo, vive tomando néctar. El problema es la noche: hace frío y no puede comer.",
+   "ilustracion": "La flor por dentro con la lengua en el néctar; luego cae la noche",
+   "animacion": "El néctar baja; el cielo se oscurece y nieva",
+   "camara": "corte a la rama",
+   "transicion": "corte",
+   "anclas": {
+    "tomando": "tomando",
+    "nectar": "néctar",
+    "problema": "problema",
+    "noche": "noche",
+    "frio": "frío",
+    "no": "no"
+   },
+   "sfx": [
+    [
+     "whip",
+     "tomando",
+     -14,
+     -2
+    ],
+    [
+     "burbujas",
+     "néctar",
+     -14
+    ],
+    [
+     "reverso",
+     "problema",
+     -16,
+     -4
+    ],
+    [
+     "brillo",
+     "noche",
+     -16
+    ],
+    [
+     "tick",
+     "no",
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "apaga",
+   "frase": "Entonces se apaga. Su corazón baja a menos de cien latidos, y su cuerpo se enfría.",
+   "ilustracion": "Cierra el ojo; corazón de cerca; cámara térmica",
+   "animacion": "El pulso se separa y el calor se retira hacia adentro",
+   "camara": "tres cortes",
+   "transicion": "corte",
+   "anclas": {
+    "apaga": "apaga",
+    "su": "Su",
+    "baja": "baja",
+    "cien": "cien",
+    "cuerpo": "cuerpo",
+    "enfria": "enfría"
+   },
+   "sfx": [
+    [
+     "reverso",
+     "ini",
+     -17
+    ],
+    [
+     "tick",
+     "apaga",
+     -11,
+     4
+    ],
+    [
+     "impacto",
+     "baja",
+     -14
+    ],
+    [
+     "pop",
+     "cien",
+     -13,
+     3
+    ],
+    [
+     "whoosh",
+     "cuerpo",
+     -15,
+     -8
+    ],
+    [
+     "brillo",
+     "enfría",
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "record",
+   "frase": "En Perú, uno llegó a tres grados, como si durmiera dentro de una nevera. Nunca se había medido un ave tan fría.",
+   "ilustracion": "Termómetro junto al ave; el ave en la repisa de una nevera; el récord",
+   "animacion": "Baja el termómetro; se abre la nevera; rayos detrás del ave",
+   "camara": "tres cortes",
+   "transicion": "corte",
+   "anclas": {
+    "uno": "uno",
+    "tres": "tres",
+    "grados": "grados",
+    "como": "como",
+    "dentro": "dentro",
+    "nunca": "Nunca",
+    "medido": "medido",
+    "fria": "fría"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -15
+    ],
+    [
+     "contador",
+     "uno",
+     -18
+    ],
+    [
+     "impacto",
+     "grados",
+     -13
+    ],
+    [
+     "pop",
+     "como",
+     -11,
+     -2
+    ],
+    [
+     "tick",
+     "nevera",
+     -13
+    ],
+    [
+     "whip",
+     "Nunca",
+     -14,
+     -3
+    ],
+    [
+     "magia",
+     "fría",
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "tiembla",
+   "frase": "Para volver, tiembla. Puede tardar media hora en calentarse.",
+   "ilustracion": "El ave tiembla y se le ven los músculos del pecho",
+   "animacion": "Vibra, se derrite la escarcha y amanece",
+   "camara": "se acerca",
+   "transicion": "corte",
+   "anclas": {
+    "tiembla": "tiembla",
+    "puede": "Puede",
+    "media": "media",
+    "hora": "hora"
+   },
+   "sfx": [
+    [
+     "riser",
+     "tiembla",
+     -19
+    ],
+    [
+     "contador",
+     "media",
+     -18
+    ],
+    [
+     "pop",
+     "calentarse",
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "cierre",
+   "frase": "No estaba muerto. Estaba ahorrando energía.",
+   "ilustracion": "El ojo se abre; sale volando al sol",
+   "animacion": "Abre el ojo de golpe y despega",
+   "camara": "corte",
+   "transicion": "corte",
+   "anclas": {
+    "muerto": "muerto",
+    "estaba2": "Estaba#2",
+    "ahorrando": "ahorrando"
+   },
+   "sfx": [
+    [
+     "pop",
+     "muerto",
+     -10,
+     -6
+    ],
+    [
+     "whoosh",
+     "Estaba#2",
+     -12,
+     -3
+    ],
+    [
+     "brillo",
+     "energía",
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "menu",
+   "frase": "Oye, tú. Sí, te estoy viendo. ¿Quieres videos como este para tu negocio? Escoge el que más te guste, y escríbele a Noveka.",
+   "ilustracion": "El colibrí de frente contra el vidrio; su video se vuelve miniatura; pasan las otras; botón",
+   "animacion": "Toca el vidrio con el pico, sale de su video y escoge",
+   "camara": "el cuadro se encoge",
+   "transicion": "corte",
+   "anclas": {
+    "oye": "Oye",
+    "si": "Sí",
+    "quieres": "Quieres",
+    "este": "este",
+    "escoge": "Escoge",
+    "escribele": "escríbele",
+    "noveka": "Noveka"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "ini",
+     -12
+    ],
+    [
+     "tick",
+     "Sí",
+     -8
+    ],
+    [
+     "tick",
+     "Sí",
+     -8,
+     8
+    ],
+    [
+     "zoom",
+     "Quieres",
+     -16,
+     -4
+    ],
+    [
+     "pop",
+     "este",
+     -13
+    ],
+    [
+     "tick",
+     "Escoge",
+     -11
+    ],
+    [
+     "tick",
+     "Escoge",
+     -11,
+     10
+    ],
+    [
+     "tick",
+     "Escoge",
+     -11,
+     21
+    ],
+    [
+     "tick",
+     "Escoge",
+     -11,
+     31
+    ],
+    [
+     "pop",
+     "escríbele",
+     -12,
+     -3
+    ],
+    [
+     "remate",
+     "Noveka",
+     -13,
+     4
+    ]
+   ]
+  }
+ ]
+}

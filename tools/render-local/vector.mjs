@@ -14,6 +14,7 @@ const dir = path.resolve(args[0]), SKILL = path.resolve(AQUI, "../../.claude/ski
 const v = leer(path.join(dir, "video.json")), tk = leer(path.join(SKILL, "tokens.json")), vozDir = opt("voz") ? path.resolve(opt("voz")) : null;
 const plan = planear(v, vozDir ? leer(path.join(vozDir, "voz.json")) : null, tk);
 if (plan.errores.length) { console.error("PLAN RECHAZADO:\n  " + plan.errores.join("\n  ")); process.exit(3); }
+if (plan.marca && plan.escenas.at(-1).id !== "menu") console.warn("AVISO: los videos de datos para las redes de Noveka terminan con la escena \"menu\" (references/final-menu.md). Para el canal personal, usa \"marca\": false.");
 const salida = path.resolve(opt("salida") ?? path.join(AQUI, "out/vector", v.id));
 fs.mkdirSync(salida, { recursive: true });
 fs.writeFileSync(path.join(salida, "plan.json"), JSON.stringify(plan, null, 1));
@@ -38,7 +39,9 @@ if (cu) {
   const aCuadro = (x) => { if (!x.includes(":")) return Number(x); const [id, k] = x.split(":"), e = plan.escenas.find((q) => q.id === id); return Math.round(e.ini + e.dur * Number(k)); };
   const lista = cu === "hoja" ? plan.escenas.flatMap((e) => [0.3, 0.62, 0.93].map((k) => Math.round(e.ini + e.dur * k))) : cu.split(",").map(aCuadro);
   const dd = path.join(salida, "cuadros"); fs.rmSync(dd, { recursive: true, force: true }); fs.mkdirSync(dd, { recursive: true });
-  for (const f of lista) await renderStill({ onBrowserLog: (l) => l.text.startsWith("QA|") && console.log(l.text), composition, serveUrl, output: path.join(dd, `c${String(f).padStart(4, "0")}.png`), inputProps, frame: Math.min(f, plan.cuadros - 1), chromiumOptions, browserExecutable, imageFormat: "png", overwrite: true, onBrowserLog: (l) => l.type === "error" && console.log("NAVEGADOR:", l.text.slice(0, 300)) });
+  // de a 4 cuadros a la vez: una hoja completa sale en menos de la mitad del tiempo
+  const cola = [...new Set(lista)], uno = async () => { for (let f; (f = cola.shift()) !== undefined; ) await renderStill({ onBrowserLog: (l) => l.type === "error" && !l.text.includes("|latido|") && console.log("NAVEGADOR:", l.text.slice(0, 300)), composition, serveUrl, output: path.join(dd, `c${String(f).padStart(4, "0")}.png`), inputProps, frame: Math.min(f, plan.cuadros - 1), chromiumOptions, browserExecutable, imageFormat: "png", overwrite: true }); };
+  await Promise.all([1, 2, 3, 4].map(uno));
   console.log("cuadros:", lista.join(",")); process.exit(0);
 }
 const t0 = Date.now(), mudo = path.join(salida, `${v.id}-mudo.mp4`); let u = -1; const qa = {}, latidos = new Set();

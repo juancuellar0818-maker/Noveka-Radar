@@ -2,6 +2,8 @@
 
 Rama `mejoras/datos-curiosos`. Estado: **en prueba**. **Ajuste de Juan José del 2026-12-18 (manda sobre todo lo anterior): los datos curiosos son puro entretenimiento.** Sin carriles, sin puente a Noveka, sin UTM ni medición de visitas a la web o DMs, y la página `/datos-curiosos` quedó descartada. Lo leen las tres skills: `marketing-noveka`, `guion-noveka` y `diseno-noveka`. Los pasos 2 a 4 detallan cada skill; este archivo es la definición común del formato y manda sobre ellas si algo choca.
 
+**Ajuste de Juan José del 2027-01-01 (manda sobre lo anterior y sobre las secciones 1 y 7 donde choquen): todos los videos de datos para Instagram y TikTok de Noveka terminan con el final "menú".** El personaje del video rompe la cuarta pared, pregunta si quieres videos como ese para tu negocio, pasan las miniaturas de los otros y cierra con "Escríbenos un mensaje". El dato se cuenta completo antes y sin vender nada. Ese final es el único CTA hablado del video: no se suma otro de seguir, guardar o compartir, ni "Comenta PALABRA". Cómo se arma: `.claude/skills/diseno-datos/references/final-menu.md`. El canal personal de YouTube va sin marca y sin ese final. El guion del dato pasa `revisar-dato.mjs` sin esa frase, que se agrega después en `video.json`.
+
 Etiquetas como en `docs/analitica/2026-12-17/`: **OBS** (está en datos), **INF** (se deduce), **HIP** (hipótesis sin datos propios). El formato es nuevo: no hay ningún video propio de datos curiosos medido, así que **todo número de mezcla, frecuencia o duración de este archivo es HIP** hasta que se mida.
 
 ## 1. Para qué sirve y qué no hace
@@ -108,6 +110,8 @@ Notas:
 Divertido, ágil y cercano, en español de Colombia natural (perfil de voz de `guion-noveka`). Sin burlas a personas ni humor a costa de grupos (regiones, oficios, edades, géneros). Sorpresa honesta: el asombro sale del dato, no de exagerarlo.
 
 ## 7. CTA de crecimiento (máximo uno por video)
+
+> Desde el 2027-01-01 el CTA hablado es el final "menú" (ver el ajuste al inicio). Lo de abajo queda para el texto de la publicación y para videos sin marca.
 
 Solo CTA que hacen crecer la cuenta, en rotación y sin repetir el mismo en dos videos seguidos del formato:
 

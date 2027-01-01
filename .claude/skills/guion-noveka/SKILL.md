@@ -343,6 +343,8 @@ Además del revisor de siempre, el chequeo real lo hace `tools/render-local/anun
 
 ## Formato 4: datos curiosos (desde 2026-12-18, en prueba)
 
+**Cambio del 2027-01-01, manda sobre el CTA de abajo:** los videos para las redes de Noveka terminan con el final "menú" (cuarta pared, miniaturas y "escríbele a Noveka"), texto en `.claude/skills/diseno-datos/references/final-menu.md`. Reserva 120 caracteres. Pasa el revisor con el guion del dato y agrega esa frase después.
+
 Cuando el brief trae `por_que.formato_video = "datos_curiosos"`, sigue `references/datos-curiosos.md` (proceso, plantillas por serie con beats y tiempos, gancho, coherencia, pantalla y subtítulos). Lo esencial:
 - **El dato manda:** 2 fuentes independientes verificadas en la web con cita textual; el guion no dice más que las citas. Sin ficha completa no hay guion.
 - **Beats:** `hook` (duda concreta abierta antes de 2 s, pregunta en pantalla) → `contexto` → `escalada` → `revelacion` (después de la mitad, con "Fuente: …") → `remate` (de `references/caja-remates.md`, sin repetir en 10 guiones, con bucle a la imagen inicial). 15–30 s, 55–80 palabras (45–50 si dura menos de 20 s).
