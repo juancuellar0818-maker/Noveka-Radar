@@ -99,4 +99,32 @@ export function planLabel(p: Plan): string {
   return `Plan Noveka ${p.name} (${p.prefix ? p.prefix.toLowerCase() + " " : ""}${formatCOP(p.price)} COP)`;
 }
 
+/**
+ * Publicidad con IA: se pide sola o sumada a cualquiera de los tres planes.
+ * Mientras un precio esté en null, la página dice que se cotiza y no muestra ninguna cifra.
+ */
+export const PUBLICIDAD: { name: string; priceSolo: number | null; priceConPlan: number | null; features: string[] } = {
+  name: "Publicidad con IA",
+  priceSolo: null,
+  priceConPlan: null,
+  features: [
+    "4 videos verticales al mes, de 20 a 45 segundos",
+    "Idea, guion, ilustración o 3D, sonido y subtítulos",
+    "Apruebas el guion antes de que empecemos a animar",
+    "Una ronda de cambios por video",
+    "Archivos listos para Instagram, TikTok y YouTube Shorts",
+  ],
+};
+
+/** Textos que se guardan en la cita cuando se pide la publicidad sola o sumada a un plan. */
+export function publicidadSolaLabel(): string {
+  const p = PUBLICIDAD.priceSolo;
+  return PUBLICIDAD.name + (p === null ? "" : ` (${formatCOP(p)} COP al mes)`);
+}
+
+export function conPublicidad(plan: string): string {
+  const p = PUBLICIDAD.priceConPlan;
+  return `${plan} + ${PUBLICIDAD.name}${p === null ? "" : ` (${formatCOP(p)} COP al mes)`}`;
+}
+
 export const ASESORIA_LABEL = "Diagnóstico / Asesoría a la medida";

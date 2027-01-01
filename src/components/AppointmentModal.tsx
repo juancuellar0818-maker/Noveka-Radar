@@ -14,16 +14,19 @@ import {
 import { getSupabaseClient } from "@/lib/supabase";
 import { AppointmentInsert } from "@/types/database";
 import { getUtm } from "@/lib/utm";
-import { ASESORIA_LABEL, PLANES, planLabel } from "@/lib/planes";
+import { ASESORIA_LABEL, PLANES, PUBLICIDAD, conPublicidad, formatCOP, planLabel, publicidadSolaLabel } from "@/lib/planes";
 import { useToast } from "./ToastProvider";
 
 interface AppointmentModalProps {
   isOpen: boolean;
   initialPlan: string;
+  /** Abre el formulario con la publicidad ya sumada al plan. */
+  initialPublicidad?: boolean;
   onClose: () => void;
 }
 
-const PLAN_OPTIONS = [...PLANES].reverse().map(planLabel).concat(ASESORIA_LABEL);
+const PUBLICIDAD_SOLA = publicidadSolaLabel();
+const PLAN_OPTIONS = [...PLANES].reverse().map(planLabel).concat(PUBLICIDAD_SOLA, ASESORIA_LABEL);
 
 const TIME_SLOTS = [
   "09:00 AM",
@@ -58,6 +61,7 @@ function getNextBusinessDayISO(): string {
 export function AppointmentModal({
   isOpen,
   initialPlan,
+  initialPublicidad = false,
   onClose,
 }: AppointmentModalProps) {
   const { toast } = useToast();
@@ -68,6 +72,7 @@ export function AppointmentModal({
   const [clientPhone, setClientPhone] = useState("");
   const [city, setCity] = useState("");
   const [planSelected, setPlanSelected] = useState(PLAN_OPTIONS[1]);
+  const [sumarPublicidad, setSumarPublicidad] = useState(false);
   const [preferredDate, setPreferredDate] = useState(getNextBusinessDayISO);
   const [preferredTime, setPreferredTime] = useState("10:00 AM");
   const [notes, setNotes] = useState("");
@@ -87,6 +92,7 @@ export function AppointmentModal({
     if (!isOpen) return;
     setErrorMsg(null);
     setSubmittedRecord(null);
+    setSumarPublicidad(initialPublicidad);
 
     if (initialPlan) {
       const matched = PLAN_OPTIONS.find(
@@ -96,9 +102,14 @@ export function AppointmentModal({
       );
       setPlanSelected(matched || PLAN_OPTIONS[1]);
     }
-  }, [isOpen, initialPlan]);
+  }, [isOpen, initialPlan, initialPublicidad]);
 
   if (!isOpen) return null;
+
+  const planFinal =
+    sumarPublicidad && planSelected !== PUBLICIDAD_SOLA
+      ? conPublicidad(planSelected)
+      : planSelected;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -147,7 +158,7 @@ export function AppointmentModal({
         client_email: trimmedEmail,
         client_phone: trimmedPhone,
         city: trimmedCity || null,
-        plan_selected: planSelected,
+        plan_selected: planFinal,
         preferred_date: preferredDate,
         preferred_time: preferredTime,
         duration_minutes: 30,
@@ -169,7 +180,7 @@ export function AppointmentModal({
         clientName: trimmedName,
         businessName: trimmedBiz,
         city: trimmedCity || "Colombia",
-        planSelected,
+        planSelected: planFinal,
         preferredDate,
         preferredTime,
       });
@@ -313,6 +324,21 @@ export function AppointmentModal({
                   </select>
                 </div>
               </div>
+
+              {planSelected !== PUBLICIDAD_SOLA && (
+                <label className="flex items-center gap-3 min-h-[44px] rounded-xl border border-white/10 px-3.5 py-2 text-sm text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={sumarPublicidad}
+                    onChange={(e) => setSumarPublicidad(e.target.checked)}
+                    className="h-5 w-5 shrink-0 accent-[#3B82F6]"
+                  />
+                  <span>
+                    Sumar {PUBLICIDAD.name}
+                    {PUBLICIDAD.priceConPlan !== null && `, ${formatCOP(PUBLICIDAD.priceConPlan)} al mes`}
+                  </span>
+                </label>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>

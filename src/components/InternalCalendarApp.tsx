@@ -43,7 +43,7 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase";
 import { buildWhatsAppUrl } from "@/lib/formatters";
-import { ASESORIA_LABEL, PLANES, planLabel } from "@/lib/planes";
+import { ASESORIA_LABEL, PLANES, planLabel, publicidadSolaLabel } from "@/lib/planes";
 import { NovekaLogo } from "./NovekaLogo";
 import { useToast } from "./ToastProvider";
 
@@ -67,6 +67,7 @@ const DURATION_OPTIONS = [15, 30, 45, 60, 90, 120];
 
 const PLAN_OPTIONS = [
   ...[...PLANES].reverse().map(planLabel),
+  publicidadSolaLabel(),
   ASESORIA_LABEL,
   "Sesión Interna / Seguimiento",
 ];

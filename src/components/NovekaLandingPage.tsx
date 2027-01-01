@@ -8,9 +8,10 @@ import { AppointmentModal } from "./AppointmentModal";
 import { WebExamplesSection } from "./WebExamplesSection";
 import { DemoEnVivo } from "./landing/DemoEnVivo";
 import { PlanesNoveka } from "./landing/PlanesNoveka";
+import { PublicidadIA } from "./landing/PublicidadIA";
 import { Calculadora } from "./landing/Calculadora";
 import { WhatsAppIcon } from "@/plantillas/comun/WhatsAppIcon";
-import { ASESORIA_LABEL } from "@/lib/planes";
+import { ASESORIA_LABEL, PLANES, planLabel, publicidadSolaLabel } from "@/lib/planes";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import "./landing/landing.css";
 
@@ -23,11 +24,14 @@ const mona = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
+const AVANZADO_LABEL = planLabel(PLANES.find((p) => p.id === "avanzado")!);
+
 const ENLACES = [
   { href: "#soluciones", label: "Qué hacemos" },
   { href: "#ejemplos-web", label: "Ejemplos" },
   { href: "#calculadora-roi", label: "Calculadora" },
   { href: "#planes", label: "Precios" },
+  { href: "#publicidad", label: "Publicidad" },
 ];
 
 /** El recorrido de un cliente. Es una secuencia real: primero busca, luego escribe, después vuelve. */
@@ -51,10 +55,12 @@ const RECORRIDO = [
 
 export function NovekaLandingPage() {
   const [abierto, setAbierto] = useState(false);
+  const [conPublicidad, setConPublicidad] = useState(false);
   const [plan, setPlan] = useState(ASESORIA_LABEL);
 
-  const agendar = (p: string = ASESORIA_LABEL) => {
+  const agendar = (p: string = ASESORIA_LABEL, publicidad = false) => {
     setPlan(p);
+    setConPublicidad(publicidad);
     setAbierto(true);
   };
 
@@ -107,7 +113,11 @@ export function NovekaLandingPage() {
 
         <WebExamplesSection />
         <Calculadora onAgendar={() => agendar()} />
-        <PlanesNoveka onElegir={agendar} />
+        <PlanesNoveka onElegir={(p) => agendar(p)} />
+        <PublicidadIA
+          onSola={() => agendar(publicidadSolaLabel())}
+          onConPlan={() => agendar(AVANZADO_LABEL, true)}
+        />
 
         <section className="nv-sec nv-fin" aria-labelledby="fin-titulo">
           <h2 id="fin-titulo">Cuéntanos qué te preguntan todos los días</h2>
@@ -144,7 +154,7 @@ export function NovekaLandingPage() {
         <WhatsAppIcon className="nv-wa" />
       </a>
 
-      <AppointmentModal isOpen={abierto} initialPlan={plan} onClose={() => setAbierto(false)} />
+      <AppointmentModal isOpen={abierto} initialPlan={plan} initialPublicidad={conPublicidad} onClose={() => setAbierto(false)} />
     </div>
   );
 }
